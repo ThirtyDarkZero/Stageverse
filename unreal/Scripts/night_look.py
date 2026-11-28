@@ -93,7 +93,10 @@ def environment():
         setp(c, "fog_height_falloff", 0.02)
         if not setp(c, "fog_inscattering_luminance", unreal.LinearColor(0.01, 0.012, 0.02, 1)):
             setp(c, "fog_inscattering_color", unreal.LinearColor(0.01, 0.012, 0.02, 1))
-        setp(c, "volumetric_fog", True)
+        try:  # UE 5.3 name (bEnableVolumetricFog); older/newer builds may expose volumetric_fog
+            c.set_editor_property("enable_volumetric_fog", True)
+        except Exception:
+            setp(c, "volumetric_fog", True)
         setp(c, "volumetric_fog_scattering_distribution", 0.6)
         setp(c, "volumetric_fog_extinction_scale", 1.5)
         log("height fog -> stage haze (volumetric)")

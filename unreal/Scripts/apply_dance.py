@@ -49,10 +49,18 @@ def import_anim(fbx, name):
     ui.set_editor_property("import_textures", False)
     ui.set_editor_property("skeleton", skeleton)
     ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_ANIMATION)
+    ui.set_editor_property("original_import_type", unreal.FBXImportType.FBXIT_ANIMATION)
+    # The FBX also carries her mesh; with auto-detect on, an automated import turns it into a new skeletal mesh.
+    ui.set_editor_property("automated_import_should_detect_type", False)
     ui.anim_sequence_import_data.set_editor_property("convert_scene", True)
-    ui.anim_sequence_import_data.set_editor_property("convert_scene_unit", True)  # metres -> cm, same as the mesh
+    # metres -> cm the same way as the mesh in place_performer.py: no scene unit conversion (its x100 lands on
+    # the dropped Armature node and Hips ends up 100x too small), scale the bone tracks directly instead.
+    ui.anim_sequence_import_data.set_editor_property("convert_scene_unit", False)
+    ui.anim_sequence_import_data.set_editor_property("import_uniform_scale", 100.0)
     ui.anim_sequence_import_data.set_editor_property("import_bone_tracks", True)
     ui.anim_sequence_import_data.set_editor_property("remove_redundant_keys", False)
+    # Tracked clips are rarely an exact number of frames (e.g. 10.01 s at 30 fps); without this UE 5.3 rejects the import.
+    ui.anim_sequence_import_data.set_editor_property("snap_to_closest_frame_boundary", True)
     task = unreal.AssetImportTask()
     task.set_editor_property("filename", fbx)
     task.set_editor_property("destination_path", f"/Game/Characters/{name}/Anims")
@@ -61,6 +69,13 @@ def import_anim(fbx, name):
     task.set_editor_property("replace_existing", True)
     task.set_editor_property("save", True)
     task.set_editor_property("options", ui)
+    # Replacing an existing animation reuses the import settings stored in the asset, not the ones above,
+    # so write the unit settings into the stored import data first.
+    anim_path = f"/Game/Characters/{name}/Anims/{anim_name}"
+    if unreal.EditorAssetLibrary.does_asset_exist(anim_path):
+        stored = unreal.EditorAssetLibrary.load_asset(anim_path).get_editor_property("asset_import_data")
+        stored.set_editor_property("convert_scene_unit", False)
+        stored.set_editor_property("import_uniform_scale", 100.0)
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
     for p in task.get_editor_property("imported_object_paths"):
         a = unreal.EditorAssetLibrary.load_asset(p)

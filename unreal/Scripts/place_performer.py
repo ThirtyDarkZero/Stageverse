@@ -66,7 +66,10 @@ def import_fbx(fbx, name, reimport):
     ui.skeletal_mesh_import_data.set_editor_property("import_morph_targets", True)
     ui.skeletal_mesh_import_data.set_editor_property("convert_scene", True)
     # FBX files from pipeline/ are in metres with the armature at scale 1; let UE convert to cm
-    ui.skeletal_mesh_import_data.set_editor_property("convert_scene_unit", True)
+    # convert_scene_unit puts the x100 on the Blender "Armature" node, which UE 5.3 drops for skeletal meshes,
+    # so she came in at 1.72 cm. Scale vertices and bones directly instead (must match apply_dance.py).
+    ui.skeletal_mesh_import_data.set_editor_property("convert_scene_unit", False)
+    ui.skeletal_mesh_import_data.set_editor_property("import_uniform_scale", 100.0)
     task = unreal.AssetImportTask()
     task.set_editor_property("filename", fbx)
     task.set_editor_property("destination_path", dest)
@@ -75,7 +78,17 @@ def import_fbx(fbx, name, reimport):
     task.set_editor_property("replace_existing", True)
     task.set_editor_property("save", True)
     task.set_editor_property("options", ui)
+    # Replacing an existing mesh reuses the import settings stored in the asset, not the ones above,
+    # so write the unit settings into the stored import data first.
+    if unreal.EditorAssetLibrary.does_asset_exist(mesh_path):
+        stored = unreal.EditorAssetLibrary.load_asset(mesh_path).get_editor_property("asset_import_data")
+        stored.set_editor_property("convert_scene_unit", False)
+        stored.set_editor_property("import_uniform_scale", 100.0)
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    # task.save only saves the mesh; in the commandlet the skeleton, physics asset, materials and
+    # textures stay unsaved in memory and are lost on exit, so save the whole folder explicitly.
+    unreal.EditorAssetLibrary.save_directory(dest, only_if_is_dirty=False, recursive=True)
+    log(f"saved {len(unreal.EditorAssetLibrary.list_assets(dest, recursive=True))} assets in {dest}")
     for p in task.get_editor_property("imported_object_paths"):
         a = unreal.EditorAssetLibrary.load_asset(p)
         if isinstance(a, unreal.SkeletalMesh):

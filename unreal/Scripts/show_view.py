@@ -73,7 +73,10 @@ def main():
     perf.set_actor_location(unreal.Vector(target.x, target.y, deck_top), False, False)
     perf.set_actor_rotation(unreal.Rotator(0, 0, a.yaw), False)
     perf.set_actor_scale3d(unreal.Vector(1, 1, 1))
-    comp.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
+    # On a SkeletalMeshActor the mesh component IS the root, so its relative location is the actor's
+    # world location: zeroing it would send her to the origin. Only reset it when it is a child.
+    if comp != perf.get_editor_property("root_component"):
+        comp.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
     log(f"{a.name} now at {perf.get_actor_location()} (mark {a.mark})")
 
     # front-row PlayerStart looking at her chest
