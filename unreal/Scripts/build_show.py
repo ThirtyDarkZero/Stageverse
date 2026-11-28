@@ -74,13 +74,25 @@ def import_anim(fbx, skeleton, dest):
     ui.set_editor_property("import_textures", False)
     ui.set_editor_property("skeleton", skeleton)
     ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_ANIMATION)
+    ui.set_editor_property("original_import_type", unreal.FBXImportType.FBXIT_ANIMATION)
+    # Same import settings as apply_dance.py (UE 5.3 fixes from Rob's Mac): the FBX also carries her mesh, so no
+    # auto-detect; metres -> cm by scaling the bone tracks, not scene-unit conversion (that shrinks her 100x).
+    ui.set_editor_property("automated_import_should_detect_type", False)
     ui.anim_sequence_import_data.set_editor_property("convert_scene", True)
-    ui.anim_sequence_import_data.set_editor_property("convert_scene_unit", True)
+    ui.anim_sequence_import_data.set_editor_property("convert_scene_unit", False)
+    ui.anim_sequence_import_data.set_editor_property("import_uniform_scale", 100.0)
     ui.anim_sequence_import_data.set_editor_property("import_bone_tracks", True)
+    ui.anim_sequence_import_data.set_editor_property("remove_redundant_keys", False)
+    ui.anim_sequence_import_data.set_editor_property("snap_to_closest_frame_boundary", True)
     task = unreal.AssetImportTask()
     for k, v in [("filename", fbx), ("destination_path", dest), ("destination_name", name), ("automated", True),
                  ("replace_existing", True), ("save", True), ("options", ui)]:
         task.set_editor_property(k, v)
+    # replacing an existing clip reuses the settings stored in the asset, so fix those first
+    if unreal.EditorAssetLibrary.does_asset_exist(f"{dest}/{name}"):
+        stored = unreal.EditorAssetLibrary.load_asset(f"{dest}/{name}").get_editor_property("asset_import_data")
+        stored.set_editor_property("convert_scene_unit", False)
+        stored.set_editor_property("import_uniform_scale", 100.0)
     tools().import_asset_tasks([task])
     for p in task.get_editor_property("imported_object_paths"):
         a = unreal.EditorAssetLibrary.load_asset(p)
