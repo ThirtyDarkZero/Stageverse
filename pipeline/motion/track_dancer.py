@@ -51,6 +51,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--overlay")
     ap.add_argument("--yolo", default="yolov8m.pt")
+    ap.add_argument("--pick", choices=["red", "largest"], default="red",
+                    help="red: the dancer with the most red on her torso; largest: the biggest person (solo videos)")
     a = ap.parse_args()
     cap = cv2.VideoCapture(a.video)
     fps = cap.get(cv2.CAP_PROP_FPS)
@@ -68,7 +70,11 @@ def main():
             break
         H, W = f.shape[:2]
         boxes = [b.xyxy[0].tolist() for b in det(f, classes=[0], conf=0.3, verbose=False)[0].boxes]
-        box, sc = pick(f, boxes, prev) if boxes else (None, 0)
+        if a.pick == "largest" and boxes:
+            box = max(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
+            sc = 1.0
+        else:
+            box, sc = pick(f, boxes, prev) if boxes else (None, 0)
         r = None
         if box is not None and sc > 0.5:
             prev = box

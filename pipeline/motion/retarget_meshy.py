@@ -108,6 +108,11 @@ def main() -> None:
     a = ap.parse_args(argv)
 
     P, fps = load_poses(a.poses, a.smooth, a.loop_frames)
+    # MediaPipe puts the ears well forward of the shoulders, so a raw ear line reads as a head dropped toward
+    # the floor. Treat the clip's median head lean as "looking ahead" and only keep the variation around it.
+    hv = (P[:, L_EAR] + P[:, R_EAR]) / 2 - (P[:, L_SH] + P[:, R_SH]) / 2
+    head_lean0 = float(np.median(np.arctan2(-hv[:, 1], hv[:, 2])))
+    head_fix = Matrix.Rotation(-head_lean0, 3, "X")  # tilt the median lean back to upright
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=str(a.rig))
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
@@ -156,7 +161,7 @@ def main() -> None:
             swing(pbs[name], up)
         rot = frame(pt(P, f, L_SH) - pt(P, f, R_SH), up) @ frame(rest_across_sh, rest_up).transposed() @ chest_rest
         set_rot(pbs["Spine"], rot)
-        head_up = (ear_mid - sh_mid).normalized() + up.normalized()  # halve the head's forward drop (ear depth is noisy)
+        head_up = head_fix @ (ear_mid - sh_mid).normalized()
         swing(pbs["neck"], head_up)
         rot = frame(pt(P, f, L_EAR) - pt(P, f, R_EAR), head_up) @ frame(Vector((1, 0, 0)), rest_up).transposed() @ head_rest
         set_rot(pbs["Head"], rot)
