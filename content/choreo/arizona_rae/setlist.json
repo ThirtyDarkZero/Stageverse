@@ -1,0 +1,13 @@
+{
+  "name": "Arizona Rae Live",
+  "artist": "Arizona Rae",
+  "stageKit": "stadium_horizon",
+  "gapMs": 3000,
+  "notes": "Four-song set on Stadium Horizon. Opener on the main stage, runway song out to the B-stage, dance song in the round at the B-stage and back up the runway, anthem closer home on the main stage. Each song starts where the last one ended. 3 s blackouts between songs (crowd noise / video stings go here later).",
+  "songs": [
+    {"plan": "digital_halo.json", "audio": "unreal/SourceArt/Audio/ArizonaRae/DigitalHalo.wav", "job": "opener", "starts": "center", "ends": "center"},
+    {"plan": "heaven_in_high_heels.json", "audio": "unreal/SourceArt/Audio/ArizonaRae/HeavenInHighHeels.wav", "job": "runway", "starts": "center", "ends": "bstage (lift up 4 m)"},
+    {"plan": "velvet_electricity.json", "audio": "unreal/SourceArt/Audio/ArizonaRae/VelvetElectricity.wav", "job": "dance_break", "starts": "bstage (lift comes down)", "ends": "runway_mid"},
+    {"plan": "cathedral_heart.json", "audio": "unreal/SourceArt/Audio/ArizonaRae/CathedralHeart.wav", "job": "closer", "starts": "runway_mid", "ends": "downstage"}
+  ]
+}

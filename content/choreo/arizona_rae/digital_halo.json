@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "artist": "Arizona Rae",
+  "stageKit": "stadium_horizon",
+  "credits": [
+    "Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file)."
+  ],
+  "clips": {
+    "telephone_a": "A_ArizonaRae_Telephone",
+    "walk": "A_ArizonaRae_Walk",
+    "strut": "A_ArizonaRae_Walk",
+    "groove": null,
+    "pose": null,
+    "hit": null,
+    "point": null,
+    "hair": null,
+    "body_roll": null,
+    "turn": null
+  },
+  "song": "Digital Halo",
+  "audio": "Digital Halo - Arizona Rae.wav",
+  "bpm": 99.0,
+  "showJob": "opener",
+  "summary": "The opener is a statement. Arizona Rae is a still silhouette centre stage inside the LED halo while the track builds; on the bar-9 downbeat the lights hit and she moves. Eight dancers fill the main stage in shapes that change every phrase, the first hook is pure unison, and she only steps forward to the downstage edge once the crowd is hers. The breakdown strips to one spot, then the last hook explodes back at centre with everyone and pyro. She never leaves the main stage: the runway is saved for song two.",
+  "photoMoment": "Bar 9: the first light hit, Arizona Rae framed in the LED halo with eight dancers frozen behind her.",
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 23127,
+      "bars": 10,
+      "energy": 0.3,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Still silhouette inside the LED halo, back to the house until bar 7, then a slow turn to face front."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "line",
+        "at": "center",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Upstage line in silhouette."
+      },
+      "camera": "Wide from FOH, slow push in on the halo.",
+      "cues": [
+        "LED halo draws on over 8 bars",
+        "low CO2 haze",
+        "blackout to backlight only"
+      ]
+    },
+    {
+      "label": "verse",
+      "startMs": 23127,
+      "endMs": 32809,
+      "bars": 4,
+      "energy": 0.6,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "hit",
+          "groove"
+        ],
+        "notes": "First move on the bar-9 downbeat, then grooves while she sings."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "stagger",
+        "at": "center",
+        "moves": [
+          "groove"
+        ],
+        "notes": "Two staggered rows behind her."
+      },
+      "camera": "IMAG close on her face for the first line.",
+      "cues": [
+        "full stage light hit on bar 9",
+        "CO2 jets on bar 9"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 32809,
+      "endMs": 61904,
+      "bars": 12,
+      "energy": 0.9,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "First hook: full unison, signature move on the hook line."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "v",
+        "at": "center",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "V with her at the point, unison."
+      },
+      "camera": "Wide on the hook, cut to her close-up on the last line.",
+      "cues": [
+        "LED halo pulse on every downbeat"
+      ]
+    },
+    {
+      "label": "verse",
+      "startMs": 61904,
+      "endMs": 81293,
+      "bars": 8,
+      "energy": 0.7,
+      "performer": {
+        "travel": {
+          "from": "center",
+          "to": "downstage",
+          "style": "strut",
+          "startMs": 76440,
+          "endMs": 81293
+        },
+        "facing": "audience",
+        "moves": [
+          "groove",
+          "strut"
+        ],
+        "notes": "Grooves at centre for 6 bars, then struts 5 m to the downstage edge to arrive on bar 33."
+      },
+      "dancers": {
+        "count": 6,
+        "formation": "split_wings",
+        "at": "center",
+        "moves": [
+          "groove"
+        ],
+        "notes": "Six dancers split to the wings to open the stage for her walk; two leave."
+      },
+      "camera": "Low angle as she arrives at the edge."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 81293,
+      "endMs": 100728,
+      "bars": 8,
+      "energy": 0.75,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "point",
+          "hit"
+        ],
+        "notes": "Plays to both sides of the house from the edge."
+      },
+      "dancers": {
+        "count": 6,
+        "formation": "stagger",
+        "at": "downstage",
+        "moves": [
+          "groove"
+        ],
+        "notes": "Dancers gather behind her."
+      },
+      "camera": "IMAG close, alternating sides of the house."
+    },
+    {
+      "label": "chorus",
+      "startMs": 100728,
+      "endMs": 120093,
+      "bars": 8,
+      "energy": 0.95,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "Second hook on the edge, the closest she gets to the floor in this song."
+      },
+      "dancers": {
+        "count": 6,
+        "formation": "diamond",
+        "at": "downstage",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "Diamond behind her, unison."
+      },
+      "camera": "Wide from the floor, crowd in the foreground.",
+      "cues": [
+        "flame bars on the hook line"
+      ]
+    },
+    {
+      "label": "breakdown",
+      "startMs": 120093,
+      "endMs": 149188,
+      "bars": 12,
+      "energy": 0.4,
+      "performer": {
+        "travel": {
+          "from": "downstage",
+          "to": "center",
+          "style": "walk",
+          "startMs": 139459,
+          "endMs": 149188
+        },
+        "facing": "audience",
+        "moves": [
+          "pose",
+          "walk"
+        ],
+        "notes": "Holds the edge in one spot, then walks back up into the halo for the last hook."
+      },
+      "dancers": {
+        "count": 6,
+        "formation": "line",
+        "at": "center",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Frozen upstage line, backlit."
+      },
+      "camera": "Tight on her face in the single spot.",
+      "cues": [
+        "strip to one white spot",
+        "LED halo dims to a thin ring"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 149188,
+      "endMs": 168576,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "Final hook, biggest version."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "flank",
+        "at": "center",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "All eight back on, flanking her."
+      },
+      "camera": "Wide, then crane over the stage.",
+      "cues": [
+        "pyro on the bar-61 downbeat",
+        "LED halo full white",
+        "all lights on"
+      ]
+    },
+    {
+      "label": "outro",
+      "startMs": 168576,
+      "endMs": 181800,
+      "bars": 5,
+      "energy": 0.3,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Button pose on the last downbeat."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "v",
+        "at": "center",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Freeze in a V."
+      },
+      "camera": "Wide from FOH.",
+      "cues": [
+        "blackout on the last beat"
+      ]
+    }
+  ]
+}

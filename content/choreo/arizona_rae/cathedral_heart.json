@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "artist": "Arizona Rae",
+  "stageKit": "stadium_horizon",
+  "credits": [
+    "Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file)."
+  ],
+  "clips": {
+    "telephone_a": "A_ArizonaRae_Telephone",
+    "walk": "A_ArizonaRae_Walk",
+    "strut": "A_ArizonaRae_Walk",
+    "groove": null,
+    "pose": null,
+    "hit": null,
+    "point": null,
+    "hair": null,
+    "body_roll": null,
+    "turn": null
+  },
+  "song": "Cathedral Heart",
+  "audio": "Cathedral Heart - Arizona Rae.wav",
+  "bpm": 73.83,
+  "showJob": "closer",
+  "summary": "The closer is a slow-burn anthem counted in half time (the analyser hears 148, the feel is 74). She starts alone at runway mid in one spot and walks home up the runway through the first verse, arrives on the downstage edge for the pre-chorus while eight dancers fill in behind her, and the first chorus opens the whole rig. The last chorus is everything: centre stage, all dancers, pyro and confetti. The bridge drops to almost nothing; she walks to the edge for the final bow on the last chord.",
+  "photoMoment": "Final chorus: Arizona Rae centre stage, eight dancers in a V, pyro and confetti across the whole main stage.",
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 13072,
+      "bars": 4,
+      "energy": 0.05,
+      "performer": {
+        "at": "runway_mid",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Alone in one white spot, half way down the runway."
+      },
+      "camera": "Wide from FOH, she is tiny.",
+      "cues": [
+        "one white spot",
+        "all LED black"
+      ]
+    },
+    {
+      "label": "verse",
+      "startMs": 13072,
+      "endMs": 39102,
+      "bars": 8,
+      "energy": 0.3,
+      "performer": {
+        "travel": {
+          "from": "runway_mid",
+          "to": "downstage",
+          "style": "walk",
+          "startMs": 13072,
+          "endMs": 39102
+        },
+        "facing": "audience",
+        "moves": [
+          "walk"
+        ],
+        "notes": "Walks home up the runway while she sings, 28 m over 8 bars (about 1.1 m/s), arriving on the edge for the pre-chorus."
+      },
+      "camera": "Tracking her face, low and slow.",
+      "cues": [
+        "follow spot only",
+        "LED stained-glass panels light one by one"
+      ]
+    },
+    {
+      "label": "prechorus",
+      "startMs": 39102,
+      "endMs": 65364,
+      "bars": 8,
+      "energy": 0.45,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "pose",
+          "point"
+        ],
+        "notes": "Sings from the edge, reaching to the floor."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "line",
+        "at": "center",
+        "moves": [
+          "walk",
+          "pose"
+        ],
+        "notes": "Eight dancers walk on to an upstage line."
+      },
+      "camera": "IMAG close.",
+      "cues": [
+        "warm wash builds"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 65364,
+      "endMs": 91324,
+      "bars": 8,
+      "energy": 0.8,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "First chorus: full rig, she dances on the edge."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "stagger",
+        "at": "downstage",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "Staggered rows behind her."
+      },
+      "camera": "Wide, crane up.",
+      "cues": [
+        "full rig opens on the bar-41 downbeat",
+        "CO2 on the downbeat"
+      ]
+    },
+    {
+      "label": "verse",
+      "startMs": 91324,
+      "endMs": 117237,
+      "bars": 8,
+      "energy": 0.6,
+      "performer": {
+        "travel": {
+          "from": "downstage",
+          "to": "center",
+          "style": "walk",
+          "startMs": 91324,
+          "endMs": 97779
+        },
+        "facing": "audience",
+        "moves": [
+          "walk",
+          "groove"
+        ],
+        "notes": "Walks back to centre for the last act of the show."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "split_wings",
+        "at": "center",
+        "moves": [
+          "groove"
+        ],
+        "notes": "Open the centre for her."
+      },
+      "camera": "IMAG close."
+    },
+    {
+      "label": "chorus",
+      "startMs": 117237,
+      "endMs": 149675,
+      "bars": 10,
+      "energy": 1.0,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "Final chorus, the biggest moment of the night."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "v",
+        "at": "center",
+        "moves": [
+          "telephone_a"
+        ],
+        "notes": "V with her at the point, unison."
+      },
+      "camera": "Wide, then crane over the crowd.",
+      "cues": [
+        "pyro on the bar-73 downbeat",
+        "confetti on the last hook",
+        "all LED full"
+      ]
+    },
+    {
+      "label": "bridge",
+      "startMs": 149675,
+      "endMs": 175658,
+      "bars": 8,
+      "energy": 0.1,
+      "performer": {
+        "travel": {
+          "from": "center",
+          "to": "downstage",
+          "style": "walk",
+          "startMs": 149675,
+          "endMs": 156200
+        },
+        "facing": "audience",
+        "moves": [
+          "walk",
+          "pose"
+        ],
+        "notes": "Near silence: walks to the edge and holds still."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "line",
+        "at": "downstage",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Dancers kneel in a line behind her."
+      },
+      "camera": "Tight on her face.",
+      "cues": [
+        "strip to one white spot"
+      ]
+    },
+    {
+      "label": "outro",
+      "startMs": 175658,
+      "endMs": 195900,
+      "bars": 6,
+      "energy": 0.2,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Final bow on the last chord."
+      },
+      "dancers": {
+        "count": 8,
+        "formation": "line",
+        "at": "downstage",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Bow with her."
+      },
+      "camera": "Wide from FOH, the whole bowl.",
+      "cues": [
+        "blackout on the last chord",
+        "house lights after 3 s"
+      ]
+    }
+  ]
+}
