@@ -27,7 +27,8 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-SLOTS = ["ChairPlastic", "Steel", "Aluminium", "DeckBlack", "TentFabric", "Drape", "Console", "Glass", "SeatPlastic", "SeatFrame"]
+SLOTS = ["ChairPlastic", "Steel", "Aluminium", "DeckBlack", "TentFabric", "Drape", "Console", "Glass", "SeatPlastic", "SeatFrame",
+         "SteelBlack", "Ballast", "Chain", "Motor", "PABox", "PAGrille", "Skirt", "Tape", "CableRamp"]
 M = {n: i for i, n in enumerate(SLOTS)}
 
 
@@ -195,14 +196,14 @@ def ada(c):
     return m
 
 
-def drape(seats, kills):
+def drape(seats, kills, lift=0.60):
     """Black drape over killed seats: a height-field sheet laid over the seat backs, split at gaps > 1.6 m.
     seats.json z is the seat centre; the instanced seats' backs stand 0.53 m above it, so the sheet sits at +0.6 m."""
     from scipy.spatial import Delaunay
     m = Mesh()
     for sec in seats["sections"]:
         killed = set(kills.get(sec["id"], []))
-        pts = np.array([[s[0] / 100, -s[1] / 100, s[2] / 100 + 0.60] for k, s in enumerate(sec["seats"]) if s[5] == 2 or k in killed])
+        pts = np.array([[s[0] / 100, -s[1] / 100, s[2] / 100 + lift] for k, s in enumerate(sec["seats"]) if s[5] == 2 or k in killed])
         if len(pts) < 3:
             continue
         try:

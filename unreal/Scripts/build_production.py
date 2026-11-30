@@ -19,8 +19,13 @@ Step "bowl" (pipeline/production/build_bowl_assets.py):
   - LED faces on every ribbon board round the bowl, both faces of the centre-hung sky board (a camera window at each
     end and side, inside and out) and the stage columns and IMAG towers (their greybox boxes become black cabinets);
   - the IMAG camera (Prod_IMAG_Camera -> RT_IMAG) keyed into the built show to follow the performer all night.
+Step "steel" (pipeline/production/build_steel_assets.py):
+  - truss backbones with rakers and ballast behind every LED column, IMAG towers carrying the side PA, main PA wings
+    with main and flown sub hangs, delay / follow-spot towers, chain motors, lip fills, pleated deck skirts, edge
+    tape, cable ramps; the kit's greybox LED and truss boxes are hidden; seats the steel stands on come out of the
+    house (and are covered black).
 Safe to re-run: it rebuilds the Show/Production/<stageKit> folder.
-Options: --steps floor,bowl (default both); --nanite builds Nanite meshes (Windows PC / Apple silicon), off for the
+Options: --steps floor,bowl,steel (default all); --nanite builds Nanite meshes (Windows PC / Apple silicon), off for the
 Intel Mac; --seat-shadows lets the 128k seats cast shadows (off: too heavy for the Mac).
 Each property set is guarded so an engine-version difference logs a warning instead of stopping the build.
 """
@@ -51,12 +56,23 @@ SURFACES = {
     "Glass":        ((0.02, 0.03, 0.05), 0.08, 0.0),
     "SeatPlastic":  ((0.028, 0.028, 0.030), 0.42, 0.0),   # charcoal moulded seat
     "SeatFrame":    ((0.045, 0.045, 0.048), 0.35, 0.8),   # black powder-coated cast standard
+    "SteelBlack":   ((0.020, 0.020, 0.022), 0.45, 0.6),   # black-painted LED backbones, bases, IMAG towers
+    "Ballast":      ((0.35, 0.35, 0.34), 0.85, 0.0),      # concrete blocks / water ballast
+    "Chain":        ((0.30, 0.30, 0.30), 0.40, 1.0),
+    "Motor":        ((0.030, 0.030, 0.035), 0.50, 0.3),   # chain hoists, follow-spot bodies
+    "PABox":        ((0.012, 0.012, 0.012), 0.75, 0.0),   # textured black loudspeaker paint
+    "PAGrille":     ((0.030, 0.030, 0.032), 0.40, 0.7),   # perforated steel grilles, vent panels
+    "Skirt":        ((0.008, 0.008, 0.008), 0.95, 0.0),   # black wool serge
+    "Tape":         ((0.85, 0.85, 0.82), 0.60, 0.0),      # white edge tape
+    "CableRamp":    ((0.55, 0.42, 0.02), 0.60, 0.0),      # yellow cable ramp lids
 }
 # M_Prod_LED instances: pixels per metre (LED pitch), brightness under the night exposure
 LEDS = {
-    "Ribbon":   {"Pitch": 62.5, "Bright": 0.9},   # 16 mm ribbon boards
-    "SkyBoard": {"Pitch": 40.0, "Bright": 1.0},   # 25 mm centre-hung board, read from 60 m+
-    "Stage":    {"Pitch": 100.0, "Bright": 1.0},  # 10 mm touring panels
+    "Ribbon":   {"Pitch": 62.5, "Bright": 0.9, "FeedGain": 0.45},   # 16 mm ribbon boards
+    "SkyBoard": {"Pitch": 40.0, "Bright": 1.0, "FeedGain": 0.45},   # 25 mm centre-hung board, read from 60 m+
+    "Stage":    {"Pitch": 100.0, "Bright": 1.0, "FeedGain": 0.45},  # 10 mm touring panels
+    # FeedGain: the camera picture is already a finished (tone-mapped) image; at full gain the night exposure
+    # clipped it to white on Rob's Mac (2026-11-30), so it runs at 0.45
 }
 LED_HLSL = r"""
 // UV0 metres along / up the face, UV1.x 0..1 round the bowl, UV1.y face height (m), UV2 camera picture coords
@@ -141,7 +157,7 @@ def args():
     ap.add_argument("--kit", required=True)
     ap.add_argument("--level", required=True)
     ap.add_argument("--nanite", action="store_true")
-    ap.add_argument("--steps", default="floor,bowl", help="comma list: floor, bowl")
+    ap.add_argument("--steps", default="floor,bowl,steel", help="comma list: floor, bowl, steel")
     ap.add_argument("--seat-shadows", action="store_true")
     return ap.parse_args(argv)
 
@@ -394,9 +410,14 @@ def bowl_seats(folder, venue_loc, mesh, mats, shadows, tread_cm):
     host.set_actor_label("Prod_BowlSeats")
     host.set_folder_path(folder)
     setp(host.static_mesh_component, "mobility", unreal.ComponentMobility.STATIC)
-    tiers = {}
+    tiers, skipped = {}, 0
+    kills = structure_kills()
     for sec in seats["sections"]:
-        tiers.setdefault(sec["tier"], []).extend(sec["seats"])
+        out = set(kills.get(sec["id"], []))
+        skipped += len(out)
+        tiers.setdefault(sec["tier"], []).extend(st for k, st in enumerate(sec["seats"]) if k not in out)
+    if skipped:
+        log(f"seats: {skipped:,} taken out where the stage and steel stand")
     slots = [str(sl.get_editor_property("material_slot_name")) for sl in mesh.get_editor_property("static_materials")]
     total = 0
     for tier, rows in tiers.items():
@@ -419,6 +440,15 @@ def bowl_seats(folder, venue_loc, mesh, mats, shadows, tread_cm):
         total += len(xf)
         log(f"seats {tier}: {len(xf):,}")
     return total
+
+
+STEEL_MANIFEST = None  # set by main(): unreal/SourceArt/Production/<kit>/steel_manifest.json
+
+
+def structure_kills():
+    if STEEL_MANIFEST and os.path.exists(STEEL_MANIFEST):
+        return json.load(open(STEEL_MANIFEST))["structureKills"]["seats"]
+    return {}
 
 
 # ---------------- bowl: LED ----------------
@@ -594,6 +624,27 @@ def bowl_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     return n
 
 
+def steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
+    sm = json.load(open(os.path.join(src, "steel_manifest.json")))
+    dest = f"{DEST}/{kit['stageKit']}"
+    for p in sm["parts"]:
+        name = os.path.splitext(p["file"])[0]
+        mesh = import_mesh(os.path.join(src, p["file"]), name, dest, a.nanite)
+        loc = unreal.Vector(0, 0, floor_z_cm) if p["frame"] == "floor" else unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z)
+        place(mesh, name.replace("SM_Prod_", "Prod_"), f"{folder}/Steel", loc, mats, p["bbox_m"])
+        log(f"{name}: {p['tris']:,} triangles placed")
+    # the kit's greybox LED boxes and truss towers give way to the real cabinets and steel
+    ids = {e["id"] for e in kit["elements"] if e["kind"] in ("led_surface", "truss")}
+    n = 0
+    for x in actors():
+        lab = x.get_actor_label()
+        if lab.startswith(kit["stageKit"] + "_") and lab[len(kit["stageKit"]) + 1:] in ids and isinstance(x, unreal.StaticMeshActor):
+            setp(x.static_mesh_component, "visible", False)
+            x.set_actor_hidden_in_game(True)
+            n += 1
+    log(f"hid {n} greybox LED / truss boxes; {sm['structureKills']['count']:,} seats are out where the steel stands")
+
+
 def clear_sub(folder):
     for x in list(actors()):
         f = str(x.get_folder_path())
@@ -602,10 +653,12 @@ def clear_sub(folder):
 
 
 def main():
+    global STEEL_MANIFEST
     a = args()
     steps = {x.strip() for x in a.steps.split(",") if x.strip()}
     kit = json.load(open(a.kit))
     src = os.path.join(REPO, "unreal/SourceArt/Production", kit["stageKit"])
+    STEEL_MANIFEST = os.path.join(src, "steel_manifest.json")
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not les.load_level(a.level):
         raise RuntimeError(f"could not load {a.level}")
@@ -654,6 +707,12 @@ def main():
         c = plan["capacity"]
         log(f"floor built: {c['floor_chairs']:,} floor chairs, {c['floor_ga']:,} GA, {c['bowl_killed']:,} killed seats draped; "
             f"show capacity {c['show_total']:,}.")
+
+    if "steel" in steps:
+        clear_sub(f"{folder}/Steel")
+        steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats)
+        les.save_current_level()
+        log("steel built: LED backbones and rakers, IMAG towers, PA wings and hangs, delay towers, deck skirts.")
 
     if "bowl" in steps:
         clear_sub(f"{folder}/Bowl")
