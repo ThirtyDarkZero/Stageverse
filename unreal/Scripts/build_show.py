@@ -35,6 +35,7 @@ import unreal
 FPS = 30
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MAX_DANCERS = 8
+STEP_M = 0.65  # her catwalk step in heels (m); the walk clip is in place
 WALK_MS, RUN_MS = 1.4, 3.0  # dancer speeds, m/s
 
 
@@ -377,60 +378,127 @@ def main():
         asec.set_range(fr(off).value, fr(off + p["sections"][-1]["endMs"]).value)
 
     # ---- performer path (global ms) ----
-    keys, walk_spans, states, lift_events = [], [], [], []
+    # Human walking: she turns to face where she is going, eases into and out of each walk, plays the walk
+    # cycle at the speed she covers ground (no foot sliding; locked to the beat when that is close), steps
+    # down/up at the deck edges, and turns back to the section's facing when she arrives.
+    keys, yaw_keys, walk_spans, states, lift_events = [], [(0, a.yaw)], [], [], []
     def key(ms, v):
         keys.append((ms, v[0], v[1], v[2]))
+    def turn(ms0, ms1, yaw):
+        cur = yaw_keys[-1][1]
+        if ms0 > yaw_keys[-1][0]:
+            yaw_keys.append((ms0, cur))
+        yaw_keys.append((max(ms1, ms0 + 1), unwrap(cur, yaw)))
+    def facing_yaw(f):
+        return {"stage_left": to_yaw(0, -1), "stage_right": to_yaw(0, 1), "upstage": to_yaw(-1, 0)}.get(f, a.yaw)
     walk = None
     for (p, _), off in zip(songs, offsets):
         cm = p.get("clips", {})
         dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
         walk = clips.get(cm.get("walk") or "", walk or dance)
-        beat_s = 60.0 / p["bpm"]
-        walk_rate = walk.get_editor_property("sequence_length") / (2 * beat_s)  # one stride = 2 steps = 2 beats
+        beat_ms = 60000.0 / p["bpm"]
+        clip_s = walk.get_editor_property("sequence_length")
+        natural = 2 * STEP_M / clip_s          # m/s the walk clip covers at play rate 1
+        beat_rate = clip_s / (2 * beat_ms / 1000.0)  # one stride (2 steps) per 2 beats
+
+        def walk_rate(speed):
+            r = speed / natural
+            return beat_rate if abs(r / beat_rate - 1) < 0.2 else r
         first = p["sections"][0]["performer"]
         start = world(first.get("at") or (first.get("travel") or {}).get("from") or a.anchor_mark)
         if keys and math.dist(keys[-1][1:], start) > 50:
             log(f"note: {p['song']} starts away from where the last song ended; she jumps there in the gap")
         key(off, start)
         for s in p["sections"]:
-            clip, frozen = clip_for(s["performer"].get("moves"), cm, clips, dance)
-            states.append((off + s["startMs"], off + s["endMs"], clip, 0.01 if frozen else 1.0, walk, walk_rate))
+            s0, s1 = off + s["startMs"], off + s["endMs"]
+            perf_ = s["performer"]
+            clip, frozen = clip_for(perf_.get("moves"), cm, clips, dance)
+            states.append((s0, s1, clip, 0.01 if frozen else 1.0))
             for c in s.get("cues", []):
                 m = re.match(r"lift (\S+) (up|down)(?: ([\d.]+) ?m)?", c)
                 if m and m.group(1) in lifts:
                     lf = lifts[m.group(1)]
                     h = float(m.group(3)) if m.group(3) else (lf.get("travel_m") or [0, 4])[-1]
-                    lift_events.append((off + s["startMs"], m.group(1), h if m.group(2) == "up" else 0.0))
-            tr = s["performer"].get("travel")
+                    lift_events.append((s0, m.group(1), h if m.group(2) == "up" else 0.0))
+            tr = perf_.get("travel")
             if not tr:
+                if perf_.get("facing") == "around":  # in the round: a quarter turn every 4 bars
+                    bar_ms = 4 * beat_ms
+                    t = s0 + 4 * bar_ms
+                    while t + beat_ms < s1:
+                        turn(t - beat_ms, t, yaw_keys[-1][1] + 90)
+                        t += 4 * bar_ms
+                elif s0 >= yaw_keys[-1][0]:
+                    turn(s0, s0 + beat_ms, facing_yaw(perf_.get("facing")))
                 continue
             p0, p1 = world(tr["from"]), world(tr["to"])
             t0, t1 = off + tr["startMs"], off + tr["endMs"]
             pauses = sorted(tr.get("pauses", []), key=lambda q: q["atMs"])
             moving = (t1 - t0) - sum(q["forMs"] for q in pauses)
             at_frac = lambda f: tuple(p0[i] + (p1[i] - p0[i]) * f for i in range(3))
+            heading = to_yaw(p1[0] - p0[0], p1[1] - p0[1])
             key(t0, p0)
             cur, done = t0, 0.0
-            for q in pauses + [{"atMs": tr["endMs"], "forMs": 0}]:
+            for q in pauses + [{"atMs": tr["endMs"], "forMs": 0, "action": ""}]:
                 qa = off + q["atMs"]
                 seg = qa - cur
                 f = min(done + seg / max(moving, 1), 1.0)
-                v = at_frac(f)
-                walk_spans.append((cur, qa, walk_rate, walk))
-                lo, hi_ = sorted((done, f))
-                ex = (edge_x - p0[0]) / (p1[0] - p0[0]) if abs(p1[0] - p0[0]) > 1 else -1
-                if lo < ex < hi_:  # the step between the main deck and the runway
-                    ems = cur + (ex - done) / max(f - done, 1e-6) * seg
-                    e = at_frac(ex)
-                    step = 30 if p1[0] > p0[0] else -30
-                    key(ems, (e[0], e[1], p0[2]))
-                    key(ems + 250, (e[0] + step, e[1], p1[2]))
-                key(qa, v)
+                A, B = at_frac(done), at_frac(f)
+                dist = math.dist(A[:2], B[:2]) / 100.0
+                ease = min(600.0, seg / 4)
+                speed = dist / max((seg - ease) / 1000.0, 1e-3)  # cruise speed with the ramps
+                # turn into the walk over the first steps, out of it at the end
+                turn(cur, cur + min(700.0, seg / 3), heading)
+                # ease in / out: accelerate over `ease` ms, cruise, decelerate
+                def along(d_m):
+                    g = d_m / max(dist, 1e-6)
+                    return tuple(A[i] + (B[i] - A[i]) * g for i in range(3))
+                ramp = speed * ease / 1000.0 / 2  # metres covered while accelerating
+                for k, frac in ((0.5, 0.125), (1.0, 0.5)):
+                    key(cur + ease * k, along(ramp * frac / 0.5))
+                    key(qa - ease * k, along(dist - ramp * frac / 0.5))
+                key(qa, B)
+                walk_spans.append((cur, qa, walk_rate(speed), walk))
+                act = (q.get("action") or "").lower()
+                face = a.yaw
+                if "left" in act:
+                    face = to_yaw(math.cos(math.radians(35)), -math.sin(math.radians(35)))
+                elif "right" in act:
+                    face = to_yaw(math.cos(math.radians(35)), math.sin(math.radians(35)))
                 if q["forMs"]:
-                    key(qa + q["forMs"], v)
+                    turn(qa - 300, qa + 400, face)
+                    key(qa + q["forMs"], B)
                 cur, done = qa + q["forMs"], f
             key(t1, p1)
+            end_face = facing_yaw(perf_.get("facing")) if perf_.get("facing") != "around" else a.yaw
+            turn(t1 - 300, t1 + 500, end_face)
     key(end_ms, keys[-1][1:])
+    keys = dedupe(keys)
+    # heights: always the deck she stands on, with a quick step where decks meet
+    def kit_of(wx, wy):
+        return (am["x"] + (wx - anchor.x) / 100.0, am["y"] - (wy - anchor.y) / 100.0)
+    stepped = []
+    for k0, k1 in zip(keys, keys[1:] + [None]):
+        stepped.append(k0)
+        if k1 is None:
+            break
+        z0, z1 = deck_of(*kit_of(k0[1], k0[2]))["z"], deck_of(*kit_of(k1[1], k1[2]))["z"]
+        if abs(z0 - z1) > 0.05 and k1[0] - k0[0] > 300:
+            lo, hi = k0[0], k1[0]  # find when she reaches the edge
+            for _ in range(30):
+                mid = (lo + hi) / 2
+                x, y, _ = lerp_keys([k0, k1], mid)
+                if abs(deck_of(*kit_of(x, y))["z"] - z0) < 0.05:
+                    lo = mid
+                else:
+                    hi = mid
+            for ms in (max(lo - 120, k0[0] + 1), min(hi + 120, k1[0] - 1)):
+                x, y, _ = lerp_keys([k0, k1], ms)
+                stepped.append((ms, x, y, 0))
+    keys = []
+    for ms, x, y, _ in stepped:
+        kx, ky = kit_of(x, y)
+        keys.append((ms, x, y, world_pt(0, 0, deck_of(kx, ky)["z"])[2]))
     keys = dedupe(keys)
 
     # lifts: height over time; she rides one when she stands on it
@@ -460,8 +528,41 @@ def main():
     if lift_events:
         log(f"lift cues: {[(round(t / 1000, 1), l, h) for t, l, h in sorted(lift_events)]}")
 
+    # the lift columns themselves: grow from the floor so the riser carries her up (no gap underneath)
+    for lid, ks in lift_keys.items():
+        if len(ks) < 2:
+            continue
+        la = next((x for x in acts if x.get_actor_label() == f"{kit['stageKit']}_{lid}"), None)
+        if not la:
+            log(f"lift actor {kit['stageKit']}_{lid} not found in the level; she rises without it")
+            continue
+        try:
+            la.get_editor_property("static_mesh_component").set_mobility(unreal.ComponentMobility.MOVABLE)
+        except Exception as e:
+            log(f"could not make {lid} movable: {e}")
+        base, s3 = la.get_actor_location(), la.get_actor_scale3d()
+        _, ext = la.get_actor_bounds(False)
+        h_cm = max(2 * ext.z, 1.0)
+        lb = seq.add_possessable(la)
+        lt = lb.add_track(unreal.MovieScene3DTransformTrack)
+        ls = lt.add_section()
+        ls.set_range(0, end_frame)
+        lc = ls.get_all_channels()
+        add_key(lc[0], 0, base.x)
+        add_key(lc[1], 0, base.y)
+        r = la.get_actor_rotation()
+        add_key(lc[3], 0, r.roll)
+        add_key(lc[4], 0, r.pitch)
+        add_key(lc[5], 0, r.yaw)
+        add_key(lc[6], 0, s3.x)
+        add_key(lc[7], 0, s3.y)
+        for ms, hm in ks:
+            add_key(lc[2], ms, base.z + hm * 100 / 2)
+            add_key(lc[8], ms, s3.z * (h_cm + hm * 100) / h_cm)
+        log(f"lift {lid} keyed: {[(round(t / 1000, 1), h) for t, h in ks]}")
+
     binding = seq.add_possessable(perf)
-    transform_track(binding, end_frame, final, [(0, a.yaw)])
+    transform_track(binding, end_frame, final, dedupe(sorted(yaw_keys)))
     # animation: walk while travelling (step per beat), the section's clip or a held pose otherwise
     bounds = sorted(set([s[0] for s in states] + [s[1] for s in states] + [w[0] for w in walk_spans] + [w[1] for w in walk_spans]))
     spans = []
@@ -630,7 +731,7 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                         yaw[i].append((t + dt - min(250, dt / 3), hy))
                         t += dt
                         loc[i].append((t, world_pt(q[0], q[1], z_of(*q))))
-                    anim[i].append((m0, t, walk, walk_rate * speed / WALK_MS, 0))
+                    anim[i].append((m0, t, walk, speed / (2 * STEP_M / walk.get_editor_property("sequence_length")), 0))
                 yaw[i].append((t + 1, tgt[2]))
                 if leaving:
                     vis[i].append((t, False))
