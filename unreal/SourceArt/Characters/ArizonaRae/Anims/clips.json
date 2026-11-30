@@ -1,0 +1,74 @@
+{
+  "A_ArizonaRae_ConfidentStrut": {
+    "fps": 24.0,
+    "frames": [
+      1,
+      65
+    ],
+    "kind": "walk",
+    "seconds": 2.667,
+    "source": "ConfidentStrut.glb",
+    "speed_mps": 0.993,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopDance": {
+    "fps": 24.0,
+    "frames": [
+      1,
+      81
+    ],
+    "kind": "dance",
+    "seconds": 3.333,
+    "source": "HipHopDance.glb",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Idle": {
+    "fps": 24.0,
+    "frames": [
+      1,
+      46
+    ],
+    "kind": "idle",
+    "seconds": 1.875,
+    "source": "Idle.glb",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PopDance": {
+    "fps": 24.0,
+    "frames": [
+      1,
+      266
+    ],
+    "kind": "dance",
+    "seconds": 11.042,
+    "source": "PopDance.glb",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_RedCarpetWalk": {
+    "fps": 24.0,
+    "frames": [
+      19,
+      126
+    ],
+    "kind": "walk",
+    "seconds": 4.458,
+    "source": "RedCarpetWalk.glb",
+    "speed_mps": 0.63,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_StageWalk": {
+    "fps": 24.0,
+    "frames": [
+      25,
+      82
+    ],
+    "kind": "walk",
+    "seconds": 2.375,
+    "source": "StageWalk.glb",
+    "speed_mps": 1.115,
+    "stride_m": 2.647
+  }
+}

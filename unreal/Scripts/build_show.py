@@ -35,8 +35,12 @@ import unreal
 FPS = 30
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 MAX_DANCERS = 8
-STEP_M = 0.65  # her catwalk step in heels (m); the walk clip is in place
-WALK_MS, RUN_MS = 1.4, 3.0  # dancer speeds, m/s
+STEP_M = 0.65  # her catwalk step in heels (m); the walk clips are in place
+WALK_MS, RUN_MS = 1.4, 2.0  # dancer speeds, m/s (a brisk walk on long crossings; there is no run clip yet)
+SLOW_MS = 0.8  # below this cruise speed a "walk" uses the slow red-carpet walk (clips map "walk_slow")
+PACE = {"walk": (0.9, 1.5), "strut": (0.8, 1.4), "run": (2.5, 4.0), "dance_travel": (0.5, 1.5)}  # human m/s by style
+DANCER_MAX_MS = 2.2  # dancers never cover ground faster than this; a long crossing arrives late instead
+HOLD = ("pose", "none", "idle")
 
 
 def log(msg):
@@ -202,14 +206,16 @@ def dedupe(keys):
 
 
 def clip_for(moves, clips_map, clips, default):
-    """(clip, frozen) for a list of move names: first move with a clip; all-pose -> hold; else the default clip."""
+    """(clip, rate, move) for a list of move names: the first move with its own clip; all holds -> the idle clip
+    (she breathes and shifts her weight) or, without one, a held frame; else the default dance clip."""
     for m in moves or []:
         c = clips_map.get(m)
-        if c and c in clips and m not in ("walk", "strut"):
-            return clips[c], False
-    if moves and all(m in ("pose", "none") for m in moves):
-        return default, True
-    return default, False
+        if c and c in clips and m not in ("walk", "strut", "walk_slow") + HOLD:
+            return clips[c], 1.0, m
+    if moves and all(m in HOLD for m in moves):
+        idle = clips.get(clips_map.get("idle") or "")
+        return (idle, 1.0, "idle") if idle else (default, 0.01, "pose")
+    return default, 1.0, None
 
 
 def anim_track(binding, spans):
@@ -352,6 +358,16 @@ def main():
         clips[os.path.splitext(os.path.basename(fbx))[0]] = import_anim(fbx, skeleton, f"/Game/Characters/{a.name}/Anims")
     if not clips:
         raise RuntimeError(f"no A_{a.name}_*.fbx clips in {a.anims}")
+    # clips.json (pipeline/motion/glb_anim_to_fbx.py): how fast each walk cycle covers ground at play rate 1
+    side = os.path.join(a.anims, "clips.json")
+    info = json.load(open(side)) if os.path.exists(side) else {}
+    name_of = {id(v): k for k, v in clips.items()}
+
+    def natural_speed(clip):
+        """m/s a walk clip covers at play rate 1 (mocap clips: measured; the old walk: two STEP_M per loop)."""
+        sp = (info.get(name_of.get(id(clip), "")) or {}).get("speed_mps")
+        return sp or 2 * STEP_M / clip.get_editor_property("sequence_length")
+    idle_any = None
 
     # ---- timeline: songs back to back ----
     offsets, t = [], 0
@@ -396,14 +412,27 @@ def main():
         cm = p.get("clips", {})
         dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
         walk = clips.get(cm.get("walk") or "", walk or dance)
+        idle_any = clips.get(cm.get("idle") or "") or idle_any
         beat_ms = 60000.0 / p["bpm"]
-        clip_s = walk.get_editor_property("sequence_length")
-        natural = 2 * STEP_M / clip_s          # m/s the walk clip covers at play rate 1
-        beat_rate = clip_s / (2 * beat_ms / 1000.0)  # one stride (2 steps) per 2 beats
 
-        def walk_rate(speed):
-            r = speed / natural
-            return beat_rate if abs(r / beat_rate - 1) < 0.2 else r
+        def walk_clip(style, speed):
+            """The walk for a travel: strut -> the confident strut, a slow walk -> the red-carpet walk."""
+            if style == "walk" and speed < SLOW_MS and clips.get(cm.get("walk_slow") or ""):
+                return clips[cm["walk_slow"]]
+            return clips.get(cm.get(style) or "") or walk
+
+        def walk_rate(clip, speed):
+            """Play rate so her feet cover the ground she travels; snapped to one step per beat (or per two
+            beats on a slow walk) when that is within 20%."""
+            nat = natural_speed(clip)
+            clip_s = clip.get_editor_property("sequence_length")
+            steps = max(2, 2 * round(nat * clip_s / (2 * STEP_M)))  # steps in one loop of the clip
+            r = speed / nat
+            for per in (1, 2):
+                br = clip_s / (steps * per * beat_ms / 1000.0)
+                if abs(r / br - 1) < 0.08:  # close enough that the feet don't visibly slide
+                    return br
+            return r
         first = p["sections"][0]["performer"]
         start = world(first.get("at") or (first.get("travel") or {}).get("from") or a.anchor_mark)
         if keys and math.dist(keys[-1][1:], start) > 50:
@@ -412,8 +441,8 @@ def main():
         for s in p["sections"]:
             s0, s1 = off + s["startMs"], off + s["endMs"]
             perf_ = s["performer"]
-            clip, frozen = clip_for(perf_.get("moves"), cm, clips, dance)
-            states.append((s0, s1, clip, 0.01 if frozen else 1.0))
+            clip, rate, _ = clip_for(perf_.get("moves"), cm, clips, dance)
+            states.append((s0, s1, clip, rate))
             for c in s.get("cues", []):
                 m = re.match(r"lift (\S+) (up|down)(?: ([\d.]+) ?m)?", c)
                 if m and m.group(1) in lifts:
@@ -433,8 +462,27 @@ def main():
                 continue
             p0, p1 = world(tr["from"]), world(tr["to"])
             t0, t1 = off + tr["startMs"], off + tr["endMs"]
-            pauses = sorted(tr.get("pauses", []), key=lambda q: q["atMs"])
+            pauses = [dict(q) for q in sorted(tr.get("pauses", []), key=lambda q: q["atMs"])]
+            style = tr.get("style") or "walk"
+            lo_v, hi_v = PACE.get(style, PACE["walk"])
+            D = math.dist(p0[:2], p1[:2]) / 100.0
             moving = (t1 - t0) - sum(q["forMs"] for q in pauses)
+            ramps = 600.0 * (len(pauses) + 1)
+            if pauses and D / max((moving - ramps) / 1000.0, 1e-3) > hi_v:
+                # too far to walk at a human pace: shorten the play-to-side pauses (each keeps 2 beats)
+                need = D / hi_v * 1000.0 + ramps
+                spare = sum(q["forMs"] for q in pauses)
+                k = max(0.0, min(1.0, ((t1 - t0) - need) / max(spare, 1)))
+                for q in pauses:
+                    q["forMs"] = max(2 * beat_ms, q["forMs"] * k)
+                moving = (t1 - t0) - sum(q["forMs"] for q in pauses)
+            elif not pauses and D / max((t1 - t0 - 600) / 1000.0, 1e-3) < lo_v:
+                # a short walk in a long window: she keeps performing and sets off late enough to arrive
+                # on the planned downbeat at her own pace ("move the start, not the speed")
+                pace = natural_speed(walk_clip(style, 1.0))
+                walk_ms = math.ceil((D / max(min(max(pace, lo_v), hi_v), 0.1) * 1000.0 + 600) / beat_ms) * beat_ms
+                t0 = max(t0, t1 - walk_ms)
+                moving = t1 - t0
             at_frac = lambda f: tuple(p0[i] + (p1[i] - p0[i]) * f for i in range(3))
             heading = to_yaw(p1[0] - p0[0], p1[1] - p0[1])
             key(t0, p0)
@@ -458,7 +506,8 @@ def main():
                     key(cur + ease * k, along(ramp * frac / 0.5))
                     key(qa - ease * k, along(dist - ramp * frac / 0.5))
                 key(qa, B)
-                walk_spans.append((cur, qa, walk_rate(speed), walk))
+                wc = walk_clip(tr.get("style") or "walk", speed)
+                walk_spans.append((cur, qa, walk_rate(wc, speed), wc))
                 act = (q.get("action") or "").lower()
                 face = a.yaw
                 if "left" in act:
@@ -574,6 +623,8 @@ def main():
             spans.append((b0, b1, w[3], w[2]))
         elif st:
             spans.append((b0, b1, st[2], st[3]))
+        elif idle_any:  # gap between songs: she stands and breathes
+            spans.append((b0, b1, idle_any, 1.0))
         else:  # gap between songs: hold
             prev = spans[-1] if spans else (0, 0, next(iter(clips.values())), 0.01)
             spans.append((b0, b1, prev[2], 0.01))
@@ -586,7 +637,7 @@ def main():
     n = 0 if a.no_dancers else min(MAX_DANCERS, max([s.get("dancers", {}).get("count", 0) for p, _ in songs for s in p["sections"]] + [0]))
     if n:
         build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, clips, dest, kit,
-                      marks, world_pt, to_yaw, deck_of, main_deck, walk)
+                      marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed)
 
     unreal.EditorAssetLibrary.save_loaded_asset(seq)
     lsa = sub.spawn_actor_from_class(unreal.LevelSequenceActor, unreal.Vector(0, 0, 0))
@@ -636,7 +687,7 @@ def formation(kind, n, mark, deck, prev):
 
 
 def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, clips, dest, kit,
-                  marks, world_pt, to_yaw, deck_of, main_deck, walk):
+                  marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed):
     shadow = None
     if a.dancer_mesh:
         dmesh = unreal.EditorAssetLibrary.load_asset(a.dancer_mesh)
@@ -654,24 +705,43 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
     def route(src, tgt, i):
         """Kit-metre waypoints from src to tgt; changing decks goes along the runway, never over the crowd."""
         pts = [src[:2]]
-        if runway and deck_of(*src[:2]) is not deck_of(*tgt[:2]):
+        ds, dt = deck_of(*src[:2]), deck_of(*tgt[:2])
+        if runway and ds is not dt:
             lane = runway["y"] + (0.6 if i % 2 else -0.6)
             x0, x1 = runway["x"] - runway["w"] / 2 + 0.5, runway["x"] + runway["w"] / 2 - 0.5
-            ends = [(x0, lane), (x1, lane)] if tgt[0] > src[0] else [(x1, lane), (x0, lane)]
-            pts += ends
+            entry, exit_ = (x0, x1) if tgt[0] > src[0] else (x1, x0)
+            if ds is not runway:  # step onto the runway at the near end
+                pts.append((entry, lane))
+            if dt is not runway:  # and off it at the far end
+                pts.append((exit_, lane))
         pts.append(tgt[:2])
         return pts
+
+    up_x = main_deck["x"] - main_deck["w"] / 2 + 0.5  # the upstage edge: the dancers' entrance behind the set
+    lo_x, hi_x = main_deck["x"] - main_deck["w"] / 2 + 1, main_deck["x"] + main_deck["w"] / 2 - 1
+
+    def way_off(pt, i):
+        """The nearer of the wing on pt's side and the upstage entrance behind pt (kit metres, main deck)."""
+        if deck_of(*pt[:2]) is not main_deck:  # coming back from the runway / B-stage: judge from its top end
+            pt = (lo_x if not runway else runway["x"] - runway["w"] / 2, runway["y"] + (0.6 if i % 2 else -0.6) if runway else 0)
+        wing = (min(max(pt[0], lo_x), hi_x), wing_y if pt[1] >= 0 else -wing_y)
+        up = (up_x, max(-wing_y, min(wing_y, pt[1])))
+        return min((wing, up), key=lambda q: math.hypot(q[0] - pt[0], q[1] - pt[1]))
 
     loc = [[] for _ in range(n)]   # (ms, (wx, wy, wz))
     yaw = [[] for _ in range(n)]   # (ms, yaw)
     vis = [[(0, False)] for _ in range(n)]
     anim = [[] for _ in range(n)]  # (ms0, ms1, clip, rate, offset_ms)
     cur = [None] * n               # (x, y, yaw) in kit metres, None when offstage
+    busy = [0.0] * n               # a long crossing can run past its section; the next one starts after it
     for (p, _), off in zip(songs, offsets):
         cm = p.get("clips", {})
         dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
+        dwalk = clips.get(cm.get("walk") or "") or walk
+        idle = clips.get(cm.get("idle") or "")
+        groove_b = clips.get(cm.get("groove_b") or "")
+        still, still_rate = (idle, 1.0) if idle else (dance, 0.01)  # standing, waiting, offstage
         beat = 60000.0 / p["bpm"]
-        walk_rate = walk.get_editor_property("sequence_length") / (2 * beat / 1000.0)
         prev_spots = None
         for s in p["sections"]:
             d = s.get("dancers") or {"count": 0, "formation": "none"}
@@ -682,7 +752,7 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
             keep = prev_spots if prev_spots and len(prev_spots) == cnt else None
             spots = formation(d.get("formation", "line"), cnt, mark, deck, keep) if cnt else []
             prev_spots = spots
-            clip, frozen = clip_for(d.get("moves"), cm, clips, dance)
+            clip0, rate0, mv = clip_for(d.get("moves"), cm, clips, dance)
             canon = d.get("formation") == "canon"
             for i in range(n):
                 if i < cnt:
@@ -695,23 +765,29 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                 else:
                     tgt = None
                 src = cur[i]
+                # alternate dancers take the second groove so the line reads as people, not copies
+                clip, rate = (groove_b, 1.0) if mv == "groove" and groove_b and i % 2 else (clip0, rate0)
+                start_off = i * beat if canon else (i * 370 if mv == "idle" else 0)  # idles never breathe in sync
+                start = max(s0, busy[i])
                 if tgt is None and src is None:
-                    anim[i].append((s0, s1, dance, 0.01, 0))
+                    if start < s1:
+                        anim[i].append((start, s1, still, still_rate, 0))
                     continue
-                if src is None:  # enter from the nearer wing of the main deck
-                    src = (min(max(tgt[0], main_deck["x"] - main_deck["w"] / 2 + 1), main_deck["x"] + main_deck["w"] / 2 - 1),
-                           wing_y if tgt[1] >= 0 else -wing_y, a.yaw)
-                    vis[i].append((s0, True))
+                if src is None:  # enter from the nearer wing or the upstage entrance
+                    src = (*way_off(tgt, i), a.yaw)
+                    vis[i].append((start, True))
                 leaving = tgt is None
                 if leaving:
-                    tgt = (src[0] if deck_of(*src[:2]) is main_deck else main_deck["x"], wing_y if src[1] >= 0 else -wing_y, a.yaw)
+                    tgt = (*way_off(src, i), a.yaw)
                 pts = route(src, tgt, i)
                 lens = [math.hypot(q[0] - p_[0], q[1] - p_[1]) for p_, q in zip(pts, pts[1:])]
                 dist = sum(lens)
                 speed = RUN_MS if dist > 15 else WALK_MS
                 delay = (i // 2) * 400 if dist > 15 else 0  # single file on long runs
-                move = 0 if dist < 0.2 else min(max(dist / speed * 1000.0, beat), s1 - s0 - delay)
-                t = s0
+                move = 0 if dist < 0.2 else max(dist / speed * 1000.0, beat)
+                if move > s1 - start - delay:  # hurry to make the section, but never faster than a person
+                    move = max(s1 - start - delay, dist / DANCER_MAX_MS * 1000.0)
+                t = start
                 loc[i].append((t, world_pt(src[0], src[1], z_of(*src[:2]))))
                 yaw[i].append((t, src[2]))
                 if move > 0:
@@ -719,7 +795,7 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                         t += delay
                         loc[i].append((t, world_pt(src[0], src[1], z_of(*src[:2]))))
                         yaw[i].append((t, src[2]))
-                        anim[i].append((s0, t, dance, 0.01, 0))
+                        anim[i].append((start, t, still, still_rate, i * 370))
                     m0 = t
                     for (p_, q), L in zip(zip(pts, pts[1:]), lens):
                         if L < 1e-3:
@@ -731,14 +807,17 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                         yaw[i].append((t + dt - min(250, dt / 3), hy))
                         t += dt
                         loc[i].append((t, world_pt(q[0], q[1], z_of(*q))))
-                    anim[i].append((m0, t, walk, speed / (2 * STEP_M / walk.get_editor_property("sequence_length")), 0))
+                    anim[i].append((m0, t, dwalk, dist / max(move / 1000.0, 1e-3) / natural_speed(dwalk), 0))
                 yaw[i].append((t + 1, tgt[2]))
+                busy[i] = t
                 if leaving:
                     vis[i].append((t, False))
-                    anim[i].append((t, s1, dance, 0.01, 0))
+                    if t < s1:
+                        anim[i].append((t, s1, still, still_rate, 0))
                     cur[i] = None
                 else:
-                    anim[i].append((t, s1, clip, 0.01 if frozen else 1.0, i * beat if canon else 0))
+                    if t < s1:
+                        anim[i].append((t, s1, clip, rate, start_off))
                     cur[i] = tgt
     for i in range(n):
         actor = sub.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, 0, -10000))

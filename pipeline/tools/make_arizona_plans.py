@@ -1,8 +1,19 @@
-"""Write the choreo plans for Digital Halo, Velvet Electricity and Cathedral Heart from their analysis (bar numbers -> ms). Hand-curated sections; re-run after editing.
+"""Write the choreo plans for Digital Halo, Velvet Electricity and Cathedral Heart from their analysis (bar numbers -> ms). Hand-curated sections; re-run after editing."""
 import json, sys
 R = "/home/user/stageverse/content"
-CLIPS = {"telephone_a": "A_ArizonaRae_Telephone", "walk": "A_ArizonaRae_Walk", "strut": "A_ArizonaRae_Walk",
-         "groove": None, "pose": None, "hit": None, "point": None, "hair": None, "body_roll": None, "turn": None}
+CLIPS = {"telephone_a": "A_ArizonaRae_Telephone",
+         "walk": "A_ArizonaRae_StageWalk",
+         "strut": "A_ArizonaRae_ConfidentStrut",
+         "walk_slow": "A_ArizonaRae_RedCarpetWalk",
+         "idle": "A_ArizonaRae_Idle",
+         "groove": "A_ArizonaRae_PopDance",
+         "groove_b": "A_ArizonaRae_HipHopDance",
+         "hit": "A_ArizonaRae_HipHopDance",
+         "body_roll": "A_ArizonaRae_PopDance",
+         "pose": None,
+         "point": None,
+         "hair": None,
+         "turn": None}
 CREDIT = ["Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file)."]
 
 def song(slug, half=False):

@@ -13,13 +13,18 @@
  "photoMoment": "Outro: Arizona Rae rising on the B-stage lift in one white spot, the whole bowl behind her.",
  "clips": {
   "telephone_a": "A_ArizonaRae_Telephone",
-  "walk": "A_ArizonaRae_Walk",
-  "strut": "A_ArizonaRae_Walk",
-  "groove": null,
+  "walk": "A_ArizonaRae_StageWalk",
+  "strut": "A_ArizonaRae_ConfidentStrut",
+  "walk_slow": "A_ArizonaRae_RedCarpetWalk",
+  "idle": "A_ArizonaRae_Idle",
+  "groove": "A_ArizonaRae_PopDance",
+  "groove_b": "A_ArizonaRae_HipHopDance",
+  "hit": "A_ArizonaRae_HipHopDance",
+  "body_roll": "A_ArizonaRae_PopDance",
   "pose": null,
-  "hit": null,
   "point": null,
-  "hair": null
+  "hair": null,
+  "turn": null
  },
  "sections": [
   {
