@@ -327,10 +327,13 @@ def place(mesh, label, folder, loc, mats, expect_bbox_m):
 
 # ---------------- bowl: seats ----------------
 def static_mesh_tools():
+    # In the UE 5.3 commandlet get_editor_subsystem(StaticMeshEditorSubsystem) returns None instead of raising,
+    # so fall back to the older EditorStaticMeshLibrary (same functions) on None too.
     try:
-        return unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+        smt = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
     except Exception:
-        return getattr(unreal, "EditorStaticMeshLibrary", None)
+        smt = None
+    return smt or getattr(unreal, "EditorStaticMeshLibrary", None)
 
 
 def seat_mesh(src, bm, dest):
