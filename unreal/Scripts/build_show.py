@@ -16,6 +16,8 @@ What it builds:
       background dancers (SV_Dancer_NN actors): formations from the plans' dancers blocks, walking or running
       between formations, entering from and leaving to the wings, dancing in unison or in canon.
   - A Level Sequence actor that auto-plays it, so pressing Play starts the show.
+  - If the level has the IMAG camera (build_production.py, step "bowl"), it is keyed to follow the performer, so
+    the sky board and IMAG screens show her live all show.
 Dancers use --dancer-mesh (an existing skeletal mesh asset on the performer's skeleton), else --dancer-fbx
 (imported onto her skeleton), else "shadow dancers": the performer's mesh in solid black.
 Positions are anchored on where the performer actor stands now (on --anchor-mark), so the show follows the
@@ -31,6 +33,9 @@ import shlex
 import sys
 
 import unreal
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sv_imag  # noqa: E402
 
 FPS = 30
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -612,6 +617,9 @@ def main():
 
     binding = seq.add_possessable(perf)
     transform_track(binding, end_frame, final, dedupe(sorted(yaw_keys)))
+    cam = sv_imag.find_camera(sub.get_all_level_actors())
+    if cam:  # the IMAG camera from build_production.py follows her, so the screens show her all night
+        log(f"IMAG camera: {sv_imag.bind(seq, cam, final, end_frame, FPS)} keys")
     # animation: walk while travelling (step per beat), the section's clip or a held pose otherwise
     bounds = sorted(set([s[0] for s in states] + [s[1] for s in states] + [w[0] for w in walk_spans] + [w[1] for w in walk_spans]))
     spans = []

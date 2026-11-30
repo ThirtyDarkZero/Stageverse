@@ -9,7 +9,9 @@
   "TentFabric",
   "Drape",
   "Console",
-  "Glass"
+  "Glass",
+  "SeatPlastic",
+  "SeatFrame"
  ],
  "parts": [
   {
@@ -132,12 +134,12 @@
     [
      -164.23,
      -141.98,
-     2.43
+     2.58
     ],
     [
      -37.55,
      146.15,
-     68.47
+     68.62
     ]
    ]
   }
