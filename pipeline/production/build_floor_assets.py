@@ -28,7 +28,8 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 SLOTS = ["ChairPlastic", "Steel", "Aluminium", "DeckBlack", "TentFabric", "Drape", "Console", "Glass", "SeatPlastic", "SeatFrame",
-         "SteelBlack", "Ballast", "Chain", "Motor", "PABox", "PAGrille", "Skirt", "Tape", "CableRamp"]
+         "SteelBlack", "Ballast", "Chain", "Motor", "PABox", "PAGrille", "Skirt", "Tape", "CableRamp",
+         "Fixture", "Lens", "Beam", "LowFog"]
 M = {n: i for i, n in enumerate(SLOTS)}
 
 
