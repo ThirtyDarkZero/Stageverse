@@ -237,8 +237,10 @@ def master(h, bake, mpc, defaults):
     mel.connect_material_expressions(pos, "", wpo, "")
     if not out.can_wpo():
         h.warn("this Unreal's Python cannot reach World Position Offset: the crowd stands still")
+    elif out.connect(wpo, "wpo"):
+        h.log("crowd: moves wired to World Position Offset")
     else:
-        out.connect(wpo, "wpo")
+        h.warn("crowd: World Position Offset pin not connected: the crowd stands still (run check_crowd.py)")
     # lit with the baked normals (worked out per vertex, handed to the pixels)
     try:
         nrm = custom_tex(h, mat, VAT_HLSL % {"TABLES": tab, "PICK": pick, "OUT": NRM_OUT}, common,

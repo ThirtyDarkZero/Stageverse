@@ -37,6 +37,7 @@ Each property set is guarded so an engine-version difference logs a warning inst
 """
 import argparse
 import json
+import re
 import os
 import shlex
 import sys
@@ -819,7 +820,19 @@ class Outs:
 
     def connect(self, expr, key, pin=""):
         if self.make is not None:
-            return self.mel.connect_material_expressions(expr, pin, self.make, self.PINS[key][1])
+            want = self.PINS[key][1]
+            # the pin's name as this Unreal spells it (with or without spaces), else the name we expect
+            names = [want, " ".join(w for w in re.findall(r"[A-Z][a-z]*", want))]
+            try:
+                real = [str(n) for n in self.mel.get_material_expression_input_names(self.make)]
+                names = [n for n in real if n.replace(" ", "").lower() == want.lower()] + names
+            except Exception:
+                pass
+            for n in names:
+                if self.mel.connect_material_expressions(expr, pin, self.make, n):
+                    return True
+            warn(f"Make Material Attributes: could not connect {want} (tried {names})")
+            return False
         prop = getattr(self.mp, self.PINS[key][0], None)
         if prop is None:
             return False
@@ -1237,7 +1250,30 @@ def crowd_step(a, kit, src, folder, venue_loc, floor_z_cm):
                               add_instanced_component=add_instanced_component)
     n = sv_crowd.build(h, a, kit, f"{folder}/Crowd", venue_loc, floor_z_cm, mpc, bm["seat"]["tread_below_seat_m"],
                        structure_kills())
+    streaming_pool(1500)
     log(f"crowd built: {n:,} fans. Re-run build_show.py (or the lights step) so the show keys the crowd's energy.")
+
+
+def streaming_pool(mb):
+    """The crowd's 44 move textures stay resident (never streamed), which tips the default 1000 MB texture pool
+    over budget. Raise it in the project's DefaultEngine.ini (kept if already bigger)."""
+    try:
+        ini = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_config_dir()),
+                           "DefaultEngine.ini")
+        text = open(ini).read() if os.path.exists(ini) else ""
+        m = re.search(r"^r\.Streaming\.PoolSize\s*=\s*(\d+)", text, re.M)
+        if m and int(m.group(1)) >= mb:
+            return
+        if m:
+            text = text[:m.start()] + f"r.Streaming.PoolSize={mb}" + text[m.end():]
+        elif re.search(r"^\[SystemSettings\]\s*$", text, re.M):
+            text = re.sub(r"^\[SystemSettings\]\s*$", f"[SystemSettings]\nr.Streaming.PoolSize={mb}", text, 1, re.M)
+        else:
+            text = text.rstrip() + f"\n\n[SystemSettings]\nr.Streaming.PoolSize={mb}\n"
+        open(ini, "w").write(text)
+        log(f"texture streaming pool set to {mb} MB in {ini}")
+    except Exception as exc:
+        warn(f"could not raise the texture streaming pool ({exc})")
 
 
 def clear_sub(folder):
