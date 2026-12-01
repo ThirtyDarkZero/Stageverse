@@ -745,17 +745,49 @@ def light_params(mat, x, y0, names):
     return out
 
 
-def sweep_wpo(mat, prm):
+class Outs:
+    """Wires a material's outputs. UE 5.3 Python hides MP_WORLD_POSITION_OFFSET, so where it is missing every output
+    goes through one MakeMaterialAttributes node (which has a World Position Offset pin) into the material's
+    attributes input instead; if that is hidden too, the material is built without WPO."""
+    PINS = {"base": ("MP_BASE_COLOR", "BaseColor"), "rough": ("MP_ROUGHNESS", "Roughness"),
+            "metal": ("MP_METALLIC", "Metallic"), "emit": ("MP_EMISSIVE_COLOR", "EmissiveColor"),
+            "wpo": ("MP_WORLD_POSITION_OFFSET", "WorldPositionOffset")}
+
+    def __init__(self, mat):
+        self.mel = unreal.MaterialEditingLibrary
+        self.mp = unreal.MaterialProperty
+        self.make = None
+        attrs = getattr(self.mp, "MP_MATERIAL_ATTRIBUTES", None)
+        if getattr(self.mp, "MP_WORLD_POSITION_OFFSET", None) is None and attrs is not None:
+            try:
+                mat.set_editor_property("use_material_attributes", True)
+                self.make = self.mel.create_material_expression(mat, unreal.MaterialExpressionMakeMaterialAttributes, -400, 300)
+                self.mel.connect_material_property(self.make, "", attrs)
+                log(f"{mat.get_name()}: outputs wired through Make Material Attributes (World Position Offset)")
+            except Exception as exc:
+                warn(f"{mat.get_name()}: material attributes not available ({exc})")
+                self.make = None
+                setp(mat, "use_material_attributes", False)
+
+    def can_wpo(self):
+        return self.make is not None or getattr(self.mp, "MP_WORLD_POSITION_OFFSET", None) is not None
+
+    def connect(self, expr, key, pin=""):
+        if self.make is not None:
+            return self.mel.connect_material_expressions(expr, pin, self.make, self.PINS[key][1])
+        prop = getattr(self.mp, self.PINS[key][0], None)
+        if prop is None:
+            return False
+        return self.mel.connect_material_property(expr, pin, prop)
+
+
+def sweep_wpo(mat, prm, outs):
     """World position offset that pans a moving light about its own pivot (see SWEEP_HLSL)."""
     mel = unreal.MaterialEditingLibrary
-    # UE 5.3 Python hides MP_WORLD_POSITION_OFFSET (no name, no cast, no editor-only data access), so the
-    # material's WPO input cannot be wired from a script there: build without the sweep and say so.
-    wpo = getattr(unreal.MaterialProperty, "MP_WORLD_POSITION_OFFSET", None)
-    if wpo is None:
-        global _WPO_WARNED
+    if not outs.can_wpo():
         if not globals().get("_WPO_WARNED"):
             warn("this Unreal's Python cannot reach World Position Offset: moving lights are built without the pan sweep")
-            _WPO_WARNED = True
+            globals()["_WPO_WARNED"] = True
         return mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1600, 1100)
     wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1600, 900)
     try:
@@ -770,7 +802,7 @@ def sweep_wpo(mat, prm):
     e = custom(mat, SWEEP_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
                {"D": (d, ""), "P": (piv, ""), "T": (t, ""), "BPM": (prm["BPM"], ""), "Sweep": (prm["Sweep"], ""),
                 "Bars": (prm["Bars"], "")}, -1100, 950, "Pan sweep")
-    mel.connect_material_property(e, "", wpo)
+    outs.connect(e, "wpo")
     return t
 
 
@@ -782,14 +814,15 @@ def fixture_master():
     prm = light_params(mat, -1900, 0, {"Color": (0.02, 0.02, 0.022), "Roughness": 0.45, "Metallic": 0.3,
                                        "Emit": (0.0, 0.0, 0.0), "Bright": 0.0, "Strobe": 0.0, "BPM": 120.0,
                                        "Sweep": 0.0, "Bars": 4.0})
-    mel.connect_material_property(prm["Color"], "", unreal.MaterialProperty.MP_BASE_COLOR)
-    mel.connect_material_property(prm["Roughness"], "", unreal.MaterialProperty.MP_ROUGHNESS)
-    mel.connect_material_property(prm["Metallic"], "", unreal.MaterialProperty.MP_METALLIC)
-    t = sweep_wpo(mat, prm)
+    outs = Outs(mat)
+    outs.connect(prm["Color"], "base")
+    outs.connect(prm["Roughness"], "rough")
+    outs.connect(prm["Metallic"], "metal")
+    t = sweep_wpo(mat, prm, outs)
     em = custom(mat, FX_EMIT_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
                 {"Emit": (prm["Emit"], ""), "Bright": (prm["Bright"], ""), "T": (t, ""), "BPM": (prm["BPM"], ""),
                  "Strobe": (prm["Strobe"], "")}, -1100, 300, "Lens")
-    mel.connect_material_property(em, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    outs.connect(em, "emit")
     mel.recompile_material(mat)
     unreal.EditorAssetLibrary.save_loaded_asset(mat)
     return mat
@@ -804,7 +837,8 @@ def beam_master():
         setp(mat, k, v)
     prm = light_params(mat, -1900, 0, {"Color": (1.0, 1.0, 1.0), "Bright": 0.1, "Haze": 1.0, "Strobe": 0.0,
                                        "BPM": 120.0, "Sweep": 0.0, "Bars": 4.0, "FadeDistance": 150.0})
-    t = sweep_wpo(mat, prm)
+    outs = Outs(mat)
+    t = sweep_wpo(mat, prm, outs)
     uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -1600, 300)
     u = mel.create_material_expression(mat, unreal.MaterialExpressionComponentMask, -1400, 300)
     for k, v in (("r", True), ("g", False), ("b", False), ("a", False)):
@@ -821,7 +855,7 @@ def beam_master():
                 {"U": (u, ""), "N": (n, ""), "V": (v, ""), "T": (t, ""), "Color": (prm["Color"], ""),
                  "Bright": (prm["Bright"], ""), "Haze": (prm["Haze"], ""), "BPM": (prm["BPM"], ""),
                  "Strobe": (prm["Strobe"], ""), "Fade": (fade, "")}, -1100, 300, "Beam in haze")
-    mel.connect_material_property(em, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    outs.connect(em, "emit")
     mel.recompile_material(mat)
     unreal.EditorAssetLibrary.save_loaded_asset(mat)
     return mat
