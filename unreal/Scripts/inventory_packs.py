@@ -8,6 +8,8 @@ Reads the asset registry only (nothing is loaded or changed) and writes content/
 
 Run (editor closed):
     UnrealEditor-Cmd "<project>.uproject" -run=pythonscript -script="<repo>/unreal/Scripts/inventory_packs.py"
+Every asset of some folders, names only (plus material parents and engine animation plugins):
+    ... -script="<repo>/unreal/Scripts/inventory_packs.py --list /Game/CitySampleCrowd /Game/Scanned3DPeoplePack"
 """
 import json
 import os
@@ -48,8 +50,44 @@ def num(v):
         return None
 
 
+def list_all(reg, folder):
+    """Every asset under one folder, by type (names only), plus each material instance's parent and textures:
+    content/inventory/<folder>_assets.json. Used to plan the baked crowd on the pack's own materials."""
+    out = {}
+    for ad in reg.get_assets_by_path(folder, recursive=True):
+        c = cls_of(ad)
+        row = {"path": str(ad.package_name)}
+        if c == "MaterialInstanceConstant":
+            row["parent"] = tag(ad, "Parent")
+        if c == "StaticMesh":
+            row["vertices"] = num(tag(ad, "Vertices"))
+            row["lods"] = num(tag(ad, "LODs"))
+        out.setdefault(c, []).append(row)
+    plug = []
+    try:
+        root = unreal.Paths.convert_relative_path_to_full(unreal.Paths.engine_plugins_dir())
+        for sub in ("Experimental", "Animation", "Runtime"):
+            d = os.path.join(root, sub)
+            if os.path.isdir(d):
+                plug += [f"{sub}/{n}" for n in sorted(os.listdir(d)) if re.search(r"anim|crowd|groom|hair|mass|vertex", n, re.I)]
+    except Exception as exc:
+        log(f"could not list engine plugins: {exc}")
+    name = folder.strip("/").replace("/", "_")
+    path = os.path.join(REPO, f"content/inventory/{name}_assets.json")
+    json.dump({"folder": folder, "byType": out, "enginePlugins": plug}, open(path, "w"), indent=1)
+    log(f"{folder}: {sum(len(v) for v in out.values())} assets listed -> {path}")
+    log(f"engine plugins: {plug}")
+
+
 def main():
     argv = sys.argv[1:]
+    if len(argv) == 1 and " " in argv[0]:
+        argv = argv[0].split()
+    if argv and argv[0] == "--list":
+        reg = unreal.AssetRegistryHelpers.get_asset_registry()
+        for f in argv[1:]:
+            list_all(reg, f)
+        return
     match = re.compile(MATCH if not argv else "|".join(argv), re.I)
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     try:
