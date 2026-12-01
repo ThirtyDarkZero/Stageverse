@@ -748,6 +748,15 @@ def light_params(mat, x, y0, names):
 def sweep_wpo(mat, prm):
     """World position offset that pans a moving light about its own pivot (see SWEEP_HLSL)."""
     mel = unreal.MaterialEditingLibrary
+    # UE 5.3 Python hides MP_WORLD_POSITION_OFFSET (no name, no cast, no editor-only data access), so the
+    # material's WPO input cannot be wired from a script there: build without the sweep and say so.
+    wpo = getattr(unreal.MaterialProperty, "MP_WORLD_POSITION_OFFSET", None)
+    if wpo is None:
+        global _WPO_WARNED
+        if not globals().get("_WPO_WARNED"):
+            warn("this Unreal's Python cannot reach World Position Offset: moving lights are built without the pan sweep")
+            _WPO_WARNED = True
+        return mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1600, 1100)
     wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1600, 900)
     try:
         wp.set_editor_property("world_position_shader_offset", unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS)
@@ -761,7 +770,7 @@ def sweep_wpo(mat, prm):
     e = custom(mat, SWEEP_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
                {"D": (d, ""), "P": (piv, ""), "T": (t, ""), "BPM": (prm["BPM"], ""), "Sweep": (prm["Sweep"], ""),
                 "Bars": (prm["Bars"], "")}, -1100, 950, "Pan sweep")
-    mel.connect_material_property(e, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
+    mel.connect_material_property(e, "", wpo)
     return t
 
 
