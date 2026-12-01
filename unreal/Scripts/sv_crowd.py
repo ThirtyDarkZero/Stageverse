@@ -1,0 +1,446 @@
+"""The sold-out stadium crowd for build_production.py --steps crowd (UE 5.3, no Nanite).
+
+Reads the bake from pipeline/crowd/bake_crowd.py (unreal/SourceArt/Crowd/Baked/crowd_bake.json): 22 fans, each a
+static mesh with 3 LODs plus a pair of vertex animation textures (VAT) holding 10 crowd moves. One material,
+M_CrowdVAT, plays them on the GPU:
+  - which move: MPC_ShowLights CrowdEnergy (keyed per section by the lighting script) picks the energy band
+    (calm, groove, cheer, peak) with each fan's own temperament, and CrowdHit (the blinder hits) sends the keen half
+    into the peak moves (jumps, arms up);
+  - when: locked to the show's beat clock (Beat / BPM / FreeRun, like the LED and the lights), so claps and jumps
+    land on the music, each fan offset by whole beats so the house doesn't move as one;
+  - colour: every fan's clothes take a colour from a concert-crowd palette per instance, skin matches the scanned
+    face, scanned people and faces use their photo texture.
+Places a fan at every sold bowl seat (standing at the seat, facing the way it faces; side-view seats sold, killed
+seats and production kills empty) and on the floor (every chair, the GA pits at 2.5 people per square metre),
+as Hierarchical Instanced Static Mesh components under Prod_CrowdBowl and Prod_CrowdFloor.
+"""
+import json
+import math
+import os
+import random
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+SRC = os.path.join(REPO, "unreal/SourceArt/Crowd")
+DEST = "/Game/Production/Crowd"
+ROLES = {"top": 0, "outer": 1, "bottom": 2, "shoes": 3, "socks": 4, "belt": 5, "skin": 6, "scan": 7, "hair": 8}
+# linear colours, picked per fan and per role. A concert crowd: lots of black and white tees, denim, sneakers.
+PALETTE = {
+    "top": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.75, 0.75, 0.73), (0.20, 0.20, 0.21), (0.40, 0.02, 0.03),
+            (0.012, 0.02, 0.07), (0.06, 0.07, 0.03), (0.60, 0.30, 0.42), (0.55, 0.40, 0.08), (0.03, 0.03, 0.035),
+            (0.70, 0.05, 0.25), (0.05, 0.16, 0.30)],
+    "outer": [(0.05, 0.08, 0.14), (0.012, 0.012, 0.012), (0.22, 0.15, 0.08), (0.10, 0.10, 0.10), (0.16, 0.03, 0.03)],
+    "bottom": [(0.03, 0.05, 0.11), (0.05, 0.08, 0.15), (0.012, 0.012, 0.014), (0.02, 0.03, 0.06), (0.22, 0.18, 0.11),
+               (0.10, 0.10, 0.11), (0.08, 0.11, 0.18)],
+    "shoes": [(0.70, 0.70, 0.68), (0.012, 0.012, 0.012), (0.08, 0.04, 0.02), (0.55, 0.55, 0.55), (0.15, 0.02, 0.02)],
+    "socks": [(0.70, 0.70, 0.70), (0.012, 0.012, 0.012)],
+    "belt": [(0.03, 0.015, 0.008), (0.012, 0.012, 0.012)],
+    "hair": [(0.012, 0.008, 0.005), (0.05, 0.03, 0.015), (0.20, 0.12, 0.05)],
+}
+
+VAT_HLSL = r"""
+// which move, which frame: the show clock and the crowd's energy, per fan
+float beat = FreeRun > 0.5 ? Time * BPM / 60.0 : Beat;
+float r1 = frac(Rnd * 13.17 + 0.37);
+float r2 = frac(Rnd * 71.31 + 0.11);
+float r3 = frac(Rnd * 37.93 + 0.53);
+float lvl = Energy * 3.4 - 0.2 + (r1 - 0.5) * 1.1 + Hit * step(0.3, r2) * 2.0;
+int band = (int)clamp(floor(lvl + 0.5), 0.0, 3.0);
+%(TABLES)s
+int c = %(PICK)s;
+float beats = max(1.0, round(SEC[c] * BPM / 60.0));
+float ph = frac((beat + floor(r2 * beats) + (r1 - 0.5) * 0.12) / beats);
+float f = ph * FR[c];
+float f0 = floor(f);
+float a = f - f0;
+float f1 = fmod(f0 + 1.0, FR[c]);
+float u = (UV.x + 0.5) / Width;
+float v0 = ((ST[c] + f0) * Rows + UV.y + 0.5) / Height;
+float v1 = ((ST[c] + f1) * Rows + UV.y + 0.5) / Height;
+float3 o = lerp(Tex.SampleLevel(TexSampler, float2(u, v0), 0).rgb, Tex.SampleLevel(TexSampler, float2(u, v1), 0).rgb, a);
+%(OUT)s
+"""
+POS_OUT = "return float3(o.x * AxisX, o.y * AxisY, o.z);"
+NRM_OUT = "float3 n = o * 2.0 - 1.0; return normalize(float3(n.x * AxisX, n.y * AxisY, n.z));"
+COLOR_HLSL = r"""
+// clothes: a palette colour per fan and role; skin: the face's tone; scans: their photo
+float r = frac(Rnd * (17.0 + Role * 7.31) + Role * 0.173);
+%(PAL)s
+if (Role > 6.5) return Photo;
+if (Role > 5.5) return Skin;
+return col;
+"""
+
+
+def palette_code():
+    lines = []
+    for role, cols in PALETTE.items():
+        n = len(cols)
+        arr = ", ".join(f"float3({c[0]}, {c[1]}, {c[2]})" for c in cols)
+        lines.append(f"float3 P{ROLES[role]}[{n}] = {{{arr}}};")
+    pick = []
+    for role, cols in PALETTE.items():
+        k = ROLES[role]
+        pick.append(f"if (abs(Role - {k}.0) < 0.5) col = P{k}[min((int)(r * {len(cols)}.0), {len(cols) - 1})];")
+    return "\n".join(lines) + "\nfloat3 col = float3(0.02, 0.02, 0.02);\n" + "\n".join(pick)
+
+
+def clip_code(bake):
+    clips = bake["clips"]
+    n = len(clips)
+    tab = (f"float ST[{n}] = {{{', '.join(str(float(c['start'])) for c in clips)}}};\n"
+           f"float FR[{n}] = {{{', '.join(str(float(c['frames'])) for c in clips)}}};\n"
+           f"float SEC[{n}] = {{{', '.join(str(float(c['seconds'])) for c in clips)}}};")
+    bands = {}
+    for i, c in enumerate(clips):
+        bands.setdefault(int(c["band"]), []).append(i)
+    pick = "0"
+    for b in sorted(bands, reverse=True):   # nested: band == b ? (one of its clips by r3) : ...
+        ids = bands[b]
+        sel = f"{ids[0]}"
+        for j in range(1, len(ids)):
+            sel = f"(r3 >= {j / len(ids):.4f} ? {ids[j]} : {sel})"
+        pick = f"(band == {b} ? {sel} : {pick})"
+    return tab, pick
+
+
+def import_texture(h, path, name, hdr):
+    unreal = h.unreal
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", path), ("destination_path", f"{DEST}/VAT"), ("destination_name", name),
+                 ("replace_existing", True), ("automated", True), ("save", True)):
+        h.setp(task, k, v)
+    h.tools().import_asset_tasks([task])
+    tex = unreal.EditorAssetLibrary.load_asset(f"{DEST}/VAT/{name}")
+    if not tex:
+        raise RuntimeError(f"could not import {path}")
+    T = unreal.TextureCompressionSettings
+    h.setp(tex, "compression_settings", T.TC_HDR if hdr else getattr(T, "TC_VECTOR_DISPLACEMENTMAP", T.TC_HDR))
+    h.setp(tex, "srgb", False)
+    h.setp(tex, "filter", unreal.TextureFilter.TF_NEAREST)
+    h.setp(tex, "mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    h.setp(tex, "never_stream", True)
+    unreal.EditorAssetLibrary.save_loaded_asset(tex)
+    return tex
+
+
+def import_fan(h, v):
+    """LOD0 import, then the baked LOD1/2 in place of auto-reduced ones (they share LOD0's texture addresses)."""
+    unreal = h.unreal
+    base = os.path.join(SRC, "Baked")
+    name = f"SM_Crowd_{v['id']}"
+    mesh = h.import_mesh(os.path.join(base, v["lods"][0]["file"]), name, f"{DEST}/Meshes", False)
+    smt = h.static_mesh_tools()
+    try:
+        opts = unreal.EditorScriptingMeshReductionOptions()
+        h.setp(opts, "auto_compute_lod_screen_size", False)
+        rs = []
+        for pct, size in ((1.0, 1.0), (0.3, 0.09), (0.1, 0.03)):
+            r = unreal.EditorScriptingMeshReductionSettings()
+            h.setp(r, "percent_triangles", pct)
+            h.setp(r, "screen_size", size)
+            rs.append(r)
+        h.setp(opts, "reduction_settings", rs)
+        smt.set_lods(mesh, opts)
+        for lod in (1, 2):
+            smt.import_lod(mesh, lod, os.path.join(base, v["lods"][lod]["file"]))
+            rset = smt.get_lod_reduction_settings(mesh, lod)
+            h.setp(rset, "percent_triangles", 1.0)
+            smt.set_lod_reduction_settings(mesh, lod, rset)
+    except Exception as exc:
+        h.warn(f"{name}: LOD0 only ({exc})")
+    for lod in range(3):   # VAT addresses are whole numbers in UV 1: keep them exact
+        try:
+            bs = smt.get_lod_build_settings(mesh, lod)
+            h.setp(bs, "use_full_precision_u_vs", True)
+            h.setp(bs, "generate_lightmap_u_vs", False)
+            smt.set_lod_build_settings(mesh, lod, bs)
+        except Exception:
+            pass
+    # the moves reach outside the rest pose (arms up, jumps): grow the bounds so fans aren't culled mid-jump
+    h.setp(mesh, "positive_bounds_extension", unreal.Vector(70, 70, 90))
+    h.setp(mesh, "negative_bounds_extension", unreal.Vector(70, 70, 20))
+    unreal.EditorAssetLibrary.save_loaded_asset(mesh)
+    return mesh
+
+
+def axes(h, mesh, v):
+    """Compare the imported mesh's bounds with the bake's (Unreal axes as the bake assumed them): +-1 per axis."""
+    try:
+        b = mesh.get_bounding_box()
+        lo = [float(b.min.x), float(b.min.y)]
+        hi = [float(b.max.x), float(b.max.y)]
+    except Exception as exc:
+        h.warn(f"{mesh.get_name()}: bounds unreadable ({exc}); assuming the bake's axes")
+        return 1.0, 1.0
+    (ex0, ey0, _), (ex1, ey1, _) = v["boundsUE_cm"]
+    out = []
+    for got0, got1, e0, e1 in ((lo[0], hi[0], ex0, ex1), (lo[1], hi[1], ey0, ey1)):
+        same = abs(got0 - e0) + abs(got1 - e1)
+        flip = abs(got0 + e1) + abs(got1 + e0)
+        out.append(-1.0 if flip + 0.5 < same else 1.0)
+    if out != [1.0, 1.0]:
+        h.log(f"{mesh.get_name()}: imported mirrored, the crowd material flips its moves to match ({out})")
+    return out
+
+
+def master(h, bake, mpc, defaults):
+    """M_CrowdVAT: the moves from the VAT pair, colour by role, lit with the baked normals."""
+    unreal = h.unreal
+    mel = unreal.MaterialEditingLibrary
+    path = f"{DEST}/M_CrowdVAT"
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        unreal.EditorAssetLibrary.delete_asset(path)
+    mat = h.tools().create_asset("M_CrowdVAT", DEST, unreal.Material, unreal.MaterialFactoryNew())
+    for k, val in (("used_with_instanced_static_meshes", True), ("tangent_space_normal", False),
+                   ("used_with_static_lighting", False)):
+        h.setp(mat, k, val)
+
+    def ex(cls, x, y):
+        return mel.create_material_expression(mat, cls, x, y)
+
+    def scalar(name, val, y):
+        e = ex(unreal.MaterialExpressionScalarParameter, -2400, y)
+        h.setp(e, "parameter_name", name)
+        h.setp(e, "default_value", float(val))
+        return e
+
+    def cp(name, y):
+        e = ex(unreal.MaterialExpressionCollectionParameter, -2400, y)
+        h.setp(e, "collection", mpc)
+        h.setp(e, "parameter_name", name)
+        return e
+
+    def tex_obj(name, y):
+        e = ex(unreal.MaterialExpressionTextureObjectParameter, -2400, y)
+        h.setp(e, "parameter_name", name)
+        h.setp(e, "texture", defaults[name])      # a parameter needs a default texture to compile
+        h.setp(e, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        return e
+
+    uv = ex(unreal.MaterialExpressionTextureCoordinate, -2400, -400)
+    h.setp(uv, "coordinate_index", 1)
+    rnd = ex(unreal.MaterialExpressionPerInstanceRandom, -2400, -300)
+    t = ex(unreal.MaterialExpressionTime, -2400, -200)
+    common = {"UV": (uv, ""), "Rnd": (rnd, ""), "Time": (t, ""), "Beat": (cp("Beat", -100), ""),
+              "BPM": (cp("BPM", 0), ""), "FreeRun": (cp("FreeRun", 100), ""), "Energy": (cp("CrowdEnergy", 200), ""),
+              "Hit": (cp("CrowdHit", 300), ""), "Rows": (scalar("Rows", 2, 400), ""),
+              "Height": (scalar("Height", 754, 500), ""), "Width": (scalar("Width", bake["width"], 600), ""),
+              "AxisX": (scalar("AxisX", 1, 700), ""), "AxisY": (scalar("AxisY", 1, 800), "")}
+    tab, pick = clip_code(bake)
+    out = h.Outs(mat)
+    # moves
+    pos = custom_tex(h, mat, VAT_HLSL % {"TABLES": tab, "PICK": pick, "OUT": POS_OUT}, common,
+                     tex_obj("Pos", 900), -1600, 0, "Crowd move (VAT)")
+    wpo = ex(unreal.MaterialExpressionTransform, -1200, 0)
+    h.setp(wpo, "transform_source_type", unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+    h.setp(wpo, "transform_type", unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    mel.connect_material_expressions(pos, "", wpo, "")
+    if not out.can_wpo():
+        h.warn("this Unreal's Python cannot reach World Position Offset: the crowd stands still")
+    else:
+        out.connect(wpo, "wpo")
+    # lit with the baked normals (worked out per vertex, handed to the pixels)
+    try:
+        nrm = custom_tex(h, mat, VAT_HLSL % {"TABLES": tab, "PICK": pick, "OUT": NRM_OUT}, common,
+                         tex_obj("Nrm", 1000), -1600, 500, "Crowd normal (VAT)")
+        vi = ex(unreal.MaterialExpressionVertexInterpolator, -1350, 500)
+        mel.connect_material_expressions(nrm, "", vi, "VS")
+        nw = ex(unreal.MaterialExpressionTransform, -1100, 500)
+        h.setp(nw, "transform_source_type", unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
+        h.setp(nw, "transform_type", unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+        mel.connect_material_expressions(vi, "", nw, "")
+        if not out.connect(nw, "normal"):
+            raise RuntimeError("no Normal pin")
+    except Exception as exc:
+        h.setp(mat, "tangent_space_normal", True)
+        h.warn(f"crowd: lit with rest-pose normals ({exc})")
+    # colour
+    photo = ex(unreal.MaterialExpressionTextureSampleParameter2D, -1700, 1300)
+    h.setp(photo, "parameter_name", "Photo")
+    if defaults.get("Photo"):
+        h.setp(photo, "texture", defaults["Photo"])
+    uv0 = ex(unreal.MaterialExpressionTextureCoordinate, -1900, 1300)
+    mel.connect_material_expressions(uv0, "", photo, "UVs")
+    skin = ex(unreal.MaterialExpressionVectorParameter, -1700, 1550)
+    h.setp(skin, "parameter_name", "Skin")
+    h.setp(skin, "default_value", unreal.LinearColor(0.45, 0.3, 0.22, 1.0))
+    col = h.custom(mat, COLOR_HLSL % {"PAL": palette_code()}, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                   {"Rnd": (rnd, ""), "Role": (scalar("Role", 0, 1700), ""), "Photo": (photo, "RGB"),
+                    "Skin": (skin, "")}, -1300, 1300, "Crowd colour")
+    out.connect(col, "base")
+    out.connect(scalar("Roughness", 0.75, 1900), "rough")
+    mel.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    return mat
+
+
+def custom_tex(h, mat, code, inputs, tex, x, y, desc):
+    """A Custom node that also takes a texture object (input "Tex": the HLSL sees Tex and TexSampler)."""
+    ins = dict(inputs)
+    ins["Tex"] = (tex, "")
+    return h.custom(mat, code, h.unreal.CustomMaterialOutputType.CMOT_FLOAT3, ins, x, y, desc)
+
+
+def scan_textures():
+    out = {}
+    p = os.path.join(SRC, "Scanned3DPeoplePack/crowd_sources.json")
+    if os.path.exists(p):
+        for t in json.load(open(p)).get("textures", []):
+            out[os.path.basename(t["file"]).replace("_dif.png", "")] = t["asset"]
+    return out
+
+
+def fan_materials(h, mat, v, pos, nrm, ax, photos):
+    """One material instance per slot of one fan."""
+    unreal = h.unreal
+    mel = unreal.MaterialEditingLibrary
+    out = {}
+    for s in v["slots"]:
+        name = f"MI_Crowd_{v['id']}_{s['name']}"[:60]
+        path = f"{DEST}/Materials/{name}"
+        if unreal.EditorAssetLibrary.does_asset_exist(path):
+            unreal.EditorAssetLibrary.delete_asset(path)
+        m = h.tools().create_asset(name, f"{DEST}/Materials", unreal.MaterialInstanceConstant,
+                                   unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(m, mat)
+        mel.set_material_instance_texture_parameter_value(m, "Pos", pos)
+        mel.set_material_instance_texture_parameter_value(m, "Nrm", nrm)
+        for k, val in (("Rows", v["rowsPerFrame"]), ("Height", v["height"]), ("AxisX", ax[0]), ("AxisY", ax[1]),
+                       ("Role", ROLES.get(s["role"], 0))):
+            mel.set_material_instance_scalar_parameter_value(m, k, float(val))
+        if v.get("skinRGB"):
+            mel.set_material_instance_vector_parameter_value(m, "Skin", unreal.LinearColor(*v["skinRGB"], 1.0))
+        if s["role"] == "scan":
+            key = s["name"].replace("_mat", "")
+            asset = photos.get(key)
+            tex = unreal.EditorAssetLibrary.load_asset(asset) if asset else None
+            if tex:
+                mel.set_material_instance_texture_parameter_value(m, "Photo", tex)
+            else:
+                h.warn(f"{name}: no photo texture for {key}; flat skin colour")
+                mel.set_material_instance_scalar_parameter_value(m, "Role", float(ROLES["skin"]))
+        unreal.EditorAssetLibrary.save_loaded_asset(m)
+        out[s["name"]] = m
+    return out
+
+
+# ---------------- where the fans go ----------------
+def bowl_spots(tread_m, kills, fill, rng):
+    """Every sold seat (clear or side view; not killed, not under steel, not a production kill): standing at the seat
+    -> [(x, y, z, yaw)] in the venue frame (cm)."""
+    seats = json.load(open(os.path.join(REPO, "unreal/SourceArt/Venues/Stadium_Main/seats.json")))
+    out = []
+    for sec in seats["sections"]:
+        out_k = set(kills.get(sec["id"], []))
+        for k, (x, y, z, yaw, _row, view) in enumerate(sec["seats"]):
+            if view == 2 or k in out_k or rng.random() > fill:
+                continue
+            a = math.radians(yaw)
+            fwd = 18.0 + rng.uniform(-6, 6)          # in front of the seat, between the rows
+            out.append((x + math.cos(a) * fwd + rng.uniform(-4, 4), y + math.sin(a) * fwd + rng.uniform(-4, 4),
+                        z - tread_m * 100.0, yaw + rng.uniform(-9, 9)))
+    return out
+
+
+def floor_spots(plan, fill, rng):
+    """Floor chairs and the GA pits (2.5 people per m2, jittered grid), facing the stage (-X) -> kit-frame cm."""
+    out = []
+    for x, y, _row in plan["chairs"]:
+        if rng.random() <= fill:
+            out.append((x * 100.0 + rng.uniform(-5, 5), -y * 100.0 + rng.uniform(-5, 5), 0.0, 180.0 + rng.uniform(-10, 10)))
+    step = 1.0 / math.sqrt(plan["standards"]["ga_per_m2"])
+    for p in plan["gaPits"]:
+        x0, x1 = sorted((p["x0"], p["x1"]))
+        y0, y1 = sorted((p["y0"], p["y1"]))
+        n = 0
+        x = x0 + step / 2
+        while x < x1:
+            y = y0 + step / 2
+            while y < y1:
+                if rng.random() <= fill and n < p["capacity"]:
+                    # the pit packs tighter toward the stage, everyone turned to it
+                    out.append(((x + rng.uniform(-0.18, 0.18)) * 100.0, -(y + rng.uniform(-0.18, 0.18)) * 100.0, 0.0,
+                                180.0 + rng.uniform(-25, 25)))
+                    n += 1
+                y += step
+            x += step
+    return out
+
+
+def place(h, host, spots, fans, rng, tag):
+    """Spread the spots over the fans and give each fan one instanced component."""
+    unreal = h.unreal
+    buckets = {f[0]["id"]: [] for f in fans}
+    ids = list(buckets)
+    for x, y, z, yaw in spots:
+        # mesh faces +Y; yaw is the way the fan faces. Heights vary a little.
+        sc = rng.uniform(0.95, 1.05)
+        buckets[ids[rng.randrange(len(ids))]].append(
+            unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0.0, 0.0, yaw - 90.0), unreal.Vector(sc, sc, sc)))
+    n = 0
+    for v, mesh, mats in fans:
+        xf = buckets[v["id"]]
+        if not xf:
+            continue
+        comp = h.add_instanced_component(host, f"Crowd_{tag}_{v['id']}")
+        comp.set_static_mesh(mesh)
+        h.setp(comp, "mobility", unreal.ComponentMobility.STATIC)
+        h.setp(comp, "cast_shadow", False)
+        try:
+            comp.set_collision_profile_name("NoCollision")
+        except Exception:
+            pass
+        for i, sl in enumerate(mesh.get_editor_property("static_materials")):
+            nm = str(sl.get_editor_property("material_slot_name"))
+            m = mats.get(nm) or next((mm for k, mm in mats.items() if nm.startswith(k) or k.startswith(nm)), None)
+            if m:
+                comp.set_material(i, m)
+        for k in range(0, len(xf), 20000):
+            comp.add_instances(xf[k:k + 20000], False)
+        n += len(xf)
+    return n
+
+
+def build(h, a, kit, folder, venue_loc, floor_z_cm, mpc, tread_m, kills):
+    unreal = h.unreal
+    bake_path = os.path.join(SRC, "Baked/crowd_bake.json")
+    if not os.path.exists(bake_path):
+        raise RuntimeError(f"no crowd bake at {bake_path}")
+    bake = json.load(open(bake_path))
+    photos = scan_textures()
+    vats = {}
+    for v in bake["variants"]:
+        vats[v["id"]] = (import_texture(h, os.path.join(SRC, "Baked", v["pos"]), f"T_Crowd_{v['id']}_Pos", True),
+                         import_texture(h, os.path.join(SRC, "Baked", v["nrm"]), f"T_Crowd_{v['id']}_Nrm", False))
+    first = vats[bake["variants"][0]["id"]]
+    photo = next((unreal.EditorAssetLibrary.load_asset(p) for p in photos.values()), None) or \
+        unreal.EditorAssetLibrary.load_asset("/Engine/EngineResources/WhiteSquareTexture")
+    mat = master(h, bake, mpc, {"Pos": first[0], "Nrm": first[1], "Photo": photo})
+    fans = []
+    for v in bake["variants"]:
+        mesh = import_fan(h, v)
+        pos, nrm = vats[v["id"]]
+        ax = axes(h, mesh, v)
+        fans.append((v, mesh, fan_materials(h, mat, v, pos, nrm, ax, photos)))
+        h.log(f"crowd fan {v['id']}: {v['lods'][0]['vertices']:,} / {v['lods'][1]['vertices']:,} / "
+              f"{v['lods'][2]['vertices']:,} vertices, {len(v['slots'])} materials")
+    rng = random.Random(2026)
+    plan = json.load(open(os.path.splitext(a.kit)[0] + ".floor.json"))
+    pk = plan.get("productionKills", {}).get("seats", {})
+    all_kills = {s: set(kills.get(s, [])) | set(pk.get(s, [])) for s in set(kills) | set(pk)}
+    bowl = sub_actor(h, "Prod_CrowdBowl", unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z), folder)
+    nb = place(h, bowl, bowl_spots(tread_m, all_kills, a.crowd_fill, rng), fans, rng, "Bowl")
+    flo = sub_actor(h, "Prod_CrowdFloor", unreal.Vector(0, 0, floor_z_cm), folder)
+    nf = place(h, flo, floor_spots(plan, a.crowd_fill, rng), fans, rng, "Floor")
+    h.log(f"crowd: {nb:,} fans in the bowl, {nf:,} on the floor ({nb + nf:,}), {len(fans)} different fans, "
+          f"{len(bake['clips'])} moves driven by CrowdEnergy / CrowdHit on the show clock")
+    return nb + nf
+
+
+def sub_actor(h, label, loc, folder):
+    unreal = h.unreal
+    host = h.sub().spawn_actor_from_class(unreal.StaticMeshActor, loc)
+    host.set_actor_label(label)
+    host.set_folder_path(folder)
+    h.setp(host.static_mesh_component, "mobility", unreal.ComponentMobility.STATIC)
+    return host

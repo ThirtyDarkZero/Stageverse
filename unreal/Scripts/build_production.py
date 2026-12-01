@@ -165,7 +165,9 @@ def args():
     ap.add_argument("--kit", required=True)
     ap.add_argument("--level", required=True)
     ap.add_argument("--nanite", action="store_true")
-    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights")
+    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights, crowd")
+    ap.add_argument("--crowd-fill", type=float, default=0.97,
+                    help="share of sold places with a fan in them (lower it if the Mac struggles)")
     ap.add_argument("--still", action="store_true", help="moving lights hold their positions (no pan sweep)")
     ap.add_argument("--bpm", type=float, default=120.0, help="tempo the moving lights and strobes run at")
     ap.add_argument("--seat-shadows", action="store_true")
@@ -794,7 +796,7 @@ class Outs:
     attributes input instead; if that is hidden too, the material is built without WPO."""
     PINS = {"base": ("MP_BASE_COLOR", "BaseColor"), "rough": ("MP_ROUGHNESS", "Roughness"),
             "metal": ("MP_METALLIC", "Metallic"), "emit": ("MP_EMISSIVE_COLOR", "EmissiveColor"),
-            "wpo": ("MP_WORLD_POSITION_OFFSET", "WorldPositionOffset")}
+            "wpo": ("MP_WORLD_POSITION_OFFSET", "WorldPositionOffset"), "normal": ("MP_NORMAL", "Normal")}
 
     def __init__(self, mat):
         self.mel = unreal.MaterialEditingLibrary
@@ -1222,6 +1224,22 @@ def bind_shows(a, lm, folder):
         log(f"lighting script keyed into {seq.get_name()}: {n} cues; written to {script}")
 
 
+def crowd_step(a, kit, src, folder, venue_loc, floor_z_cm):
+    """The sold-out crowd (sv_crowd.py): baked fans at every sold seat and on the floor, moving with the show."""
+    import types
+    import sv_crowd
+    clear_sub(f"{folder}/Crowd")
+    lm = json.load(open(os.path.join(src, "lights_manifest.json")))
+    mpc = sv_lights.ensure_mpc(lm, log)        # adds CrowdEnergy / CrowdHit if the lights step ran before them
+    bm = json.load(open(os.path.join(src, "bowl_manifest.json")))
+    h = types.SimpleNamespace(unreal=unreal, setp=setp, log=log, warn=warn, tools=tools, sub=sub, custom=custom,
+                              Outs=Outs, import_mesh=import_mesh, static_mesh_tools=static_mesh_tools,
+                              add_instanced_component=add_instanced_component)
+    n = sv_crowd.build(h, a, kit, f"{folder}/Crowd", venue_loc, floor_z_cm, mpc, bm["seat"]["tread_below_seat_m"],
+                       structure_kills())
+    log(f"crowd built: {n:,} fans. Re-run build_show.py (or the lights step) so the show keys the crowd's energy.")
+
+
 def clear_sub(folder):
     for x in list(actors()):
         f = str(x.get_folder_path())
@@ -1294,6 +1312,10 @@ def main():
     if "lights" in steps:
         clear_sub(f"{folder}/Lights")
         lights_step(a, kit, src, folder, venue_loc, floor_z_cm, mats)
+        les.save_current_level()
+
+    if "crowd" in steps:
+        crowd_step(a, kit, src, folder, venue_loc, floor_z_cm)
         les.save_current_level()
 
     if "bowl" in steps:

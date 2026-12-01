@@ -309,6 +309,22 @@ def group_vectors(g, cfg, lv):
             (lv["chase"], 0.0, 0.0, 0.0))
 
 
+CROWD_WALKIN = 0.15   # the crowd before the show: standing, chatting, swaying
+CROWD_PARAMS = ("LedLook", "LedBright", "CrowdEnergy", "CrowdHit")  # scalar MPC tracks the show keys besides Beat
+
+
+def crowd_level(c):
+    """How hard the crowd goes in a section (0 calm .. 1 peak): the section's energy, a lift on the big sections,
+    and a roar when a song starts."""
+    e = float(c.get("energy", 0.5))
+    lvl = 0.15 + 0.85 * e
+    if c.get("section") in ("chorus", "drop", "dance_break"):
+        lvl += 0.1
+    if c.get("section") == "intro":
+        lvl = max(lvl, 0.55)
+    return round(min(1.0, lvl), 3)
+
+
 def keyframes(manifest, cues, hits, beat_keys, end_ms):
     """-> (scalars {name: [(ms, v)]}, vectors {name: [(ms, (r,g,b,a))]}, reals {kind: [(ms, level 0..1)]})"""
     groups = manifest["groups"]
@@ -344,13 +360,14 @@ def keyframes(manifest, cues, hits, beat_keys, end_ms):
         T.set("LedBright", c["ms"], float(c["led"]["led_bright"]), led_fade, 0.6)
         for g, kind in REAL.items():
             real_set(kind, c["ms"], min(1.0, c["levels"].get(g, off)["lens"]), c["fade"])
+        T.set("CrowdEnergy", c["ms"], crowd_level(c), max(c["fade"], 400), CROWD_WALKIN)
     for kind in reals:
         reals[kind].sort(key=lambda kv: kv[0])
     scal = {"Beat": beat_keys, "FreeRun": [(0.0, 0.0)]}
     vec = {}
     for p, ks in T.k.items():
         ks.sort(key=lambda kv: kv[0])
-        if p in ("LedLook", "LedBright"):
+        if p in CROWD_PARAMS:
             scal[p] = ks
         else:
             vec[p] = [(ms, tuple(v) + (0.0,) * (4 - len(v))) for ms, v in ks]
@@ -363,6 +380,7 @@ def _hit(T, groups, defaults, off, real_set, h):
         cfg = groups["blinders"]
         a = defaults["blinders_A"]
         T.pulse("blinders_A", h["ms"], (cfg["lens"] * 6.0, 0.0, 0.0, 0.0), h["beat_ms"] * 1.5, a)
+        T.pulse("CrowdHit", h["ms"], 1.0, h["beat_ms"] * 4, 0.0)       # the crowd jumps on the hit
     elif h["kind"] == "strobe_build":
         prev = T.cur("strobes_A", defaults["strobes_A"])
         ks = T.k.setdefault("strobes_A", [(0.0, prev)])
@@ -384,11 +402,13 @@ def _hit(T, groups, defaults, off, real_set, h):
         T.set("LedBright", h["ms"], 0.0, 0, 0.6)
         for kind in ("follow", "key", "skyline"):
             real_set(kind, h["ms"], 0.0, 0)
+        T.set("CrowdEnergy", h["ms"], 1.0, 300, CROWD_WALKIN)              # the song ends: the house roars
     elif h["kind"] == "house_up":
         real_set("house", h["ms"], 1.0, 4000)
         T.set("aisle_A", h["ms"], group_vectors("aisle", groups["aisle"], _lvl(1.0))[0], 4000, defaults["aisle_A"])
         T.set("LedBright", h["ms"], 0.6, 4000, 0.6)
         T.set("LedLook", h["ms"], -1.0, 0, -1.0)
+        T.set("CrowdEnergy", h["ms"], 0.45, 6000, CROWD_WALKIN)             # applause tails off as the lights come up
 
 
 def walk_in_defaults(manifest):
@@ -400,7 +420,8 @@ def walk_in_defaults(manifest):
     for g, cfg in groups.items():
         a, b = group_vectors(g, cfg, look.get(g, _lvl()))
         vec[f"{g}_A"], vec[f"{g}_B"], vec[f"{g}_C"] = a, b, tuple(cfg["color"]) + (1.0,)
-    scal = {"Beat": 0.0, "BPM": 120.0, "FreeRun": 1.0, "LedLook": -1.0, "LedBright": 0.6}
+    scal = {"Beat": 0.0, "BPM": 120.0, "FreeRun": 1.0, "LedLook": -1.0, "LedBright": 0.6,
+            "CrowdEnergy": CROWD_WALKIN, "CrowdHit": 0.0}
     return scal, vec
 
 
