@@ -442,7 +442,7 @@ def low_fog(kit):
 
 def aisle_lights(seats, killed):
     """Amber step lights at both ends of every row and at every aisle gap inside a row, in the seat map's Unreal
-    frame (cm, Y as in seats.json): [x, y, z, yaw]. Seats taken out for the stage get none."""
+    frame (cm, Y as in seats.json): [x, y, z, yaw]. Seats the steel stands on get none."""
     out = []
     for sec in seats["sections"]:
         out_k = killed.get(sec["id"], set())
@@ -476,6 +476,39 @@ def aisle_lights(seats, killed):
         if keep[i] and keep[j]:
             keep[j] = False
     return A[keep].tolist()
+
+
+def house_lights(seats, n=24):
+    """The building's house lights: a ring of floods under the roof edge, one per slice of the bowl, each aimed at the
+    middle of the seats in its slice so every section is lit at walk-in and after the show. Seat-map frame (Unreal cm,
+    venue actor), like the aisle lights. Returns [{id, pos [x, y, z], aim [x, y, z], cone, cd}]."""
+    A = np.array([s[:3] for sec in seats["sections"] for s in sec["seats"]], float)
+    c = np.median(A[:, :2], 0)
+    ang = np.arctan2(A[:, 1] - c[1], A[:, 0] - c[0])
+    r = np.hypot(A[:, 0] - c[0], A[:, 1] - c[1])
+    top = float(A[:, 2].max())
+    out = []
+    for k in range(n):
+        a0 = -math.pi + 2 * math.pi * k / n
+        m = (ang >= a0) & (ang < a0 + 2 * math.pi / n)
+        if not m.any():
+            continue
+        B, rb = A[m], r[m]
+        mid = a0 + math.pi / n
+        u = np.array([math.cos(mid), math.sin(mid)])
+        rl = float(np.percentile(rb, 2)) * 0.85                 # just inside the front row, under the roof edge
+        pos = [c[0] + u[0] * rl, c[1] + u[1] * rl, top + 900.0]
+        aim = [float(np.median(B[:, 0])), float(np.median(B[:, 1])), float(np.median(B[:, 2]))]
+        # cone wide enough to reach the slice's front row, back row and both edges
+        d = np.array(aim) - np.array(pos)
+        d /= np.linalg.norm(d)
+        P = B[np.random.default_rng(k).choice(len(B), min(len(B), 400), replace=False)] - np.array(pos)
+        cos = (P @ d) / np.linalg.norm(P, axis=1)
+        cone = float(np.degrees(np.arccos(np.clip(np.percentile(cos, 3), -1, 1)))) + 4.0
+        out.append({"id": f"HouseLight_{k + 1:02d}", "pos": [round(v, 1) for v in pos], "aim": [round(v, 1) for v in aim],
+                    "cone": round(min(cone, 80.0), 1), "cd": 8000.0, "color": [1.0, 0.9, 0.78],
+                    "seats": int(m.sum())})
+    return out
 
 
 def patch(fx):
@@ -539,7 +572,9 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     seats = json.load(open(REPO / "unreal/SourceArt/Venues/Stadium_Main/seats.json"))
     floor = json.load(open(Path(a.kit).with_suffix(".floor.json")))
-    killed = {k: set(v) for k, v in floor["productionKills"]["seats"].items()}
+    # aisle lights run in every section, draped ones included (they are the building's, not the show's); only seats
+    # the steel physically stands on lose theirs
+    killed = {}
     sm = out / "steel_manifest.json"
     if sm.exists():
         for k, v in json.load(open(sm))["structureKills"]["seats"].items():
@@ -585,6 +620,8 @@ def main() -> None:
 
     aisle = aisle_lights(seats, killed)
     manifest["aisleLights"] = {"frame": "seats.json (Unreal cm, venue actor)", "count": len(aisle), "lights": aisle}
+    house = house_lights(seats)
+    manifest["houseLights"] = {"frame": "seats.json (Unreal cm, venue actor)", "count": len(house), "lights": house}
     counts = {}
     for f in rig.fx:
         counts[f["type"]] = counts.get(f["type"], 0) + 1
@@ -601,7 +638,7 @@ def main() -> None:
             w.writerow([f["id"], TYPES[f["type"]]["name"], GROUPS[f["group"]]["cue"], f["where"], d.get("universe", ""),
                         d.get("address", ""), d.get("channels", ""), *f["pos"], f["yaw"], f["tilt"]])
     print("fixtures:", counts, f"real lights {manifest['realLights']}, beams {manifest['beams']}, "
-          f"DMX universes {universes}, aisle lights {len(aisle)}")
+          f"DMX universes {universes}, aisle lights {len(aisle)}, house lights {len(house)}")
 
 
 if __name__ == "__main__":

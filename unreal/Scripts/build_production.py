@@ -45,6 +45,7 @@ import unreal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sv_imag  # noqa: E402
+import sv_lights  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 DEST = "/Game/Production"
@@ -86,7 +87,7 @@ LED_HLSL = r"""
 float2 p = UV0;
 float ring = UV1.x;
 float H = max(UV1.y, 0.2);
-float beat = T * BPM / 60.0;
+float beat = Beat;   // the show clock (MPC_ShowLights): keyed beats in a show, free-running at BPM otherwise
 float pulse = exp(-frac(beat) * 5.0);
 float3 L0, L1, L2, L3;
 {   // chevrons racing round the bowl, every fourth one white
@@ -168,6 +169,8 @@ def args():
     ap.add_argument("--still", action="store_true", help="moving lights hold their positions (no pan sweep)")
     ap.add_argument("--bpm", type=float, default=120.0, help="tempo the moving lights and strobes run at")
     ap.add_argument("--seat-shadows", action="store_true")
+    ap.add_argument("--setlist", default=os.path.join(REPO, "content/choreo/arizona_rae/setlist.json"),
+                    help="the show the lighting script is written for (lights step)")
     return ap.parse_args(argv)
 
 
@@ -484,8 +487,9 @@ def render_target():
     return rt
 
 
-def led_master(rt):
-    """M_Prod_LED: graphics + live camera picture, shown through an LED pixel grid (see LED_HLSL)."""
+def led_master(rt, mpc=None):
+    """M_Prod_LED: graphics + live camera picture, shown through an LED pixel grid (see LED_HLSL). With the show's
+    MPC_ShowLights it runs on the show clock and the lighting script picks its look and level (LedLook, LedBright)."""
     mel = unreal.MaterialEditingLibrary
     mat = new_material("M_Prod_LED")
 
@@ -522,9 +526,27 @@ def led_master(rt):
     setp(feed, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
     mel.connect_material_expressions(fuv, "", feed, "UVs")
     time = expr(unreal.MaterialExpressionTime, -1500, 400)
-    ins = {"UV0": (uvs[0], ""), "UV1": (uvs[1], ""), "UV2": (uvs[2], ""), "T": (time, ""), "Feed": (feed, "RGB"),
-           "Pitch": (scalar("Pitch", 50.0, 500), ""), "Bright": (scalar("Bright", 1.0, 600), ""),
-           "BPM": (scalar("BPM", 120.0, 700), ""), "Look": (scalar("Look", -1.0, 800), ""),
+    bright = scalar("Bright", 1.0, 600)
+    if mpc is not None:
+        def cp(name, y):
+            e = expr(unreal.MaterialExpressionCollectionParameter, -1500, y)
+            setp(e, "collection", mpc)
+            setp(e, "parameter_name", name)
+            return e
+        beat = custom(mat, CLOCK_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                      {"Time": (time, ""), "Beat": (cp("Beat", 1500), ""), "BPM": (cp("BPM", 1580), ""),
+                       "FreeRun": (cp("FreeRun", 1660), "")}, -1200, 1500, "Show clock")
+        look = cp("LedLook", 800)
+        lvl = expr(unreal.MaterialExpressionMultiply, -900, 600)
+        mel.connect_material_expressions(bright, "", lvl, "A")
+        mel.connect_material_expressions(cp("LedBright", 700), "", lvl, "B")
+        bright = lvl
+    else:  # no show rig yet: free-running at 120 BPM, automatic looks
+        beat = custom(mat, "return T * BPM / 60.0;", unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                      {"T": (time, ""), "BPM": (scalar("BPM", 120.0, 700), "")}, -1200, 1500, "Clock")
+        look = scalar("Look", -1.0, 800)
+    ins = {"UV0": (uvs[0], ""), "UV1": (uvs[1], ""), "UV2": (uvs[2], ""), "Beat": (beat, ""), "Feed": (feed, "RGB"),
+           "Pitch": (scalar("Pitch", 50.0, 500), ""), "Bright": (bright, ""), "Look": (look, ""),
            "FeedOn": (scalar("FeedOn", 1.0, 900), ""), "FeedGain": (scalar("FeedGain", 1.0, 1000), ""),
            "Ice": (vector("Ice", (0.66, 0.91, 1.0), 1100), ""), "Red": (vector("Red", (1.0, 0.12, 0.18), 1200), ""),
            "Paste": (vector("Paste", (0.95, 0.93, 0.91), 1300), "")}
@@ -623,7 +645,8 @@ def bowl_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     n = bowl_seats(f"{folder}/Bowl", venue_loc, seat, mats, a.seat_shadows, bm["seat"]["tread_below_seat_m"] * 100.0)
     # LED
     rt = render_target()
-    leds = led_master(rt)
+    mpc = unreal.EditorAssetLibrary.load_asset(sv_lights.MPC_PATH) if unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH) else None
+    leds = led_master(rt, mpc)
     for p in bm["led"]:
         name = os.path.splitext(p["file"])[0]
         mesh = import_mesh(os.path.join(src, p["file"]), name, dest, False)
@@ -668,18 +691,27 @@ def steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
 # D = vertex - instance pivot (cm), P = instance pivot. A slow sine about the vertical axis, phase-shifted along
 # the rig so the group moves as a wave; Sweep is the half-swing in degrees, Bars the bars per cycle at BPM.
 SWEEP_HLSL = r"""
-float beat = T * BPM / 60.0;
-float cyc = beat / max(Bars * 4.0, 0.25);
+float cyc = Beat / max(Bars * 4.0, 0.25);
 float ph = P.y * 0.0004 + P.x * 0.0002;
-float a = radians(Sweep) * sin(6.2831853 * (cyc + ph));
+float a = radians(Sweep * Pan) * sin(6.2831853 * (cyc + ph));
 float c = cos(a), s = sin(a);
 float3 r = float3(D.x * c - D.y * s, D.x * s + D.y * c, D.z);
 return r - D;
 """
+# the show clock: the sequence keys Beat (beats since the first downbeat); with no show playing it runs free at BPM
+CLOCK_HLSL = r"""
+return FreeRun > 0.5 ? Time * BPM / 60.0 : Beat;
+"""
+# A = lens level, beam level, sweep (deg), strobe (flashes per beat); B.x = chase (+ toward the audience, - back);
+# C = colour. Strobe flashes last 0.15 of a beat; the chase is a pulse running along the rig once every 2 beats.
 FX_EMIT_HLSL = r"""
-float beat = T * BPM / 60.0;
-float on = Strobe > 0.0 ? ((frac(beat * Strobe) / Strobe) < 0.15 ? 1.0 : 0.0) : 1.0;
-return Emit * Bright * on;
+float on = A.w > 0.0 ? ((frac(Beat * A.w) / A.w) < 0.15 ? 1.0 : 0.0) : 1.0;
+float ch = 1.0;
+if (abs(B.x) > 0.01) {
+    float ph = frac(Beat * 0.5 - sign(B.x) * P.x / 1600.0);
+    ch = lerp(1.0, 0.15 + exp(-ph * 6.0), saturate(abs(B.x)));
+}
+return C.rgb * A.x * on * ch * IsLens + Own * OwnBright;
 """
 # a beam of light in haze: brightest at the lens, fading along the beam; bright where the cone faces the eye, soft
 # at its silhouette; a slow drift so the haze looks alive; soft where it meets the floor or the seats (Fade)
@@ -687,11 +719,22 @@ BEAM_HLSL = r"""
 float fall = (exp(-3.0 * U) + 1.5 * exp(-40.0 * U)) * saturate(1.0 - U) * saturate(1.0 - U);
 float face = abs(dot(normalize(N), normalize(V)));
 face = face * face;
-float drift = 0.8 + 0.2 * sin(T * 0.7 + U * 9.0);
-float beat = T * BPM / 60.0;
-float on = Strobe > 0.0 ? ((frac(beat * Strobe) / Strobe) < 0.15 ? 1.0 : 0.0) : 1.0;
-return Color * Bright * Haze * fall * face * drift * Fade * on;
+float drift = 0.8 + 0.2 * sin(Beat * 0.37 + U * 9.0);
+float on = A.w > 0.0 ? ((frac(Beat * A.w) / A.w) < 0.15 ? 1.0 : 0.0) : 1.0;
+float ch = 1.0;
+if (abs(B.x) > 0.01) {
+    float ph = frac(Beat * 0.5 - sign(B.x) * P.x / 1600.0);
+    ch = lerp(1.0, 0.15 + exp(-ph * 6.0), saturate(abs(B.x)));
+}
+return C.rgb * A.y * Haze * fall * face * drift * Fade * on * ch;
 """
+
+
+def select_code(n, prefix):
+    """HLSL picking input <prefix><Group> (no arrays: Metal-safe)."""
+    lines = [f"float4 r = {prefix}0;"]
+    lines += [f"if (G > {k - 0.5}) r = {prefix}{k};" for k in range(1, n)]
+    return "\n".join(lines + ["return r;"])
 # low fog: two octaves of drifting value noise, thinning toward the deck edges (E = 0 at the edge, 1 inside)
 FOG_HLSL = r"""
 float2 p = UV * 0.35 + float2(T * 0.05, T * 0.021);
@@ -781,80 +824,108 @@ class Outs:
         return self.mel.connect_material_property(expr, pin, prop)
 
 
-def sweep_wpo(mat, prm, outs):
+def show_inputs(mat, mpc, groups):
+    """The show clock and the group's A/B/C vectors from MPC_ShowLights, picked by the instance's Group parameter."""
+    mel = unreal.MaterialEditingLibrary
+    prm = light_params(mat, -2300, 1300, {"Group": 0.0})
+
+    def cp(name, y):
+        e = mel.create_material_expression(mat, unreal.MaterialExpressionCollectionParameter, -2600, y)
+        setp(e, "collection", mpc)
+        setp(e, "parameter_name", name)
+        return e
+    t = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -2300, 1400)
+    clock = custom(mat, CLOCK_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                   {"Time": (t, ""), "Beat": (cp("Beat", 1400), ""), "BPM": (cp("BPM", 1480), ""),
+                    "FreeRun": (cp("FreeRun", 1560), "")}, -2000, 1400, "Show clock")
+    vec = {}
+    for k, part in enumerate("ABC"):
+        ins = {"G": (prm["Group"], "")}
+        for i, g in enumerate(groups):
+            ins[f"{part}{i}"] = (cp(f"{g}_{part}", 1700 + 3000 * k + 80 * i), "")
+        vec[part] = custom(mat, select_code(len(groups), part), unreal.CustomMaterialOutputType.CMOT_FLOAT4, ins,
+                           -2000, 1700 + 3000 * k, f"Group {part}")
+    return clock, vec
+
+
+def sweep_wpo(mat, outs, clock, sweep_src, bars, pan, piv):
     """World position offset that pans a moving light about its own pivot (see SWEEP_HLSL)."""
     mel = unreal.MaterialEditingLibrary
     if not outs.can_wpo():
         if not globals().get("_WPO_WARNED"):
             warn("this Unreal's Python cannot reach World Position Offset: moving lights are built without the pan sweep")
             globals()["_WPO_WARNED"] = True
-        return mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1600, 1100)
+        return
     wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1600, 900)
     try:
         wp.set_editor_property("world_position_shader_offset", unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS)
     except Exception as exc:
         warn(f"world position node: {exc}")
-    piv = mel.create_material_expression(mat, unreal.MaterialExpressionObjectPositionWS, -1600, 1000)
     d = mel.create_material_expression(mat, unreal.MaterialExpressionSubtract, -1400, 950)
     mel.connect_material_expressions(wp, "", d, "A")
     mel.connect_material_expressions(piv, "", d, "B")
-    t = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1600, 1100)
+    sw = mel.create_material_expression(mat, unreal.MaterialExpressionComponentMask, -1400, 1050)
+    for k, v in (("r", False), ("g", False), ("b", True), ("a", False)):
+        setp(sw, k, v)
+    mel.connect_material_expressions(sweep_src, "", sw, "")
     e = custom(mat, SWEEP_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
-               {"D": (d, ""), "P": (piv, ""), "T": (t, ""), "BPM": (prm["BPM"], ""), "Sweep": (prm["Sweep"], ""),
-                "Bars": (prm["Bars"], "")}, -1100, 950, "Pan sweep")
+               {"D": (d, ""), "P": (piv, ""), "Beat": (clock, ""), "Sweep": (sw, ""), "Bars": (bars, ""), "Pan": (pan, "")},
+               -1100, 950, "Pan sweep")
     outs.connect(e, "wpo")
-    return t
 
 
-def fixture_master():
-    """M_Prod_Fixture: black fixture bodies and glowing lenses; moving parts pan with the group's sweep."""
+def fixture_master(mpc, groups):
+    """M_Prod_Fixture: black fixture bodies and glowing lenses, run by the show (MPC_ShowLights)."""
     mel = unreal.MaterialEditingLibrary
     mat = new_material("M_Prod_Fixture")
     setp(mat, "used_with_instanced_static_meshes", True)
-    prm = light_params(mat, -1900, 0, {"Color": (0.02, 0.02, 0.022), "Roughness": 0.45, "Metallic": 0.3,
-                                       "Emit": (0.0, 0.0, 0.0), "Bright": 0.0, "Strobe": 0.0, "BPM": 120.0,
-                                       "Sweep": 0.0, "Bars": 4.0})
+    prm = light_params(mat, -2300, 0, {"Color": (0.02, 0.02, 0.022), "Roughness": 0.45, "Metallic": 0.3, "IsLens": 0.0,
+                                       "Pan": 1.0, "Bars": 4.0, "Own": (0.0, 0.0, 0.0), "OwnBright": 0.0})
     outs = Outs(mat)
     outs.connect(prm["Color"], "base")
     outs.connect(prm["Roughness"], "rough")
     outs.connect(prm["Metallic"], "metal")
-    t = sweep_wpo(mat, prm, outs)
+    clock, v = show_inputs(mat, mpc, groups)
+    piv = mel.create_material_expression(mat, unreal.MaterialExpressionObjectPositionWS, -1600, 1000)
+    sweep_wpo(mat, outs, clock, v["A"], prm["Bars"], prm["Pan"], piv)
     em = custom(mat, FX_EMIT_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
-                {"Emit": (prm["Emit"], ""), "Bright": (prm["Bright"], ""), "T": (t, ""), "BPM": (prm["BPM"], ""),
-                 "Strobe": (prm["Strobe"], "")}, -1100, 300, "Lens")
+                {"A": (v["A"], ""), "B": (v["B"], ""), "C": (v["C"], ""), "Beat": (clock, ""), "P": (piv, ""),
+                 "IsLens": (prm["IsLens"], ""), "Own": (prm["Own"], ""), "OwnBright": (prm["OwnBright"], "")},
+                -1100, 300, "Lens")
     outs.connect(em, "emit")
     mel.recompile_material(mat)
     unreal.EditorAssetLibrary.save_loaded_asset(mat)
     return mat
 
 
-def beam_master():
-    """M_Prod_Beam: a beam of light in haze on the unit beam cone (additive, unlit, two-sided)."""
+def beam_master(mpc, groups):
+    """M_Prod_Beam: a beam of light in haze on the unit beam cone (additive, unlit, two-sided), run by the show."""
     mel = unreal.MaterialEditingLibrary
     mat = new_material("M_Prod_Beam")
     for k, v in (("used_with_instanced_static_meshes", True), ("blend_mode", unreal.BlendMode.BLEND_ADDITIVE),
                  ("shading_model", unreal.MaterialShadingModel.MSM_UNLIT), ("two_sided", True)):
         setp(mat, k, v)
-    prm = light_params(mat, -1900, 0, {"Color": (1.0, 1.0, 1.0), "Bright": 0.1, "Haze": 1.0, "Strobe": 0.0,
-                                       "BPM": 120.0, "Sweep": 0.0, "Bars": 4.0, "FadeDistance": 150.0})
+    prm = light_params(mat, -2300, 0, {"Haze": 1.0, "Pan": 1.0, "Bars": 4.0, "FadeDistance": 150.0})
     outs = Outs(mat)
-    t = sweep_wpo(mat, prm, outs)
+    clock, v = show_inputs(mat, mpc, groups)
+    piv = mel.create_material_expression(mat, unreal.MaterialExpressionObjectPositionWS, -1600, 1000)
+    sweep_wpo(mat, outs, clock, v["A"], prm["Bars"], prm["Pan"], piv)
     uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -1600, 300)
     u = mel.create_material_expression(mat, unreal.MaterialExpressionComponentMask, -1400, 300)
-    for k, v in (("r", True), ("g", False), ("b", False), ("a", False)):
-        setp(u, k, v)
+    for k, val in (("r", True), ("g", False), ("b", False), ("a", False)):
+        setp(u, k, val)
     mel.connect_material_expressions(uv, "", u, "")
     n = mel.create_material_expression(mat, unreal.MaterialExpressionVertexNormalWS, -1600, 420)
-    v = mel.create_material_expression(mat, unreal.MaterialExpressionCameraVectorWS, -1600, 520)
+    cv = mel.create_material_expression(mat, unreal.MaterialExpressionCameraVectorWS, -1600, 520)
     one = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -1600, 620)
     setp(one, "r", 1.0)
     fade = mel.create_material_expression(mat, unreal.MaterialExpressionDepthFade, -1400, 620)
     mel.connect_material_expressions(one, "", fade, "Opacity")
     mel.connect_material_expressions(prm["FadeDistance"], "", fade, "FadeDistance")
     em = custom(mat, BEAM_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
-                {"U": (u, ""), "N": (n, ""), "V": (v, ""), "T": (t, ""), "Color": (prm["Color"], ""),
-                 "Bright": (prm["Bright"], ""), "Haze": (prm["Haze"], ""), "BPM": (prm["BPM"], ""),
-                 "Strobe": (prm["Strobe"], ""), "Fade": (fade, "")}, -1100, 300, "Beam in haze")
+                {"U": (u, ""), "N": (n, ""), "V": (cv, ""), "A": (v["A"], ""), "B": (v["B"], ""), "C": (v["C"], ""),
+                 "Beat": (clock, ""), "P": (piv, ""), "Haze": (prm["Haze"], ""), "Fade": (fade, "")},
+                -1100, 300, "Beam in haze")
     outs.connect(em, "emit")
     mel.recompile_material(mat)
     unreal.EditorAssetLibrary.save_loaded_asset(mat)
@@ -907,17 +978,21 @@ def mi(parent, name, scalars=None, vectors=None):
     return m
 
 
-def group_materials(lm, still, bpm):
-    """Per group: body (pans), lens (glows, pans, strobes) and beam MIs; plus static bodies and menu displays."""
-    fxm, bm = fixture_master(), beam_master()
-    out = {"_static": mi(fxm, "MI_Prod_Fx_Static"),
-           "_display": mi(fxm, "MI_Prod_Fx_Display", {"Bright": 0.4}, {"Emit": (0.35, 0.55, 1.0)})}
-    for g, c in lm["groups"].items():
-        move = {"Sweep": 0.0 if still else c["sweep"], "Bars": c["bars"], "BPM": bpm}
-        out[g] = {"body": mi(fxm, f"MI_Prod_Fx_{g}_Body", move),
-                  "lens": mi(fxm, f"MI_Prod_Fx_{g}_Lens", dict(move, Bright=c["lens"], Strobe=c["strobe"], Roughness=0.1),
-                             {"Emit": c["color"], "Color": (0.01, 0.01, 0.01)}),
-                  "beam": mi(bm, f"MI_Prod_Fx_{g}_Beam", dict(move, Bright=c["beam"], Strobe=c["strobe"]), {"Color": c["color"]})}
+def group_materials(lm, still, mpc):
+    """Per group: body (pans), lens (glows, pans, strobes), fixed lens (glows, never pans) and beam MIs; plus static
+    bodies and menu displays. The show drives them all through MPC_ShowLights; each MI only says which group it is."""
+    groups = list(lm["groups"])
+    fxm, bm = fixture_master(mpc, groups), beam_master(mpc, groups)
+    pan = 0.0 if still else 1.0
+    out = {"_static": mi(fxm, "MI_Prod_Fx_Static", {"Pan": 0.0}),
+           "_display": mi(fxm, "MI_Prod_Fx_Display", {"Pan": 0.0, "OwnBright": 0.4}, {"Own": (0.35, 0.55, 1.0)})}
+    for i, (g, c) in enumerate(lm["groups"].items()):
+        base = {"Group": float(i), "Bars": c["bars"], "Pan": pan}
+        out[g] = {"body": mi(fxm, f"MI_Prod_Fx_{g}_Body", base),
+                  "lens": mi(fxm, f"MI_Prod_Fx_{g}_Lens", dict(base, IsLens=1.0, Roughness=0.1), {"Color": (0.01, 0.01, 0.01)}),
+                  "lens_fixed": mi(fxm, f"MI_Prod_Fx_{g}_LensFixed", dict(base, IsLens=1.0, Roughness=0.1, Pan=0.0),
+                                   {"Color": (0.01, 0.01, 0.01)}),
+                  "beam": mi(bm, f"MI_Prod_Fx_{g}_Beam", base)}
     return out
 
 
@@ -985,7 +1060,8 @@ def lights_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     for p in lm["parts"]:
         name = os.path.splitext(p["file"])[0]
         meshes[name] = import_mesh(os.path.join(src, p["file"]), name, dest, False)
-    gm = group_materials(lm, a.still, a.bpm)
+    mpc = sv_lights.ensure_mpc(lm, log)
+    gm = group_materials(lm, a.still, mpc)
     static = {"Fixture": gm["_static"], "Lens": gm["_display"]}
     full_precision_uvs(meshes["SM_Prod_BeamCone"])
     full_precision_uvs(meshes["SM_Prod_LowFog"])
@@ -1006,6 +1082,7 @@ def lights_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     for g, fx in by_group.items():
         cfg, m = lm["groups"][g], gm[g]
         moving = {"Fixture": m["body"], "Lens": m["lens"]}
+        fixed = {"Fixture": gm["_static"], "Lens": m["lens_fixed"]}   # strobes, blinders, lasers: the body never pans
         host = sub().spawn_actor_from_class(unreal.StaticMeshActor, floor_loc)
         host.set_actor_label(f"Prod_Lights_{g}")
         host.set_folder_path(f"{folder}/Lights")
@@ -1023,7 +1100,7 @@ def lights_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
                 piv = pos
             else:
                 piv = pos
-                parts.setdefault((f"SM_Prod_Fx_{typ.capitalize()}", "moving"), []).append(ue_xf(pos, f["yaw"], f["tilt"]))
+                parts.setdefault((f"SM_Prod_Fx_{typ.capitalize()}", "fixed"), []).append(ue_xf(pos, f["yaw"], f["tilt"]))
             if "beam" in f:
                 L, h = f["beam"]["len"], f["beam"]["half"]
                 r = L * math.tan(math.radians(h))
@@ -1042,8 +1119,8 @@ def lights_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
                 n_real += 1
             n_fx += 1
         for (name, kind), xf in parts.items():
-            instanced(host, name.replace("SM_Prod_Fx_", ""), meshes[name], static if kind == "static" else moving, xf,
-                      1.0 if kind == "static" else 1.5)
+            instanced(host, name.replace("SM_Prod_Fx_", ""), meshes[name], {"static": static, "fixed": fixed}.get(kind, moving),
+                      xf, 1.5 if kind == "moving" else 1.0)
         if beams:
             instanced(host, "Beams", meshes["SM_Prod_BeamCone"], {"Beam": m["beam"]}, beams, 3.0)
             n_beams += len(beams)
@@ -1055,7 +1132,10 @@ def lights_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     host.set_folder_path(f"{folder}/Lights")
     setp(host.static_mesh_component, "mobility", unreal.ComponentMobility.STATIC)
     xf = [unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(0.0, 0.0, yaw), unreal.Vector(1, 1, 1)) for x, y, z, yaw in al]
-    instanced(host, "AisleLights", meshes["SM_Prod_Fx_Aisle"], {"Fixture": gm["_static"], "Lens": gm["aisle"]["lens"]}, xf)
+    instanced(host, "AisleLights", meshes["SM_Prod_Fx_Aisle"], {"Fixture": gm["_static"], "Lens": gm["aisle"]["lens_fixed"]}, xf)
+    houses = house_lights(lm, f"{folder}/Lights/House", venue_loc)
+    # the LED screens join the show clock: rebuild their material on MPC_ShowLights and put it back on the screens
+    relink_leds(folder, led_master(render_target(), mpc))
     # haze: let the volumetric fog reach the far end of the house so the skyline beams read from every seat
     for fa in [x for x in actors() if isinstance(x, unreal.ExponentialHeightFog)]:
         c = fa.get_editor_property("component")
@@ -1063,8 +1143,83 @@ def lights_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     c = lm["counts"]
     log(f"lights built: {n_fx} fixtures ({c.get('spot', 0)} spots, {c.get('beam', 0)} beams, {c.get('wash', 0)} washes, "
         f"{c.get('strobe', 0)} strobes, {c.get('blinder', 0)} blinders, {c.get('laser', 0)} lasers, {c.get('follow', 0)} "
-        f"follow spots), {n_beams} beams of light, {n_real} real lights, {len(al):,} aisle lights, "
-        f"patched over {lm['dmxUniverses']} DMX universes.")
+        f"follow spots), {n_beams} beams of light, {n_real} real lights, {len(al):,} aisle lights, {len(houses)} house "
+        f"lights, patched over {lm['dmxUniverses']} DMX universes.")
+    bind_shows(a, lm, folder)
+
+
+def house_lights(lm, folder, venue_loc):
+    """The building's house lights: a ring of warm floods under the roof edge, each aimed at its slice of the bowl.
+    Full at walk-in; the show takes them out at the top and brings them back after the last song."""
+    out = []
+    for h in lm.get("houseLights", {}).get("lights", []):
+        p, t = h["pos"], h["aim"]
+        loc = unreal.Vector(venue_loc.x + p[0], venue_loc.y + p[1], venue_loc.z + p[2])
+        d = unreal.Vector(t[0] - p[0], t[1] - p[1], t[2] - p[2])
+        import math
+        yaw = math.degrees(math.atan2(d.y, d.x))
+        pitch = math.degrees(math.atan2(d.z, math.hypot(d.x, d.y)))
+        a = sub().spawn_actor_from_class(unreal.SpotLight, loc, unreal.Rotator(0.0, pitch, yaw))
+        a.set_actor_label(f"Prod_{h['id']}")
+        a.set_folder_path(folder)
+        c = a.get_editor_property("spot_light_component")
+        c.set_mobility(unreal.ComponentMobility.MOVABLE)
+        col = h["color"]
+        for k, v in (("intensity_units", unreal.LightUnits.CANDELAS), ("intensity", h["cd"]),
+                     ("light_color", unreal.Color(int(col[0] * 255), int(col[1] * 255), int(col[2] * 255), 255)),
+                     ("outer_cone_angle", h["cone"]), ("inner_cone_angle", h["cone"] * 0.5),
+                     ("attenuation_radius", 20000.0), ("volumetric_scattering_intensity", 0.0),
+                     ("cast_shadows", False)):
+            setp(c, k, v)
+        out.append(a)
+    if out:
+        log(f"house lights: {len(out)} floods round the bowl, one per slice, aimed at every section")
+    return out
+
+
+def relink_leds(folder, leds):
+    n = 0
+    for x in actors():
+        lab = x.get_actor_label()
+        role = {"Prod_RibbonLED": "Ribbon", "Prod_SkyBoardLED": "SkyBoard", "Prod_StageLED": "Stage"}.get(lab)
+        if not role or not isinstance(x, unreal.StaticMeshActor):
+            continue
+        comp = x.static_mesh_component
+        for i, sl in enumerate(comp.get_editor_property("static_mesh").get_editor_property("static_materials")):
+            if slot_key({"LED": 1}, str(sl.get_editor_property("material_slot_name"))):
+                comp.set_material(i, leds[role])
+                n += 1
+    if n:
+        log(f"LED screens on the show clock ({n} faces)")
+    else:
+        warn("no LED screens in this level yet: run --steps bowl and they will pick up the show clock")
+
+
+def bind_shows(a, lm, folder):
+    """Key the lighting script into every built show (SV_Show_*) in this level and write it out for the crew."""
+    if not os.path.exists(a.setlist):
+        warn(f"no setlist at {a.setlist}: lights built, no lighting script keyed")
+        return
+    songs, title = sv_lights.songs_from_setlist(a.setlist)
+    script = os.path.join(os.path.dirname(a.setlist), "lighting_script.md")
+    real = sv_lights.find_real_lights(actors())
+    shows = [x for x in actors() if isinstance(x, unreal.LevelSequenceActor) and x.get_actor_label().startswith("SV_Show_")]
+    if not shows:
+        sv_lights.write_script(*sv_lights.cue_list(lm, songs)[:2], script, title)
+        warn(f"no built show in this level: the lighting script is written ({script}) and the rig runs its walk-in look. "
+             "Rebuild the show (build_show.py) and the lights will follow it.")
+        return
+    for lsa in shows:
+        try:
+            seq = lsa.get_sequence()
+        except Exception:
+            seq = lsa.get_editor_property("level_sequence_asset")
+        if not seq:
+            continue
+        fps = seq.get_display_rate().numerator / max(seq.get_display_rate().denominator, 1)
+        n = sv_lights.bind(seq, lm, songs, fps, real, log, script, title)
+        unreal.EditorAssetLibrary.save_loaded_asset(seq)
+        log(f"lighting script keyed into {seq.get_name()}: {n} cues; written to {script}")
 
 
 def clear_sub(folder):

@@ -36,6 +36,7 @@ import unreal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sv_imag  # noqa: E402
+import sv_lights  # noqa: E402
 
 FPS = 30
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -646,6 +647,16 @@ def main():
     if n:
         build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, clips, dest, kit,
                       marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed)
+
+    # ---- lighting: the rig from build_production.py runs the lighting script, locked to these songs ----
+    lm = sv_lights.manifest_for(REPO, kit["stageKit"])
+    if lm and unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH):
+        script = os.path.join(os.path.dirname(os.path.abspath(a.setlist or a.plan)), "lighting_script.md")
+        sv_lights.bind(seq, lm, [(p, off) for (p, _), off in zip(songs, offsets)], FPS,
+                       sv_lights.find_real_lights(sub.get_all_level_actors()), log, script, show_name)
+        log(f"lighting script: {script}")
+    else:
+        log("no show lighting rig in this level yet (build_production.py --steps lights): the show runs without cues")
 
     unreal.EditorAssetLibrary.save_loaded_asset(seq)
     lsa = sub.spawn_actor_from_class(unreal.LevelSequenceActor, unreal.Vector(0, 0, 0))
