@@ -8,8 +8,9 @@ reuses those materials' textures in Unreal), the skeletons, and each character's
 
 Run (editor closed):
     UnrealEditor-Cmd "<project>.uproject" -run=pythonscript -script="<repo>/unreal/Scripts/export_crowd_sources.py"
-Another pack, every mesh in it (skipping the _Mobile copies), e.g. the scanned people whose heads the crowd uses
-(the City Sample Crowds install has no head meshes):
+Another pack, every mesh in it (skipping the _Mobile copies) plus the scanned people's colour maps (*_dif, as PNG,
+for the crowd's skin tones and previews), e.g. the scanned people whose heads the crowd uses (the City Sample Crowds
+install has no head meshes):
     ... -script="<repo>/unreal/Scripts/export_crowd_sources.py --pack /Game/Scanned3DPeoplePack"
 """
 import json
@@ -37,13 +38,18 @@ def cls_of(ad):
         return str(ad.asset_class)
 
 
-def export(obj, path):
+def export(obj, path, fbx=True):
     task = unreal.AssetExportTask()
     task.set_editor_property("object", obj)
     task.set_editor_property("filename", path)
     task.set_editor_property("automated", True)
     task.set_editor_property("prompt", False)
     task.set_editor_property("replace_identical", True)
+    if not fbx:
+        ok = unreal.Exporter.run_asset_export_task(task)
+        if not ok:
+            unreal.log_warning(f"[StageVerse] export failed: {obj.get_path_name()}")
+        return ok
     opt = unreal.FbxExportOption()
     for k, v in (("level_of_detail", False), ("collision", False), ("export_morph_targets", False),
                  ("vertex_color", True), ("ascii", False), ("export_local_time", True)):
@@ -111,6 +117,13 @@ def main():
     for ad in sorted(assets, key=lambda a: str(a.package_name)):
         pkg, c = str(ad.package_name), cls_of(ad)
         name = pkg.rsplit("/", 1)[-1]
+        if every and c == "Texture2D" and re.search(r"_dif$", name) and "mobile" not in name.lower():
+            tex = unreal.EditorAssetLibrary.load_asset(pkg)
+            rel = f"Textures/{name}.png"
+            os.makedirs(os.path.join(OUT, "Textures"), exist_ok=True)
+            if tex and export(tex, os.path.join(OUT, rel), fbx=False):
+                man.setdefault("textures", []).append({"file": rel, "asset": pkg})
+            continue
         if every:
             if c not in ("SkeletalMesh", "StaticMesh") or "mobile" in name.lower() or name == "UE4_Mannequin":
                 continue
