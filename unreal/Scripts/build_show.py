@@ -215,7 +215,9 @@ def clip_for(moves, clips_map, clips, default):
     """(clip, rate, move) for a list of move names: the first move with its own clip; all holds -> the idle clip
     (she breathes and shifts her weight) or, without one, a held frame; else the default dance clip."""
     for m in moves or []:
-        c = clips_map.get(m)
+        # a move from the song's clips map, or straight from the move library (content/choreo/moves.json):
+        # "HipHopFull" plays A_<Performer>_HipHopFull
+        c = clips_map.get(m) or next((k for k in clips if k.endswith("_" + m) and k.startswith("A_")), None)
         if c and c in clips and m not in ("walk", "strut", "walk_slow") + HOLD:
             return clips[c], 1.0, m
     if moves and all(m in HOLD for m in moves):

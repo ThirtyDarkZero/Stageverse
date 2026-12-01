@@ -3,7 +3,8 @@
   "artist": "Arizona Rae",
   "stageKit": "stadium_horizon",
   "credits": [
-    "Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file)."
+    "Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file).",
+    "Moves: Mixamo animations retargeted to her rig; library content/choreo/moves.json."
   ],
   "clips": {
     "telephone_a": "A_ArizonaRae_Telephone",
@@ -11,14 +12,14 @@
     "strut": "A_ArizonaRae_ConfidentStrut",
     "walk_slow": "A_ArizonaRae_RedCarpetWalk",
     "idle": "A_ArizonaRae_Idle",
-    "groove": "A_ArizonaRae_PopDance",
-    "groove_b": "A_ArizonaRae_HipHopDance",
-    "hit": "A_ArizonaRae_HipHopDance",
-    "body_roll": "A_ArizonaRae_PopDance",
+    "groove": "A_ArizonaRae_HipHopGroove",
+    "groove_b": "A_ArizonaRae_HipHopBounce",
+    "hit": "A_ArizonaRae_HipHopHit",
+    "body_roll": "A_ArizonaRae_BodyWave",
     "pose": null,
     "point": null,
     "hair": null,
-    "turn": null
+    "turn": "A_ArizonaRae_SoulSpin"
   },
   "song": "Velvet Electricity (5pm Shadow Remix)",
   "audio": "Velvet Electricity 5pm Shadow Remix - Arizona Rae.wav",
@@ -37,7 +38,7 @@
         "at": "bstage",
         "facing": "around",
         "moves": [
-          "pose"
+          "PoseC"
         ],
         "notes": "Lift comes down to deck level with her on it."
       },
@@ -57,9 +58,7 @@
         "at": "bstage",
         "facing": "around",
         "moves": [
-          "groove",
-          "body_roll",
-          "turn"
+          "BodyWave"
         ],
         "notes": "Dances in the round, a quarter turn every 4 bars so every side gets her."
       },
@@ -87,8 +86,7 @@
         "at": "bstage",
         "facing": "around",
         "moves": [
-          "hit",
-          "point"
+          "HipHopHit"
         ]
       },
       "dancers": {
@@ -96,7 +94,7 @@
         "formation": "circle",
         "at": "bstage",
         "moves": [
-          "groove"
+          "HipHopStep"
         ],
         "notes": "Arrive and open a circle round her on the bar-21 downbeat."
       },
@@ -112,7 +110,7 @@
         "at": "bstage",
         "facing": "around",
         "moves": [
-          "telephone_a"
+          "HipHopFull"
         ]
       },
       "dancers": {
@@ -120,7 +118,7 @@
         "formation": "circle",
         "at": "bstage",
         "moves": [
-          "telephone_a"
+          "HipHopFull"
         ],
         "notes": "Unison facing out."
       },
@@ -139,7 +137,7 @@
         "at": "bstage",
         "facing": "around",
         "moves": [
-          "groove"
+          "HipHopFootwork"
         ]
       },
       "dancers": {
@@ -147,7 +145,7 @@
         "formation": "circle",
         "at": "bstage",
         "moves": [
-          "groove"
+          "HipHopBounce"
         ]
       },
       "camera": "IMAG close on her."
@@ -162,7 +160,7 @@
         "at": "bstage",
         "facing": "around",
         "moves": [
-          "telephone_a"
+          "HipHopFull"
         ]
       },
       "dancers": {
@@ -170,7 +168,7 @@
         "formation": "circle",
         "at": "bstage",
         "moves": [
-          "telephone_a"
+          "HipHopFull"
         ]
       },
       "camera": "Wide."
@@ -185,8 +183,7 @@
         "at": "bstage",
         "facing": "around",
         "moves": [
-          "pose",
-          "groove"
+          "HipHopCombo"
         ],
         "notes": "Frames the dancers' break from the centre of the circle."
       },
@@ -195,7 +192,7 @@
         "formation": "canon",
         "at": "bstage",
         "moves": [
-          "telephone_a"
+          "HipHopChorus"
         ],
         "notes": "The dancers' moment: the combination in canon round the circle."
       },
@@ -259,7 +256,7 @@
         "formation": "line",
         "at": "downstage",
         "moves": [
-          "pose"
+          "PoseA"
         ]
       },
       "camera": "Low angle from the runway edge."
@@ -274,7 +271,7 @@
         "at": "runway_mid",
         "facing": "audience",
         "moves": [
-          "telephone_a"
+          "HipHopFull"
         ],
         "notes": "Last hook halfway home, the floor on both sides of her."
       },
@@ -283,7 +280,7 @@
         "formation": "split_wings",
         "at": "downstage",
         "moves": [
-          "telephone_a"
+          "HipHopFull"
         ],
         "notes": "Dancers mirror her on the main stage."
       },
@@ -303,7 +300,7 @@
         "at": "runway_mid",
         "facing": "audience",
         "moves": [
-          "pose"
+          "PoseD"
         ],
         "notes": "Freeze, then a slow turn upstage."
       },
@@ -312,7 +309,7 @@
         "formation": "line",
         "at": "downstage",
         "moves": [
-          "pose"
+          "PoseB"
         ]
       },
       "camera": "Wide.",

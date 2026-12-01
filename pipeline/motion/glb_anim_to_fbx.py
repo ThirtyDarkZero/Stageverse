@@ -1,4 +1,8 @@
-"""Turn an animated, rigged GLB (e.g. a Meshy mocap clip on Arizona Rae's rig) into an Unreal animation FBX.
+"""Turn an animated, rigged GLB (e.g. a Meshy mocap clip on Arizona Rae's rig) or a Mixamo FBX into an Unreal
+animation FBX (and, with --poses, joint landmarks that retarget_meshy.py puts on Arizona Rae's own rig).
+
+Mixamo FBX (Format FBX Binary, any skin setting): the "mixamorig:" bone prefix is dropped, so its humanoid bone
+names match the Meshy rig's (Hips, Spine, LeftArm, LeftForeArm, LeftUpLeg, LeftToeBase ...).
 
 - Imports the GLB, keeps the armature (drops meshes), turns it to face Blender -Y like glb_to_fbx.py,
   and measures the clip: length, frames, and for locomotion how far the hips travel per loop.
@@ -16,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -52,6 +57,8 @@ def write_poses(path, arm, scn, f0, f1, fps):
         def put(i, v):
             w[i] = [v.x, -v.z, v.y]  # Blender (x, y, z) -> MediaPipe (x, -z, y); retarget maps it back
         for i, (bn, end) in LANDMARKS.items():
+            if bn not in arm.pose.bones and bn == "headfront":   # Mixamo has no face-front bone: top of the head
+                bn, end = "Head", "tail"
             pb = arm.pose.bones[bn]
             put(i, mw @ (pb.head if end == "head" else pb.tail))
         # ears: either side of the head, along the head bone's sideways axis, a little above its base
@@ -83,8 +90,13 @@ def main() -> None:
     a = ap.parse_args(argv)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=str(a.glb))
+    if a.glb.suffix.lower() == ".fbx":
+        bpy.ops.import_scene.fbx(filepath=str(a.glb), automatic_bone_orientation=False, ignore_leaf_bones=True)
+    else:
+        bpy.ops.import_scene.gltf(filepath=str(a.glb))
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    for b in arm.data.bones:  # Mixamo: "mixamorig:LeftArm" -> "LeftArm" (the animation follows the rename)
+        b.name = re.sub(r"^mixamorig\d*:", "", b.name)
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     scn = bpy.context.scene
     act = arm.animation_data.action if arm.animation_data else None

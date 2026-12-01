@@ -3,7 +3,8 @@
   "artist": "Arizona Rae",
   "stageKit": "stadium_horizon",
   "credits": [
-    "Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file)."
+    "Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file).",
+    "Moves: Mixamo animations retargeted to her rig; library content/choreo/moves.json."
   ],
   "clips": {
     "telephone_a": "A_ArizonaRae_Telephone",
@@ -11,14 +12,14 @@
     "strut": "A_ArizonaRae_ConfidentStrut",
     "walk_slow": "A_ArizonaRae_RedCarpetWalk",
     "idle": "A_ArizonaRae_Idle",
-    "groove": "A_ArizonaRae_PopDance",
-    "groove_b": "A_ArizonaRae_HipHopDance",
-    "hit": "A_ArizonaRae_HipHopDance",
-    "body_roll": "A_ArizonaRae_PopDance",
+    "groove": "A_ArizonaRae_HipHopGroove",
+    "groove_b": "A_ArizonaRae_HipHopBounce",
+    "hit": "A_ArizonaRae_HipHopHit",
+    "body_roll": "A_ArizonaRae_BodyWave",
     "pose": null,
     "point": null,
     "hair": null,
-    "turn": null
+    "turn": "A_ArizonaRae_SoulSpin"
   },
   "song": "Digital Halo",
   "audio": "Digital Halo - Arizona Rae.wav",
@@ -37,7 +38,7 @@
         "at": "center",
         "facing": "audience",
         "moves": [
-          "pose"
+          "PoseA"
         ],
         "notes": "Still silhouette inside the LED halo, back to the house until bar 7, then a slow turn to face front."
       },
@@ -46,7 +47,7 @@
         "formation": "line",
         "at": "center",
         "moves": [
-          "pose"
+          "PoseB"
         ],
         "notes": "Upstage line in silhouette."
       },
@@ -67,8 +68,7 @@
         "at": "center",
         "facing": "audience",
         "moves": [
-          "hit",
-          "groove"
+          "HipHopGroove"
         ],
         "notes": "First move on the bar-9 downbeat, then grooves while she sings."
       },
@@ -77,7 +77,7 @@
         "formation": "stagger",
         "at": "center",
         "moves": [
-          "groove"
+          "HipHopBounce"
         ],
         "notes": "Two staggered rows behind her."
       },
@@ -131,7 +131,7 @@
         },
         "facing": "audience",
         "moves": [
-          "groove",
+          "PopGroove",
           "strut"
         ],
         "notes": "Grooves at centre for 6 bars, then struts 5 m to the downstage edge to arrive on bar 33."
@@ -141,7 +141,7 @@
         "formation": "split_wings",
         "at": "center",
         "moves": [
-          "groove"
+          "StepTouch"
         ],
         "notes": "Six dancers split to the wings to open the stage for her walk; two leave."
       },
@@ -157,8 +157,7 @@
         "at": "downstage",
         "facing": "audience",
         "moves": [
-          "point",
-          "hit"
+          "BodyWave"
         ],
         "notes": "Plays to both sides of the house from the edge."
       },
@@ -167,7 +166,7 @@
         "formation": "stagger",
         "at": "downstage",
         "moves": [
-          "groove"
+          "BodyWave"
         ],
         "notes": "Dancers gather behind her."
       },
@@ -217,7 +216,7 @@
         },
         "facing": "audience",
         "moves": [
-          "pose",
+          "PoseC",
           "walk"
         ],
         "notes": "Holds the edge in one spot, then walks back up into the halo for the last hook."
@@ -227,7 +226,7 @@
         "formation": "line",
         "at": "center",
         "moves": [
-          "pose"
+          "PoseD"
         ],
         "notes": "Frozen upstage line, backlit."
       },
@@ -277,7 +276,7 @@
         "at": "center",
         "facing": "audience",
         "moves": [
-          "pose"
+          "PoseA"
         ],
         "notes": "Button pose on the last downbeat."
       },
@@ -286,7 +285,7 @@
         "formation": "v",
         "at": "center",
         "moves": [
-          "pose"
+          "PoseB"
         ],
         "notes": "Freeze in a V."
       },

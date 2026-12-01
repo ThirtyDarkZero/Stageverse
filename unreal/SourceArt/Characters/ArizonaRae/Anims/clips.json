@@ -1,4 +1,52 @@
 {
+  "A_ArizonaRae_ArmsWave": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      660
+    ],
+    "kind": "dance",
+    "seconds": 21.967,
+    "source": "Arms Hip Hop Dance.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_BackTurn": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      60
+    ],
+    "kind": "turn",
+    "seconds": 1.967,
+    "source": "Backward Walking Turn.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_BodyWave": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      480
+    ],
+    "kind": "dance",
+    "seconds": 15.967,
+    "source": "Wave Hip Hop Dance.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_BootyBounce": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      148
+    ],
+    "kind": "dance",
+    "seconds": 4.9,
+    "source": "Booty Hip Hop Dance.fbx",
+    "speed_mps": 0.294,
+    "stride_m": 1.441
+  },
   "A_ArizonaRae_ConfidentStrut": {
     "fps": 24.0,
     "frames": [
@@ -11,6 +59,114 @@
     "speed_mps": 0.993,
     "stride_m": 0.0
   },
+  "A_ArizonaRae_ExcitedHype": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      198
+    ],
+    "kind": "dance",
+    "seconds": 6.567,
+    "source": "Excited.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_FemaleWalk": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      36
+    ],
+    "kind": "walk",
+    "seconds": 1.167,
+    "source": "Female Walk.fbx",
+    "speed_mps": 1.273,
+    "stride_m": 1.486
+  },
+  "A_ArizonaRae_FistPump": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      62
+    ],
+    "kind": "dance",
+    "seconds": 2.033,
+    "source": "Fist Pump.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HappyBounce": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      301
+    ],
+    "kind": "dance",
+    "seconds": 10.0,
+    "source": "Happy.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipCircles": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      762
+    ],
+    "kind": "dance",
+    "seconds": 25.367,
+    "source": "Bellydancing.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopArms": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      157
+    ],
+    "kind": "dance",
+    "seconds": 5.2,
+    "source": "Hip Hop Dancing 9.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopBounce": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      392
+    ],
+    "kind": "dance",
+    "seconds": 13.033,
+    "source": "Hip Hop Dancing 1.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopChorus": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      474
+    ],
+    "kind": "dance",
+    "seconds": 15.767,
+    "source": "Hip Hop Dancing 10.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopCombo": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      410
+    ],
+    "kind": "dance",
+    "seconds": 13.633,
+    "source": "Hip Hop Dancing 8.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
   "A_ArizonaRae_HipHopDance": {
     "fps": 24.0,
     "frames": [
@@ -20,6 +176,78 @@
     "kind": "dance",
     "seconds": 3.333,
     "source": "HipHopDance.glb",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopFootwork": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      191
+    ],
+    "kind": "dance",
+    "seconds": 6.333,
+    "source": "Hip Hop Dancing 5.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopFull": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      471
+    ],
+    "kind": "dance",
+    "seconds": 15.667,
+    "source": "Hip Hop Dancing 2.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopGroove": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      558
+    ],
+    "kind": "dance",
+    "seconds": 18.567,
+    "source": "Hip Hop Dancing 6.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopHit": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      102
+    ],
+    "kind": "dance",
+    "seconds": 3.367,
+    "source": "Hip Hop Dancing 3.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopStep": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      143
+    ],
+    "kind": "dance",
+    "seconds": 4.733,
+    "source": "Hip Hop Dancing 7.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopTravel": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      360
+    ],
+    "kind": "dance",
+    "seconds": 11.967,
+    "source": "Hip Hop Dancing 4.fbx",
     "speed_mps": 0.0,
     "stride_m": 0.0
   },
@@ -35,6 +263,102 @@
     "speed_mps": 0.0,
     "stride_m": 0.0
   },
+  "A_ArizonaRae_IdleBreathe": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      250
+    ],
+    "kind": "idle",
+    "seconds": 8.3,
+    "source": "idle.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_JazzAccent": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      62
+    ],
+    "kind": "dance",
+    "seconds": 2.033,
+    "source": "Jazz Dancing 4.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_JazzKick": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      164
+    ],
+    "kind": "dance",
+    "seconds": 5.433,
+    "source": "Jazz Dancing.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_JazzTravel": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      69
+    ],
+    "kind": "dance",
+    "seconds": 2.267,
+    "source": "Jazz Dancing 2.fbx",
+    "speed_mps": 0.639,
+    "stride_m": 1.449
+  },
+  "A_ArizonaRae_JazzTurn": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      83
+    ],
+    "kind": "dance",
+    "seconds": 2.733,
+    "source": "Jazz Dancing 3.fbx",
+    "speed_mps": 0.642,
+    "stride_m": 1.755
+  },
+  "A_ArizonaRae_JoyJump": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      57
+    ],
+    "kind": "dance",
+    "seconds": 1.867,
+    "source": "Joyful Jump.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_MaraschinoStep": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      98
+    ],
+    "kind": "dance",
+    "seconds": 3.233,
+    "source": "Dancing Maraschino Step.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PopArms": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      244
+    ],
+    "kind": "dance",
+    "seconds": 8.1,
+    "source": "Dancing 3.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
   "A_ArizonaRae_PopDance": {
     "fps": 24.0,
     "frames": [
@@ -45,6 +369,114 @@
     "seconds": 11.042,
     "source": "PopDance.glb",
     "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PopGroove": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      372
+    ],
+    "kind": "dance",
+    "seconds": 12.367,
+    "source": "Dancing.fbx",
+    "speed_mps": 0.183,
+    "stride_m": 2.259
+  },
+  "A_ArizonaRae_PopRoutine": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      643
+    ],
+    "kind": "dance",
+    "seconds": 21.4,
+    "source": "Dancing 4.fbx",
+    "speed_mps": 0.048,
+    "stride_m": 1.035
+  },
+  "A_ArizonaRae_PopTravel": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      80
+    ],
+    "kind": "dance",
+    "seconds": 2.633,
+    "source": "Dancing 2.fbx",
+    "speed_mps": 1.733,
+    "stride_m": 4.564
+  },
+  "A_ArizonaRae_PoseA": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "dance",
+    "seconds": 0.033,
+    "source": "Female Dance Pose.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PoseB": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "dance",
+    "seconds": 0.033,
+    "source": "Female Dance Pose 2.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PoseC": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "dance",
+    "seconds": 0.033,
+    "source": "Female Dance Pose 3.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PoseD": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "dance",
+    "seconds": 0.033,
+    "source": "Female Dance Pose 4.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_RaeWalk": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      36
+    ],
+    "kind": "walk",
+    "seconds": 1.167,
+    "source": "Arizona Rae Walk.fbx",
+    "speed_mps": 1.057,
+    "stride_m": 1.233
+  },
+  "A_ArizonaRae_RaeWalkLong": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      455
+    ],
+    "kind": "walk",
+    "seconds": 15.133,
+    "source": "Arizona Rae Walk 2.fbx",
+    "speed_mps": 0.704,
     "stride_m": 0.0
   },
   "A_ArizonaRae_RedCarpetWalk": {
@@ -59,6 +491,174 @@
     "speed_mps": 0.63,
     "stride_m": 0.0
   },
+  "A_ArizonaRae_Salsa": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      74
+    ],
+    "kind": "dance",
+    "seconds": 2.433,
+    "source": "Salsa Dancing.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SalsaB": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      360
+    ],
+    "kind": "dance",
+    "seconds": 11.967,
+    "source": "Salsa Dancing 2.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Samba": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      595
+    ],
+    "kind": "dance",
+    "seconds": 19.8,
+    "source": "Samba Dancing.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SambaB": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      837
+    ],
+    "kind": "dance",
+    "seconds": 27.867,
+    "source": "Samba Dancing 2.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SambaC": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      655
+    ],
+    "kind": "dance",
+    "seconds": 21.8,
+    "source": "Samba Dancing 3.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SambaD": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      324
+    ],
+    "kind": "dance",
+    "seconds": 10.767,
+    "source": "Samba Dancing 4.fbx",
+    "speed_mps": 0.359,
+    "stride_m": 3.87
+  },
+  "A_ArizonaRae_SambaE": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      822
+    ],
+    "kind": "dance",
+    "seconds": 27.367,
+    "source": "Samba Dancing 5.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Shuffle": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      226
+    ],
+    "kind": "dance",
+    "seconds": 7.5,
+    "source": "Shuffling.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SlideStep": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      520
+    ],
+    "kind": "dance",
+    "seconds": 17.3,
+    "source": "Slide Hip Hop Dance.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulDance": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      483
+    ],
+    "kind": "dance",
+    "seconds": 16.067,
+    "source": "Northern Soul Dance.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulFloorCombo": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      319
+    ],
+    "kind": "dance",
+    "seconds": 10.6,
+    "source": "Northern Soul Floor Combo.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulFloorSpin": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      225
+    ],
+    "kind": "dance",
+    "seconds": 7.467,
+    "source": "Northern Soul Floor Spin.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulSpin": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      122
+    ],
+    "kind": "dance",
+    "seconds": 4.033,
+    "source": "Northern Soul Spin.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulSpinCombo": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      266
+    ],
+    "kind": "dance",
+    "seconds": 8.833,
+    "source": "Northern Soul Spin Combo.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
   "A_ArizonaRae_StageWalk": {
     "fps": 24.0,
     "frames": [
@@ -70,5 +670,101 @@
     "source": "StageWalk.glb",
     "speed_mps": 1.115,
     "stride_m": 2.647
+  },
+  "A_ArizonaRae_StepTouch": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      235
+    ],
+    "kind": "dance",
+    "seconds": 7.8,
+    "source": "Step Hip Hop Dance.fbx",
+    "speed_mps": 0.349,
+    "stride_m": 2.721
+  },
+  "A_ArizonaRae_TurnLeft90": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      28
+    ],
+    "kind": "turn",
+    "seconds": 0.9,
+    "source": "left turn 90.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_TurnRight90": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      29
+    ],
+    "kind": "turn",
+    "seconds": 0.933,
+    "source": "right turn 90.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Twerk": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      457
+    ],
+    "kind": "dance",
+    "seconds": 15.2,
+    "source": "Dancing Twerk.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkCircle": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      377
+    ],
+    "kind": "walk",
+    "seconds": 12.533,
+    "source": "Walk In Circle.fbx",
+    "speed_mps": 0.856,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkStart": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      57
+    ],
+    "kind": "dance",
+    "seconds": 1.867,
+    "source": "Female Start Walking.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkStop": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      47
+    ],
+    "kind": "dance",
+    "seconds": 1.533,
+    "source": "Female Stop Walking.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkTurn180": {
+    "fps": 30.0,
+    "frames": [
+      1,
+      31
+    ],
+    "kind": "turn",
+    "seconds": 1.0,
+    "source": "Walking Turn 180.fbx",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
   }
 }

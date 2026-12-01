@@ -1,0 +1,751 @@
+{
+ "about": "Arizona Rae's move library (her rig; the dancers share it). Plans name a move in a section's clips map; energy 1-5; tags say which sections and moments it suits. Built by pipeline/motion/mixamo_moves.py.",
+ "moves": {
+  "ArmsWave": {
+   "clip": "A_ArizonaRae_ArmsWave",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 21.967,
+   "source": "Mixamo: Arms Hip Hop Dance",
+   "style": "hip hop",
+   "tags": [
+    "bridge",
+    "arms"
+   ],
+   "travel_mps": 0.0
+  },
+  "BackTurn": {
+   "clip": "A_ArizonaRae_BackTurn",
+   "energy": 1,
+   "kind": "turn",
+   "seconds": 1.967,
+   "source": "Mixamo: Backward Walking Turn",
+   "style": "walk",
+   "tags": [
+    "turn"
+   ],
+   "travel_mps": 0.0
+  },
+  "BodyWave": {
+   "clip": "A_ArizonaRae_BodyWave",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 15.967,
+   "source": "Mixamo: Wave Hip Hop Dance",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "body_roll"
+   ],
+   "travel_mps": 0.0
+  },
+  "BootyBounce": {
+   "clip": "A_ArizonaRae_BootyBounce",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 4.9,
+   "source": "Mixamo: Booty Hip Hop Dance",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "hips"
+   ],
+   "travel_mps": 0.294
+  },
+  "ExcitedHype": {
+   "clip": "A_ArizonaRae_ExcitedHype",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 6.567,
+   "source": "Mixamo: Excited",
+   "style": "hype",
+   "tags": [
+    "crowd_hype"
+   ],
+   "travel_mps": 0.0
+  },
+  "FemaleWalk": {
+   "clip": "A_ArizonaRae_FemaleWalk",
+   "energy": 1,
+   "kind": "walk",
+   "seconds": 1.167,
+   "source": "Mixamo: Female Walk",
+   "style": "walk",
+   "tags": [
+    "walk"
+   ],
+   "travel_mps": 1.273
+  },
+  "FistPump": {
+   "clip": "A_ArizonaRae_FistPump",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 2.033,
+   "source": "Mixamo: Fist Pump",
+   "style": "hype",
+   "tags": [
+    "crowd_hype",
+    "hit"
+   ],
+   "travel_mps": 0.0
+  },
+  "HappyBounce": {
+   "clip": "A_ArizonaRae_HappyBounce",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 10.0,
+   "source": "Mixamo: Happy",
+   "style": "hype",
+   "tags": [
+    "outro",
+    "crowd_hype"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipCircles": {
+   "clip": "A_ArizonaRae_HipCircles",
+   "energy": 2,
+   "kind": "dance",
+   "seconds": 25.367,
+   "source": "Mixamo: Bellydancing",
+   "style": "belly",
+   "tags": [
+    "intro",
+    "hips",
+    "slow"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopArms": {
+   "clip": "A_ArizonaRae_HipHopArms",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 5.2,
+   "source": "Mixamo: Hip Hop Dancing 9",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "arms"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopBounce": {
+   "clip": "A_ArizonaRae_HipHopBounce",
+   "energy": 2,
+   "kind": "dance",
+   "seconds": 13.033,
+   "source": "Mixamo: Hip Hop Dancing 1",
+   "style": "hip hop",
+   "tags": [
+    "groove",
+    "verse",
+    "pocket"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopChorus": {
+   "clip": "A_ArizonaRae_HipHopChorus",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 15.767,
+   "source": "Mixamo: Hip Hop Dancing 10",
+   "style": "hip hop",
+   "tags": [
+    "chorus"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopCombo": {
+   "clip": "A_ArizonaRae_HipHopCombo",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 13.633,
+   "source": "Mixamo: Hip Hop Dancing 8",
+   "style": "hip hop",
+   "tags": [
+    "dance_break",
+    "big"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopFootwork": {
+   "clip": "A_ArizonaRae_HipHopFootwork",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 6.333,
+   "source": "Mixamo: Hip Hop Dancing 5",
+   "style": "hip hop",
+   "tags": [
+    "dance_break",
+    "footwork"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopFull": {
+   "clip": "A_ArizonaRae_HipHopFull",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 15.667,
+   "source": "Mixamo: Hip Hop Dancing 2",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "drop",
+    "big"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopGroove": {
+   "clip": "A_ArizonaRae_HipHopGroove",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 18.567,
+   "source": "Mixamo: Hip Hop Dancing 6",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "groove"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopHit": {
+   "clip": "A_ArizonaRae_HipHopHit",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 3.367,
+   "source": "Mixamo: Hip Hop Dancing 3",
+   "style": "hip hop",
+   "tags": [
+    "hit",
+    "accent"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopStep": {
+   "clip": "A_ArizonaRae_HipHopStep",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 4.733,
+   "source": "Mixamo: Hip Hop Dancing 7",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "step"
+   ],
+   "travel_mps": 0.0
+  },
+  "HipHopTravel": {
+   "clip": "A_ArizonaRae_HipHopTravel",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 11.967,
+   "source": "Mixamo: Hip Hop Dancing 4",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "travel"
+   ],
+   "travel_mps": 0.0
+  },
+  "IdleBreathe": {
+   "clip": "A_ArizonaRae_IdleBreathe",
+   "energy": 1,
+   "kind": "idle",
+   "seconds": 8.3,
+   "source": "Mixamo: idle",
+   "style": "idle",
+   "tags": [
+    "idle"
+   ],
+   "travel_mps": 0.0
+  },
+  "JazzAccent": {
+   "clip": "A_ArizonaRae_JazzAccent",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 2.033,
+   "source": "Mixamo: Jazz Dancing 4",
+   "style": "jazz",
+   "tags": [
+    "accent"
+   ],
+   "travel_mps": 0.0
+  },
+  "JazzKick": {
+   "clip": "A_ArizonaRae_JazzKick",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 5.433,
+   "source": "Mixamo: Jazz Dancing",
+   "style": "jazz",
+   "tags": [
+    "bridge",
+    "kicks"
+   ],
+   "travel_mps": 0.0
+  },
+  "JazzTravel": {
+   "clip": "A_ArizonaRae_JazzTravel",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 2.267,
+   "source": "Mixamo: Jazz Dancing 2",
+   "style": "jazz",
+   "tags": [
+    "travel"
+   ],
+   "travel_mps": 0.639
+  },
+  "JazzTurn": {
+   "clip": "A_ArizonaRae_JazzTurn",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 2.733,
+   "source": "Mixamo: Jazz Dancing 3",
+   "style": "jazz",
+   "tags": [
+    "turn",
+    "travel"
+   ],
+   "travel_mps": 0.642
+  },
+  "JoyJump": {
+   "clip": "A_ArizonaRae_JoyJump",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 1.867,
+   "source": "Mixamo: Joyful Jump",
+   "style": "hype",
+   "tags": [
+    "drop",
+    "jump",
+    "crowd_hype"
+   ],
+   "travel_mps": 0.0
+  },
+  "MaraschinoStep": {
+   "clip": "A_ArizonaRae_MaraschinoStep",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 3.233,
+   "source": "Mixamo: Dancing Maraschino Step",
+   "style": "pop",
+   "tags": [
+    "verse",
+    "step"
+   ],
+   "travel_mps": 0.0
+  },
+  "PopArms": {
+   "clip": "A_ArizonaRae_PopArms",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 8.1,
+   "source": "Mixamo: Dancing 3",
+   "style": "pop",
+   "tags": [
+    "verse",
+    "arms"
+   ],
+   "travel_mps": 0.0
+  },
+  "PopGroove": {
+   "clip": "A_ArizonaRae_PopGroove",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 12.367,
+   "source": "Mixamo: Dancing",
+   "style": "pop",
+   "tags": [
+    "verse",
+    "travel"
+   ],
+   "travel_mps": 0.183
+  },
+  "PopRoutine": {
+   "clip": "A_ArizonaRae_PopRoutine",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 21.4,
+   "source": "Mixamo: Dancing 4",
+   "style": "pop",
+   "tags": [
+    "chorus",
+    "routine"
+   ],
+   "travel_mps": 0.048
+  },
+  "PopTravel": {
+   "clip": "A_ArizonaRae_PopTravel",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 2.633,
+   "source": "Mixamo: Dancing 2",
+   "style": "pop",
+   "tags": [
+    "chorus",
+    "travel"
+   ],
+   "travel_mps": 1.733
+  },
+  "PoseA": {
+   "clip": "A_ArizonaRae_PoseA",
+   "energy": 1,
+   "kind": "pose",
+   "seconds": 0.033,
+   "source": "Mixamo: Female Dance Pose",
+   "style": "pose",
+   "tags": [
+    "pose",
+    "intro",
+    "ending"
+   ],
+   "travel_mps": 0.0
+  },
+  "PoseB": {
+   "clip": "A_ArizonaRae_PoseB",
+   "energy": 1,
+   "kind": "pose",
+   "seconds": 0.033,
+   "source": "Mixamo: Female Dance Pose 2",
+   "style": "pose",
+   "tags": [
+    "pose",
+    "intro",
+    "ending"
+   ],
+   "travel_mps": 0.0
+  },
+  "PoseC": {
+   "clip": "A_ArizonaRae_PoseC",
+   "energy": 1,
+   "kind": "pose",
+   "seconds": 0.033,
+   "source": "Mixamo: Female Dance Pose 3",
+   "style": "pose",
+   "tags": [
+    "pose",
+    "intro",
+    "ending"
+   ],
+   "travel_mps": 0.0
+  },
+  "PoseD": {
+   "clip": "A_ArizonaRae_PoseD",
+   "energy": 1,
+   "kind": "pose",
+   "seconds": 0.033,
+   "source": "Mixamo: Female Dance Pose 4",
+   "style": "pose",
+   "tags": [
+    "pose",
+    "intro",
+    "ending"
+   ],
+   "travel_mps": 0.0
+  },
+  "RaeWalk": {
+   "clip": "A_ArizonaRae_RaeWalk",
+   "energy": 1,
+   "kind": "walk",
+   "seconds": 1.167,
+   "source": "Mixamo: Arizona Rae Walk",
+   "style": "walk",
+   "tags": [
+    "walk",
+    "strut"
+   ],
+   "travel_mps": 1.057
+  },
+  "RaeWalkLong": {
+   "clip": "A_ArizonaRae_RaeWalkLong",
+   "energy": 1,
+   "kind": "walk",
+   "seconds": 15.133,
+   "source": "Mixamo: Arizona Rae Walk 2",
+   "style": "walk",
+   "tags": [
+    "walk"
+   ],
+   "travel_mps": 0.704
+  },
+  "Salsa": {
+   "clip": "A_ArizonaRae_Salsa",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 2.433,
+   "source": "Mixamo: Salsa Dancing",
+   "style": "latin",
+   "tags": [
+    "dance_break",
+    "latin"
+   ],
+   "travel_mps": 0.0
+  },
+  "SalsaB": {
+   "clip": "A_ArizonaRae_SalsaB",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 11.967,
+   "source": "Mixamo: Salsa Dancing 2",
+   "style": "latin",
+   "tags": [
+    "dance_break",
+    "latin"
+   ],
+   "travel_mps": 0.0
+  },
+  "Samba": {
+   "clip": "A_ArizonaRae_Samba",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 19.8,
+   "source": "Mixamo: Samba Dancing",
+   "style": "latin",
+   "tags": [
+    "drop",
+    "latin"
+   ],
+   "travel_mps": 0.0
+  },
+  "SambaB": {
+   "clip": "A_ArizonaRae_SambaB",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 27.867,
+   "source": "Mixamo: Samba Dancing 2",
+   "style": "latin",
+   "tags": [
+    "drop",
+    "latin"
+   ],
+   "travel_mps": 0.0
+  },
+  "SambaC": {
+   "clip": "A_ArizonaRae_SambaC",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 21.8,
+   "source": "Mixamo: Samba Dancing 3",
+   "style": "latin",
+   "tags": [
+    "drop",
+    "latin"
+   ],
+   "travel_mps": 0.0
+  },
+  "SambaD": {
+   "clip": "A_ArizonaRae_SambaD",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 10.767,
+   "source": "Mixamo: Samba Dancing 4",
+   "style": "latin",
+   "tags": [
+    "latin"
+   ],
+   "travel_mps": 0.359
+  },
+  "SambaE": {
+   "clip": "A_ArizonaRae_SambaE",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 27.367,
+   "source": "Mixamo: Samba Dancing 5",
+   "style": "latin",
+   "tags": [
+    "latin"
+   ],
+   "travel_mps": 0.0
+  },
+  "Shuffle": {
+   "clip": "A_ArizonaRae_Shuffle",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 7.5,
+   "source": "Mixamo: Shuffling",
+   "style": "edm",
+   "tags": [
+    "drop",
+    "footwork"
+   ],
+   "travel_mps": 0.0
+  },
+  "SlideStep": {
+   "clip": "A_ArizonaRae_SlideStep",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 17.3,
+   "source": "Mixamo: Slide Hip Hop Dance",
+   "style": "hip hop",
+   "tags": [
+    "dance_break",
+    "travel"
+   ],
+   "travel_mps": 0.0
+  },
+  "SoulDance": {
+   "clip": "A_ArizonaRae_SoulDance",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 16.067,
+   "source": "Mixamo: Northern Soul Dance",
+   "style": "soul",
+   "tags": [
+    "dance_break",
+    "travel"
+   ],
+   "travel_mps": 0.0
+  },
+  "SoulFloorCombo": {
+   "clip": "A_ArizonaRae_SoulFloorCombo",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 10.6,
+   "source": "Mixamo: Northern Soul Floor Combo",
+   "style": "soul",
+   "tags": [
+    "dance_break",
+    "floor"
+   ],
+   "travel_mps": 0.0
+  },
+  "SoulFloorSpin": {
+   "clip": "A_ArizonaRae_SoulFloorSpin",
+   "energy": 5,
+   "kind": "dance",
+   "seconds": 7.467,
+   "source": "Mixamo: Northern Soul Floor Spin",
+   "style": "soul",
+   "tags": [
+    "dance_break",
+    "floor",
+    "spin"
+   ],
+   "travel_mps": 0.0
+  },
+  "SoulSpin": {
+   "clip": "A_ArizonaRae_SoulSpin",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 4.033,
+   "source": "Mixamo: Northern Soul Spin",
+   "style": "soul",
+   "tags": [
+    "spin",
+    "hit"
+   ],
+   "travel_mps": 0.0
+  },
+  "SoulSpinCombo": {
+   "clip": "A_ArizonaRae_SoulSpinCombo",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 8.833,
+   "source": "Mixamo: Northern Soul Spin Combo",
+   "style": "soul",
+   "tags": [
+    "spin"
+   ],
+   "travel_mps": 0.0
+  },
+  "StepTouch": {
+   "clip": "A_ArizonaRae_StepTouch",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 7.8,
+   "source": "Mixamo: Step Hip Hop Dance",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "step"
+   ],
+   "travel_mps": 0.349
+  },
+  "TurnLeft90": {
+   "clip": "A_ArizonaRae_TurnLeft90",
+   "energy": 1,
+   "kind": "turn",
+   "seconds": 0.9,
+   "source": "Mixamo: left turn 90",
+   "style": "walk",
+   "tags": [
+    "turn"
+   ],
+   "travel_mps": 0.0
+  },
+  "TurnRight90": {
+   "clip": "A_ArizonaRae_TurnRight90",
+   "energy": 1,
+   "kind": "turn",
+   "seconds": 0.933,
+   "source": "Mixamo: right turn 90",
+   "style": "walk",
+   "tags": [
+    "turn"
+   ],
+   "travel_mps": 0.0
+  },
+  "Twerk": {
+   "clip": "A_ArizonaRae_Twerk",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 15.2,
+   "source": "Mixamo: Dancing Twerk",
+   "style": "hip hop",
+   "tags": [
+    "dance_break",
+    "hips"
+   ],
+   "travel_mps": 0.0
+  },
+  "WalkCircle": {
+   "clip": "A_ArizonaRae_WalkCircle",
+   "energy": 1,
+   "kind": "walk",
+   "seconds": 12.533,
+   "source": "Mixamo: Walk In Circle",
+   "style": "walk",
+   "tags": [
+    "walk"
+   ],
+   "travel_mps": 0.856
+  },
+  "WalkStart": {
+   "clip": "A_ArizonaRae_WalkStart",
+   "energy": 1,
+   "kind": "walk_start",
+   "seconds": 1.867,
+   "source": "Mixamo: Female Start Walking",
+   "style": "walk",
+   "tags": [
+    "walk"
+   ],
+   "travel_mps": 0.0
+  },
+  "WalkStop": {
+   "clip": "A_ArizonaRae_WalkStop",
+   "energy": 1,
+   "kind": "walk_stop",
+   "seconds": 1.533,
+   "source": "Mixamo: Female Stop Walking",
+   "style": "walk",
+   "tags": [
+    "walk"
+   ],
+   "travel_mps": 0.0
+  },
+  "WalkTurn180": {
+   "clip": "A_ArizonaRae_WalkTurn180",
+   "energy": 1,
+   "kind": "turn",
+   "seconds": 1.0,
+   "source": "Mixamo: Walking Turn 180",
+   "style": "walk",
+   "tags": [
+    "turn"
+   ],
+   "travel_mps": 0.0
+  }
+ }
+}

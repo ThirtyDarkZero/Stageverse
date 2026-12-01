@@ -6,6 +6,10 @@ hip and shoulder lines, and the hips are lifted/lowered so the lower foot stays 
 Poses are lightly smoothed over time and the end blends back into the start so the clip loops.
 
     python pipeline/motion/retarget_meshy.py --rig SK_ArizonaRae.fbx --poses poses.json --out A_Dance.fbx [--preview sheet.png]
+
+--map ue retargets onto an Unreal (UE5 mannequin / MetaHuman / City Sample) skeleton instead: its bones are renamed to
+the Meshy names for the solve, each limb is aimed at its child joint (Unreal bones point along X, not Blender's Y),
+and the names are put back before export.
 """
 from __future__ import annotations
 
@@ -85,9 +89,21 @@ def set_rot(pb, rot3: Matrix, loc: Vector | None = None):
     bpy.context.view_layer.update()
 
 
+# Unreal skeleton -> the Meshy names the solve uses; AIM: the joint each limb points at (Unreal bones point along X)
+UE_NAMES = {"pelvis": "Hips", "spine_01": "Spine02", "spine_03": "Spine01", "spine_05": "Spine", "neck_01": "neck",
+            "head": "Head", "upperarm_l": "LeftArm", "lowerarm_l": "LeftForeArm", "hand_l": "LeftHand",
+            "upperarm_r": "RightArm", "lowerarm_r": "RightForeArm", "hand_r": "RightHand", "thigh_l": "LeftUpLeg",
+            "calf_l": "LeftLeg", "foot_l": "LeftFoot", "thigh_r": "RightUpLeg", "calf_r": "RightLeg", "foot_r": "RightFoot"}
+UE_AIM = {"Spine02": "Spine01", "Spine01": "Spine", "neck": "Head", "LeftArm": "LeftForeArm", "LeftForeArm": "LeftHand",
+          "LeftHand": "middle_01_l", "RightArm": "RightForeArm", "RightForeArm": "RightHand", "RightHand": "middle_01_r",
+          "LeftUpLeg": "LeftLeg", "LeftLeg": "LeftFoot", "LeftFoot": "ball_l", "RightUpLeg": "RightLeg",
+          "RightLeg": "RightFoot", "RightFoot": "ball_r"}
+LOCAL_AIM = {}   # bone -> its pointing direction in its own rest frame (default: Blender's bone Y)
+
+
 def swing(pb, d: Vector):
     cur = pb.matrix.to_3x3()
-    y = Vector(cur.col[1])
+    y = cur @ LOCAL_AIM[pb.name] if pb.name in LOCAL_AIM else Vector(cur.col[1])
     if d.length < 1e-6:
         return
     q = y.rotation_difference(d.normalized())
@@ -105,6 +121,7 @@ def main() -> None:
     ap.add_argument("--loop-frames", type=int, default=12)
     ap.add_argument("--preview", type=Path)
     ap.add_argument("--preview-all", action="store_true", help="render every frame (for a preview video)")
+    ap.add_argument("--map", choices=("meshy", "ue"), default="meshy", help="the rig's bone naming")
     a = ap.parse_args(argv)
 
     P, fps = load_poses(a.poses, a.smooth, a.loop_frames)
@@ -117,6 +134,20 @@ def main() -> None:
     bpy.ops.import_scene.fbx(filepath=str(a.rig))
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     bones = arm.data.bones
+    renamed = {}
+    if a.map == "ue":
+        names = dict(UE_NAMES)
+        if "spine_05" not in bones and "spine_03" in bones:  # UE4 mannequin (3 spine bones), e.g. the scanned people
+            names.pop("spine_05")
+            names.update({"spine_01": "Spine02", "spine_02": "Spine01", "spine_03": "Spine"})
+        for ue, ms in names.items():
+            if ue in bones:
+                bones[ue].name = ms
+                renamed[ms] = ue
+        for b, child in UE_AIM.items():
+            if b in bones and child in bones:
+                d = bones[child].head_local - bones[b].head_local
+                LOCAL_AIM[b] = (bones[b].matrix_local.to_3x3().inverted() @ d).normalized()
     scn = bpy.context.scene
     scn.render.fps, scn.render.fps_base = round(fps), round(fps) / fps
     scn.frame_start, scn.frame_end = 1, len(P)
@@ -172,6 +203,8 @@ def main() -> None:
             pb.rotation_mode = "QUATERNION"
             pb.keyframe_insert("rotation_quaternion", frame=f + 1, group=pb.name)
     bpy.ops.object.mode_set(mode="OBJECT")
+    for ms, ue in renamed.items():  # put the rig's own names back (the keys follow the rename)
+        bones[ms].name = ue
     print(f"ANIM {a.name}: {len(P)} frames at {fps:.3f} fps")
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
