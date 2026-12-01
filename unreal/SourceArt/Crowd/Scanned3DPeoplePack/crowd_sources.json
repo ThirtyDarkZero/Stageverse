@@ -1,0 +1,288 @@
+{
+ "pack": "/Game/Scanned3DPeoplePack",
+ "units": "FBX exported by Unreal (cm)",
+ "meshes": [
+  {
+   "file": "People/rp_carla_rigged_001_ue4.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/rp_carla_rigged_001_ue4",
+   "kind": "person",
+   "slots": [
+    {
+     "slot": "rp_carla_rigged_001_mat",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_mat.rp_carla_rigged_001_mat"
+    }
+   ],
+   "skeleton": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton"
+  },
+  {
+   "file": "People/rp_claudia_rigged_002_ue4.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/rp_claudia_rigged_002_ue4",
+   "kind": "person",
+   "slots": [
+    {
+     "slot": "rp_claudia_rigged_002_mat",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_mat.rp_claudia_rigged_002_mat"
+    }
+   ],
+   "skeleton": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton"
+  },
+  {
+   "file": "Posed/rp_dennis_posed_004.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/rp_dennis_posed_004",
+   "kind": "posed",
+   "slots": [
+    {
+     "slot": "rp_dennis_posed_004_100k_mat",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_mat.rp_dennis_posed_004_mat"
+    }
+   ]
+  },
+  {
+   "file": "People/rp_eric_rigged_001_ue4.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/rp_eric_rigged_001_ue4",
+   "kind": "person",
+   "slots": [
+    {
+     "slot": "rp_eric_rigged_001_mat",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_mat.rp_eric_rigged_001_mat"
+    }
+   ],
+   "skeleton": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton"
+  },
+  {
+   "file": "Posed/rp_fabienne_percy_posed_001.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/rp_fabienne_percy_posed_001",
+   "kind": "posed",
+   "slots": [
+    {
+     "slot": "rp_fabienne_percy_posed_001_200k_mat",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_UE4/Materials/rp_fabienne_percy_posed_001_mat.rp_fabienne_percy_posed_001_mat"
+    }
+   ]
+  },
+  {
+   "file": "People/rp_manuel_rigged_001_ue4.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/rp_manuel_rigged_001_ue4",
+   "kind": "person",
+   "slots": [
+    {
+     "slot": "lambert1",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_mat.rp_manuel_rigged_001_mat"
+    }
+   ],
+   "skeleton": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton"
+  },
+  {
+   "file": "Posed/rp_mei_posed_001.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/rp_mei_posed_001",
+   "kind": "posed",
+   "slots": [
+    {
+     "slot": "rp_mei_posed_001_100k_mat",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_mat.rp_mei_posed_001_mat"
+    }
+   ]
+  },
+  {
+   "file": "People/rp_nathan_rigged_003_ue4.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/rp_nathan_rigged_003_ue4",
+   "kind": "person",
+   "slots": [
+    {
+     "slot": "lambert1",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_mat.rp_nathan_rigged_003_mat"
+    }
+   ],
+   "skeleton": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton"
+  },
+  {
+   "file": "People/rp_sophia_rigged_003_ue4.fbx",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/rp_sophia_rigged_003_ue4",
+   "kind": "person",
+   "slots": [
+    {
+     "slot": "rp_sophia_rigged_003_mat",
+     "material": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_mat.rp_sophia_rigged_003_mat"
+    }
+   ],
+   "skeleton": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton"
+  }
+ ],
+ "characters": {},
+ "materials": {
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_mat.rp_carla_rigged_001_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_dif.rp_carla_rigged_001_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_dif.rp_carla_rigged_001_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_gloss.rp_carla_rigged_001_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_mask01.rp_carla_rigged_001_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_mask02.rp_carla_rigged_001_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_norm.rp_carla_rigged_001_norm",
+   "RoughnessMidPoint": 0.16054999828338623,
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_mat.rp_claudia_rigged_002_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_dif.rp_claudia_rigged_002_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_dif.rp_claudia_rigged_002_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_gloss.rp_claudia_rigged_002_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_mask01.rp_claudia_rigged_002_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_mask02.rp_claudia_rigged_002_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_norm.rp_claudia_rigged_002_norm",
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_mat.rp_dennis_posed_004_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_dif.rp_dennis_posed_004_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_dif.rp_dennis_posed_004_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_gloss.rp_dennis_posed_004_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_mask01.rp_dennis_posed_004_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_mask02.rp_dennis_posed_004_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_norm.rp_dennis_posed_004_norm",
+   "AO Strength": 1.5,
+   "RoughnessMidPoint": 0.10000000149011612,
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_mat.rp_eric_rigged_001_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_dif.rp_eric_rigged_001_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_dif.rp_eric_rigged_001_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_gloss.rp_eric_rigged_001_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_mask01.rp_eric_rigged_001_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_mask02.rp_eric_rigged_001_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_norm.rp_eric_rigged_001_norm",
+   "DetialRoughnessContrast": 0.25,
+   "RoughnessMidPoint": 0.20000000298023224,
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_UE4/Materials/rp_fabienne_percy_posed_001_mat.rp_fabienne_percy_posed_001_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/Materials/rp_fabienne_percy_posed_001_dif.rp_fabienne_percy_posed_001_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/Materials/rp_fabienne_percy_posed_001_dif.rp_fabienne_percy_posed_001_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/Materials/rp_fabienne_percy_posed_001_gloss.rp_fabienne_percy_posed_001_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/Materials/rp_fabienne_percy_posed_001_mask01.rp_fabienne_percy_posed_001_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/Materials/rp_fabienne_percy_posed_001_mask02.rp_fabienne_percy_posed_001_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/Materials/rp_fabienne_percy_posed_001_norm.rp_fabienne_percy_posed_001_norm",
+   "AO Strength": 1.5,
+   "RoughnessMidPoint": 0.05000000074505806,
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_mat.rp_manuel_rigged_001_mat": {
+   "Highpass_Albedo": null,
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_dif.rp_manuel_rigged_001_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_gloss.rp_manuel_rigged_001_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_mask01.rp_manuel_rigged_001_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_mask02.rp_manuel_rigged_001_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_norm.rp_manuel_rigged_001_norm",
+   "RoughnessMidPoint": 0.15000000596046448,
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_mat.rp_mei_posed_001_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_dif.rp_mei_posed_001_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_dif.rp_mei_posed_001_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_gloss.rp_mei_posed_001_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_mask01.rp_mei_posed_001_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_mask02.rp_mei_posed_001_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_norm.rp_mei_posed_001_norm",
+   "AO Strength": 1.5,
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_mat.rp_nathan_rigged_003_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_dif.rp_nathan_rigged_003_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_dif.rp_nathan_rigged_003_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_gloss.rp_nathan_rigged_003_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_mask01.rp_nathan_rigged_003_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_mask02.rp_nathan_rigged_003_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_norm.rp_nathan_rigged_003_norm",
+   "RoughnessMidPoint": 0.15000000596046448,
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial.RP_Rigged_MasterMaterial"
+  },
+  "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_mat.rp_sophia_rigged_003_mat": {
+   "Highpass_Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_dif.rp_sophia_rigged_003_dif",
+   "Albedo": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_dif.rp_sophia_rigged_003_dif",
+   "Gloss": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_gloss.rp_sophia_rigged_003_gloss",
+   "Mask01": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_mask01.rp_sophia_rigged_003_mask01",
+   "Mask02": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_mask02.rp_sophia_rigged_003_mask02",
+   "Normal": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_norm.rp_sophia_rigged_003_norm",
+   "RefractionDepthBias": 0.0,
+   "_parent": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Materials/RP_Rigged_MasterMaterial_Inst.RP_Rigged_MasterMaterial_Inst"
+  }
+ },
+ "textures": [
+  {
+   "file": "Textures/rp_carla_rigged_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_Mobile_ue4/Materials/rp_carla_rigged_001_dif"
+  },
+  {
+   "file": "Textures/rp_carla_rigged_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/Materials/rp_carla_rigged_001_dif"
+  },
+  {
+   "file": "Textures/rp_claudia_rigged_002_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_Mobile_ue4/Materials/rp_claudia_rigged_002_dif"
+  },
+  {
+   "file": "Textures/rp_claudia_rigged_002_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/Materials/rp_claudia_rigged_002_dif"
+  },
+  {
+   "file": "Textures/rp_dennis_posed_004_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_Mobile_ue4/Materials/rp_dennis_posed_004_dif"
+  },
+  {
+   "file": "Textures/rp_dennis_posed_004_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_dennis_posed_004_ue4/Materials/rp_dennis_posed_004_dif"
+  },
+  {
+   "file": "Textures/rp_eric_rigged_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_Mobile_ue4/Materials/rp_eric_rigged_001_dif"
+  },
+  {
+   "file": "Textures/rp_eric_rigged_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/Materials/rp_eric_rigged_001_dif"
+  },
+  {
+   "file": "Textures/rp_fabienne_percy_posed_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_Mobile_ue4/Materials/rp_fabienne_percy_posed_001_dif"
+  },
+  {
+   "file": "Textures/rp_fabienne_percy_posed_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_fabienne_percy_posed_001_ue4/Materials/rp_fabienne_percy_posed_001_dif"
+  },
+  {
+   "file": "Textures/rp_manuel_rigged_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_Mobile_ue4/Materials/rp_manuel_rigged_001_dif"
+  },
+  {
+   "file": "Textures/rp_manuel_rigged_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/Materials/rp_manuel_rigged_001_dif"
+  },
+  {
+   "file": "Textures/rp_mei_posed_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_Mobile_ue4/Materials/rp_mei_posed_001_dif"
+  },
+  {
+   "file": "Textures/rp_mei_posed_001_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_mei_posed_001_ue4/Materials/rp_mei_posed_001_dif"
+  },
+  {
+   "file": "Textures/rp_nathan_rigged_003_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_Mobile_ue4/Materials/rp_nathan_rigged_003_dif"
+  },
+  {
+   "file": "Textures/rp_nathan_rigged_003_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/Materials/rp_nathan_rigged_003_dif"
+  },
+  {
+   "file": "Textures/rp_sophia_rigged_003_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_Mobile_ue4/Materials/rp_sophia_rigged_003_dif"
+  },
+  {
+   "file": "Textures/rp_sophia_rigged_003_dif.png",
+   "asset": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/Materials/rp_sophia_rigged_003_dif"
+  }
+ ]
+}
