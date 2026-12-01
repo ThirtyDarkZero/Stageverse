@@ -8,10 +8,14 @@ reuses those materials' textures in Unreal), the skeletons, and each character's
 
 Run (editor closed):
     UnrealEditor-Cmd "<project>.uproject" -run=pythonscript -script="<repo>/unreal/Scripts/export_crowd_sources.py"
+Another pack, every mesh in it (skipping the _Mobile copies), e.g. the scanned people whose heads the crowd uses
+(the City Sample Crowds install has no head meshes):
+    ... -script="<repo>/unreal/Scripts/export_crowd_sources.py --pack /Game/Scanned3DPeoplePack"
 """
 import json
 import os
 import re
+import sys
 
 import unreal
 
@@ -89,6 +93,15 @@ def textures(mi):
 
 
 def main():
+    global PACK, OUT
+    argv = sys.argv[1:]
+    if len(argv) == 1 and " " in argv[0]:
+        argv = argv[0].split()
+    every = False
+    if "--pack" in argv:
+        PACK = argv[argv.index("--pack") + 1]
+        OUT = os.path.join(REPO, "unreal/SourceArt/Crowd", PACK.rstrip("/").rsplit("/", 1)[-1])
+        every = True
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     assets = reg.get_assets_by_path(PACK, recursive=True)
     os.makedirs(OUT, exist_ok=True)
@@ -98,7 +111,11 @@ def main():
     for ad in sorted(assets, key=lambda a: str(a.package_name)):
         pkg, c = str(ad.package_name), cls_of(ad)
         name = pkg.rsplit("/", 1)[-1]
-        if c == "SkeletalMesh" and "/Meshes/" in pkg and not SKIP.search(name):
+        if every:
+            if c not in ("SkeletalMesh", "StaticMesh") or "mobile" in name.lower() or name == "UE4_Mannequin":
+                continue
+            kind = "person" if c == "SkeletalMesh" else "posed"
+        elif c == "SkeletalMesh" and "/Meshes/" in pkg and not SKIP.search(name):
             kind = "body" if name.endswith("_body") else "piece"
         elif c == "StaticMesh" and HELMET.search(pkg):
             kind = "hair"
@@ -107,14 +124,14 @@ def main():
         mesh = unreal.EditorAssetLibrary.load_asset(pkg)
         if not mesh:
             continue
-        sub = "Hair" if kind == "hair" else ("Female" if name.startswith("f_") else "Male")
+        sub = {"hair": "Hair", "person": "People", "posed": "Posed"}.get(kind) or ("Female" if name.startswith("f_") else "Male")
         rel = f"{sub}/{name}.fbx"
         path = os.path.join(OUT, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         if not export(mesh, path):
             continue
         row = {"file": rel, "asset": pkg, "kind": kind, "slots": slots(mesh)}
-        if kind != "hair":
+        if c == "SkeletalMesh":
             sk = mesh.get_editor_property("skeleton")
             row["skeleton"] = sk.get_path_name() if sk else None
         man["meshes"].append(row)
