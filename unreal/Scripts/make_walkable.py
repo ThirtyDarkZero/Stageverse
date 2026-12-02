@@ -146,9 +146,14 @@ def collision():
                 soft(c)
             n_soft += len(comps)
             continue
+        hidden = a.is_hidden_ed() if hasattr(a, "is_hidden_ed") else False
         for c in comps:
             mesh = c.get_editor_property("static_mesh")
             if not mesh:
+                continue
+            if hidden or not c.get_editor_property("visible"):  # e.g. the original bowl build_suites.py replaced
+                soft(c)
+                n_soft += 1
                 continue
             name = mesh.get_name()
             if any(w in name for w in SOFT_MESH_WORDS) or name.startswith(OUT_OF_REACH):

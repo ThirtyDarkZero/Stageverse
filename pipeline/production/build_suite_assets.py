@@ -1,0 +1,623 @@
+"""Patio suites on the two suite levels behind the 200-level club seats, built to the real venue's layout (Phase 2a).
+
+The purchased model has only a solid facade behind those seats (the "blurred" band). The real building has two
+stacked levels of Patio suites there (20-28 guests each: balcony seats, glass front, bar and kitchenette, lounge,
+restroom, door off a back corridor). This script:
+  - splits each level's balcony into suites about 5.6 m wide along the back row (the seat map's "200 club front"
+    tier: two levels, five rows each); the back two rows of each suite are its balcony seats, the front three
+    rows stay club seats;
+  - cuts the model's facade and slabs out of that zone (a copy of the bowl: SM_Stadium_Main_Bowl_Suites.fbx), so
+    the rooms show through the glass;
+  - models the suite shells to fit the curve, per level (floor, ceiling with light panels, glass front with a
+    sliding door, party walls, balcony dividers and drink rail, back wall and suite door, corridor, fascia):
+    SM_Suite_Shell_L4.fbx, SM_Suite_Shell_L5.fbx (venue frame);
+  - models the furniture once each, in its own frame (+X = into the room, metres): bar with back bar and fridge,
+    buffet with chafing dishes, sofa, lounge chair, coffee table, high-top with stools, wall TV, restroom pod,
+    drink-rail stool; placed per suite as instances;
+  - writes content/venues/stadium_main/suites.json: every suite (id, level, side, sections, balcony seats,
+    guests, view score, price tier) and the furniture placements, and unreal/SourceArt/Venues/Stadium_Main/Suites/
+    suites_manifest.json for the Unreal step (unreal/Scripts/build_suites.py).
+
+Frames: venue model metres (field centre origin, Z up; seats.json is Unreal cm with Y flipped: model = (x, -y, z)/100).
+Run with Blender's Python module (bpy 5.0.1):
+    bpyenv/bin/python -I pipeline/production/build_suite_assets.py [--preview out.png]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_floor_assets as bfa  # noqa: E402
+from build_floor_assets import Mesh  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[2]
+VENUE = REPO / "unreal/SourceArt/Venues/Stadium_Main"
+OUT = VENUE / "Suites"
+INVENTORY = REPO / "content/venues/stadium_main/suites.json"
+NEW_SLOTS = ["Carpet", "Tile", "Plaster", "WoodVeneer", "Stone", "Upholstery", "Leather", "BrushedSteel", "GlassClear",
+             "Screen", "CeilingLight", "Bottle", "Mirror", "Porcelain", "Concrete", "Fascia"]
+for s in NEW_SLOTS:
+    if s not in bfa.M:
+        bfa.SLOTS.append(s)
+        bfa.M[s] = len(bfa.SLOTS) - 1
+
+SUITE_W = 5.6          # target suite width along the back row (m): ~10 balcony seats a row
+GLASS_OUT = 3.6        # glass line behind the back row (the model's facade line)
+ROOM_D = 8.0           # room depth behind the glass
+CORR_D = 2.6           # back corridor
+CEIL = 3.2             # finished ceiling height
+RAIL_GAP = 1.3         # opening at one end of each balcony drink rail
+LEVELS = ((24.0, 27.5, 4), (28.5, 32.5, 5))   # (seat z lo, hi, real level number)
+
+
+# ---------------- the suite bays ----------------
+def club_seats(seats):
+    rows = []
+    for sec in seats["sections"]:
+        if sec["tier"] != "200 club front":
+            continue
+        for k, s in enumerate(sec["seats"]):
+            yaw = math.radians(-s[3])
+            rows.append((s[0] / 100, -s[1] / 100, s[2] / 100, math.cos(yaw), math.sin(yaw), sec["id"], k))
+    return rows
+
+
+def bays(seats):
+    """Per level: the back row as a polyline (ordered round the bowl) split into suites. Returns a list of levels:
+    {level, floor_z, line [P], out [n], cuts [arc positions], suites [(s0, s1)], rows {seat: (row, arc)}}."""
+    allseats = club_seats(seats)
+    levels = []
+    for z0, z1, num in LEVELS:
+        L = [r for r in allseats if z0 < r[2] < z1]
+        zs = sorted({round(r[2], 2) for r in L})
+        rowz = {z: i for i, z in enumerate(zs)}             # 0 = front row
+        back = [r for r in L if round(r[2], 2) == zs[-1]]
+        ang = np.array([math.atan2(r[1], r[0]) for r in back])
+        # order round the bowl starting at the biggest angular gap (the level is not a full ring)
+        o = np.argsort(ang)
+        a = ang[o]
+        gaps = np.diff(np.r_[a, a[0] + 2 * math.pi])
+        start = (int(np.argmax(gaps)) + 1) % len(a)
+        o = np.r_[o[start:], o[:start]]
+        P = np.array([[back[i][0], back[i][1]] for i in o])
+        N = -np.array([[back[i][3], back[i][4]] for i in o])  # outward = away from the field
+        N /= np.linalg.norm(N, axis=1)[:, None]
+        seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
+        arc = np.r_[0.0, np.cumsum(seg)]
+        # suites run end to end along the whole level (aisles between seat blocks fall inside a suite's balcony)
+        total = arc[-1]
+        n = max(1, int(round(total / SUITE_W)))
+        cuts = np.linspace(0.0, total, n + 1)
+        floor_z = zs[-1]                                      # the walkway behind the back row is at seat height
+        # every seat on the level: its row and its arc position (nearest back-row point)
+        from scipy.spatial import cKDTree
+        t = cKDTree(P)
+        seat_pos = {}
+        for r in L:
+            _, i = t.query([r[0], r[1]])
+            seat_pos[(r[5], r[6])] = (rowz[round(r[2], 2)], float(arc[i]))
+        levels.append({"level": num, "floor_z": float(floor_z), "line": P, "out": N, "arc": arc, "cuts": cuts,
+                       "rows": len(zs), "seats": seat_pos})
+    return levels
+
+
+def at(lv, s, out=0.0):
+    """Point on a level's back-row line at arc position s, pushed `out` metres outward; and the outward normal."""
+    arc, P, N = lv["arc"], lv["line"], lv["out"]
+    s = float(np.clip(s, 0, arc[-1]))
+    i = int(np.clip(np.searchsorted(arc, s) - 1, 0, len(arc) - 2))
+    f = (s - arc[i]) / max(arc[i + 1] - arc[i], 1e-6)
+    p = P[i] * (1 - f) + P[i + 1] * f
+    n = N[i] * (1 - f) + N[i + 1] * f
+    n /= np.linalg.norm(n)
+    return p + n * out, n
+
+
+# ---------------- shells (per level, fitted to the curve) ----------------
+def quad(m, a, b, c, d, mat):
+    m.add([a, b, c, d], [[0, 1, 2], [0, 2, 3]], mat)
+
+
+def strip(m, lv, s0, s1, out0, out1, z, mat, up=True, step=1.0):
+    """Horizontal band between two outward offsets along the arc (a floor if up, a ceiling if not)."""
+    n = max(1, int(math.ceil((s1 - s0) / step)))
+    for k in range(n):
+        a0, a1 = s0 + (s1 - s0) * k / n, s0 + (s1 - s0) * (k + 1) / n
+        p00, _ = at(lv, a0, out0)
+        p01, _ = at(lv, a0, out1)
+        p10, _ = at(lv, a1, out0)
+        p11, _ = at(lv, a1, out1)
+        v = [[*p00, z], [*p10, z], [*p11, z], [*p01, z]]
+        quad(m, *(v if up else v[::-1]), mat)
+
+
+def wall_along(m, lv, s0, s1, out, z0, z1, mat, face_in=True, step=1.0, thick=0.12):
+    """Vertical wall following the curve at an outward offset (a slab of `thick`)."""
+    n = max(1, int(math.ceil((s1 - s0) / step)))
+    for k in range(n):
+        a0, a1 = s0 + (s1 - s0) * k / n, s0 + (s1 - s0) * (k + 1) / n
+        for o, flip in ((out - thick / 2, face_in), (out + thick / 2, not face_in)):
+            p0, _ = at(lv, a0, o)
+            p1, _ = at(lv, a1, o)
+            v = [[*p0, z0], [*p1, z0], [*p1, z1], [*p0, z1]]
+            quad(m, *(v if flip else v[::-1]), mat)
+
+
+def wall_across(m, lv, s, out0, out1, z0, z1, mat, thick=0.12):
+    """A party wall across the suite line at arc position s, from out0 to out1 (a thin box)."""
+    p0, n = at(lv, s, out0)
+    p1, _ = at(lv, s, out1)
+    d = p1 - p0
+    L = float(np.linalg.norm(d))
+    ang = math.atan2(d[1], d[0])
+    c = (p0 + p1) / 2
+    R = np.array([[math.cos(ang), -math.sin(ang), 0], [math.sin(ang), math.cos(ang), 0], [0, 0, 1]])
+    m.box((c[0], c[1], (z0 + z1) / 2), (L, thick, z1 - z0), mat, R)
+
+
+def glass_front(m, lv, s0, s1, z):
+    """Floor-to-ceiling glass on the facade line with brushed mullions every ~1.4 m and a sliding door bay."""
+    L = s1 - s0
+    n = max(3, int(round(L / 1.4)))
+    for k in range(n + 1):
+        s = s0 + L * k / n
+        p, nn = at(lv, s, GLASS_OUT)
+        ang = math.atan2(nn[1], nn[0])
+        R = np.array([[math.cos(ang), -math.sin(ang), 0], [math.sin(ang), math.cos(ang), 0], [0, 0, 1]])
+        m.box((p[0], p[1], z + CEIL / 2), (0.10, 0.06, CEIL), "BrushedSteel", R)
+    for k in range(n):
+        a0, a1 = s0 + L * k / n, s0 + L * (k + 1) / n
+        door = k == n // 2
+        o = GLASS_OUT - (0.06 if door else 0.0)     # the sliding door rides just in front of the line
+        if door:  # slid open over the next panel: a ~1 m walk-through onto the balcony
+            slide = (a1 - a0) * 0.72
+            a0, a1 = a0 + slide, a1 + slide
+        p0, _ = at(lv, a0, o)
+        p1, _ = at(lv, a1, o)
+        quad(m, [*p0, z + 0.05], [*p1, z + 0.05], [*p1, z + CEIL - 0.05], [*p0, z + CEIL - 0.05], "GlassClear")
+        quad(m, [*p0, z + CEIL - 0.05], [*p1, z + CEIL - 0.05], [*p1, z + 0.05], [*p0, z + 0.05], "GlassClear")
+        if door:  # door pull on the leading edge
+            pm, nn = at(lv, a0 + 0.08, o - 0.05)
+            m.box((pm[0], pm[1], z + 1.05), (0.03, 0.03, 0.9), "BrushedSteel")
+    # head and sill
+    wall_along(m, lv, s0, s1, GLASS_OUT, z, z + 0.05, "BrushedSteel", thick=0.14)
+    wall_along(m, lv, s0, s1, GLASS_OUT, z + CEIL - 0.05, z + CEIL, "BrushedSteel", thick=0.14)
+
+
+def shell(lv, z_top):
+    """All suites of one level: their rooms, balconies, corridor and fascia, fitted to the curve."""
+    m = Mesh()
+    cuts = lv["cuts"]
+    z = lv["floor_z"]
+    s_end = cuts[-1]
+    back = GLASS_OUT + ROOM_D
+    corr = back + CORR_D
+    # floors: balcony deck (concrete), suites (carpet), corridor (tile); a 0.3 m slab under it all
+    strip(m, lv, 0, s_end, 0.45, GLASS_OUT, z + 0.01, "Concrete")
+    strip(m, lv, 0, s_end, GLASS_OUT, back, z + 0.01, "Carpet")
+    strip(m, lv, 0, s_end, back, corr, z + 0.01, "Tile")
+    strip(m, lv, 0, s_end, 0.45, corr, z - 0.3, "Concrete", up=False)
+    wall_along(m, lv, 0, s_end, 0.45, z - 0.3, z + 0.01, "Fascia", face_in=False, thick=0.02)
+    # ceilings: suites and corridor, with light panels; balcony soffit
+    strip(m, lv, 0, s_end, GLASS_OUT, corr, z + CEIL, "Plaster", up=False)
+    strip(m, lv, 0, s_end, 0.45, GLASS_OUT, z_top - 0.02, "Plaster", up=False)
+    # fascia between the ceiling and the level above (or the zone top), on the glass line and at the balcony edge
+    wall_along(m, lv, 0, s_end, GLASS_OUT, z + CEIL, z_top, "Fascia", face_in=False, thick=0.3)
+    # back of the corridor and the two ends of the level
+    wall_along(m, lv, 0, s_end, corr, z, z + CEIL, "Plaster", face_in=True, thick=0.2)
+    for s in (0.0, s_end):
+        wall_across(m, lv, s, 0.45, corr, z, z + CEIL, "Plaster", thick=0.25)
+    for i in range(len(cuts) - 1):
+        s0, s1 = cuts[i], cuts[i + 1]
+        glass_front(m, lv, s0 + 0.08, s1 - 0.08, z)
+        # back wall to the corridor with a door opening near the bar end, door leaf ajar, number plate
+        dw, dpos = 0.95, s1 - 1.2
+        wall_along(m, lv, s0, dpos - dw / 2, back, z, z + CEIL, "Plaster", thick=0.15)
+        wall_along(m, lv, dpos + dw / 2, s1, back, z, z + CEIL, "Plaster", thick=0.15)
+        wall_along(m, lv, dpos - dw / 2, dpos + dw / 2, back, z + 2.25, z + CEIL, "Plaster", thick=0.15)
+        p, nn = at(lv, dpos, back + 0.02)
+        ang = math.atan2(nn[1], nn[0])
+        R = np.array([[math.cos(ang), -math.sin(ang), 0], [math.sin(ang), math.cos(ang), 0], [0, 0, 1]])
+        # door leaf swung open into the room against its hinge side, so the doorway is clear to walk through
+        h, _ = at(lv, dpos - dw / 2 + 0.04, back - (dw - 0.04) / 2 - 0.08)
+        Rh = np.array([[-math.sin(ang), -math.cos(ang), 0], [math.cos(ang), -math.sin(ang), 0], [0, 0, 1]])
+        m.box((h[0], h[1], z + 1.12), (0.05, dw - 0.04, 2.22), "WoodVeneer", Rh)
+        q, _ = at(lv, dpos + 0.75, back + 0.09)
+        m.box((q[0], q[1], z + 1.6), (0.02, 0.28, 0.16), "BrushedSteel", R)        # suite number plate
+        # party wall between suites (rooms) and a glass divider on the balcony
+        if i > 0:
+            wall_across(m, lv, s0, GLASS_OUT, back, z, z + CEIL, "Plaster", thick=0.15)
+            wall_across(m, lv, s0, 0.5, GLASS_OUT, z, z + 1.1, "GlassClear", thick=0.03)
+        # balcony drink rail just behind the back row
+        # (open at the -v end: the way down from the balcony to the suite's own seats)
+        wall_along(m, lv, s0 + RAIL_GAP, s1 - 0.3, 1.05, z + 1.02, z + 1.07, "Stone", thick=0.32)
+        wall_along(m, lv, s0 + RAIL_GAP, s1 - 0.3, 1.05, z, z + 1.02, "WoodVeneer", thick=0.10)
+        # ceiling light panels: two rows of three
+        for fo in (GLASS_OUT + 2.0, GLASS_OUT + 5.5):
+            for f in (0.2, 0.5, 0.8):
+                c, nn = at(lv, s0 + (s1 - s0) * f, fo)
+                m.box((c[0], c[1], z + CEIL - 0.01), (0.6, 0.6, 0.02), "CeilingLight")
+        # corridor downlights
+        c, _ = at(lv, (s0 + s1) / 2, back + CORR_D / 2)
+        m.box((c[0], c[1], z + CEIL - 0.01), (0.25, 0.25, 0.02), "CeilingLight")
+    return m
+
+
+# ---------------- furniture (own frame: +X into the room, Y along the wall, Z up, metres) ----------------
+def bar():
+    """3.0 m bar parallel to its wall (wall at +Y): stone top, veneer front, foot rail, back bar with shelves,
+    bottles, mirror, under-counter glass-door fridge and a sink."""
+    m = Mesh()
+    L = 3.0
+    m.box((0, -0.35, 0.53), (L, 0.62, 1.06), "WoodVeneer")              # counter body
+    m.box((0, -0.38, 1.08), (L + 0.1, 0.78, 0.04), "Stone")              # top with overhang
+    m.beam((-L / 2, -0.74, 0.2), (L / 2, -0.74, 0.2), 0.04, "BrushedSteel")  # foot rail
+    m.box((0, 0.42, 0.45), (L, 0.55, 0.9), "WoodVeneer")                  # back bar cabinet
+    m.box((0, 0.42, 0.92), (L + 0.04, 0.58, 0.03), "Stone")
+    m.box((0.85, 0.15, 0.42), (0.6, 0.02, 0.7), "GlassClear")            # fridge door
+    m.box((0.85, 0.16, 0.42), (0.64, 0.02, 0.74), "BrushedSteel")
+    m.box((-0.8, 0.40, 0.935), (0.45, 0.35, 0.02), "BrushedSteel")       # sink
+    m.cyl((-0.8, 0.58, 0.94), 0.015, 0.3, "BrushedSteel", 8)             # faucet
+    m.box((0, 0.69, 1.65), (L, 0.02, 1.0), "Mirror")                     # mirror back
+    for h in (1.3, 1.65, 2.0):                                            # glass shelves with bottles
+        m.box((0, 0.60, h), (L - 0.2, 0.18, 0.02), "GlassClear")
+        for k in range(14):
+            x = -L / 2 + 0.25 + k * (L - 0.5) / 13
+            m.cyl((x, 0.60, h + 0.01), 0.04, 0.28 if k % 3 else 0.22, "Bottle", 8)
+    return m
+
+
+def buffet():
+    """2.4 m catering counter against a wall (+Y), four chafing dishes and plates."""
+    m = Mesh()
+    m.box((0, 0, 0.45), (2.4, 0.6, 0.9), "WoodVeneer")
+    m.box((0, -0.02, 0.92), (2.5, 0.66, 0.04), "Stone")
+    for k in range(4):
+        x = -0.9 + k * 0.6
+        m.box((x, -0.02, 1.0), (0.5, 0.32, 0.12), "BrushedSteel")
+        m.box((x, -0.02, 1.08), (0.5, 0.32, 0.06), "BrushedSteel")
+    m.cyl((1.05, 0.12, 0.94), 0.13, 0.12, "Porcelain", 12)              # plate stack
+    return m
+
+
+def sofa():
+    """2.3 m three-seat sofa, seat facing -X."""
+    m = Mesh()
+    m.box((0.05, 0, 0.22), (0.95, 2.3, 0.28), "Upholstery")
+    for y in (-0.75, 0, 0.75):
+        m.box((-0.03, y, 0.43), (0.72, 0.72, 0.16), "Upholstery")
+    m.box((0.43, 0, 0.62), (0.2, 2.3, 0.56), "Upholstery")
+    for s in (-1, 1):
+        m.box((0.05, s * 1.08, 0.48), (0.95, 0.16, 0.26), "Upholstery")
+    for x in (-0.38, 0.45):
+        for y in (-1.05, 1.05):
+            m.box((x, y, 0.04), (0.05, 0.05, 0.08), "BrushedSteel")
+    return m
+
+
+def lounge_chair():
+    m = Mesh()
+    m.box((0.05, 0, 0.24), (0.8, 0.8, 0.26), "Leather")
+    m.box((0.38, 0, 0.6), (0.16, 0.8, 0.5), "Leather")
+    for s in (-1, 1):
+        m.box((0.05, s * 0.36, 0.48), (0.8, 0.1, 0.22), "Leather")
+    m.box((0.05, 0, 0.05), (0.7, 0.7, 0.1), "BrushedSteel")
+    return m
+
+
+def coffee_table():
+    m = Mesh()
+    m.box((0, 0, 0.40), (0.7, 1.3, 0.04), "Stone")
+    m.box((0, 0, 0.19), (0.5, 1.1, 0.38), "WoodVeneer")
+    return m
+
+
+def high_top():
+    """Round bar-height table (1.07 m) with four stools."""
+    m = Mesh()
+    m.cyl((0, 0, 1.04), 0.4, 0.04, "Stone", 20)
+    m.cyl((0, 0, 0.0), 0.04, 1.04, "BrushedSteel", 10)
+    m.cyl((0, 0, 0.0), 0.25, 0.02, "BrushedSteel", 16)
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        x, y = 0.62 * math.cos(a), 0.62 * math.sin(a)
+        m.cyl((x, y, 0.72), 0.19, 0.06, "Leather", 14)
+        m.cyl((x, y, 0.0), 0.025, 0.72, "BrushedSteel", 8)
+        m.cyl((x, y, 0.28), 0.17, 0.015, "BrushedSteel", 12)
+        m.cyl((x, y, 0.0), 0.2, 0.015, "BrushedSteel", 12)
+    return m
+
+
+def stool():
+    m = Mesh()
+    m.cyl((0, 0, 0.72), 0.19, 0.06, "Leather", 14)
+    m.cyl((0, 0, 0.0), 0.025, 0.72, "BrushedSteel", 8)
+    m.cyl((0, 0, 0.28), 0.17, 0.015, "BrushedSteel", 12)
+    m.cyl((0, 0, 0.0), 0.2, 0.015, "BrushedSteel", 12)
+    return m
+
+
+def tv():
+    """65-inch wall TV, screen facing -X (mounted on a wall at +X)."""
+    m = Mesh()
+    m.box((0.03, 0, 0), (0.05, 1.46, 0.85), "Fixture")
+    m.box((0.0, 0, 0), (0.01, 1.42, 0.80), "Screen")
+    return m
+
+
+def restroom():
+    """In-suite restroom pod 1.9 x 2.2 m, door on its -Y... the room side (-X face), toilet and vanity inside."""
+    m = Mesh()
+    W, D, H = 2.2, 1.9, CEIL
+    for (c, s) in (((0, -D / 2, H / 2), (W, 0.1, H)), ((0, D / 2, H / 2), (W, 0.1, H)), ((W / 2, 0, H / 2), (0.1, D, H))):
+        m.box(c, s, "Plaster")
+    # front wall (facing the room, -X) with a door opening at its +Y end
+    m.box((-W / 2, -0.35, H / 2), (0.1, D - 0.9, H), "Plaster")
+    m.box((-W / 2, D / 2 - 0.45, H - 0.4), (0.1, 0.9, 0.8), "Plaster")
+    m.box((-W / 2 - 0.03, D / 2 - 0.45, 1.05), (0.04, 0.86, 2.1), "WoodVeneer")
+    m.box((0.6, -0.55, 0.2), (0.6, 0.4, 0.4), "Porcelain")              # toilet
+    m.box((0.85, -0.55, 0.55), (0.2, 0.4, 0.35), "Porcelain")
+    m.box((0.85, 0.5, 0.82), (0.45, 0.8, 0.06), "Stone")                 # vanity
+    m.box((1.05, 0.5, 1.5), (0.02, 0.8, 0.9), "Mirror")
+    m.box((0, 0, H - 0.02), (W, D, 0.04), "Plaster")                     # its own ceiling
+    return m
+
+
+PROPS = {"SM_Suite_Bar": bar, "SM_Suite_Buffet": buffet, "SM_Suite_Sofa": sofa, "SM_Suite_LoungeChair": lounge_chair,
+         "SM_Suite_CoffeeTable": coffee_table, "SM_Suite_HighTop": high_top, "SM_Suite_Stool": stool,
+         "SM_Suite_TV": tv, "SM_Suite_Restroom": restroom}
+
+
+def suite_layout(lv, s0, s1):
+    """Furniture placements for one suite: [(mesh, x, y, z, yaw_deg)] in the venue frame. Local frame of the room:
+    u = into the room (outward), v = along the arc toward s1."""
+    z = lv["floor_z"]
+    W = s1 - s0
+    sm = (s0 + s1) / 2
+    out = []
+
+    def put(mesh, du, dv, dz, rot):
+        """du metres behind the glass, dv metres from the suite centre along the arc; rot: prop's +X turned to
+        'in' (outward), 'out' (toward the field), '+v' or '-v'."""
+        p, n = at(lv, sm + dv, GLASS_OUT + du)
+        tvec = np.array([-n[1], n[0]])                       # along the arc (increasing s)
+        _, n2 = at(lv, sm + dv + 0.01, GLASS_OUT + du)
+        if (at(lv, sm + dv + 0.5, GLASS_OUT + du)[0] - p) @ tvec < 0:
+            tvec = -tvec
+        d = {"in": n, "out": -n, "+v": tvec, "-v": -tvec}[rot]
+        out.append((mesh, float(p[0]), float(p[1]), float(z + dz), math.degrees(math.atan2(d[1], d[0]))))
+
+    # bar along the +v party wall (its +Y side to the wall): prop +X runs into the room, wall at +Y = +v
+    put("SM_Suite_Bar", 4.3, W / 2 - 0.85, 0.0, "in")
+    # buffet along the -v wall, near the glass half; TV above it
+    put("SM_Suite_Buffet", 2.6, -W / 2 + 0.42, 0.0, "in")
+    put("SM_Suite_TV", 2.6, -W / 2 + 0.09, 1.75, "-v")
+    # restroom pod in the back -v corner, door toward the room
+    put("SM_Suite_Restroom", ROOM_D - 1.15, -W / 2 + 1.02, 0.0, "out")
+    # lounge: sofa facing the field, coffee table, two chairs; TV on the back wall
+    put("SM_Suite_Sofa", 4.9, -0.35, 0.0, "in")
+    put("SM_Suite_CoffeeTable", 3.75, -0.35, 0.0, "in")
+    put("SM_Suite_LoungeChair", 3.6, -0.35 - 1.55, 0.0, "-v")
+    put("SM_Suite_TV", ROOM_D - 0.09, 0.15, 1.6, "out")
+    # two high-tops by the glass
+    for dv in (-W / 4, W / 4):
+        put("SM_Suite_HighTop", 0.95, dv, 0.0, "in")
+    # balcony: stools at the drink rail
+    run = W - RAIL_GAP - 0.3
+    n = max(2, int(run / 0.62))
+    for k in range(n):
+        put("SM_Suite_Stool", -GLASS_OUT + 1.45, -W / 2 + RAIL_GAP + (k + 0.5) * run / n, 0.0, "out")
+    return out
+
+
+# ---------------- the model's facade, cut out of the bowl ----------------
+def cut_bowl(levels, z_top):
+    """Copy of the bowl with every face inside the suite zone removed (facade, slabs, soffits between the levels)."""
+    import bpy  # type: ignore
+    import bmesh  # type: ignore
+    from scipy.spatial import cKDTree
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=str(VENUE / "SM_Stadium_Main_Bowl.fbx"))
+    ob = next(o for o in bpy.data.objects if o.type == "MESH")
+    lo = levels[0]
+    t = cKDTree(lo["line"])
+    z0, z1 = lo["floor_z"] - 0.6, z_top + 0.05
+    mw = np.array(ob.matrix_world)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    kill = []
+    for f in bm.faces:
+        V = np.array([list(v.co) for v in f.verts])
+        W = V @ mw[:3, :3].T + mw[:3, 3]
+        if W[:, 2].min() < z0 - 0.01 or W[:, 2].max() > z1 + 0.01:
+            continue
+        d, i = t.query(W[:, :2])
+        P, N = lo["line"][i], lo["out"][i]
+        out = np.einsum("ij,ij->i", W[:, :2] - P, N)
+        lat = np.sqrt(np.maximum(d ** 2 - out ** 2, 0))
+        # inside the zone, and not past either end of the level (nearest point an end point and lateral > 1 m)
+        ends = (i == 0) | (i == len(lo["line"]) - 1)
+        if np.all((out > 0.7) & (out < GLASS_OUT + ROOM_D + CORR_D + 0.6)) and not np.any(ends & (lat > 1.0)):
+            kill.append(f)
+    n = len(kill)
+    bmesh.ops.delete(bm, geom=kill, context="FACES")
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.name = ob.data.name = "SM_Stadium_Main_Bowl_Suites"
+    return ob, n
+
+
+# ---------------- inventory ----------------
+def inventory(levels, seats):
+    stage = np.array([-63.0, 0.0])
+    secs = {}
+    out = []
+    for lv in levels:
+        cuts = lv["cuts"]
+        side_n = {"E": 0, "W": 0}
+        for i in range(len(cuts) - 1):
+            s0, s1 = cuts[i], cuts[i + 1]
+            c, _ = at(lv, (s0 + s1) / 2, 0.0)
+            side = "E" if c[1] > 0 else "W"
+            side_n[side] += 1
+            bal = [{"section": sec, "seat": k} for (sec, k), (row, s) in lv["seats"].items()
+                   if row >= lv["rows"] - 2 and s0 <= s < s1]
+            secs_here = sorted({b["section"] for b in bal})
+            dist = float(np.linalg.norm(c - stage))
+            off = abs(math.degrees(math.atan2(c[1], c[0] - stage[0])))
+            score = round(max(0.0, 100 - abs(off - 60) * 0.6 - max(0.0, dist - 90) * 0.3), 1)
+            tier = "Prime" if score >= 80 else "Sideline" if score >= 60 else "Corner"
+            out.append({"id": f"P{lv['level']}{side}-{side_n[side]:02d}", "type": "Patio", "level": lv["level"],
+                        "side": side, "sections": secs_here, "balconySeats": len(bal),
+                        "guests": len(bal) + 8 if bal else 12, "widthM": round(s1 - s0, 2), "depthM": ROOM_D,
+                        "viewScore": score, "priceTier": tier, "seats": bal,
+                        "centre_m": [round(float(c[0]), 2), round(float(c[1]), 2), round(lv["floor_z"], 2)],
+                        "furniture": [{"mesh": p[0], "pos_m": [round(p[1], 3), round(p[2], 3), round(p[3], 3)],
+                                       "yaw_deg": round(p[4], 2)} for p in suite_layout(lv, s0, s1)]})
+    return out
+
+
+def main() -> None:
+    import bpy  # type: ignore
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--preview", default="", help="render a check image of the suites from the field")
+    a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
+    seats = json.load(open(VENUE / "seats.json"))
+    levels = bays(seats)
+    z_top = levels[1]["floor_z"] + 4.2
+    OUT.mkdir(parents=True, exist_ok=True)
+    INVENTORY.parent.mkdir(parents=True, exist_ok=True)
+    man = {"frame": "venue model metres; Unreal: (x, -y, z) * 100 at the venue actor, yaw -> -yaw", "parts": [],
+           "levels": []}
+
+    bowl, n_cut = cut_bowl(levels, z_top)
+    bfa_export(bowl, OUT / "SM_Stadium_Main_Bowl_Suites.fbx")
+    man["bowl"] = {"file": "SM_Stadium_Main_Bowl_Suites.fbx", "replaces": "SM_Stadium_Main_Bowl", "faces_cut": n_cut}
+    print(f"bowl: {n_cut} facade faces cut out of the suite zone")
+
+    for k, lv in enumerate(levels):
+        top = (levels[k + 1]["floor_z"] - 0.3) if k + 1 < len(levels) else z_top
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        name = f"SM_Suite_Shell_L{lv['level']}"
+        ob, tris = bfa.to_blender(name, shell(lv, top))
+        bfa_export(ob, OUT / f"{name}.fbx")
+        man["parts"].append({"file": f"{name}.fbx", "frame": "venue", "tris": int(tris),
+                             "slots": [m.name for m in ob.data.materials]})
+        man["levels"].append({"level": lv["level"], "floor_z_m": lv["floor_z"], "suites": len(lv["cuts"]) - 1,
+                              "arc_m": round(float(lv["arc"][-1]), 1)})
+        print(f"{name}: {len(lv['cuts']) - 1} suites, {tris:,} triangles")
+    for name, fn in PROPS.items():
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        ob, tris = bfa.to_blender(name, fn())
+        bfa_export(ob, OUT / f"{name}.fbx")
+        man["parts"].append({"file": f"{name}.fbx", "frame": "own", "tris": int(tris),
+                             "slots": [m.name for m in ob.data.materials]})
+    suites = inventory(levels, seats)
+    INVENTORY.write_text(json.dumps({"venue": "Stadium_Main", "type": "Patio suites (real Levels 4-5)",
+                                     "note": "De-branded replica of the real venue's Patio suites: balcony seats "
+                                             "(the back two rows), glass front, bar and kitchenette, lounge, "
+                                             "restroom, back corridor. Positions in venue model metres.",
+                                     "count": len(suites), "suites": suites}, indent=1) + "\n")
+    man["suites"] = len(suites)
+    (OUT / "suites_manifest.json").write_text(json.dumps(man, indent=1) + "\n")
+    tiers = {}
+    for s in suites:
+        tiers[s["priceTier"]] = tiers.get(s["priceTier"], 0) + 1
+    print(f"{len(suites)} suites, guests {min(s['guests'] for s in suites)}-{max(s['guests'] for s in suites)}, "
+          f"tiers {tiers}")
+    if a.preview:
+        preview(levels, suites, a.preview)
+
+
+def bfa_export(ob, path):
+    import bpy  # type: ignore
+    for o in bpy.data.objects:
+        o.select_set(o == ob)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, apply_unit_scale=True, axis_forward="-Y",
+                             axis_up="Z", mesh_smooth_type="FACE", add_leaf_bones=False, path_mode="RELATIVE",
+                             embed_textures=False)
+
+
+def preview(levels, suites, path):
+    """Cycles check render: the cut bowl, both shells and every suite's furniture, from the field."""
+    import bpy  # type: ignore
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    for f in ["SM_Stadium_Main_Bowl_Suites.fbx", "SM_Suite_Shell_L4.fbx", "SM_Suite_Shell_L5.fbx"]:
+        bpy.ops.import_scene.fbx(filepath=str(OUT / f))
+    protos = {}
+    for name in PROPS:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=str(OUT / f"{name}.fbx"))
+        o = next(iter(set(bpy.data.objects) - before))
+        o.hide_render = True
+        protos[name] = o
+    for s in suites:
+        for f in s["furniture"]:
+            o = protos[f["mesh"]].copy()
+            o.hide_render = False
+            bpy.context.scene.collection.objects.link(o)
+            o.location = f["pos_m"]
+            o.rotation_euler = (0, 0, math.radians(f["yaw_deg"]))
+    cols = {"Carpet": (0.18, 0.16, 0.15), "Tile": (0.6, 0.6, 0.58), "Plaster": (0.8, 0.78, 0.74),
+            "WoodVeneer": (0.35, 0.2, 0.1), "Stone": (0.85, 0.85, 0.82), "Upholstery": (0.25, 0.27, 0.3),
+            "Leather": (0.15, 0.08, 0.04), "BrushedSteel": (0.6, 0.6, 0.62), "Screen": (0.02, 0.05, 0.1),
+            "CeilingLight": (1, 1, 1), "Bottle": (0.3, 0.5, 0.2), "Mirror": (0.7, 0.7, 0.75),
+            "Porcelain": (0.95, 0.95, 0.95), "Concrete": (0.45, 0.45, 0.44), "Fascia": (0.05, 0.05, 0.06),
+            "Fixture": (0.02, 0.02, 0.02)}
+    for mat in bpy.data.materials:
+        mat.use_nodes = True
+        b = mat.node_tree.nodes.get("Principled BSDF")
+        if not b:
+            continue
+        key = next((k for k in cols if mat.name.startswith(k)), None)
+        if mat.name.startswith("GlassClear"):
+            b.inputs["Alpha"].default_value = 0.15
+            b.inputs["Base Color"].default_value = (0.6, 0.7, 0.8, 1)
+        elif key:
+            b.inputs["Base Color"].default_value = (*cols[key], 1)
+            if key == "CeilingLight":
+                b.inputs["Emission Color"].default_value = (1, 0.95, 0.85, 1)
+                b.inputs["Emission Strength"].default_value = 8.0
+        else:
+            b.inputs["Base Color"].default_value = (0.5, 0.5, 0.5, 1)
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = 24
+    sc.render.resolution_x, sc.render.resolution_y = 1400, 800
+    w = bpy.data.worlds.new("w")
+    sc.world = w
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.6
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    sc.collection.objects.link(sun)
+    sun.data.energy = 2.0
+    sun.rotation_euler = (math.radians(50), 0, math.radians(30))
+    lv = levels[0]
+    mid = lv["arc"][-1] / 2
+    import mathutils  # type: ignore
+    c, n = at(lv, mid, -14.0)
+    t, _ = at(lv, mid, 6.0)
+    for k, (eye, look) in enumerate([((c[0], c[1], lv["floor_z"] + 2.0), (t[0], t[1], lv["floor_z"] + 2.5)),
+                                     (tuple(at(lv, mid + 2.0, GLASS_OUT + 0.6)[0]) + (lv["floor_z"] + 1.6,),
+                                      tuple(at(lv, mid - 2.5, GLASS_OUT + 6.5)[0]) + (lv["floor_z"] + 1.0,))]):
+        cam = bpy.data.objects.new(f"cam{k}", bpy.data.cameras.new(f"cam{k}"))
+        sc.collection.objects.link(cam)
+        cam.location = eye
+        d = mathutils.Vector(look) - mathutils.Vector(eye)
+        cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+        cam.data.lens = 20
+        sc.camera = cam
+        sc.render.filepath = path.replace(".png", f"_{k}.png")
+        bpy.ops.render.render(write_still=True)
+
+
+if __name__ == "__main__":
+    main()
