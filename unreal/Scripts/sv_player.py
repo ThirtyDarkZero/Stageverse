@@ -18,6 +18,10 @@ TP_MODE = "/Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode"
 ANIM_BP = "/Game/Mannequin/Animations/ThirdPerson_AnimBP"
 ANIM_SKEL = "/Game/Mannequin/Character/Mesh/SK_Mannequin_Skeleton"
 FAN_DIR = "/Game/Scanned3DPeoplePack/RP_Character"
+IMC = "/Game/ThirdPerson/Input/IMC_Default"
+# the view: a camera high over the right shoulder, eased like a person turning their head
+CAMERA = {"arm_cm": 300.0, "shoulder_cm": 55.0, "height_cm": 85.0, "look_down_deg": 8.0, "fov": 80.0,
+          "follow_lag": 10.0, "turn_lag": 9.0, "look_speed": 0.35}
 FANS = ("rp_nathan_rigged_003_ue4", "rp_sophia_rigged_003_ue4", "rp_eric_rigged_001_ue4", "rp_carla_rigged_001_ue4",
         "rp_manuel_rigged_001_ue4", "rp_claudia_rigged_002_ue4")
 
@@ -65,6 +69,9 @@ def build(h, fan=FANS[0]):
     comp.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
     EAL.save_loaded_asset(bp)
 
+    camera(bp, h)
+    look_speed(h)
+
     gm = _bp(TP_MODE, f"{DEST}/BP_SV_FanGameMode")
     gcdo = unreal.get_default_object(gm.generated_class())
     gcdo.set_editor_property("default_pawn_class", bp.generated_class())
@@ -80,3 +87,70 @@ def build(h, fan=FANS[0]):
     h.log(f"player: BP_SV_Fan wears {fan} (scanned fan, about {tall} tall) with the UE4 mannequin walk/run/jump; "
           f"third-person camera")
     return gm.generated_class()
+
+
+def _templates(bp):
+    """The Blueprint's own components (CameraBoom, FollowCamera), as the editable templates the Details panel shows."""
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    out = {}
+    for hd in sds.k2_gather_subobject_data_for_blueprint(bp):
+        o = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(unreal.SubobjectDataBlueprintFunctionLibrary.get_data(hd))
+        if o:
+            out[o.get_class().get_name()] = o
+    return out
+
+
+def camera(bp, h, cfg=None):
+    """Over the shoulder and high, so you see the building around you; the camera eases after you instead of
+    snapping (follow lag, turn lag) and stays inside walls (it pulls in rather than clipping through a suite wall)."""
+    c = dict(CAMERA, **(cfg or {}))
+    try:
+        t = _templates(bp)
+        arm, cam = t.get("SpringArmComponent"), t.get("CameraComponent")
+        if not arm or not cam:
+            h.warn(f"player camera: CameraBoom / FollowCamera not found in {bp.get_name()} ({sorted(t)})")
+            return
+        for k, v in (("target_arm_length", c["arm_cm"]),
+                     ("socket_offset", unreal.Vector(0.0, c["shoulder_cm"], c["height_cm"])),
+                     ("use_pawn_control_rotation", True), ("do_collision_test", True), ("probe_size", 14.0),
+                     ("enable_camera_lag", True), ("camera_lag_speed", c["follow_lag"]),
+                     ("enable_camera_rotation_lag", True), ("camera_rotation_lag_speed", c["turn_lag"])):
+            arm.set_editor_property(k, v)
+        cam.set_editor_property("relative_rotation", unreal.Rotator(0.0, -c["look_down_deg"], 0.0))
+        cam.set_editor_property("field_of_view", c["fov"])
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        EAL.save_loaded_asset(bp)
+        h.log(f"player camera: over the right shoulder, {c['arm_cm'] / 100:.1f} m back, {c['height_cm'] / 100:.2f} m up, "
+              f"eased turning")
+    except Exception as exc:
+        h.warn(f"player camera not set: {exc}")
+
+
+def look_speed(h, scale=None):
+    """Mouse look at a human pace: a Scalar modifier on the mouse mapping of the template's look action (the project's
+    own copy of the template input, /Game/ThirdPerson/Input). Re-running replaces it, never stacks."""
+    k = CAMERA["look_speed"] if scale is None else scale
+    imc = EAL.load_asset(IMC)
+    if not imc:
+        h.warn(f"mouse speed: {IMC} not found")
+        return
+    try:
+        maps = list(imc.get_editor_property("mappings"))
+        n = 0
+        for m in maps:
+            action = m.get_editor_property("action")
+            key = str(m.get_editor_property("key").get_editor_property("key_name"))
+            if not action or "Look" not in action.get_name() or "Mouse" not in key:
+                continue
+            mods = [x for x in m.get_editor_property("modifiers") if not isinstance(x, unreal.InputModifierScalar)]
+            sc = unreal.new_object(unreal.InputModifierScalar, outer=imc)
+            sc.set_editor_property("scalar", unreal.Vector(k, k, 1.0))
+            mods.append(sc)
+            m.set_editor_property("modifiers", mods)
+            n += 1
+        imc.set_editor_property("mappings", maps)
+        EAL.save_loaded_asset(imc)
+        h.log(f"mouse look: {k:g} x the template speed on {n} mapping(s)" if n else
+              "mouse look: no mouse mapping on the look action found")
+    except Exception as exc:
+        h.warn(f"mouse speed not set: {exc}")
