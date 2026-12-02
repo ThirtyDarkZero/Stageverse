@@ -143,8 +143,21 @@ def look_speed(h, scale=None):
             if not action or "Look" not in action.get_name() or "Mouse" not in key:
                 continue
             mods = [x for x in m.get_editor_property("modifiers") if not isinstance(x, unreal.InputModifierScalar)]
-            sc = unreal.new_object(unreal.InputModifierScalar, outer=imc)
-            sc.set_editor_property("scalar", unreal.Vector(k, k, 1.0))
+            # UE 5.3: Scalar is EditInstanceOnly, and Python counts an edit-inline object inside an asset as a template
+            # (PropertyAccessUtil::IsObjectTemplate), so it refuses the edit there. Set it while the modifier still
+            # lives in the transient package, then move it into the input asset so it is saved with it.
+            want = unreal.Vector(k, k, 1.0)
+            sc = unreal.new_object(unreal.InputModifierScalar)
+            sc.set_editor_property("scalar", want)
+            name, i = "SV_LookSpeed", 0
+            while unreal.find_object(imc, name):
+                i += 1
+                name = f"SV_LookSpeed_{i}"
+            if not sc.rename(name, imc):
+                raise RuntimeError("could not move the speed modifier into the input asset")
+            got = sc.get_editor_property("scalar")
+            if abs(got.x - k) > 1e-4 or abs(got.y - k) > 1e-4:
+                raise RuntimeError(f"scalar reads back as {got}, wanted {k}")
             mods.append(sc)
             m.set_editor_property("modifiers", mods)
             n += 1
