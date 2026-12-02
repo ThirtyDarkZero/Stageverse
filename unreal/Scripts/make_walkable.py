@@ -12,6 +12,12 @@ What it does:
     climbs stairs and the bowl's treads). If the template is not in the project it falls back to Unreal's
     built-in flying pawn, which is still solid.
   - A player start on the floor, in the perimeter aisle behind the last row of floor chairs, facing the stage.
+  - Real concrete in the bowl (sv_walk.py): a tread under every seat, aisle stairs between the sections, and stair
+    flights from the front rows down to the floor and from the top rows back to the concourse behind each tier.
+  - The player is one of the fans (sv_player.py): a scanned person from the crowd, third-person camera, walk/run/jump,
+    when the Third Person template content is in the project (else the First Person template's walker).
+Engine assets (/Engine/...) are never edited; an earlier version set complex collision on the engine's Cube and
+Cylinder, and this puts them back.
 Note: the editor viewport camera always flies through walls; press Play to walk.
 Safe to re-run.
 """
@@ -23,6 +29,11 @@ import sys
 
 import unreal
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sv_player  # noqa: E402
+import sv_walk  # noqa: E402
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 EAL = unreal.EditorAssetLibrary
 # label prefixes and mesh-name words that must never be solid
 SOFT_LABELS = ("Prod_Crowd", "Prod_Lights_", "Prod_AisleLights", "Prod_HouseLight", "Light_", "Prod_IMAG_Camera",
@@ -32,6 +43,7 @@ SOFT_MESH_WORDS = ("Beam", "Cone", "LowFog", "Fog", "Haze", "Laser", "Glow", "Cr
 OUT_OF_REACH = ("SM_Stadium_Main_Canopy", "SM_Stadium_Main_CenterBoard", "SM_Stadium_Main_FieldMarkings",
                 "SM_Stadium_Main_Seats")
 GAME_MODES = ("BP_FirstPersonGameMode", "BP_ThirdPersonGameMode")
+ENGINE_SHAPES = ("/Engine/BasicShapes/Cube", "/Engine/BasicShapes/Cylinder")
 
 
 def log(m):
@@ -58,6 +70,7 @@ def args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kit", required=True)
     ap.add_argument("--level", required=True)
+    ap.add_argument("--fan", default=sv_player.FANS[0], help="which scanned fan the player wears: " + ", ".join(sv_player.FANS))
     return ap.parse_args(argv)
 
 
@@ -66,7 +79,51 @@ def sub():
 
 
 def smt():
-    return unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    # In the UE 5.3 commandlet get_editor_subsystem(StaticMeshEditorSubsystem) returns None instead of raising,
+    # so fall back to the older EditorStaticMeshLibrary (same functions) on None too.
+    try:
+        s = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    except Exception:
+        s = None
+    return s or unreal.EditorStaticMeshLibrary
+
+
+class Helpers:
+    log = staticmethod(lambda m: log(m))
+    warn = staticmethod(lambda m: warn(m))
+
+
+def add_instanced_component(actor, name):
+    """A Hierarchical Instanced Static Mesh component added to a placed actor (like +Add in the Details panel)."""
+    try:
+        sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+        root = sds.k2_gather_subobject_data_for_instance(actor)[0]
+        params = unreal.AddNewSubobjectParams(parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent,
+                                              blueprint_context=None)
+        handle, fail = sds.add_new_subobject(params)
+        try:
+            sds.rename_subobject(handle, unreal.Text(name))
+        except Exception:
+            pass
+        comp = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(unreal.SubobjectDataBlueprintFunctionLibrary.get_data(handle))
+        if comp:
+            return comp
+        warn(f"add component: {fail}")
+    except Exception as exc:
+        warn(f"subobject subsystem: {exc}")
+    return actor.add_component_by_class(unreal.HierarchicalInstancedStaticMeshComponent, False, unreal.Transform(), False)
+
+
+def restore_engine_shapes():
+    """Put the engine's Cube and Cylinder back to their default collision (an earlier version of this script set
+    complex-as-simple on them, which reaches every project on this Unreal install)."""
+    for p in ENGINE_SHAPES:
+        m = EAL.load_asset(p)
+        bs = m.get_editor_property("body_setup") if m else None
+        if bs and bs.get_editor_property("collision_trace_flag") != unreal.CollisionTraceFlag.CTF_USE_DEFAULT:
+            bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_DEFAULT)
+            EAL.save_loaded_asset(m)
+            log(f"engine {p.rsplit('/', 1)[-1]}: collision back to the engine default")
 
 
 def complex_as_simple(mesh, done):
@@ -74,6 +131,9 @@ def complex_as_simple(mesh, done):
     key = mesh.get_path_name()
     if key in done:
         return done[key]
+    if key.startswith("/Engine/"):  # never edit engine assets: their simple collision is used as it is
+        done[key] = True
+        return True
     ok = False
     try:
         bs = mesh.get_editor_property("body_setup")
@@ -138,6 +198,8 @@ def collision():
     done, n_solid, n_soft, seats = {}, 0, 0, 0
     for a in sub().get_all_level_actors():
         lab = a.get_actor_label()
+        if lab.startswith(sv_walk.LABEL):  # the bowl treads and stairs set their own collision
+            continue
         comps = a.get_components_by_class(unreal.StaticMeshComponent)
         if not comps:
             continue
@@ -170,7 +232,12 @@ def collision():
         f"box each, {n_soft} non-solid (beams, fog, crowd, roof)")
 
 
-def game_mode():
+def game_mode(cls=None):
+    if cls:
+        world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+        setp(world.get_world_settings(), "default_game_mode", cls)
+        log("player: BP_SV_FanGameMode: walk with WASD and the mouse, jump with Space, as one of the fans")
+        return
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
     found = {}
     for ad in reg.get_assets_by_path("/Game", recursive=True):
@@ -199,11 +266,28 @@ def main():
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not les.load_level(a.level):
         raise RuntimeError(f"could not load {a.level}")
+    restore_engine_shapes()
     collision()
-    game_mode()
+    bowl_stairs(a.kit)
+    game_mode(sv_player.build(Helpers, a.fan))
     place_start(a.kit)
     les.save_current_level()
     log("walkable: press Play to walk the building (the editor camera itself always flies through walls)")
+
+
+def bowl_stairs(kit_path):
+    kit = json.load(open(kit_path))
+    venue = next((x for x in sub().get_all_level_actors() if x.get_actor_label() == "Prod_BowlSeats"), None)
+    if not venue:
+        warn("no Prod_BowlSeats in this level (run build_production.py --steps bowl): no treads or aisle stairs")
+        return
+    bm = json.load(open(os.path.join(REPO, "unreal/SourceArt/Production", kit["stageKit"], "bowl_manifest.json")))
+    st = sv_walk.build(Helpers, kit, venue.get_actor_location(),
+                       os.path.join(REPO, "unreal/SourceArt/Venues/Stadium_Main/seats.json"),
+                       bm["seat"]["tread_below_seat_m"] * 100.0, f"Show/{kit['stageKit']}", add_instanced_component)
+    log(f"bowl: {st['treads']:,} seat treads, {st['aisle rows']:,} aisle rows with {st['aisle steps']:,} extra steps "
+        f"({st['aisle blocks']:,} solid blocks), {st['flight blocks']:,} flight blocks")
+    log("bowl exits: " + ", ".join(f"{k} {v}" for k, v in sorted(st.items()) if k.startswith(("top", "front", "aisle breaks"))))
 
 
 def place_start(kit_path):
