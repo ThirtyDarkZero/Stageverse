@@ -478,10 +478,15 @@ def aisle_lights(seats, killed):
     return A[keep].tolist()
 
 
-def house_lights(seats, n=24):
-    """The building's house lights: a ring of floods under the roof edge, one per slice of the bowl, each aimed at the
-    middle of the seats in its slice so every section is lit at walk-in and after the show. Seat-map frame (Unreal cm,
-    venue actor), like the aisle lights. Returns [{id, pos [x, y, z], aim [x, y, z], cone, cd}]."""
+HOUSE_CD = 40000.0      # per bowl flood (2026-12-02: Rob wants the house well lit; 24 x 8000 cd read too dark)
+FIELD_CD = 30000.0      # per floor flood
+
+
+def house_lights(seats, n=48):
+    """The building's house lights, like a stadium's roof-ring LED sports lighting: a ring of floods under the roof
+    edge, one per slice of the bowl, each aimed at the middle of the seats in its slice so every section is lit at
+    walk-in and after the show, plus a ring of floods washing the floor. Seat-map frame (Unreal cm, venue actor),
+    like the aisle lights. Returns [{id, pos [x, y, z], aim [x, y, z], cone, cd}]."""
     A = np.array([s[:3] for sec in seats["sections"] for s in sec["seats"]], float)
     c = np.median(A[:, :2], 0)
     ang = np.arctan2(A[:, 1] - c[1], A[:, 0] - c[0])
@@ -506,8 +511,17 @@ def house_lights(seats, n=24):
         cos = (P @ d) / np.linalg.norm(P, axis=1)
         cone = float(np.degrees(np.arccos(np.clip(np.percentile(cos, 3), -1, 1)))) + 4.0
         out.append({"id": f"HouseLight_{k + 1:02d}", "pos": [round(v, 1) for v in pos], "aim": [round(v, 1) for v in aim],
-                    "cone": round(min(cone, 80.0), 1), "cd": 8000.0, "color": [1.0, 0.9, 0.78],
+                    "cone": round(min(cone, 80.0), 1), "cd": HOUSE_CD, "color": [1.0, 0.92, 0.82],
                     "seats": int(m.sum())})
+    # the floor: 12 floods from the same ring, each washing its part of the field (z 0 = field level)
+    rf = float(np.percentile(r, 2)) * 0.85
+    for k in range(12):
+        a = -math.pi + 2 * math.pi * (k + 0.5) / 12
+        pos = [c[0] + math.cos(a) * rf, c[1] + math.sin(a) * rf, top + 900.0]
+        aim = [c[0] + math.cos(a) * rf * 0.25, c[1] + math.sin(a) * rf * 0.2, 0.0]
+        out.append({"id": f"HouseLight_F{k + 1:02d}", "pos": [round(v, 1) for v in pos],
+                    "aim": [round(v, 1) for v in aim], "cone": 38.0, "cd": FIELD_CD, "color": [1.0, 0.95, 0.88],
+                    "seats": 0})
     return out
 
 
