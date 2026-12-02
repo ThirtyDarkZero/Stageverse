@@ -470,9 +470,11 @@ def ribbon_texture(path):
     w, h = 4096, 256
     img = Image.new("RGB", (w, h), art.INK)
     img.paste(art.wordmark(1700, 256, "OBSIDIAN"), (0, 0))
-    art.gold_text(img, (2400, 128), "V8 FOUNDER EDITION", art.font(art.SANS, 70), tracking=0.4, anchor="mm")
-    art.gold_text(img, (3560, 128), "LAUNCHING 2028", art.font(art.SANS, 80), tracking=0.35, anchor="mm", glow=8)
+    art.gold_text(img, (2330, 128), "V8 FOUNDER EDITION", art.font(art.SANS, 62), tracking=0.3, anchor="mm")
+    art.gold_text(img, (3530, 128), "LAUNCHING 2028", art.font(art.SANS, 74), tracking=0.3, anchor="mm", glow=8)
     d = ImageDraw.Draw(img)
+    for x in (1730, 2944, 4060):  # gold diamond separators between phrases (last one meets the wrap)
+        d.polygon([(x, 104), (x + 22, 128), (x, 152), (x - 22, 128)], fill=art.GOLD)
     for y in (12, 243):
         d.line([(0, y), (w, y)], fill=art.GOLD, width=6)
     img.save(path, optimize=True)

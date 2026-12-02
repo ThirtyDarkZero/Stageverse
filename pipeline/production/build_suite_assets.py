@@ -417,6 +417,37 @@ def suite_layout(lv, s0, s1):
 
 
 # ---------------- the model's facade, cut out of the bowl ----------------
+CUT_EDGE = 0.6      # m: straddling faces are split down to this size along the zone edge
+
+
+def _spans(W, inside, n=6):
+    """Does a face whose corners are all outside the zone still cover part of it (a big slab over the suites)?"""
+    a = np.linspace(0, 1, n)
+    pts = [W[0] * (1 - u - v) + W[1] * u + W[2] * v for u in a for v in a if u + v <= 1]
+    return bool(inside(np.array(pts)).any())
+
+
+def _split(V, W, uvs, inside, keep, depth=0):
+    """Recursively halve a triangle (local V, world W, per-corner UVs) on its longest edge until each piece is wholly
+    in or out of the zone or small; keep the pieces whose middle is outside."""
+    c = W.mean(0, keepdims=True)
+    ins = inside(np.vstack([W, c]))
+    L = np.linalg.norm(W[[1, 2, 0]] - W, axis=1)
+    if depth > 22 or L.max() < CUT_EDGE or (ins.all() and L.max() < 4 * CUT_EDGE) or \
+            (not ins.any() and not _spans(W, inside, max(4, int(math.ceil(L.max() / 4.0))))):
+        if not ins[-1]:
+            keep.append((V, uvs))
+        return
+    k = int(np.argmax(L))
+    a, b, o = k, (k + 1) % 3, (k + 2) % 3
+    mV, mW = (V[a] + V[b]) / 2, (W[a] + W[b]) / 2
+    mU = [(u[a] + u[b]) / 2 for u in uvs]
+    _split(np.array([V[a], mV, V[o]]), np.array([W[a], mW, W[o]]), [np.array([u[a], m, u[o]]) for u, m in zip(uvs, mU)],
+           inside, keep, depth + 1)
+    _split(np.array([mV, V[b], V[o]]), np.array([mW, W[b], W[o]]), [np.array([m, u[b], u[o]]) for u, m in zip(uvs, mU)],
+           inside, keep, depth + 1)
+
+
 def cut_bowl(levels, z_top):
     """Copy of the bowl with every face inside the suite zone removed (facade, slabs, soffits between the levels)."""
     import bpy  # type: ignore
@@ -431,22 +462,55 @@ def cut_bowl(levels, z_top):
     mw = np.array(ob.matrix_world)
     bm = bmesh.new()
     bm.from_mesh(ob.data)
-    kill = []
+    zone_out = GLASS_OUT + ROOM_D + CORR_D + 0.6
+
+    def inside(W):
+        """Per point: inside the suite zone (behind the balcony line, in front of the corridor, between the ends)."""
+        d, i = t.query(W[:, :2])
+        P, N = lo["line"][i], lo["out"][i]
+        out = np.einsum("ij,ij->i", W[:, :2] - P, N)
+        lat = np.sqrt(np.maximum(d ** 2 - out ** 2, 0))
+        ends = (i == 0) | (i == len(lo["line"]) - 1)
+        return (out > 0.7) & (out < zone_out) & ~(ends & (lat > 1.0))
+
+    uv_layers = list(bm.loops.layers.uv.values())
+    kill, pieces = [], []
     for f in bm.faces:
         V = np.array([list(v.co) for v in f.verts])
         W = V @ mw[:3, :3].T + mw[:3, 3]
         if W[:, 2].min() < z0 - 0.01 or W[:, 2].max() > z1 + 0.01:
             continue
-        d, i = t.query(W[:, :2])
-        P, N = lo["line"][i], lo["out"][i]
-        out = np.einsum("ij,ij->i", W[:, :2] - P, N)
-        lat = np.sqrt(np.maximum(d ** 2 - out ** 2, 0))
-        # inside the zone, and not past either end of the level (nearest point an end point and lateral > 1 m)
-        ends = (i == 0) | (i == len(lo["line"]) - 1)
-        if np.all((out > 0.7) & (out < GLASS_OUT + ROOM_D + CORR_D + 0.6)) and not np.any(ends & (lat > 1.0)):
+        ins = inside(W)
+        if ins.all():
             kill.append(f)
+        elif ins.any() or _spans(W, inside, max(4, int(math.ceil(np.ptp(W[:, :2], 0).max() / 4.0)))):
+            # straddles the zone edge (the concourse slab over the Level 5 suites is one big face): cut it finely
+            # and keep only the parts outside the zone
+            uvs = [np.array([list(l[ul].uv) for l in f.loops]) for ul in uv_layers]
+            keep = []
+            for k in range(1, len(V) - 1):
+                idx = [0, k, k + 1]
+                _split(V[idx], W[idx], [u[idx] for u in uvs], inside, keep)
+            kill.append(f)
+            pieces.append((f.material_index, f.smooth, keep))
     n = len(kill)
     bmesh.ops.delete(bm, geom=kill, context="FACES")
+    added = 0
+    for mat, smooth_, keep in pieces:
+        for Vt, uvs in keep:
+            vs = [bm.verts.new(tuple(p)) for p in Vt]
+            try:
+                nf = bm.faces.new(vs)
+            except ValueError:
+                continue
+            nf.material_index = mat
+            nf.smooth = smooth_
+            for ul, uv in zip(uv_layers, uvs):
+                for l, q in zip(nf.loops, uv):
+                    l[ul].uv = tuple(q)
+            added += 1
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
+    print(f"cut_bowl: {len(pieces)} faces straddled the suite zone, re-cut into {added} pieces outside it")
     bm.to_mesh(ob.data)
     bm.free()
     ob.name = ob.data.name = "SM_Stadium_Main_Bowl_Suites"
