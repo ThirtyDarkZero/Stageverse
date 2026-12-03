@@ -198,12 +198,12 @@ def wpo_material(h, path):
     # load_asset, not does_asset_exist: in the commandlet the asset registry does not list /Engine content
     src = unreal.load_asset(WPO_TEMPLATE)
     if not src:
-        h.warn(f"crowd: {WPO_TEMPLATE} not in this Unreal, no World Position Offset")
+        h.warn(f"{path}: {WPO_TEMPLATE} not in this Unreal, no World Position Offset")
         return None, None
     d, n = path.rsplit("/", 1)
     mat = h.tools().duplicate_asset(n, d, src)
     if not mat:
-        h.warn(f"crowd: could not copy {WPO_TEMPLATE}")
+        h.warn(f"{path}: could not copy {WPO_TEMPLATE}")
         return None, None
     try:
         mine = [e for e in unreal.ObjectIterator(unreal.MaterialExpression) if e.get_outer() == mat]
@@ -231,7 +231,7 @@ def wpo_material(h, path):
             h.setp(mat, k, val)
         return mat, keep
     except Exception as exc:
-        h.warn(f"crowd: World Position Offset template failed ({exc}), the crowd stands still")
+        h.warn(f"{path}: World Position Offset template failed ({exc}), it will not move")
         eal.delete_asset(path)
         return None, None
 

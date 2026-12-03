@@ -230,10 +230,24 @@ def import_texture(png, name, kind):
 
 
 # ---------------- materials ----------------
-def new_material(name):
+WPO_PINS = {}   # material path -> the node standing in for its World Position Offset input (see new_material)
+
+
+def new_material(name, wpo=False):
+    """A fresh material. wpo=True: it will move its vertices; where this Unreal's Python hides the World Position
+    Offset input (UE 5.3), it is made from the engine template whose WPO is already wired (sv_crowd.wpo_material)
+    and Outs connects "wpo" to that template's node instead."""
     path = f"{MAT}/{name}"
     if unreal.EditorAssetLibrary.does_asset_exist(path):
         unreal.EditorAssetLibrary.delete_asset(path)
+    if wpo and getattr(unreal.MaterialProperty, "MP_WORLD_POSITION_OFFSET", None) is None:
+        import types
+        import sv_crowd
+        h = types.SimpleNamespace(unreal=unreal, setp=setp, warn=warn, log=log, tools=tools)
+        mat, pin = sv_crowd.wpo_material(h, path)
+        if mat is not None:
+            WPO_PINS[mat.get_path_name()] = pin
+            return mat
     return tools().create_asset(name, MAT, unreal.Material, unreal.MaterialFactoryNew())
 
 
@@ -803,8 +817,9 @@ class Outs:
         self.mel = unreal.MaterialEditingLibrary
         self.mp = unreal.MaterialProperty
         self.make = None
+        self.wpo_pin = WPO_PINS.get(mat.get_path_name())   # made by new_material(..., wpo=True) on UE 5.3
         attrs = getattr(self.mp, "MP_MATERIAL_ATTRIBUTES", None)
-        if getattr(self.mp, "MP_WORLD_POSITION_OFFSET", None) is None and attrs is not None:
+        if self.wpo_pin is None and getattr(self.mp, "MP_WORLD_POSITION_OFFSET", None) is None and attrs is not None:
             try:
                 mat.set_editor_property("use_material_attributes", True)
                 self.make = self.mel.create_material_expression(mat, unreal.MaterialExpressionMakeMaterialAttributes, -400, 300)
@@ -816,9 +831,15 @@ class Outs:
                 setp(mat, "use_material_attributes", False)
 
     def can_wpo(self):
-        return self.make is not None or getattr(self.mp, "MP_WORLD_POSITION_OFFSET", None) is not None
+        return (self.wpo_pin is not None or self.make is not None
+                or getattr(self.mp, "MP_WORLD_POSITION_OFFSET", None) is not None)
 
     def connect(self, expr, key, pin=""):
+        if key == "wpo" and self.wpo_pin is not None:
+            ok = self.mel.connect_material_expressions(expr, pin, self.wpo_pin, "A")
+            if not ok:
+                warn("could not connect to the World Position Offset node from the engine template")
+            return ok
         if self.make is not None:
             want = self.PINS[key][1]
             # the pin's name as this Unreal spells it (with or without spaces), else the name we expect
@@ -886,13 +907,16 @@ def sweep_wpo(mat, outs, clock, sweep_src, bars, pan, piv):
     e = custom(mat, SWEEP_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
                {"D": (d, ""), "P": (piv, ""), "Beat": (clock, ""), "Sweep": (sw, ""), "Bars": (bars, ""), "Pan": (pan, "")},
                -1100, 950, "Pan sweep")
-    outs.connect(e, "wpo")
+    if outs.connect(e, "wpo"):
+        log(f"{mat.get_name()}: pan sweep wired to World Position Offset")
+    else:
+        warn(f"{mat.get_name()}: pan sweep not connected, these lights hold still")
 
 
 def fixture_master(mpc, groups):
     """M_Prod_Fixture: black fixture bodies and glowing lenses, run by the show (MPC_ShowLights)."""
     mel = unreal.MaterialEditingLibrary
-    mat = new_material("M_Prod_Fixture")
+    mat = new_material("M_Prod_Fixture", wpo=True)
     setp(mat, "used_with_instanced_static_meshes", True)
     prm = light_params(mat, -2300, 0, {"Color": (0.02, 0.02, 0.022), "Roughness": 0.45, "Metallic": 0.3, "IsLens": 0.0,
                                        "Pan": 1.0, "Bars": 4.0, "Own": (0.0, 0.0, 0.0), "OwnBright": 0.0})
@@ -916,7 +940,7 @@ def fixture_master(mpc, groups):
 def beam_master(mpc, groups):
     """M_Prod_Beam: a beam of light in haze on the unit beam cone (additive, unlit, two-sided), run by the show."""
     mel = unreal.MaterialEditingLibrary
-    mat = new_material("M_Prod_Beam")
+    mat = new_material("M_Prod_Beam", wpo=True)
     for k, v in (("used_with_instanced_static_meshes", True), ("blend_mode", unreal.BlendMode.BLEND_ADDITIVE),
                  ("shading_model", unreal.MaterialShadingModel.MSM_UNLIT), ("two_sided", True)):
         setp(mat, k, v)
