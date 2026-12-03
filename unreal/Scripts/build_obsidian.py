@@ -122,8 +122,13 @@ def clear_folder():
 
 
 # ---------------- import ----------------
-def import_mesh(name, normals=False):
+def import_mesh(name, normals=False, clean=False):
+    """clean: throw the old asset away first. A re-import over an asset keeps that asset's material slots, so a mesh
+    whose materials changed (the car: many finishes then, one captured finish now) would keep its old ones."""
     fbx = os.path.join(SRC, f"{name}.fbx")
+    if clean and EAL.does_asset_exist(f"{DEST}/Meshes/{name}"):
+        if not EAL.delete_asset(f"{DEST}/Meshes/{name}"):
+            warn(f"{name}: the old asset could not be removed; its old material slots may remain")
     task = unreal.AssetImportTask()
     for k, v in (("filename", fbx), ("destination_path", f"{DEST}/Meshes"), ("destination_name", name),
                  ("replace_existing", True), ("automated", True), ("save", True)):
@@ -325,8 +330,17 @@ def car_material():
     EAL.save_loaded_asset(mrc)
     mat = fresh(f"{MAT}/M_Obs_CarCapture", unreal.Material, unreal.MaterialFactoryNew())
     tb = expr(mat, unreal.MaterialExpressionTextureSample, -800, 0, texture=base)
-    tm = expr(mat, unreal.MaterialExpressionTextureSample, -800, 300, texture=mrc,
-              sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    # the sampler has to agree with how the texture ended up stored, or the material fails and shows the grey default
+    ST = unreal.MaterialSamplerType
+    try:
+        linear = not mrc.get_editor_property("srgb")
+        masks = linear and mrc.get_editor_property("compression_settings") == unreal.TextureCompressionSettings.TC_MASKS
+    except Exception:
+        linear = masks = False
+    sampler = ST.SAMPLERTYPE_MASKS if masks else ST.SAMPLERTYPE_LINEAR_COLOR if linear else ST.SAMPLERTYPE_COLOR
+    if not masks:
+        warn("car: T_ObsV8_MRC did not take its mask settings; the finish will read a little off")
+    tm = expr(mat, unreal.MaterialExpressionTextureSample, -800, 300, texture=mrc, sampler_type=sampler)
     tg = expr(mat, unreal.MaterialExpressionTextureSample, -800, 650, texture=glow)
     MEL.connect_material_property(tb, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
     MEL.connect_material_property(tm, "R", unreal.MaterialProperty.MP_METALLIC)
@@ -383,11 +397,14 @@ def materials():
     return out
 
 
-def dress(comp, mesh, mats):
+def dress(comp, mesh, mats, only=None):
+    """Materials by slot name. only: one material for every slot, whatever the slots are called."""
     for i, sl in enumerate(mesh.get_editor_property("static_materials")):
         nm = str(sl.get_editor_property("material_slot_name"))
         key = nm if nm in mats else max((k for k in mats if nm.startswith(k)), key=len, default=None)
-        if key:
+        if only is not None:
+            comp.set_material(i, only)
+        elif key:
             comp.set_material(i, mats[key])
         else:
             warn(f"{mesh.get_name()}: no material for slot {nm}")
@@ -398,14 +415,14 @@ def ue_loc(venue_loc, p):
     return unreal.Vector(venue_loc.x + p[0] * 100.0, venue_loc.y - p[1] * 100.0, venue_loc.z + p[2] * 100.0)
 
 
-def place(mesh, label, loc, yaw_deg, mats, hard, folder=FOLDER, movable=False):
+def place(mesh, label, loc, yaw_deg, mats, hard, folder=FOLDER, movable=False, only=None):
     a = sub().spawn_actor_from_class(unreal.StaticMeshActor, loc, unreal.Rotator(0.0, 0.0, -yaw_deg))
     a.set_actor_label(label)
     a.set_folder_path(folder)
     c = a.static_mesh_component
     setp(c, "mobility", unreal.ComponentMobility.MOVABLE if movable else unreal.ComponentMobility.STATIC)
     c.set_static_mesh(mesh)
-    dress(c, mesh, mats)
+    dress(c, mesh, mats, only)
     solid(c, hard)
     return a
 
@@ -445,7 +462,16 @@ def spot(loc, target, label, cd, cone, shadows, folder):
 
 def showrooms(venue_loc, data, mats):
     meshes = {}
-    car = import_mesh("SM_Obsidian_V8", normals=True)
+    skin = mats.get("CarCapture")       # the captured car wears one finish over all of it
+    car = import_mesh("SM_Obsidian_V8", normals=True, clean=skin is not None)
+    slots = [str(sl.get_editor_property("material_slot_name")) for sl in car.get_editor_property("static_materials")]
+    if skin is not None:
+        for i in range(len(slots)):     # on the mesh itself too, so it is never left on the grey default
+            try:
+                car.set_material(i, skin)
+            except Exception as exc:
+                warn(f"car: finish not set on the mesh ({exc})")
+        log(f"car: material slots {slots}, all wearing {skin.get_name()}")
     solid_mesh(car)
     table = import_mesh("SM_Obsidian_Turntable")
     solid_mesh(table)
@@ -463,10 +489,19 @@ def showrooms(venue_loc, data, mats):
         tt = place(table, f"{s['id']}_Turntable", ue_loc(venue_loc, s["turntable_m"]), s["yaw_deg"], mats, True,
                    f"{FOLDER}/Showrooms", movable=True)
         c = place(car, f"{s['id']}_ObsidianV8", ue_loc(venue_loc, s["car_m"]), s["yaw_deg"] - 35.0, mats, True,
-                  f"{FOLDER}/Showrooms", movable=True)
+                  f"{FOLDER}/Showrooms", movable=True, only=skin)
         c.attach_to_actor(tt, "", unreal.AttachmentRule.KEEP_WORLD, unreal.AttachmentRule.KEEP_WORLD,
                           unreal.AttachmentRule.KEEP_WORLD, False)
         turning += add_rotation(tt, s.get("rpm", 0.75) * 6.0)
+        try:    # the paint's mirror layer shows the room around it, not the open sky
+            cm = s["car_m"]
+            rc0 = sub().spawn_actor_from_class(unreal.SphereReflectionCapture,
+                                               ue_loc(venue_loc, (cm[0], cm[1], cm[2] + 1.7)))
+            rc0.set_actor_label(f"{s['id']}_Reflections")
+            rc0.set_folder_path(f"{FOLDER}/Showrooms/Lights")
+            setp(rc0.get_editor_property("capture_component"), "influence_radius", 900.0)
+        except Exception as exc:
+            warn(f"showroom reflections: {exc}")
         L = s["lights"]
         tgt = ue_loc(venue_loc, L["target"])
         for k, p in enumerate(L["spots"]):
