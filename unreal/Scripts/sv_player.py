@@ -19,9 +19,14 @@ ANIM_BP = "/Game/Mannequin/Animations/ThirdPerson_AnimBP"
 ANIM_SKEL = "/Game/Mannequin/Character/Mesh/SK_Mannequin_Skeleton"
 FAN_DIR = "/Game/Scanned3DPeoplePack/RP_Character"
 IMC = "/Game/ThirdPerson/Input/IMC_Default"
-# the view: a camera high over the right shoulder, eased like a person turning their head
-CAMERA = {"arm_cm": 300.0, "shoulder_cm": 55.0, "height_cm": 85.0, "look_down_deg": 8.0, "fov": 80.0,
-          "follow_lag": 10.0, "turn_lag": 9.0, "look_speed": 0.35}
+# the view, framed like the big third-person open-world games: the camera rides above the fan's head (about 2.2 m off
+# the floor), 3.2 m back and a little to the right, tipped down 12 degrees. That puts the head just above the middle of
+# the picture and the feet near the bottom, the fan left of centre, and the way ahead in clear view over the head.
+CAMERA = {"arm_cm": 320.0, "shoulder_cm": 50.0, "height_cm": 125.0, "look_down_deg": 12.0, "fov": 75.0,
+          "follow_lag": 9.0, "turn_lag": 8.0, "look_speed": 0.35}
+# the body that bumps into things: slim enough for the stepped aisles between seat sections (the template's is 84 cm
+# across), full height kept
+BODY = {"radius_cm": 30.0, "half_height_cm": 96.0}
 FANS = ("rp_nathan_rigged_003_ue4", "rp_sophia_rigged_003_ue4", "rp_eric_rigged_001_ue4", "rp_carla_rigged_001_ue4",
         "rp_manuel_rigged_001_ue4", "rp_claudia_rigged_002_ue4")
 
@@ -67,6 +72,13 @@ def build(h, fan=FANS[0]):
         comp.set_skeletal_mesh(mesh)
     comp.set_editor_property("anim_class", anim.generated_class())
     comp.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
+    try:
+        cap = cdo.get_editor_property("capsule_component")
+        cap.set_editor_property("capsule_half_height", BODY["half_height_cm"])
+        cap.set_editor_property("capsule_radius", BODY["radius_cm"])
+        h.log(f"player: body {BODY['radius_cm'] * 2:.0f} cm across, {BODY['half_height_cm'] * 2 / 100:.2f} m tall")
+    except Exception as exc:
+        h.warn(f"player: body size not set ({exc})")
     EAL.save_loaded_asset(bp)
 
     camera(bp, h)
@@ -120,8 +132,8 @@ def camera(bp, h, cfg=None):
         cam.set_editor_property("field_of_view", c["fov"])
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
         EAL.save_loaded_asset(bp)
-        h.log(f"player camera: over the right shoulder, {c['arm_cm'] / 100:.1f} m back, {c['height_cm'] / 100:.2f} m up, "
-              f"eased turning")
+        h.log(f"player camera: above the head and over the right shoulder, {c['arm_cm'] / 100:.1f} m back, "
+              f"{(96.0 + c['height_cm']) / 100:.1f} m off the floor, looking {c['look_down_deg']:.0f} degrees down")
     except Exception as exc:
         h.warn(f"player camera not set: {exc}")
 

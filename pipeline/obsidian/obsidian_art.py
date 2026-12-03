@@ -4,7 +4,7 @@ Obsidian sign, screen, ribbon board and banner in the stadium samples from (one 
 Atlas regions (pixels, x0, y0, x1, y1), also written to the manifest so the meshes and Unreal agree:
   wall      LED video wall: the car, OBSIDIAN V8, FOUNDER EDITION, LAUNCHING 2028
   specs     spec wall: every number from the blueprint
-  blueprint Rob's blueprint sheet (backlit display)
+  blueprint the design reveal board: the 3D model's profile, rear three-quarter and rear (backlit display)
   launch    LAUNCHING 2028 strip
   wordmark  crest + OBSIDIAN
   stadium   crest + OBSIDIAN STADIUM
@@ -132,7 +132,7 @@ def wordmark(w, h, text="OBSIDIAN", sub=None, bg=INK):
     return img
 
 
-def hero_wall(car_img, w=4096, h=1024):
+def hero_wall(car_img, w=4096, h=1024, studio=False):
     """The LED wall: night-black with a gold horizon, the car on the left, the launch on the right."""
     img = Image.new("RGB", (w, h), INK)
     arr = np.zeros((h, w, 3), float)
@@ -142,7 +142,15 @@ def hero_wall(car_img, w=4096, h=1024):
     img = Image.fromarray(np.clip(arr + np.array(INK), 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(img)
     d.line([(0, int(h * 0.82)), (w, int(h * 0.82))], fill=BRONZE, width=3)
-    if car_img is not None:
+    if car_img is not None and studio:
+        # a studio render of the 3D model, floor and all: full height on the left, dissolving into the wall
+        c = car_img.convert("RGB")
+        c = c.crop((0, int(c.height * 0.11), c.width, int(c.height * 0.95)))
+        c = c.resize((int(c.width * h / c.height), h), Image.LANCZOS)
+        ramp = np.clip((c.width - np.arange(c.width)) / 420.0, 0, 1) * np.clip((np.arange(c.width) + 60) / 200.0, 0, 1)
+        m = Image.fromarray((np.repeat(ramp[None, :], h, 0) * 255).astype(np.uint8), "L")
+        img.paste(c, (0, 0), m)
+    elif car_img is not None:
         c = car_img.convert("RGB")
         s = (w * 0.52) / c.width
         c = c.resize((int(c.width * s), int(c.height * s)), Image.LANCZOS)
@@ -185,7 +193,38 @@ def spec_sheet(w=2048, h=1024):
     return img
 
 
-def banner(kind, car_img=None, w=512, h=1024):
+def reveal_board(side, rear34, rear, w=1536, h=1024):
+    """The design reveal board: three studio renders of the 3D model in gold-edged frames."""
+    img = Image.new("RGB", (w, h), (10, 10, 12))
+    d = ImageDraw.Draw(img)
+    d.rectangle([10, 10, w - 11, h - 11], outline=BRONZE, width=4)
+    paste_rgba(img, crest(84), (40, 30))
+    gold_text(img, (150, 62), "OBSIDIAN V8  FOUNDER EDITION", font(SERIF, 44), tracking=0.12, anchor="lm", glow=5)
+    gold_text(img, (w - 44, 64), "DESIGN REVEAL", font(SANS, 22), tracking=0.5, anchor="rm")
+    d.line([(40, 124), (w - 40, 124)], fill=GOLD, width=3)
+
+    def panel(im, box, crop, label):
+        x0, y0, x1, y1 = box
+        c = im.convert("RGB")
+        cw, ch = c.size
+        c = c.crop((int(crop[0] * cw), int(crop[1] * ch), int(crop[2] * cw), int(crop[3] * ch)))
+        # fill the frame, trimming whichever way the picture overhangs
+        k = max((x1 - x0) / c.width, (y1 - y0) / c.height)
+        c = c.resize((int(math.ceil(c.width * k)), int(math.ceil(c.height * k))), Image.LANCZOS)
+        ox, oy = (c.width - (x1 - x0)) // 2, (c.height - (y1 - y0)) // 2
+        c = np.asarray(c.crop((ox, oy, ox + x1 - x0, oy + y1 - y0)), float)
+        c[-70:] *= np.linspace(1.0, 0.35, 70)[:, None, None]      # a shaded foot, so the caption reads on a pale floor
+        img.paste(Image.fromarray(c.astype(np.uint8)), (x0, y0))
+        d.rectangle([x0, y0, x1 - 1, y1 - 1], outline=BRONZE, width=2)
+        gold_text(img, (x0 + 22, y1 - 28), label, font(SANS, 22), tracking=0.45, anchor="lm")
+
+    panel(side, (40, 146, w - 40, 566), (0.0, 0.24, 1.0, 0.80), "PROFILE")
+    panel(rear34, (40, 584, w // 2 - 9, h - 40), (0.04, 0.06, 0.98, 0.98), "REAR THREE-QUARTER")
+    panel(rear, (w // 2 + 9, 584, w - 40, h - 40), (0.04, 0.10, 0.96, 0.98), "REAR")
+    return img
+
+
+def banner(kind, car_img=None, w=512, h=1024, studio=False):
     img = Image.new("RGB", (w, h), INK)
     d = ImageDraw.Draw(img)
     d.rectangle([10, 10, w - 11, h - 11], outline=BRONZE, width=3)
@@ -194,9 +233,16 @@ def banner(kind, car_img=None, w=512, h=1024):
         gold_text(img, (w / 2, 640), "OBSIDIAN", font(SERIF, 66), tracking=0.18, anchor="mm", glow=6)
         gold_text(img, (w / 2, 740), "STADIUM", font(SANS, 44), tracking=0.6, anchor="mm")
     elif kind == "car" and car_img is not None:
-        c = car_img.convert("RGB").crop((int(car_img.width * 0.12), 0, int(car_img.width * 0.88), car_img.height))
+        box = (0.10, 0.20, 0.97, 0.96) if studio else (0.12, 0.0, 0.88, 1.0)
+        c = car_img.convert("RGB").crop((int(car_img.width * box[0]), int(car_img.height * box[1]),
+                                         int(car_img.width * box[2]), int(car_img.height * box[3])))
         c = c.resize((w - 40, int(c.height * (w - 40) / c.width)), Image.LANCZOS)
-        img.paste(c, (20, 330))
+        if studio:      # the render has its own floor: let its edges melt into the banner
+            m = Image.new("L", c.size, 0)
+            ImageDraw.Draw(m).rectangle([26, 20, c.width - 27, c.height - 21], fill=255)
+            img.paste(c, (20, 430 - c.height // 2), m.filter(ImageFilter.GaussianBlur(14)))
+        else:
+            img.paste(c, (20, 330))
         gold_text(img, (w / 2, 150), "OBSIDIAN", font(SERIF, 66), tracking=0.18, anchor="mm", glow=6)
         gold_text(img, (w / 2, 230), "V8", font(SERIF, 70), tracking=0.2, anchor="mm")
         gold_text(img, (w / 2, 820), "LAUNCHING", font(SANS, 52), tracking=0.35, anchor="mm")
@@ -215,12 +261,16 @@ def banner(kind, car_img=None, w=512, h=1024):
     return img
 
 
-def atlas(car_hero, car_side):
+def atlas(car_hero, car_side, board=None, studio=False):
+    """studio: the car pictures are studio renders of the 3D model (floor included), not cut-outs.
+    board: the picture for the backlit display (the "blueprint" region)."""
     A = Image.new("RGB", (4096, 4096), INK)
     def put(name, im):
         x0, y0, x1, y1 = REGIONS[name]
         A.paste(im.resize((x1 - x0, y1 - y0), Image.LANCZOS) if im.size != (x1 - x0, y1 - y0) else im, (x0, y0))
-    put("wall", hero_wall(car_hero))
+    put("wall", hero_wall(car_hero, studio=studio))
+    if board is not None:
+        put("blueprint", board)
     put("specs", spec_sheet())
     put("crest", Image.alpha_composite(Image.new("RGBA", (512, 512), INK + (255,)), crest(512)).convert("RGB"))
     put("launch", wordmark(4096, 256, "LAUNCHING 2028"))
@@ -235,7 +285,7 @@ def atlas(car_hero, car_side):
         rd.line([(0, y), (4096, y)], fill=GOLD, width=5)
     put("ribbon", rib)
     for k, kind in enumerate(["crest", "car", "founder", "home", "crest", "car", "founder", "home"]):
-        put(f"banner{k}", banner(kind, car_side))
+        put(f"banner{k}", banner(kind, car_hero if studio else car_side, studio=studio))
     return A
 
 
