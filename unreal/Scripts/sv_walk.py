@@ -282,6 +282,11 @@ def build(h, kit, venue_loc, seats_path, tread_cm, folder, add_instanced_compone
                 half = min(max(half, 30.0), 160.0)
                 ax, ay = x + u[0] * (w_r / 2 + half / 2), y + u[1] * (w_r / 2 + half / 2)
                 top = z - tread_cm
+                if surf.floor(ax, ay, top - 300.0, top - 25.0, WALKABLE) is not None:
+                    # the building has its own stair in this aisle, cut into the deck (the upper deck's entries from
+                    # the landings below): a block here would wall it up
+                    stats["aisle rows left to the building's own stairs"] += 1
+                    continue
                 aisles.append(box(ax + f[0] * 0.2 * p_r, ay + f[1] * 0.2 * p_r, top, top - hgt, p_r + 1.0, half + 2.0, yaw))
                 stats["aisle rows"] += 1
                 if up is not None and 0.0 < up < 150.0:
