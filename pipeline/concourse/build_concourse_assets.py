@@ -42,6 +42,16 @@ SURVEY = HERE / "concourse_survey.json"
 SEATS = REPO / "unreal/SourceArt/Venues/Stadium_Main/seats.json"
 # what already stands on the Level 6 wall (theta, half width in degrees): merch stores, Obsidian showrooms
 TAKEN = [(90.0, 6.0), (270.0, 6.0), (110.0, 7.0), (250.0, 7.0)]
+# the stair towers' doors through that wall (pipeline/circulation): nothing stands in front of them, and the wall
+# paint stops for them
+CIRCULATION = REPO / "content/venues/stadium_main/circulation.json"
+DOORS = []          # (theta from, theta to, height above the floor) of each gap in the paint
+if CIRCULATION.exists():
+    _c = json.load(open(CIRCULATION))
+    TAKEN += [(q["theta_deg"] % 360, q["half_width_deg"]) for q in _c.get("keep_clear", [])]
+    for _g in _c.get("wall_gaps", []):
+        _a, _b = sorted(math.degrees(math.atan2(_g[k][1], _g[k][0])) % 360 for k in ("from_m", "to_m"))
+        DOORS.append((_a, _b, _g["height_m"]))
 UP = np.array([0.0, 0.0, 1.0])
 
 
@@ -440,12 +450,20 @@ def ring_floor(L, so):
 
 
 def ring_wall(L, so):
-    """Paint on the long wall: charcoal base, light field, a colour band per quadrant, charcoal head."""
+    """Paint on the long wall: charcoal base, light field, a colour band per quadrant, charcoal head. It stops for
+    the stair towers' doors (up to the top of each portal)."""
     bands = ((0.0, 1.1, "CCCharcoal"), (1.1, 4.5, "CCWallLight"), (4.5, 4.86, None), (4.86, 5.58, "CCCharcoal"))
-    for th in np.arange(0, 360, 0.5):
-        a, b = L.wall(th, 0.06), L.wall(th + 0.5, 0.06)
-        q = quadrant(th + 0.25)
+    marks = sorted(set(np.arange(0, 360.01, 0.5).round(4).tolist()) | {round(q, 4) for d in DOORS for q in d[:2]})
+    for t0, t1 in zip(marks, marks[1:]):
+        if t1 - t0 < 1e-3:
+            continue
+        a, b = L.wall(t0, 0.06), L.wall(t1, 0.06)
+        q = quadrant((t0 + t1) / 2)
+        door = max([d[2] for d in DOORS if d[0] - 1e-6 <= t0 and t1 <= d[1] + 1e-6], default=0.0)
         for z0, z1, mat in bands:
+            z0 = max(z0, door)
+            if z1 - z0 < 1e-3:
+                continue
             so.quad((a[0], a[1], L.z + z0), (b[0], b[1], L.z + z0), (b[0], b[1], L.z + z1), (a[0], a[1], L.z + z1),
                     mat or f"CCBand_{q}")
 

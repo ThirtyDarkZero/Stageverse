@@ -155,6 +155,36 @@ def complex_as_simple(mesh, done):
     return ok
 
 
+SEAT_SHELL_CM = 46.0
+
+
+def slim_seat(mesh, bs):
+    """The box around a seat takes in its armrest and floor standard, which stick out 12 cm to one side and leave the
+    stepped aisles between sections too tight to walk. Make the box as wide as the seat's shell, centred on it."""
+    try:
+        geom = bs.get_editor_property("agg_geom")
+        boxes = list(geom.get_editor_property("box_elems"))
+        n = 0
+        for bx in boxes:
+            c = bx.get_editor_property("center")
+            for ax, other in (("x", "y"), ("y", "x")):
+                w = bx.get_editor_property(ax)
+                if 56.0 < w < 72.0 and bx.get_editor_property(other) < 56.0:
+                    bx.set_editor_property(ax, SEAT_SHELL_CM)
+                    setattr(c, ax, 0.0)
+                    bx.set_editor_property("center", c)
+                    n += 1
+                    break
+        if n:
+            geom.set_editor_property("box_elems", boxes)
+            bs.set_editor_property("agg_geom", geom)
+            log(f"seat {mesh.get_name()}: solid over its shell only ({SEAT_SHELL_CM:.0f} cm), so the aisles stay open")
+        else:
+            log(f"seat {mesh.get_name()}: box left as it is (not the shape of our seat)")
+    except Exception as exc:
+        warn(f"seat {mesh.get_name()}: box not slimmed ({exc})")
+
+
 def seat_box(mesh, done):
     """Seats: one box each (128k of them: exact triangles would be far too heavy for physics)."""
     key = mesh.get_path_name()
@@ -169,6 +199,7 @@ def seat_box(mesh, done):
         bs = mesh.get_editor_property("body_setup")
         if bs:
             bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_SIMPLE_AS_COMPLEX)
+            slim_seat(mesh, bs)
         EAL.save_loaded_asset(mesh)
         done[key] = True
     except Exception as exc:

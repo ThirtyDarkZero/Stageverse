@@ -34,12 +34,15 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_floor_assets as bfa  # noqa: E402
+import mesh_cut  # noqa: E402
 from build_floor_assets import Mesh  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 VENUE = REPO / "unreal/SourceArt/Venues/Stadium_Main"
 OUT = VENUE / "Suites"
 INVENTORY = REPO / "content/venues/stadium_main/suites.json"
+CIRCULATION = REPO / "content/venues/stadium_main/circulation.json"   # stair towers (pipeline/circulation): their
+#                                                                       doors into the corridors, their cuts in the bowl
 NEW_SLOTS = ["Carpet", "Tile", "Plaster", "WoodVeneer", "Stone", "Upholstery", "Leather", "BrushedSteel", "GlassClear",
              "Screen", "CeilingLight", "Bottle", "Mirror", "Porcelain", "Concrete", "Fascia"]
 for s in NEW_SLOTS:
@@ -119,6 +122,16 @@ def at(lv, s, out=0.0):
     return p + n * out, n
 
 
+def arc_of(lv, p):
+    """Arc position on a level's back-row line of the point nearest to p (x, y)."""
+    P, arc = lv["line"], lv["arc"]
+    p = np.asarray(p, float)
+    a, b = P[:-1], P[1:]
+    f = np.clip(np.einsum("ij,ij->i", p - a, b - a) / np.maximum(np.einsum("ij,ij->i", b - a, b - a), 1e-9), 0, 1)
+    i = int(np.argmin(np.linalg.norm(a + f[:, None] * (b - a) - p, axis=1)))
+    return float(arc[i] + f[i] * (arc[i + 1] - arc[i]))
+
+
 # ---------------- shells (per level, fitted to the curve) ----------------
 def quad(m, a, b, c, d, mat):
     m.add([a, b, c, d], [[0, 1, 2], [0, 2, 3]], mat)
@@ -190,8 +203,9 @@ def glass_front(m, lv, s0, s1, z):
     wall_along(m, lv, s0, s1, GLASS_OUT, z + CEIL - 0.05, z + CEIL, "BrushedSteel", thick=0.14)
 
 
-def shell(lv, z_top):
-    """All suites of one level: their rooms, balconies, corridor and fascia, fitted to the curve."""
+def shell(lv, z_top, doors=()):
+    """All suites of one level: their rooms, balconies, corridor and fascia, fitted to the curve. doors: openings
+    in the corridor's back wall (the stair towers behind it), as {"from": [x, y], "to": [x, y], "height": m}."""
     m = Mesh()
     cuts = lv["cuts"]
     z = lv["floor_z"]
@@ -210,14 +224,20 @@ def shell(lv, z_top):
     # fascia between the ceiling and the level above (or the zone top), on the glass line and at the balcony edge
     wall_along(m, lv, 0, s_end, GLASS_OUT, z + CEIL, z_top, "Fascia", face_in=False, thick=0.3)
     # back of the corridor and the two ends of the level
-    wall_along(m, lv, 0, s_end, corr, z, z + CEIL, "Plaster", face_in=True, thick=0.2)
+    gaps = sorted(sorted((arc_of(lv, d["from"]), arc_of(lv, d["to"]))) + [d["height"]] for d in doors)
+    at_s = 0.0
+    for g0, g1, gh in gaps:
+        wall_along(m, lv, at_s, g0, corr, z, z + CEIL, "Plaster", face_in=True, thick=0.2)
+        wall_along(m, lv, g0, g1, corr, z + gh, z + CEIL, "Plaster", face_in=True, thick=0.2)
+        at_s = g1
+    wall_along(m, lv, at_s, s_end, corr, z, z + CEIL, "Plaster", face_in=True, thick=0.2)
     for s in (0.0, s_end):
         wall_across(m, lv, s, 0.45, corr, z, z + CEIL, "Plaster", thick=0.25)
     for i in range(len(cuts) - 1):
         s0, s1 = cuts[i], cuts[i + 1]
         glass_front(m, lv, s0 + 0.08, s1 - 0.08, z)
         # back wall to the corridor with a door opening near the bar end, door leaf ajar, number plate
-        dw, dpos = 0.95, s1 - 1.2
+        dw, dpos = 1.2, s1 - 1.325
         wall_along(m, lv, s0, dpos - dw / 2, back, z, z + CEIL, "Plaster", thick=0.15)
         wall_along(m, lv, dpos + dw / 2, s1, back, z, z + CEIL, "Plaster", thick=0.15)
         wall_along(m, lv, dpos - dw / 2, dpos + dw / 2, back, z + 2.25, z + CEIL, "Plaster", thick=0.15)
@@ -228,7 +248,7 @@ def shell(lv, z_top):
         h, _ = at(lv, dpos - dw / 2 + 0.04, back - (dw - 0.04) / 2 - 0.08)
         Rh = np.array([[-math.sin(ang), -math.cos(ang), 0], [math.cos(ang), -math.sin(ang), 0], [0, 0, 1]])
         m.box((h[0], h[1], z + 1.12), (0.05, dw - 0.04, 2.22), "WoodVeneer", Rh)
-        q, _ = at(lv, dpos + 0.75, back + 0.09)
+        q, _ = at(lv, dpos + 0.88, back + 0.09)
         m.box((q[0], q[1], z + 1.6), (0.02, 0.28, 0.16), "BrushedSteel", R)        # suite number plate
         # party wall between suites (rooms) and a glass divider on the balcony
         if i > 0:
@@ -448,37 +468,78 @@ def _split(V, W, uvs, inside, keep, depth=0):
            inside, keep, depth + 1)
 
 
-def cut_bowl(levels, z_top):
-    """Copy of the bowl with every face inside the suite zone removed (facade, slabs, soffits between the levels)."""
+def zone(lo):
+    """-> f(world points) = (how far out from the balcony line each is, whether it is between the ends of the level)"""
+    from scipy.spatial import cKDTree
+    t = cKDTree(lo["line"])
+
+    def place(W):
+        d, i = t.query(W[:, :2])
+        P, N = lo["line"][i], lo["out"][i]
+        out = np.einsum("ij,ij->i", W[:, :2] - P, N)
+        lat = np.sqrt(np.maximum(d ** 2 - out ** 2, 0))
+        ends = (i == 0) | (i == len(lo["line"]) - 1)
+        return out, ~(ends & (lat > 1.0))
+    return place
+
+
+def cut_bowl(levels, z_top, cuts=()):
+    """Copy of the bowl with every face inside the suite zone removed (facade, slabs, soffits between the levels),
+    and with the stair towers' openings cut through it (mesh_cut boxes)."""
     import bpy  # type: ignore
     import bmesh  # type: ignore
-    from scipy.spatial import cKDTree
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=str(VENUE / "SM_Stadium_Main_Bowl.fbx"))
     ob = next(o for o in bpy.data.objects if o.type == "MESH")
     lo = levels[0]
-    t = cKDTree(lo["line"])
     z0, z1 = lo["floor_z"] - 0.6, z_top + 0.05
     mw = np.array(ob.matrix_world)
     bm = bmesh.new()
     bm.from_mesh(ob.data)
     zone_out = GLASS_OUT + ROOM_D + CORR_D + 0.6
 
+    place = zone(lo)
+
     def inside(W):
         """Per point: inside the suite zone (behind the balcony line, in front of the corridor, between the ends)."""
-        d, i = t.query(W[:, :2])
-        P, N = lo["line"][i], lo["out"][i]
-        out = np.einsum("ij,ij->i", W[:, :2] - P, N)
-        lat = np.sqrt(np.maximum(d ** 2 - out ** 2, 0))
-        ends = (i == 0) | (i == len(lo["line"]) - 1)
-        return (out > 0.7) & (out < zone_out) & ~(ends & (lat > 1.0))
+        out, ok = place(W)
+        return (out > 0.7) & (out < zone_out) & ok
+
+    def front(W):
+        """Every corner in the zone and clear of the hall's columns behind it (they stand from u 14.5)."""
+        out, ok = place(W)
+        return bool(((out > 0.7) & (out < 14.0) & ok).all())
 
     uv_layers = list(bm.loops.layers.uv.values())
     kill, pieces = [], []
+    n_tall = 0
     for f in bm.faces:
         V = np.array([list(v.co) for v in f.verts])
         W = V @ mw[:3, :3].T + mw[:3, 3]
+        if W[:, 2].max() <= z0 or W[:, 2].min() >= z1:
+            continue
         if W[:, 2].min() < z0 - 0.01 or W[:, 2].max() > z1 + 0.01:
+            # taller than the zone. Left alone (columns, the decks' edges) unless it stands wholly in the suites:
+            # the model's own facade behind the glass line runs from the level below up through Level 4. Those are
+            # cut level with the zone and the part in it goes.
+            if not front(W):
+                continue
+            uvs = [np.array([list(l[ul].uv) for l in f.loops]) for ul in uv_layers]
+            A = np.hstack([V] + uvs)
+            unpack = lambda Q: (Q[:, :3], [Q[:, 3 + 2 * i:5 + 2 * i] for i in range(len(uv_layers))])  # noqa: E731
+            keep = []
+            for k in range(1, len(V) - 1):
+                idx = [0, k, k + 1]
+                mid, below = mesh_cut._split(W[idx], A[idx], 2, z0, True)
+                if below is not None:
+                    keep.append(unpack(below[1]))
+                if mid is not None:
+                    _in, above = mesh_cut._split(mid[0], mid[1], 2, z1, False)
+                    if above is not None:
+                        keep.append(unpack(above[1]))
+            kill.append(f)
+            pieces.append((f.material_index, f.smooth, keep))
+            n_tall += 1
             continue
         ins = inside(W)
         if ins.all():
@@ -493,6 +554,7 @@ def cut_bowl(levels, z_top):
                 _split(V[idx], W[idx], [u[idx] for u in uvs], inside, keep)
             kill.append(f)
             pieces.append((f.material_index, f.smooth, keep))
+    print(f"cut_bowl: {n_tall} tall faces of the old facade cut level with the suite zone")
     n = len(kill)
     bmesh.ops.delete(bm, geom=kill, context="FACES")
     added = 0
@@ -511,6 +573,10 @@ def cut_bowl(levels, z_top):
             added += 1
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
     print(f"cut_bowl: {len(pieces)} faces straddled the suite zone, re-cut into {added} pieces outside it")
+    if cuts:
+        bm.faces.ensure_lookup_table()
+        print(f"cut_bowl: {mesh_cut.cut_bmesh(bm, mw, cuts)} faces opened for {len(cuts)} circulation cuts")
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
     bm.to_mesh(ob.data)
     bm.free()
     ob.name = ob.data.name = "SM_Stadium_Main_Bowl_Suites"
@@ -560,7 +626,8 @@ def main() -> None:
     man = {"frame": "venue model metres; Unreal: (x, -y, z) * 100 at the venue actor, yaw -> -yaw", "parts": [],
            "levels": []}
 
-    bowl, n_cut = cut_bowl(levels, z_top)
+    circ = json.load(open(CIRCULATION)) if CIRCULATION.exists() else {"cuts": [], "doors": []}
+    bowl, n_cut = cut_bowl(levels, z_top, circ["cuts"])
     bfa_export(bowl, OUT / "SM_Stadium_Main_Bowl_Suites.fbx")
     man["bowl"] = {"file": "SM_Stadium_Main_Bowl_Suites.fbx", "replaces": "SM_Stadium_Main_Bowl", "faces_cut": n_cut}
     print(f"bowl: {n_cut} facade faces cut out of the suite zone")
@@ -569,7 +636,7 @@ def main() -> None:
         top = (levels[k + 1]["floor_z"] - 0.3) if k + 1 < len(levels) else z_top
         bpy.ops.wm.read_factory_settings(use_empty=True)
         name = f"SM_Suite_Shell_L{lv['level']}"
-        ob, tris = bfa.to_blender(name, shell(lv, top))
+        ob, tris = bfa.to_blender(name, shell(lv, top, [d for d in circ["doors"] if d["level"] == lv["level"]]))
         bfa_export(ob, OUT / f"{name}.fbx")
         man["parts"].append({"file": f"{name}.fbx", "frame": "venue", "tris": int(tris),
                              "slots": [m.name for m in ob.data.materials]})

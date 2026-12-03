@@ -9,6 +9,8 @@ bowl seats (seats.json, the same transforms the seats and the crowd use):
     tier (up or down to it), and from the front row down to the floor in front of it, solid, 18 cm rises;
   - a 1.1 m rail along every front row and a back wall behind every top row where the edge drops away (no floor
     within a metre), so nobody walks off the front of a tier or the back of the building.
+The stair towers and tunnels (build_circulation.py) count as part of the building, and where they meet an aisle
+(the portals in content/venues/stadium_main/circulation.json) nothing is built across the way.
 Every box is an instance of our own copy of the engine cube (/Engine assets are never edited).
 """
 import collections
@@ -29,6 +31,8 @@ FLAT = 0.985            # normal.z of a floor you can stand on (~10 degrees)
 WALKABLE = 0.94         # normal.z of a walkway you can walk on to (~20 degrees, the covered back of the lower bowl)
 RAIL = 110.0            # cm, rail / back wall height above the tread
 HEADROOM = 200.0
+PORTALS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "content", "venues", "stadium_main",
+                            "circulation.json")
 
 
 class Surfaces:
@@ -92,7 +96,8 @@ def venue_triangles(sub, origin):
                 continue
             m = c.get_editor_property("static_mesh")
             n = m.get_name().replace("SM_Stadium_Main_", "") if m else ""
-            if n not in VENUE_SURFACES and not n.startswith("Bowl_"):  # Bowl_Suites: the bowl with the patio suites
+            # Bowl_Suites: the bowl with the patio suites; SM_Circ_*, *_Circ: the stair towers and the parts cut for them
+            if n not in VENUE_SURFACES and not n.startswith(("Bowl_", "SM_Circ_")) and not n.endswith("_Circ"):
                 continue
             xf = c.get_world_transform()
             for s in range(m.get_num_sections(0)):
@@ -194,6 +199,14 @@ def build(h, kit, venue_loc, seats_path, tread_cm, folder, add_instanced_compone
     treads, aisles, flights, rails = [], [], [], []
     stats = collections.Counter()
     done_aisles = set()
+    portals = []
+    if os.path.exists(PORTALS_PATH):
+        portals = [(q["at_m"][0] * 100.0, -q["at_m"][1] * 100.0, q["at_m"][2] * 100.0, q["radius_m"] * 100.0)
+                   for q in json.load(open(PORTALS_PATH)).get("portals", [])]
+
+    def portal(x, y, z):
+        """Is this where a stair or tunnel of the building meets the seats? Nothing is built across it."""
+        return any(math.hypot(x - q[0], y - q[1]) < q[3] and abs(z - q[2]) < 200.0 for q in portals)
 
     def flight(x0, y0, t0, dx, dy, yaw, width, lo, hi, start_off):
         """Stairs from a tread (top t0, edge at (x0, y0)) along (dx, dy) to the first walkway between t0+lo and
@@ -250,6 +263,9 @@ def build(h, kit, venue_loc, seats_path, tread_cm, folder, add_instanced_compone
         px, py = x + f[0] * (off + (40.0 if off > 0 else -40.0)), y + f[1] * (off + (40.0 if off > 0 else -40.0))
         if surf.floor(px, py, top + lo, top + hi, WALKABLE) is not None:
             return False
+        if portal(x + f[0] * off, y + f[1] * off, top):
+            stats["rails left out at a portal"] += 1
+            return False
         c = off - depth / 2.0 if off > 0 else off - depth / 2.0
         rails.append(box(x + f[0] * c, y + f[1] * c, top + RAIL, top - 5.0, depth, width, yaw))
         return True
@@ -302,6 +318,9 @@ def build(h, kit, venue_loc, seats_path, tread_cm, folder, add_instanced_compone
                 key = (tier, round(ax / 150.0), round(ay / 150.0), i == 0)
                 if (i == len(rw.keys) - 1 or i == 0) and key not in done_aisles:
                     done_aisles.add(key)
+                    if portal(ax, ay, top):
+                        stats["aisle ends left to a portal"] += 1
+                        continue
                     width = max(2 * half, 110.0)
                     if i == len(rw.keys) - 1:
                         res = flight(ax - f[0] * 0.3 * p_r, ay - f[1] * 0.3 * p_r, top, -f[0], -f[1], yaw, width,
