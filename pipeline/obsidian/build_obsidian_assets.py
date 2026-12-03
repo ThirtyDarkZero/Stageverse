@@ -7,14 +7,15 @@ style of a modern car-brand store crossed with an auto-show stand:
   - the Obsidian V8 Founder Edition at real size on a 6.2 m turntable that turns (Unreal: rotating movement), the
     plinth edged with a chasing gold LED ring, brass stanchions round it;
   - a 20 x 5 m LED video wall behind the car (the car, OBSIDIAN V8, FOUNDER EDITION, LAUNCHING 2028), the full spec
-    wall on one side and Rob's blueprint sheet back-lit on the other, two spec totems at the entrance, a reception
+    wall on one side and the design reveal board (the 3D model's renders) back-lit on the other, two spec totems at the entrance, a reception
     desk, an oval halo light over the car, linear light strips across the ceiling and gold LED coves.
 Writes unreal/SourceArt/Obsidian/: SM_Obsidian_Showroom (solid shell and furniture), SM_Obsidian_ShowroomGlow (every
 lit face: screens, signs, light strips; no collision), SM_Obsidian_Turntable (the turning disc),
 T_Obsidian_Signs.png (the 4096 signage atlas), obsidian_manifest.json; and content/sponsor/obsidian.json (the car's
 specs, the showroom sites in the venue frame, their light rigs). The car itself is build_obsidian_car.py.
 
-    python pipeline/obsidian/build_obsidian_assets.py --blueprint <Rob's blueprint png> [--preview out.png]
+    python pipeline/obsidian/build_obsidian_assets.py --reveal-dir <folder of reveal renders> [--atlas-only]
+        [--preview out.png]
 """
 import argparse
 import json
@@ -288,7 +289,12 @@ def main():
     import bpy  # type: ignore
     from PIL import Image
     ap = argparse.ArgumentParser()
-    ap.add_argument("--blueprint", required=True, help="Rob's Obsidian V8 blueprint sheet (png)")
+    ap.add_argument("--blueprint", default="", help="Rob's Obsidian V8 blueprint sheet (png), for the backlit display "
+                    "when there are no reveal renders")
+    ap.add_argument("--reveal-dir", default="", help="folder with the 3D model's studio renders "
+                    "(obsidian_v8_reveal_front/side/rear/tail.png from build_obsidian_reveal.py): they go on the LED "
+                    "wall, the backlit display and the banners in place of the earlier car pictures")
+    ap.add_argument("--atlas-only", action="store_true", help="write T_Obsidian_Signs.png and stop")
     ap.add_argument("--tmp", default="/tmp/obsidian_build")
     ap.add_argument("--preview", default="")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
@@ -297,13 +303,21 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if not (OUT / "SM_Obsidian_V8.fbx").exists():
         raise SystemExit("run build_obsidian_car.py first")
-    shots = render_car_shots(tmp)
-    A = art.atlas(Image.open(shots["hero"]), Image.open(shots["side"]))
-    bp = Image.open(a.blueprint).convert("RGB")
-    x0, y0, x1, y1 = art.REGIONS["blueprint"]
-    A.paste(bp.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
+    if a.reveal_dir:
+        R = {k: Image.open(pathlib.Path(a.reveal_dir) / f"obsidian_v8_reveal_{k}.png") for k in ("front", "side", "rear", "tail")}
+        A = art.atlas(R["front"], R["side"], board=art.reveal_board(R["side"], R["rear"], R["tail"]), studio=True)
+    else:
+        if not a.blueprint:
+            raise SystemExit("give --reveal-dir or --blueprint")
+        shots = render_car_shots(tmp)
+        A = art.atlas(Image.open(shots["hero"]), Image.open(shots["side"]))
+        bp = Image.open(a.blueprint).convert("RGB")
+        x0, y0, x1, y1 = art.REGIONS["blueprint"]
+        A.paste(bp.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
     A.save(OUT / "T_Obsidian_Signs.png", optimize=True)
     print(f"T_Obsidian_Signs.png: 4096 x 4096 ({(OUT / 'T_Obsidian_Signs.png').stat().st_size / 1e6:.1f} MB)")
+    if a.atlas_only:
+        return
 
     man = {"frame": "showroom local: origin mid back wall on the floor, +X out through the storefront (m)",
            "atlas": "T_Obsidian_Signs.png", "regions": art.REGIONS, "parts": []}
