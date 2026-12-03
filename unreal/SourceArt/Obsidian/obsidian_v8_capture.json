@@ -1,0 +1,33 @@
+{
+ "source": "Rob's 3D capture of the blueprint: side-view car for the body, front and rear cars for the faces; finishes rebuilt",
+ "size_m": [
+  4.166,
+  2.131,
+  1.092
+ ],
+ "body_width_m": 1.88,
+ "wheelbase_m": 2.667,
+ "triangles": 299948,
+ "front_overhang_m": 0.8,
+ "rear_overhang_m": 0.699,
+ "wheel_radius_m": [
+  0.36,
+  0.354
+ ],
+ "textures": [
+  "T_ObsV8_Base.png",
+  "T_ObsV8_MRC.png",
+  "T_ObsV8_Glow.png"
+ ],
+ "finish_share": {
+  "paint": 0.4378,
+  "glass": 0.0413,
+  "matt": 0.2418,
+  "tyre": 0.1184,
+  "rim": 0.1568,
+  "gold": 0.0017,
+  "amber": 0.0003,
+  "red": 0.0014,
+  "white": 0.0005
+ }
+}

@@ -314,11 +314,55 @@ def glass(name, color, opacity):
     return mat
 
 
+def car_material():
+    """The captured V8's whole finish on one material, from three textures: T_ObsV8_Base (colour), T_ObsV8_MRC
+    (red metallic, green roughness, blue clear coat) and T_ObsV8_Glow (lamps). Clear-coat shading, so the paint has
+    its mirror layer over the metallic black while the tyres, intakes and rims (coat 0) stay as they are."""
+    base, glow = import_texture("T_ObsV8_Base"), import_texture("T_ObsV8_Glow")
+    mrc = import_texture("T_ObsV8_MRC")
+    setp(mrc, "srgb", False)
+    setp(mrc, "compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+    EAL.save_loaded_asset(mrc)
+    mat = fresh(f"{MAT}/M_Obs_CarCapture", unreal.Material, unreal.MaterialFactoryNew())
+    tb = expr(mat, unreal.MaterialExpressionTextureSample, -800, 0, texture=base)
+    tm = expr(mat, unreal.MaterialExpressionTextureSample, -800, 300, texture=mrc,
+              sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    tg = expr(mat, unreal.MaterialExpressionTextureSample, -800, 650, texture=glow)
+    MEL.connect_material_property(tb, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    MEL.connect_material_property(tm, "R", unreal.MaterialProperty.MP_METALLIC)
+    coat, coat_rough = (getattr(unreal.MaterialProperty, n, None) for n in ("MP_CUSTOM_DATA0", "MP_CUSTOM_DATA1"))
+    if coat is not None and coat_rough is not None:
+        setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_CLEAR_COAT)
+        MEL.connect_material_property(tm, "G", unreal.MaterialProperty.MP_ROUGHNESS)
+        MEL.connect_material_property(tm, "B", coat)
+        cr = expr(mat, unreal.MaterialExpressionConstant, -500, 500, r=0.05)
+        MEL.connect_material_property(cr, "", coat_rough)
+    else:       # no clear-coat pins in this Unreal's Python: one glossy layer where the coat would be
+        warn("car: clear coat is not reachable from Python here; using a single gloss layer")
+        gloss = expr(mat, unreal.MaterialExpressionConstant, -650, 500, r=0.07)
+        mix = expr(mat, unreal.MaterialExpressionLinearInterpolate, -450, 400)
+        MEL.connect_material_expressions(tm, "G", mix, "A")
+        MEL.connect_material_expressions(gloss, "", mix, "B")
+        MEL.connect_material_expressions(tm, "B", mix, "Alpha")
+        MEL.connect_material_property(mix, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    k = expr(mat, unreal.MaterialExpressionConstant, -800, 900, r=25.0)
+    mul = expr(mat, unreal.MaterialExpressionMultiply, -500, 750)
+    MEL.connect_material_expressions(tg, "RGB", mul, "A")
+    MEL.connect_material_expressions(k, "", mul, "B")
+    MEL.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    MEL.recompile_material(mat)
+    EAL.save_loaded_asset(mat)
+    log("car: captured V8 finish (paint, glass, rims, lamps) from 3 textures")
+    return mat
+
+
 def materials():
     master, glow = surface_master(), glow_master()
     signs = import_texture("T_Obsidian_Signs")
     out = {"ObsGlass": glass("ObsGlass", (0.6, 0.65, 0.7), 0.12), "CarGlass": glass("CarGlass", (0.01, 0.012, 0.015), 0.6),
            "ObsLightGold": chase_material(), "ObsScreen": screen_material(signs, "M_Obs_Screen", 2.5)}
+    if os.path.exists(os.path.join(SRC, "T_ObsV8_Base.png")):      # the car built from Rob's 3D capture
+        out["CarCapture"] = car_material()
     if os.path.exists(os.path.join(SRC, "T_Obsidian_Ribbon.png")):
         out["ObsRibbon"] = screen_material(import_texture("T_Obsidian_Ribbon"), "M_Obs_Ribbon", 3.0, pan=0.035)
     for slot, (col, rough, metal) in FINISHES.items():
