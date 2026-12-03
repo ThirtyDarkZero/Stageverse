@@ -183,6 +183,59 @@ def axes(h, mesh, v):
     return out
 
 
+WPO_TEMPLATE = "/Engine/MaterialTemplates/VertexAnimation/SimpleBuldge"
+
+
+def wpo_material(h, path):
+    """A new material whose World Position Offset input is already wired, for an Unreal whose Python hides
+    MP_WORLD_POSITION_OFFSET and MP_MATERIAL_ATTRIBUTES (UE 5.3: UMETA(Hidden)), so no script can connect it.
+
+    The engine's own vertex animation template SimpleBuldge has its WPO input fed by one Multiply node. A copy keeps
+    that link; everything else in the copy is deleted, and the Multiply (B = 1) becomes the WPO pin: whatever is
+    connected to its A moves the vertices. Returns (material, multiply) or (None, None)."""
+    unreal = h.unreal
+    eal, mel = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
+    # load_asset, not does_asset_exist: in the commandlet the asset registry does not list /Engine content
+    src = unreal.load_asset(WPO_TEMPLATE)
+    if not src:
+        h.warn(f"crowd: {WPO_TEMPLATE} not in this Unreal, no World Position Offset")
+        return None, None
+    d, n = path.rsplit("/", 1)
+    mat = h.tools().duplicate_asset(n, d, src)
+    if not mat:
+        h.warn(f"crowd: could not copy {WPO_TEMPLATE}")
+        return None, None
+    try:
+        mine = [e for e in unreal.ObjectIterator(unreal.MaterialExpression) if e.get_outer() == mat]
+        used = set()
+        for e in mine:
+            used.update(i.get_name() for i in mel.get_inputs_for_material_expression(mat, e) if i)
+        shown = set()
+        for p in (x for x in dir(unreal.MaterialProperty) if x.startswith("MP_")):
+            n = mel.get_material_property_input_node(mat, getattr(unreal.MaterialProperty, p))
+            if n:
+                shown.add(n.get_name())
+        # the WPO feed: the Multiply nothing else reads and that is on none of the outputs Python can see
+        keep = [e for e in mine if isinstance(e, unreal.MaterialExpressionMultiply)
+                and e.get_name() not in used and e.get_name() not in shown]
+        if len(keep) != 1:
+            raise RuntimeError(f"expected one World Position Offset node in the template, found {len(keep)}")
+        keep = keep[0]
+        for e in mine:
+            if e != keep:
+                mel.delete_material_expression(mat, e)
+        h.setp(keep, "const_b", 1.0)
+        h.setp(keep, "desc", "World Position Offset (the link kept from the engine template)")
+        for k, val in (("blend_mode", unreal.BlendMode.BLEND_OPAQUE),
+                       ("shading_model", unreal.MaterialShadingModel.MSM_DEFAULT_LIT), ("two_sided", False)):
+            h.setp(mat, k, val)
+        return mat, keep
+    except Exception as exc:
+        h.warn(f"crowd: World Position Offset template failed ({exc}), the crowd stands still")
+        eal.delete_asset(path)
+        return None, None
+
+
 def master(h, bake, mpc, defaults):
     """M_CrowdVAT: the moves from the VAT pair, colour by role, lit with the baked normals."""
     unreal = h.unreal
@@ -190,7 +243,11 @@ def master(h, bake, mpc, defaults):
     path = f"{DEST}/M_CrowdVAT"
     if unreal.EditorAssetLibrary.does_asset_exist(path):
         unreal.EditorAssetLibrary.delete_asset(path)
-    mat = h.tools().create_asset("M_CrowdVAT", DEST, unreal.Material, unreal.MaterialFactoryNew())
+    mat, wpo_pin = None, None
+    if getattr(unreal.MaterialProperty, "MP_WORLD_POSITION_OFFSET", None) is None:
+        mat, wpo_pin = wpo_material(h, path)
+    if mat is None:
+        mat = h.tools().create_asset("M_CrowdVAT", DEST, unreal.Material, unreal.MaterialFactoryNew())
     for k, val in (("used_with_instanced_static_meshes", True), ("tangent_space_normal", False),
                    ("used_with_static_lighting", False)):
         h.setp(mat, k, val)
@@ -235,7 +292,12 @@ def master(h, bake, mpc, defaults):
     h.setp(wpo, "transform_source_type", unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL)
     h.setp(wpo, "transform_type", unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
     mel.connect_material_expressions(pos, "", wpo, "")
-    if not out.can_wpo():
+    if wpo_pin is not None:
+        if mel.connect_material_expressions(wpo, "", wpo_pin, "A"):
+            h.log("crowd: moves wired to World Position Offset (through the engine template's WPO link)")
+        else:
+            h.warn("crowd: could not connect the moves to the World Position Offset node: the crowd stands still")
+    elif not out.can_wpo():
         h.warn("this Unreal's Python cannot reach World Position Offset: the crowd stands still")
     elif out.connect(wpo, "wpo"):
         h.log("crowd: moves wired to World Position Offset")
