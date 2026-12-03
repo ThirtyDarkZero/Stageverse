@@ -1,33 +1,56 @@
 {
- "source": "Rob's 3D capture of the blueprint: side-view car for the body, front and rear cars for the faces; finishes rebuilt",
+ "source": "3D model generated from the concept reveal sheet's front, side and rear pictures; sized to the sheet's numbers; finishes rebuilt; raised OBSIDIAN and V8 lettering added",
  "size_m": [
   4.166,
-  2.131,
+  1.959,
   1.092
  ],
- "body_width_m": 1.88,
+ "body_width_m": 1.886,
  "wheelbase_m": 2.667,
- "triangles": 299948,
+ "triangles": 305628,
  "front_overhang_m": 0.8,
  "rear_overhang_m": 0.699,
  "wheel_radius_m": [
-  0.36,
-  0.354
+  0.338,
+  0.322
  ],
+ "reproportioned": {
+  "rear_overhang": 0.603,
+  "between_wheels": 1.208,
+  "front_overhang": 0.607,
+  "width": 0.91,
+  "height_and_wheels": 1.068
+ },
+ "generated_m": {
+  "size": [
+   4.166,
+   2.156,
+   1.023
+  ],
+  "wheelbase": 2.301,
+  "front_overhang": 1.014,
+  "rear_overhang": 0.851,
+  "wheel_radius": [
+   0.316,
+   0.301
+  ]
+ },
  "textures": [
   "T_ObsV8_Base.png",
   "T_ObsV8_MRC.png",
   "T_ObsV8_Glow.png"
  ],
  "finish_share": {
-  "paint": 0.4378,
-  "glass": 0.0413,
-  "matt": 0.2418,
-  "tyre": 0.1184,
-  "rim": 0.1568,
-  "gold": 0.0017,
-  "amber": 0.0003,
-  "red": 0.0014,
-  "white": 0.0005
+  "as generated": 0.0001,
+  "paint": 0.5275,
+  "glass": 0.0412,
+  "rim": 0.0878,
+  "matt": 0.2412,
+  "tyre": 0.0669,
+  "bronze": 0.0139,
+  "disc": 0.0158,
+  "red": 0.0027,
+  "white": 0.0012,
+  "plate": 0.0017
  }
 }
