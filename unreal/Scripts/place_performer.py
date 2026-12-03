@@ -5,7 +5,8 @@ Run headless with the Unreal Editor CLOSED:
 
 What it does:
   - Imports the FBX as a skeletal mesh (with its own skeleton, materials and textures) into
-    /Game/Characters/<Name>. Skipped if it is already there, unless --reimport.
+    /Game/Characters/<Name> (/Game/Characters/<Name>/UE4 for SK_<Name>_UE4.fbx, her rig on the UE4 mannequin
+    skeleton from pipeline/characters/rig_ue4.py). Skipped if it is already there, unless --reimport.
   - Spawns her on the chosen mark (default "center") on top of the deck, facing the audience (+X),
     filed under Show/<stageKit>/Performers. Re-running replaces the previous one.
   --yaw turns her if she faces the wrong way (default -90; try 90 or 0).
@@ -35,6 +36,8 @@ def args():
     ap.add_argument("--mark", default="center")
     ap.add_argument("--yaw", type=float, default=-90.0)  # FBX from Blender faces +Y; -90 turns her to the audience (+X)
     ap.add_argument("--reimport", action="store_true")
+    ap.add_argument("--folder", help="content folder for the mesh (default /Game/Characters/<Name>; the UE4-mannequin "
+                    "rig SK_<Name>_UE4.fbx goes to /Game/Characters/<Name>/UE4 so it never replaces the old Meshy one)")
     ap.add_argument("--import-only", action="store_true", help="refresh the mesh asset but leave the actor where it is")
     return ap.parse_args(argv)
 
@@ -47,8 +50,8 @@ def ue(x, y, z):
     return unreal.Vector(x * 100.0, -y * 100.0, z * 100.0)
 
 
-def import_fbx(fbx, name, reimport):
-    dest = f"/Game/Characters/{name}"
+def import_fbx(fbx, name, reimport, folder=None):
+    dest = folder or (f"/Game/Characters/{name}/UE4" if "_UE4" in os.path.basename(fbx) else f"/Game/Characters/{name}")
     mesh_path = f"{dest}/SK_{name}"
     if unreal.EditorAssetLibrary.does_asset_exist(mesh_path) and not reimport:
         log(f"using existing {mesh_path}")
@@ -111,7 +114,7 @@ def main():
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if not les.load_level(a.level):
         raise RuntimeError(f"could not load {a.level}")
-    mesh = import_fbx(a.fbx, a.name, a.reimport)
+    mesh = import_fbx(a.fbx, a.name, a.reimport, a.folder)
     if a.import_only:
         b = mesh.get_bounds()
         log(f"mesh refreshed, height {b.box_extent.z * 2 / 100.0:.2f} m; actor left in place")

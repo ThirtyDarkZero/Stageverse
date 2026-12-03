@@ -18,8 +18,12 @@ What it builds:
   - A Level Sequence actor that auto-plays it, so pressing Play starts the show.
   - If the level has the IMAG camera (build_production.py, step "bowl"), it is keyed to follow the performer, so
     the sky board and IMAG screens show her live all show.
-Dancers use --dancer-mesh (an existing skeletal mesh asset on the performer's skeleton), else --dancer-fbx
-(imported onto her skeleton), else "shadow dancers": the performer's mesh in solid black.
+Moves: a section with a "routine" (pipeline/tools/make_routines.py) plays one move per phrase at the phrase's rate
+and start point, crossfading BLEND_MS between moves; otherwise the section loops its one clip.
+Dancers: with --dancer-anims (unreal/SourceArt/Characters/Dancers/Anims, the moves on the scanned people's skeleton)
+they are the scanned people from the crowd pack (DANCER_PEOPLE), each lifted/lowered to their own height; else
+--dancer-mesh (an existing skeletal mesh asset on the performer's skeleton), else --dancer-fbx (imported onto her
+skeleton), else "shadow dancers": the performer's mesh in solid black.
 Positions are anchored on where the performer actor stands now (on --anchor-mark), so the show follows the
 real deck in the level even if it differs from the design file.
 """
@@ -46,6 +50,12 @@ WALK_MS, RUN_MS = 1.4, 2.0  # dancer speeds, m/s (a brisk walk on long crossings
 SLOW_MS = 0.8  # below this cruise speed a "walk" uses the slow red-carpet walk (clips map "walk_slow")
 PACE = {"walk": (0.9, 1.5), "strut": (0.8, 1.4), "run": (2.5, 4.0), "dance_travel": (0.5, 1.5)}  # human m/s by style
 DANCER_MAX_MS = 2.2  # dancers never cover ground faster than this; a long crossing arrives late instead
+BLEND_MS = 280  # crossfade between two moves of a routine (and into/out of walks)
+TICKS_PER_MS = [24.0]  # sequence tick resolution, set once the sequence exists (easing durations are in ticks)
+# the scanned people who dance with her (Scanned 3D People pack, UE4 mannequin skeleton like the player and her)
+DANCER_PEOPLE = ("rp_sophia_rigged_003_ue4", "rp_nathan_rigged_003_ue4", "rp_carla_rigged_001_ue4",
+                 "rp_eric_rigged_001_ue4", "rp_claudia_rigged_002_ue4", "rp_manuel_rigged_001_ue4")
+PEOPLE_DIR = "/Game/Scanned3DPeoplePack/RP_Character"
 HOLD = ("pose", "none", "idle")
 
 
@@ -70,6 +80,9 @@ def args():
     ap.add_argument("--dancer-mesh", help="skeletal mesh asset path for the dancers")
     ap.add_argument("--dancer-fbx", help="dancer FBX to import onto the performer's skeleton")
     ap.add_argument("--no-dancers", action="store_true")
+    ap.add_argument("--dancer-anims", help="folder of A_Dancer_*.fbx (the moves on the scanned people's skeleton); with "
+                    "it the dancers are the scanned people from the crowd pack, dressed as themselves")
+    ap.add_argument("--dancer-people", help="comma list of scanned people (default: three women, three men)")
     a = ap.parse_args(argv)
     if not a.setlist and not (a.plan and a.audio):
         ap.error("give --setlist, or --plan and --audio")
@@ -226,8 +239,43 @@ def clip_for(moves, clips_map, clips, default):
     return default, 1.0, None
 
 
+def routine_spans(routine, song_off, clips, rename=None, lag_ms=0.0):
+    """A plan routine (pipeline/tools/make_routines.py) -> [(ms0, ms1, clip, rate, lag_ms)] on the show clock.
+    lag_ms (show time, e.g. a canon dancer's delay) and the result follow anim_track's convention: the clip starts lag_ms *before* its beginning, so a phrase that starts
+    offsetS into its move has lag -offsetS*1000."""
+    out = []
+    for ph in routine or []:
+        name = ph["clip"] if not rename else rename(ph["clip"])
+        clip = clips.get(name)
+        if not clip:
+            continue
+        rate = ph.get("rate", 1.0)
+        out.append((song_off + ph["startMs"], song_off + ph["endMs"], clip, rate,
+                    lag_ms * rate - ph.get("offsetS", 0.0) * 1000.0))
+    return out
+
+
+def set_ease(sec, ease_in_ms, ease_out_ms):
+    try:
+        e = sec.get_editor_property("easing")
+        if ease_in_ms:
+            e.set_editor_property("manual_ease_in", True)
+            e.set_editor_property("manual_ease_in_duration", int(ease_in_ms * TICKS_PER_MS[0]))
+        if ease_out_ms:
+            e.set_editor_property("manual_ease_out", True)
+            e.set_editor_property("manual_ease_out_duration", int(ease_out_ms * TICKS_PER_MS[0]))
+        sec.set_editor_property("easing", e)
+        return True
+    except Exception as ex:
+        if not getattr(set_ease, "warned", False):
+            log(f"note: no crossfades between moves on this engine ({ex}); moves cut on the beat instead")
+            set_ease.warned = True
+        return False
+
+
 def anim_track(binding, spans):
-    """spans: [(ms0, ms1, clip, rate[, start_offset_ms])] -> one skeletal animation track."""
+    """spans: [(ms0, ms1, clip, rate[, start_offset_ms])] -> one skeletal animation track. Two different clips back
+    to back crossfade over BLEND_MS (the next one starts a little early on the other row and eases in)."""
     merged = []
     for s in spans:
         s = tuple(s) + (0,) * (5 - len(s))
@@ -239,16 +287,34 @@ def anim_track(binding, spans):
         else:
             merged.append(s)
     st = binding.add_track(unreal.MovieSceneSkeletalAnimationTrack)
+    prev_sec, prev_end, prev_clip, row = None, None, None, 0
     for s0, s1, clip, rate, offset in merged:
         if fr(s1).value <= fr(s0).value:
             continue
+        blend = 0
+        if prev_sec is not None and abs(prev_end - s0) < 1 and clip is not prev_clip:
+            blend = min(BLEND_MS, (s1 - s0) / 3)
+        if blend:  # start early (on the other row) and keep the clip's timing at the original start
+            s0 -= blend
+            offset += blend * rate
+            row = 1 - row
+        else:
+            row = 0
         sec = st.add_section()
         sec.set_range(fr(s0).value, fr(s1).value)
+        try:
+            sec.set_row_index(row)
+        except Exception:
+            pass
+        if blend and set_ease(sec, blend, 0):
+            set_ease(prev_sec, 0, blend)
+        prev_sec, prev_end, prev_clip = sec, s1, clip
         params = sec.get_editor_property("params")
         params.set_editor_property("animation", clip)
         params.set_editor_property("play_rate", rate)
-        if offset:  # canon: start this dancer's loop later in the clip
-            off = fr(-offset % (clip.get_editor_property("sequence_length") * 1000.0))
+        if offset:  # where in the clip this section starts (canon lag, a routine phrase's place in its move);
+            # the offset is clip time in the sequence's ticks
+            off = unreal.FrameNumber(int((-offset % (clip.get_editor_property("sequence_length") * 1000.0)) * TICKS_PER_MS[0]))
             for prop in ("first_loop_start_frame_offset", "start_frame_offset"):
                 try:
                     params.set_editor_property(prop, off)
@@ -362,8 +428,11 @@ def main():
 
     dest = f"/Game/Shows/{a.name}"
     clips = {}
+    # clips go next to her skeleton (/Game/Characters/ArizonaRae/UE4/Anims for the UE4-mannequin rig), so the old
+    # Meshy-rig clips in /Game/Characters/ArizonaRae/Anims are never re-imported onto a different skeleton
+    anim_dest = skeleton.get_path_name().split(".")[0].rsplit("/", 1)[0] + "/Anims"
     for fbx in sorted(glob.glob(os.path.join(a.anims, f"A_{a.name}_*.fbx"))):
-        clips[os.path.splitext(os.path.basename(fbx))[0]] = import_anim(fbx, skeleton, f"/Game/Characters/{a.name}/Anims")
+        clips[os.path.splitext(os.path.basename(fbx))[0]] = import_anim(fbx, skeleton, anim_dest)
     if not clips:
         raise RuntimeError(f"no A_{a.name}_*.fbx clips in {a.anims}")
     # clips.json (pipeline/motion/glb_anim_to_fbx.py): how fast each walk cycle covers ground at play rate 1
@@ -390,6 +459,11 @@ def main():
         unreal.EditorAssetLibrary.delete_asset(seq_path)
     seq = tools().create_asset(f"LS_{slug}", dest, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())
     seq.set_display_rate(unreal.FrameRate(FPS, 1))
+    try:
+        tr = seq.get_tick_resolution()
+        TICKS_PER_MS[0] = tr.numerator / tr.denominator / 1000.0
+    except Exception:
+        pass
     seq.set_playback_start(0)
     seq.set_playback_end(end_frame)
 
@@ -450,7 +524,11 @@ def main():
             s0, s1 = off + s["startMs"], off + s["endMs"]
             perf_ = s["performer"]
             clip, rate, _ = clip_for(perf_.get("moves"), cm, clips, dance)
-            states.append((s0, s1, clip, rate))
+            phrases = routine_spans(perf_.get("routine"), off, clips)
+            if phrases:  # a routine: one move per 8- or 16-count, each at the song's tempo
+                states += phrases
+            else:
+                states.append((s0, s1, clip, rate, 0))
             for c in s.get("cues", []):
                 m = re.match(r"lift (\S+) (up|down)(?: ([\d.]+) ?m)?", c)
                 if m and m.group(1) in lifts:
@@ -632,8 +710,9 @@ def main():
         st = next((s for s in states if s[0] <= mid < s[1]), None)
         if w:
             spans.append((b0, b1, w[3], w[2]))
-        elif st:
-            spans.append((b0, b1, st[2], st[3]))
+        elif st:  # keep the phrase's place in its clip when a walk cuts into it
+            lag = st[4] - (b0 - st[0]) * st[3]
+            spans.append((b0, b1, st[2], st[3], lag))
         elif idle_any:  # gap between songs: she stands and breathes
             spans.append((b0, b1, idle_any, 1.0))
         else:  # gap between songs: hold
@@ -642,13 +721,18 @@ def main():
     log(f"performer: {len(final)} keys, {len(walk_spans)} walks, {anim_track(binding, spans)} animation sections")
 
     # ---- dancers ----
+    people, zoff, dclips = [], [], clips
+    if a.dancer_anims and not a.no_dancers:
+        people, zoff, dclips = dancer_people(a, clips, info, name_of)
+        if people:
+            walk = dclips.get(name_of.get(id(walk), ""), walk)
     for x in acts:
         if x.get_actor_label().startswith("SV_Dancer_") or (isinstance(x, unreal.LevelSequenceActor) and x.get_actor_label().startswith("SV_Show_")):
             sub.destroy_actor(x)
     n = 0 if a.no_dancers else min(MAX_DANCERS, max([s.get("dancers", {}).get("count", 0) for p, _ in songs for s in p["sections"]] + [0]))
     if n:
-        build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, clips, dest, kit,
-                      marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed)
+        build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, dclips, dest, kit,
+                      marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed, people, zoff)
 
     # ---- lighting: the rig from build_production.py runs the lighting script, locked to these songs ----
     lm = sv_lights.manifest_for(REPO, kit["stageKit"])
@@ -707,10 +791,55 @@ def formation(kind, n, mark, deck, prev):
     return spots
 
 
+def pelvis_cm(skel):
+    try:
+        pose = unreal.AnimPoseExtensions.get_reference_pose(skel)
+        return unreal.AnimPoseExtensions.get_bone_pose(pose, "pelvis", unreal.AnimPoseSpaces.WORLD).translation.z
+    except Exception:
+        return None
+
+
+def dancer_people(a, clips, info, name_of):
+    """The scanned people as dancers: their meshes, a height fix each, and the dancer clips (A_Dancer_*, made on the
+    first person's skeleton) keyed by the performer's clip names, so the plans' moves find them."""
+    names = [n.strip() for n in (a.dancer_people or ",".join(DANCER_PEOPLE)).split(",") if n.strip()]
+    people = [unreal.EditorAssetLibrary.load_asset(f"{PEOPLE_DIR}/{n}/{n}") for n in names
+              if unreal.EditorAssetLibrary.does_asset_exist(f"{PEOPLE_DIR}/{n}/{n}")]
+    if not people:
+        log(f"dancers: no scanned people in {PEOPLE_DIR}; using shadow dancers")
+        return [], [], clips
+    dskel = people[0].get_editor_property("skeleton")
+    for m in people[1:]:  # their skeleton assets share the UE4 mannequin layout: let them play each other's clips
+        sk = m.get_editor_property("skeleton")
+        if sk != dskel:
+            for x, y in ((sk, dskel), (dskel, sk)):
+                have = [str(c) for c in x.get_editor_property("compatible_skeletons")]
+                if not any(y.get_path_name() in c for c in have):
+                    x.add_compatible_skeleton(y)
+                    unreal.EditorAssetLibrary.save_loaded_asset(x)
+    folder = repo_path(a.dancer_anims)
+    raw = {}
+    for fbx in sorted(glob.glob(os.path.join(folder, "A_Dancer_*.fbx"))):
+        raw[os.path.splitext(os.path.basename(fbx))[0]] = import_anim(fbx, dskel, "/Game/Characters/Dancers/Anims")
+    side = os.path.join(folder, "clips.json")
+    dinfo = json.load(open(side)) if os.path.exists(side) else {}
+    info.update(dinfo)
+    name_of.update({id(v): k for k, v in raw.items()})
+    dclips = {k.replace("A_Dancer_", f"A_{a.name}_"): v for k, v in raw.items()}
+    # the clips put the pelvis at the first person's height; raise/lower each other person by the difference
+    base = pelvis_cm(dskel) or 0.0
+    zoff = [(pelvis_cm(m.get_editor_property("skeleton")) or base) - base for m in people]
+    log(f"dancers: {len(people)} scanned people ({', '.join(p.get_name() for p in people)}), {len(raw)} moves, "
+        f"height fixes {[round(z, 1) for z in zoff]} cm")
+    return people, zoff, {**clips, **dclips}
+
+
 def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, clips, dest, kit,
-                  marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed):
+                  marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed, people=(), zoff=()):
     shadow = None
-    if a.dancer_mesh:
+    if people:
+        dmesh = people[0]
+    elif a.dancer_mesh:
         dmesh = unreal.EditorAssetLibrary.load_asset(a.dancer_mesh)
     elif a.dancer_fbx:
         dmesh = import_dancer_fbx(a.dancer_fbx, skeleton, "/Game/Characters/Dancers")
@@ -838,22 +967,32 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                     cur[i] = None
                 else:
                     if t < s1:
-                        anim[i].append((t, s1, clip, rate, start_off))
+                        phrases = routine_spans(d.get("routine"), off, clips, lag_ms=start_off if canon else 0.0)
+                        if phrases:  # their routine from where they arrive (a phrase cut short keeps its timing)
+                            for p0, p1, pc, pr, plag in phrases:
+                                if p1 <= t or p0 >= s1:
+                                    continue
+                                q0 = max(p0, t)
+                                anim[i].append((q0, min(p1, s1), pc, pr, plag - (q0 - p0) * pr))
+                        else:
+                            anim[i].append((t, s1, clip, rate, start_off))
                     cur[i] = tgt
     for i in range(n):
         actor = sub.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, 0, -10000))
         actor.set_actor_label(f"SV_Dancer_{i + 1:02d}")
         actor.set_folder_path(f"Show/{kit['stageKit']}/Dancers")
         c = actor.get_editor_property("skeletal_mesh_component")
+        mine = people[i % len(people)] if people else dmesh
         try:
-            c.set_skeletal_mesh_asset(dmesh)
+            c.set_skeletal_mesh_asset(mine)
         except Exception:
-            c.set_skeletal_mesh(dmesh)
+            c.set_skeletal_mesh(mine)
         if shadow:
             for m in range(c.get_num_materials()):
                 c.set_material(m, shadow)
         b = seq.add_possessable(actor)
-        lk = dedupe([(ms, *v) for ms, v in loc[i]] or [(0, 0.0, 0.0, -10000.0)])
+        dz = zoff[i % len(zoff)] if zoff else 0.0
+        lk = dedupe([(ms, v[0], v[1], v[2] + dz) for ms, v in loc[i]] or [(0, 0.0, 0.0, -10000.0)])
         lk.append((end_ms, *lk[-1][1:]))
         yk, last = [], None
         for ms, y in sorted(yaw[i] or [(0, a.yaw)], key=lambda k: k[0]):

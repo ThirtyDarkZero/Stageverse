@@ -1,7 +1,8 @@
 {
- "about": "Arizona Rae's move library (her rig; the dancers share it). Plans name a move in a section's clips map; energy 1-5; tags say which sections and moments it suits. Built by pipeline/motion/mixamo_moves.py.",
+ "about": "Arizona Rae's move library on the UE4 mannequin skeleton (rotation retarget; the dancers have the same moves as A_Dancer_*). Plans name moves in a section's clips map, moves list or routine; energy 1-5; tags say which sections and moments it suits; beat_s is the move's own beat (routines play it at the song's tempo). Built by pipeline/motion/build_moves.py.",
  "moves": {
   "ArmsWave": {
+   "beat_s": 0.6667,
    "clip": "A_ArizonaRae_ArmsWave",
    "energy": 3,
    "kind": "dance",
@@ -15,6 +16,7 @@
    "travel_mps": 0.0
   },
   "BackTurn": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_BackTurn",
    "energy": 1,
    "kind": "turn",
@@ -27,6 +29,7 @@
    "travel_mps": 0.0
   },
   "BodyWave": {
+   "beat_s": 0.5667,
    "clip": "A_ArizonaRae_BodyWave",
    "energy": 3,
    "kind": "dance",
@@ -40,6 +43,7 @@
    "travel_mps": 0.0
   },
   "BootyBounce": {
+   "beat_s": 0.6,
    "clip": "A_ArizonaRae_BootyBounce",
    "energy": 4,
    "kind": "dance",
@@ -50,9 +54,24 @@
     "chorus",
     "hips"
    ],
-   "travel_mps": 0.294
+   "travel_mps": 0.246
+  },
+  "ConfidentStrut": {
+   "beat_s": 0.0,
+   "clip": "A_ArizonaRae_ConfidentStrut",
+   "energy": 2,
+   "kind": "walk",
+   "seconds": 2.667,
+   "source": "Meshy mocap: ConfidentStrut",
+   "style": "walk",
+   "tags": [
+    "walk",
+    "strut"
+   ],
+   "travel_mps": 0.993
   },
   "ExcitedHype": {
+   "beat_s": 0.3333,
    "clip": "A_ArizonaRae_ExcitedHype",
    "energy": 4,
    "kind": "dance",
@@ -65,6 +84,7 @@
    "travel_mps": 0.0
   },
   "FemaleWalk": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_FemaleWalk",
    "energy": 1,
    "kind": "walk",
@@ -74,9 +94,10 @@
    "tags": [
     "walk"
    ],
-   "travel_mps": 1.273
+   "travel_mps": 1.063
   },
   "FistPump": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_FistPump",
    "energy": 4,
    "kind": "dance",
@@ -90,6 +111,7 @@
    "travel_mps": 0.0
   },
   "HappyBounce": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_HappyBounce",
    "energy": 3,
    "kind": "dance",
@@ -103,6 +125,7 @@
    "travel_mps": 0.0
   },
   "HipCircles": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_HipCircles",
    "energy": 2,
    "kind": "dance",
@@ -117,6 +140,7 @@
    "travel_mps": 0.0
   },
   "HipHopArms": {
+   "beat_s": 0.8333,
    "clip": "A_ArizonaRae_HipHopArms",
    "energy": 3,
    "kind": "dance",
@@ -130,6 +154,7 @@
    "travel_mps": 0.0
   },
   "HipHopBounce": {
+   "beat_s": 1.2333,
    "clip": "A_ArizonaRae_HipHopBounce",
    "energy": 2,
    "kind": "dance",
@@ -144,6 +169,7 @@
    "travel_mps": 0.0
   },
   "HipHopChorus": {
+   "beat_s": 0.5,
    "clip": "A_ArizonaRae_HipHopChorus",
    "energy": 4,
    "kind": "dance",
@@ -156,6 +182,7 @@
    "travel_mps": 0.0
   },
   "HipHopCombo": {
+   "beat_s": 1.1667,
    "clip": "A_ArizonaRae_HipHopCombo",
    "energy": 5,
    "kind": "dance",
@@ -168,7 +195,22 @@
    ],
    "travel_mps": 0.0
   },
+  "HipHopDance": {
+   "beat_s": 0.8333,
+   "clip": "A_ArizonaRae_HipHopDance",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 3.333,
+   "source": "Meshy mocap: HipHopDance",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "groove"
+   ],
+   "travel_mps": 0.0
+  },
   "HipHopFootwork": {
+   "beat_s": 0.5333,
    "clip": "A_ArizonaRae_HipHopFootwork",
    "energy": 4,
    "kind": "dance",
@@ -182,6 +224,7 @@
    "travel_mps": 0.0
   },
   "HipHopFull": {
+   "beat_s": 0.7333,
    "clip": "A_ArizonaRae_HipHopFull",
    "energy": 5,
    "kind": "dance",
@@ -196,6 +239,7 @@
    "travel_mps": 0.0
   },
   "HipHopGroove": {
+   "beat_s": 0.6,
    "clip": "A_ArizonaRae_HipHopGroove",
    "energy": 3,
    "kind": "dance",
@@ -209,6 +253,7 @@
    "travel_mps": 0.0
   },
   "HipHopHit": {
+   "beat_s": 0.8333,
    "clip": "A_ArizonaRae_HipHopHit",
    "energy": 3,
    "kind": "dance",
@@ -222,6 +267,7 @@
    "travel_mps": 0.0
   },
   "HipHopStep": {
+   "beat_s": 0.6,
    "clip": "A_ArizonaRae_HipHopStep",
    "energy": 3,
    "kind": "dance",
@@ -235,6 +281,7 @@
    "travel_mps": 0.0
   },
   "HipHopTravel": {
+   "beat_s": 0.6,
    "clip": "A_ArizonaRae_HipHopTravel",
    "energy": 4,
    "kind": "dance",
@@ -247,7 +294,21 @@
    ],
    "travel_mps": 0.0
   },
+  "Idle": {
+   "beat_s": 0.0,
+   "clip": "A_ArizonaRae_Idle",
+   "energy": 1,
+   "kind": "idle",
+   "seconds": 1.875,
+   "source": "Meshy mocap: Idle",
+   "style": "idle",
+   "tags": [
+    "idle"
+   ],
+   "travel_mps": 0.0
+  },
   "IdleBreathe": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_IdleBreathe",
    "energy": 1,
    "kind": "idle",
@@ -260,6 +321,7 @@
    "travel_mps": 0.0
   },
   "JazzAccent": {
+   "beat_s": 0.5,
    "clip": "A_ArizonaRae_JazzAccent",
    "energy": 3,
    "kind": "dance",
@@ -272,6 +334,7 @@
    "travel_mps": 0.0
   },
   "JazzKick": {
+   "beat_s": 0.4333,
    "clip": "A_ArizonaRae_JazzKick",
    "energy": 3,
    "kind": "dance",
@@ -285,6 +348,7 @@
    "travel_mps": 0.0
   },
   "JazzTravel": {
+   "beat_s": 1.1,
    "clip": "A_ArizonaRae_JazzTravel",
    "energy": 3,
    "kind": "dance",
@@ -294,9 +358,10 @@
    "tags": [
     "travel"
    ],
-   "travel_mps": 0.639
+   "travel_mps": 0.534
   },
   "JazzTurn": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_JazzTurn",
    "energy": 4,
    "kind": "dance",
@@ -307,9 +372,10 @@
     "turn",
     "travel"
    ],
-   "travel_mps": 0.642
+   "travel_mps": 0.536
   },
   "JoyJump": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_JoyJump",
    "energy": 5,
    "kind": "dance",
@@ -324,6 +390,7 @@
    "travel_mps": 0.0
   },
   "MaraschinoStep": {
+   "beat_s": 0.4,
    "clip": "A_ArizonaRae_MaraschinoStep",
    "energy": 3,
    "kind": "dance",
@@ -337,6 +404,7 @@
    "travel_mps": 0.0
   },
   "PopArms": {
+   "beat_s": 0.7333,
    "clip": "A_ArizonaRae_PopArms",
    "energy": 3,
    "kind": "dance",
@@ -349,7 +417,22 @@
    ],
    "travel_mps": 0.0
   },
+  "PopDance": {
+   "beat_s": 0.7083,
+   "clip": "A_ArizonaRae_PopDance",
+   "energy": 3,
+   "kind": "dance",
+   "seconds": 11.042,
+   "source": "Meshy mocap: PopDance",
+   "style": "pop",
+   "tags": [
+    "verse",
+    "groove"
+   ],
+   "travel_mps": 0.0
+  },
   "PopGroove": {
+   "beat_s": 1.0,
    "clip": "A_ArizonaRae_PopGroove",
    "energy": 3,
    "kind": "dance",
@@ -360,9 +443,10 @@
     "verse",
     "travel"
    ],
-   "travel_mps": 0.183
+   "travel_mps": 0.153
   },
   "PopRoutine": {
+   "beat_s": 0.5333,
    "clip": "A_ArizonaRae_PopRoutine",
    "energy": 4,
    "kind": "dance",
@@ -373,9 +457,10 @@
     "chorus",
     "routine"
    ],
-   "travel_mps": 0.048
+   "travel_mps": 0.04
   },
   "PopTravel": {
+   "beat_s": 1.1667,
    "clip": "A_ArizonaRae_PopTravel",
    "energy": 4,
    "kind": "dance",
@@ -386,9 +471,10 @@
     "chorus",
     "travel"
    ],
-   "travel_mps": 1.733
+   "travel_mps": 1.447
   },
   "PoseA": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_PoseA",
    "energy": 1,
    "kind": "pose",
@@ -403,6 +489,7 @@
    "travel_mps": 0.0
   },
   "PoseB": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_PoseB",
    "energy": 1,
    "kind": "pose",
@@ -417,6 +504,7 @@
    "travel_mps": 0.0
   },
   "PoseC": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_PoseC",
    "energy": 1,
    "kind": "pose",
@@ -431,6 +519,7 @@
    "travel_mps": 0.0
   },
   "PoseD": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_PoseD",
    "energy": 1,
    "kind": "pose",
@@ -445,6 +534,7 @@
    "travel_mps": 0.0
   },
   "RaeWalk": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_RaeWalk",
    "energy": 1,
    "kind": "walk",
@@ -455,9 +545,10 @@
     "walk",
     "strut"
    ],
-   "travel_mps": 1.057
+   "travel_mps": 0.882
   },
   "RaeWalkLong": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_RaeWalkLong",
    "energy": 1,
    "kind": "walk",
@@ -469,7 +560,22 @@
    ],
    "travel_mps": 0.704
   },
+  "RedCarpetWalk": {
+   "beat_s": 0.0,
+   "clip": "A_ArizonaRae_RedCarpetWalk",
+   "energy": 1,
+   "kind": "walk",
+   "seconds": 4.458,
+   "source": "Meshy mocap: RedCarpetWalk",
+   "style": "walk",
+   "tags": [
+    "walk",
+    "slow"
+   ],
+   "travel_mps": 0.63
+  },
   "Salsa": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_Salsa",
    "energy": 4,
    "kind": "dance",
@@ -483,6 +589,7 @@
    "travel_mps": 0.0
   },
   "SalsaB": {
+   "beat_s": 0.9333,
    "clip": "A_ArizonaRae_SalsaB",
    "energy": 4,
    "kind": "dance",
@@ -496,6 +603,7 @@
    "travel_mps": 0.0
   },
   "Samba": {
+   "beat_s": 0.8333,
    "clip": "A_ArizonaRae_Samba",
    "energy": 5,
    "kind": "dance",
@@ -509,6 +617,7 @@
    "travel_mps": 0.0
   },
   "SambaB": {
+   "beat_s": 0.4667,
    "clip": "A_ArizonaRae_SambaB",
    "energy": 5,
    "kind": "dance",
@@ -522,6 +631,7 @@
    "travel_mps": 0.0
   },
   "SambaC": {
+   "beat_s": 0.7,
    "clip": "A_ArizonaRae_SambaC",
    "energy": 5,
    "kind": "dance",
@@ -535,6 +645,7 @@
    "travel_mps": 0.0
   },
   "SambaD": {
+   "beat_s": 0.9,
    "clip": "A_ArizonaRae_SambaD",
    "energy": 4,
    "kind": "dance",
@@ -544,9 +655,10 @@
    "tags": [
     "latin"
    ],
-   "travel_mps": 0.359
+   "travel_mps": 0.3
   },
   "SambaE": {
+   "beat_s": 0.7333,
    "clip": "A_ArizonaRae_SambaE",
    "energy": 5,
    "kind": "dance",
@@ -559,6 +671,7 @@
    "travel_mps": 0.0
   },
   "Shuffle": {
+   "beat_s": 0.6333,
    "clip": "A_ArizonaRae_Shuffle",
    "energy": 4,
    "kind": "dance",
@@ -572,6 +685,7 @@
    "travel_mps": 0.0
   },
   "SlideStep": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_SlideStep",
    "energy": 4,
    "kind": "dance",
@@ -585,6 +699,7 @@
    "travel_mps": 0.0
   },
   "SoulDance": {
+   "beat_s": 0.4667,
    "clip": "A_ArizonaRae_SoulDance",
    "energy": 4,
    "kind": "dance",
@@ -598,6 +713,7 @@
    "travel_mps": 0.0
   },
   "SoulFloorCombo": {
+   "beat_s": 0.6333,
    "clip": "A_ArizonaRae_SoulFloorCombo",
    "energy": 5,
    "kind": "dance",
@@ -611,6 +727,7 @@
    "travel_mps": 0.0
   },
   "SoulFloorSpin": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_SoulFloorSpin",
    "energy": 5,
    "kind": "dance",
@@ -625,6 +742,7 @@
    "travel_mps": 0.0
   },
   "SoulSpin": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_SoulSpin",
    "energy": 4,
    "kind": "dance",
@@ -638,6 +756,7 @@
    "travel_mps": 0.0
   },
   "SoulSpinCombo": {
+   "beat_s": 1.2333,
    "clip": "A_ArizonaRae_SoulSpinCombo",
    "energy": 4,
    "kind": "dance",
@@ -649,7 +768,21 @@
    ],
    "travel_mps": 0.0
   },
+  "StageWalk": {
+   "beat_s": 0.0,
+   "clip": "A_ArizonaRae_StageWalk",
+   "energy": 1,
+   "kind": "walk",
+   "seconds": 2.375,
+   "source": "Meshy mocap: StageWalk",
+   "style": "walk",
+   "tags": [
+    "walk"
+   ],
+   "travel_mps": 1.115
+  },
   "StepTouch": {
+   "beat_s": 0.3333,
    "clip": "A_ArizonaRae_StepTouch",
    "energy": 3,
    "kind": "dance",
@@ -660,9 +793,25 @@
     "verse",
     "step"
    ],
-   "travel_mps": 0.349
+   "travel_mps": 0.291
+  },
+  "Telephone": {
+   "beat_s": 0.0,
+   "clip": "A_ArizonaRae_Telephone",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 10.01,
+   "source": "Telephone class video (Nakyung)",
+   "style": "pop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.0
   },
   "TurnLeft90": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_TurnLeft90",
    "energy": 1,
    "kind": "turn",
@@ -675,6 +824,7 @@
    "travel_mps": 0.0
   },
   "TurnRight90": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_TurnRight90",
    "energy": 1,
    "kind": "turn",
@@ -687,6 +837,7 @@
    "travel_mps": 0.0
   },
   "Twerk": {
+   "beat_s": 0.6,
    "clip": "A_ArizonaRae_Twerk",
    "energy": 4,
    "kind": "dance",
@@ -699,7 +850,21 @@
    ],
    "travel_mps": 0.0
   },
+  "Walk": {
+   "beat_s": 0.0,
+   "clip": "A_ArizonaRae_Walk",
+   "energy": 1,
+   "kind": "walk",
+   "seconds": 1.542,
+   "source": "Meshy mocap: Walk",
+   "style": "walk",
+   "tags": [
+    "walk"
+   ],
+   "travel_mps": 0.0
+  },
   "WalkCircle": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_WalkCircle",
    "energy": 1,
    "kind": "walk",
@@ -712,6 +877,7 @@
    "travel_mps": 0.856
   },
   "WalkStart": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_WalkStart",
    "energy": 1,
    "kind": "walk_start",
@@ -724,6 +890,7 @@
    "travel_mps": 0.0
   },
   "WalkStop": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_WalkStop",
    "energy": 1,
    "kind": "walk_stop",
@@ -736,6 +903,7 @@
    "travel_mps": 0.0
   },
   "WalkTurn180": {
+   "beat_s": 0.0,
    "clip": "A_ArizonaRae_WalkTurn180",
    "energy": 1,
    "kind": "turn",

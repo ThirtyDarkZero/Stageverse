@@ -70,7 +70,17 @@
         "moves": [
           "HipHopGroove"
         ],
-        "notes": "First move on the bar-9 downbeat, then grooves while she sings."
+        "notes": "First move on the bar-9 downbeat, then grooves while she sings.",
+        "routine": [
+          {
+            "move": "HipHopGroove",
+            "clip": "A_ArizonaRae_HipHopGroove",
+            "startMs": 23127,
+            "endMs": 32809,
+            "rate": 0.99,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 8,
@@ -79,7 +89,17 @@
         "moves": [
           "HipHopBounce"
         ],
-        "notes": "Two staggered rows behind her."
+        "notes": "Two staggered rows behind her.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_ArizonaRae_HipHopBounce",
+            "startMs": 23127,
+            "endMs": 32809,
+            "rate": 1.0175,
+            "offsetS": 0.0
+          }
+        ]
       },
       "camera": "IMAG close on her face for the first line.",
       "cues": [
@@ -99,7 +119,57 @@
         "moves": [
           "telephone_a"
         ],
-        "notes": "First hook: full unison, signature move on the hook line."
+        "notes": "First hook: full unison, signature move on the hook line.",
+        "routine": [
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 32809,
+            "endMs": 37658,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 37658,
+            "endMs": 42507,
+            "rate": 1.2099,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 42507,
+            "endMs": 47356,
+            "rate": 1.0,
+            "offsetS": 4.849
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 47356,
+            "endMs": 52206,
+            "rate": 0.8799,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 52206,
+            "endMs": 57055,
+            "rate": 1.0,
+            "offsetS": 4.537
+          },
+          {
+            "move": "BootyBounce",
+            "clip": "A_ArizonaRae_BootyBounce",
+            "startMs": 57055,
+            "endMs": 61904,
+            "rate": 0.99,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 8,
@@ -108,7 +178,57 @@
         "moves": [
           "telephone_a"
         ],
-        "notes": "V with her at the point, unison."
+        "notes": "V with her at the point, unison.",
+        "routine": [
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 32809,
+            "endMs": 37658,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 37658,
+            "endMs": 42507,
+            "rate": 1.2099,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 42507,
+            "endMs": 47356,
+            "rate": 1.0,
+            "offsetS": 4.849
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 47356,
+            "endMs": 52206,
+            "rate": 0.8799,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 52206,
+            "endMs": 57055,
+            "rate": 1.0,
+            "offsetS": 4.537
+          },
+          {
+            "move": "BootyBounce",
+            "clip": "A_ArizonaRae_BootyBounce",
+            "startMs": 57055,
+            "endMs": 61904,
+            "rate": 0.99,
+            "offsetS": 0.0
+          }
+        ]
       },
       "camera": "Wide on the hook, cut to her close-up on the last line.",
       "cues": [
@@ -134,7 +254,25 @@
           "PopGroove",
           "strut"
         ],
-        "notes": "Grooves at centre for 6 bars, then struts 5 m to the downstage edge to arrive on bar 33."
+        "notes": "Grooves at centre for 6 bars, then struts 5 m to the downstage edge to arrive on bar 33.",
+        "routine": [
+          {
+            "move": "PopGroove",
+            "clip": "A_ArizonaRae_PopGroove",
+            "startMs": 61904,
+            "endMs": 71598,
+            "rate": 0.825,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopBounce",
+            "clip": "A_ArizonaRae_HipHopBounce",
+            "startMs": 71598,
+            "endMs": 81293,
+            "rate": 1.0175,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 6,
@@ -143,7 +281,25 @@
         "moves": [
           "StepTouch"
         ],
-        "notes": "Six dancers split to the wings to open the stage for her walk; two leave."
+        "notes": "Six dancers split to the wings to open the stage for her walk; two leave.",
+        "routine": [
+          {
+            "move": "StepTouch",
+            "clip": "A_ArizonaRae_StepTouch",
+            "startMs": 61904,
+            "endMs": 71598,
+            "rate": 1.0999,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopDance",
+            "clip": "A_ArizonaRae_HipHopDance",
+            "startMs": 71598,
+            "endMs": 81293,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "camera": "Low angle as she arrives at the edge."
     },
@@ -159,7 +315,25 @@
         "moves": [
           "BodyWave"
         ],
-        "notes": "Plays to both sides of the house from the edge."
+        "notes": "Plays to both sides of the house from the edge.",
+        "routine": [
+          {
+            "move": "BodyWave",
+            "clip": "A_ArizonaRae_BodyWave",
+            "startMs": 81293,
+            "endMs": 91010,
+            "rate": 0.9351,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopStep",
+            "clip": "A_ArizonaRae_HipHopStep",
+            "startMs": 91010,
+            "endMs": 100728,
+            "rate": 0.99,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 6,
@@ -168,7 +342,25 @@
         "moves": [
           "BodyWave"
         ],
-        "notes": "Dancers gather behind her."
+        "notes": "Dancers gather behind her.",
+        "routine": [
+          {
+            "move": "BodyWave",
+            "clip": "A_ArizonaRae_BodyWave",
+            "startMs": 81293,
+            "endMs": 91010,
+            "rate": 0.9351,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopStep",
+            "clip": "A_ArizonaRae_HipHopStep",
+            "startMs": 91010,
+            "endMs": 100728,
+            "rate": 0.99,
+            "offsetS": 0.0
+          }
+        ]
       },
       "camera": "IMAG close, alternating sides of the house."
     },
@@ -184,7 +376,41 @@
         "moves": [
           "telephone_a"
         ],
-        "notes": "Second hook on the edge, the closest she gets to the floor in this song."
+        "notes": "Second hook on the edge, the closest she gets to the floor in this song.",
+        "routine": [
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 100728,
+            "endMs": 105569,
+            "rate": 1.0,
+            "offsetS": 4.186
+          },
+          {
+            "move": "HipHopChorus",
+            "clip": "A_ArizonaRae_HipHopChorus",
+            "startMs": 105569,
+            "endMs": 110410,
+            "rate": 0.825,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 110410,
+            "endMs": 115252,
+            "rate": 1.0,
+            "offsetS": 3.859
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_ArizonaRae_HipHopTravel",
+            "startMs": 115252,
+            "endMs": 120093,
+            "rate": 0.99,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 6,
@@ -193,7 +419,41 @@
         "moves": [
           "telephone_a"
         ],
-        "notes": "Diamond behind her, unison."
+        "notes": "Diamond behind her, unison.",
+        "routine": [
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 100728,
+            "endMs": 105569,
+            "rate": 1.0,
+            "offsetS": 4.186
+          },
+          {
+            "move": "HipHopChorus",
+            "clip": "A_ArizonaRae_HipHopChorus",
+            "startMs": 105569,
+            "endMs": 110410,
+            "rate": 0.825,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 110410,
+            "endMs": 115252,
+            "rate": 1.0,
+            "offsetS": 3.859
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_ArizonaRae_HipHopTravel",
+            "startMs": 115252,
+            "endMs": 120093,
+            "rate": 0.99,
+            "offsetS": 0.0
+          }
+        ]
       },
       "camera": "Wide from the floor, crowd in the foreground.",
       "cues": [
@@ -248,7 +508,41 @@
         "moves": [
           "telephone_a"
         ],
-        "notes": "Final hook, biggest version."
+        "notes": "Final hook, biggest version.",
+        "routine": [
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 149188,
+            "endMs": 154035,
+            "rate": 1.0,
+            "offsetS": 3.583
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_ArizonaRae_HipHopCombo",
+            "startMs": 154035,
+            "endMs": 158882,
+            "rate": 0.9625,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 158882,
+            "endMs": 163729,
+            "rate": 1.0,
+            "offsetS": 3.267
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 163729,
+            "endMs": 168576,
+            "rate": 1.2099,
+            "offsetS": 5.133
+          }
+        ]
       },
       "dancers": {
         "count": 8,
@@ -257,7 +551,41 @@
         "moves": [
           "telephone_a"
         ],
-        "notes": "All eight back on, flanking her."
+        "notes": "All eight back on, flanking her.",
+        "routine": [
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 149188,
+            "endMs": 154035,
+            "rate": 1.0,
+            "offsetS": 3.583
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_ArizonaRae_HipHopCombo",
+            "startMs": 154035,
+            "endMs": 158882,
+            "rate": 0.9625,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Telephone",
+            "clip": "A_ArizonaRae_Telephone",
+            "startMs": 158882,
+            "endMs": 163729,
+            "rate": 1.0,
+            "offsetS": 3.267
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 163729,
+            "endMs": 168576,
+            "rate": 1.2099,
+            "offsetS": 5.133
+          }
+        ]
       },
       "camera": "Wide, then crane over the stage.",
       "cues": [

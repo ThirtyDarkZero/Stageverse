@@ -86,7 +86,25 @@
         "moves": [
           "ArmsWave"
         ],
-        "notes": "Sings from the edge, reaching to the floor."
+        "notes": "Sings from the edge, reaching to the floor.",
+        "routine": [
+          {
+            "move": "ArmsWave",
+            "clip": "A_ArizonaRae_ArmsWave",
+            "startMs": 39102,
+            "endMs": 52233,
+            "rate": 0.8204,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopArms",
+            "clip": "A_ArizonaRae_PopArms",
+            "startMs": 52233,
+            "endMs": 65364,
+            "rate": 0.9023,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 8,
@@ -115,7 +133,41 @@
         "moves": [
           "PopArms"
         ],
-        "notes": "First chorus: full rig, she dances on the edge."
+        "notes": "First chorus: full rig, she dances on the edge.",
+        "routine": [
+          {
+            "move": "PopArms",
+            "clip": "A_ArizonaRae_PopArms",
+            "startMs": 65364,
+            "endMs": 71854,
+            "rate": 0.9023,
+            "offsetS": 0.733
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 71854,
+            "endMs": 78344,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "ExcitedHype",
+            "clip": "A_ArizonaRae_ExcitedHype",
+            "startMs": 78344,
+            "endMs": 84834,
+            "rate": 0.8203,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 84834,
+            "endMs": 91324,
+            "rate": 1.0,
+            "offsetS": 6.4
+          }
+        ]
       },
       "dancers": {
         "count": 8,
@@ -124,7 +176,41 @@
         "moves": [
           "PopArms"
         ],
-        "notes": "Staggered rows behind her."
+        "notes": "Staggered rows behind her.",
+        "routine": [
+          {
+            "move": "PopArms",
+            "clip": "A_ArizonaRae_PopArms",
+            "startMs": 65364,
+            "endMs": 71854,
+            "rate": 0.9023,
+            "offsetS": 0.733
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 71854,
+            "endMs": 78344,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "ExcitedHype",
+            "clip": "A_ArizonaRae_ExcitedHype",
+            "startMs": 78344,
+            "endMs": 84834,
+            "rate": 0.8203,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 84834,
+            "endMs": 91324,
+            "rate": 1.0,
+            "offsetS": 6.4
+          }
+        ]
       },
       "camera": "Wide, crane up.",
       "cues": [
@@ -151,7 +237,25 @@
           "walk",
           "HipCircles"
         ],
-        "notes": "Walks back to centre for the last act of the show."
+        "notes": "Walks back to centre for the last act of the show.",
+        "routine": [
+          {
+            "move": "HipCircles",
+            "clip": "A_ArizonaRae_HipCircles",
+            "startMs": 91324,
+            "endMs": 104280,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopDance",
+            "clip": "A_ArizonaRae_PopDance",
+            "startMs": 104280,
+            "endMs": 117237,
+            "rate": 0.8716,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 8,
@@ -160,7 +264,25 @@
         "moves": [
           "HipHopBounce"
         ],
-        "notes": "Open the centre for her."
+        "notes": "Open the centre for her.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_ArizonaRae_HipHopBounce",
+            "startMs": 91324,
+            "endMs": 104280,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopDance",
+            "clip": "A_ArizonaRae_PopDance",
+            "startMs": 104280,
+            "endMs": 117237,
+            "rate": 0.8716,
+            "offsetS": 0.0
+          }
+        ]
       },
       "camera": "IMAG close."
     },
@@ -177,7 +299,49 @@
           "PopArms",
           "FistPump"
         ],
-        "notes": "Final chorus, the biggest moment of the night."
+        "notes": "Final chorus, the biggest moment of the night.",
+        "routine": [
+          {
+            "move": "PopArms",
+            "clip": "A_ArizonaRae_PopArms",
+            "startMs": 117237,
+            "endMs": 123725,
+            "rate": 0.9023,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopGroove",
+            "clip": "A_ArizonaRae_PopGroove",
+            "startMs": 123725,
+            "endMs": 130212,
+            "rate": 1.2305,
+            "offsetS": 0.0
+          },
+          {
+            "move": "FistPump",
+            "clip": "A_ArizonaRae_FistPump",
+            "startMs": 130212,
+            "endMs": 136700,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SoulSpin",
+            "clip": "A_ArizonaRae_SoulSpin",
+            "startMs": 136700,
+            "endMs": 143187,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SoulSpinCombo",
+            "clip": "A_ArizonaRae_SoulSpinCombo",
+            "startMs": 143187,
+            "endMs": 149675,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "dancers": {
         "count": 8,
@@ -186,7 +350,49 @@
         "moves": [
           "JoyJump"
         ],
-        "notes": "V with her at the point, unison."
+        "notes": "V with her at the point, unison.",
+        "routine": [
+          {
+            "move": "PopArms",
+            "clip": "A_ArizonaRae_PopArms",
+            "startMs": 117237,
+            "endMs": 123725,
+            "rate": 0.9023,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopGroove",
+            "clip": "A_ArizonaRae_PopGroove",
+            "startMs": 123725,
+            "endMs": 130212,
+            "rate": 1.2305,
+            "offsetS": 0.0
+          },
+          {
+            "move": "FistPump",
+            "clip": "A_ArizonaRae_FistPump",
+            "startMs": 130212,
+            "endMs": 136700,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SoulSpin",
+            "clip": "A_ArizonaRae_SoulSpin",
+            "startMs": 136700,
+            "endMs": 143187,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SoulSpinCombo",
+            "clip": "A_ArizonaRae_SoulSpinCombo",
+            "startMs": 143187,
+            "endMs": 149675,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "camera": "Wide, then crane over the crowd.",
       "cues": [
