@@ -159,7 +159,7 @@
             "startMs": 52206,
             "endMs": 57055,
             "rate": 1.0,
-            "offsetS": 4.537
+            "offsetS": 4.58
           },
           {
             "move": "BootyBounce",
@@ -218,7 +218,7 @@
             "startMs": 52206,
             "endMs": 57055,
             "rate": 1.0,
-            "offsetS": 4.537
+            "offsetS": 4.58
           },
           {
             "move": "BootyBounce",
@@ -384,7 +384,7 @@
             "startMs": 100728,
             "endMs": 105569,
             "rate": 1.0,
-            "offsetS": 4.186
+            "offsetS": 4.272
           },
           {
             "move": "HipHopChorus",
@@ -400,7 +400,7 @@
             "startMs": 110410,
             "endMs": 115252,
             "rate": 1.0,
-            "offsetS": 3.859
+            "offsetS": 3.988
           },
           {
             "move": "HipHopTravel",
@@ -427,7 +427,7 @@
             "startMs": 100728,
             "endMs": 105569,
             "rate": 1.0,
-            "offsetS": 4.186
+            "offsetS": 4.272
           },
           {
             "move": "HipHopChorus",
@@ -443,7 +443,7 @@
             "startMs": 110410,
             "endMs": 115252,
             "rate": 1.0,
-            "offsetS": 3.859
+            "offsetS": 3.988
           },
           {
             "move": "HipHopTravel",
@@ -516,7 +516,7 @@
             "startMs": 149188,
             "endMs": 154035,
             "rate": 1.0,
-            "offsetS": 3.583
+            "offsetS": 3.755
           },
           {
             "move": "HipHopCombo",
@@ -532,7 +532,7 @@
             "startMs": 158882,
             "endMs": 163729,
             "rate": 1.0,
-            "offsetS": 3.267
+            "offsetS": 3.482
           },
           {
             "move": "HipHopFull",
@@ -559,7 +559,7 @@
             "startMs": 149188,
             "endMs": 154035,
             "rate": 1.0,
-            "offsetS": 3.583
+            "offsetS": 3.755
           },
           {
             "move": "HipHopCombo",
@@ -575,7 +575,7 @@
             "startMs": 158882,
             "endMs": 163729,
             "rate": 1.0,
-            "offsetS": 3.267
+            "offsetS": 3.482
           },
           {
             "move": "HipHopFull",

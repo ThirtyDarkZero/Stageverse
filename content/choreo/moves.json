@@ -800,15 +800,15 @@
    "clip": "A_ArizonaRae_Telephone",
    "energy": 4,
    "kind": "dance",
-   "seconds": 10.01,
-   "source": "Telephone class video (Nakyung)",
+   "seconds": 9.967,
+   "source": "Telephone class video (Nakyung), GEM-X video mocap",
    "style": "pop",
    "tags": [
     "chorus",
     "hook",
     "signature"
    ],
-   "travel_mps": 0.0
+   "travel_mps": 0.095
   },
   "TurnLeft90": {
    "beat_s": 0.0,

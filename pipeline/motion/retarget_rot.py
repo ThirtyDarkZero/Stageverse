@@ -107,7 +107,8 @@ def fcurves(act):
 
 
 def retarget(rig: Rig, src_path, trim=None, in_place=True) -> Clip:
-    new = import_fbx(src_path)
+    """src_path: an FBX path, or an animated armature object already in the scene (e.g. from pipeline/mocap)."""
+    new = import_fbx(src_path) if isinstance(src_path, (str, Path)) else [src_path]
     sarm = next(o for o in new if o.type == "ARMATURE")
     for o in new:
         if o is not sarm and o.type == "MESH":
