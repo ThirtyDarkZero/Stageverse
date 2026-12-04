@@ -263,28 +263,28 @@
             "offsetS": 0.0
           },
           {
-            "move": "Twerk",
-            "clip": "A_ArizonaRae_Twerk",
-            "startMs": 75412,
-            "endMs": 79772,
-            "rate": 1.1,
-            "offsetS": 0.0
-          },
-          {
             "move": "HipHopCombo",
             "clip": "A_ArizonaRae_HipHopCombo",
-            "startMs": 79772,
-            "endMs": 84131,
+            "startMs": 75412,
+            "endMs": 79772,
             "rate": 1.0695,
             "offsetS": 0.0
           },
           {
-            "move": "BootyBounce",
-            "clip": "A_ArizonaRae_BootyBounce",
-            "startMs": 84131,
-            "endMs": 88491,
+            "move": "Twerk",
+            "clip": "A_ArizonaRae_Twerk",
+            "startMs": 79772,
+            "endMs": 84131,
             "rate": 1.1,
             "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 84131,
+            "endMs": 88491,
+            "rate": 1.0,
+            "offsetS": 3.666
           }
         ]
       },
@@ -339,28 +339,28 @@
             "offsetS": 0.0
           },
           {
-            "move": "Twerk",
-            "clip": "A_ArizonaRae_Twerk",
-            "startMs": 75412,
-            "endMs": 79772,
-            "rate": 1.1,
-            "offsetS": 0.0
-          },
-          {
             "move": "HipHopCombo",
             "clip": "A_ArizonaRae_HipHopCombo",
-            "startMs": 79772,
-            "endMs": 84131,
+            "startMs": 75412,
+            "endMs": 79772,
             "rate": 1.0695,
             "offsetS": 0.0
           },
           {
-            "move": "BootyBounce",
-            "clip": "A_ArizonaRae_BootyBounce",
-            "startMs": 84131,
-            "endMs": 88491,
+            "move": "Twerk",
+            "clip": "A_ArizonaRae_Twerk",
+            "startMs": 79772,
+            "endMs": 84131,
             "rate": 1.1,
             "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 84131,
+            "endMs": 88491,
+            "rate": 1.0,
+            "offsetS": 3.666
           }
         ]
       },
@@ -690,24 +690,24 @@
             "offsetS": 8.533
           },
           {
-            "move": "HipHopFull",
-            "clip": "A_ArizonaRae_HipHopFull",
-            "startMs": 162678,
-            "endMs": 167044,
-            "rate": 1.0,
-            "offsetS": 3.666
-          },
-          {
             "move": "SambaB",
             "clip": "A_ArizonaRae_SambaB",
-            "startMs": 167044,
-            "endMs": 171410,
+            "startMs": 162678,
+            "endMs": 167044,
             "rate": 0.8556,
             "offsetS": 0.0
           },
           {
             "move": "SambaC",
             "clip": "A_ArizonaRae_SambaC",
+            "startMs": 167044,
+            "endMs": 171410,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SambaE",
+            "clip": "A_ArizonaRae_SambaE",
             "startMs": 171410,
             "endMs": 175775,
             "rate": 1.0,
@@ -734,24 +734,24 @@
             "offsetS": 8.533
           },
           {
-            "move": "HipHopFull",
-            "clip": "A_ArizonaRae_HipHopFull",
-            "startMs": 162678,
-            "endMs": 167044,
-            "rate": 1.0,
-            "offsetS": 3.666
-          },
-          {
             "move": "SambaB",
             "clip": "A_ArizonaRae_SambaB",
-            "startMs": 167044,
-            "endMs": 171410,
+            "startMs": 162678,
+            "endMs": 167044,
             "rate": 0.8556,
             "offsetS": 0.0
           },
           {
             "move": "SambaC",
             "clip": "A_ArizonaRae_SambaC",
+            "startMs": 167044,
+            "endMs": 171410,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SambaE",
+            "clip": "A_ArizonaRae_SambaE",
             "startMs": 171410,
             "endMs": 175775,
             "rate": 1.0,

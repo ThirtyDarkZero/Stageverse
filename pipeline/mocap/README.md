@@ -43,6 +43,11 @@ python pipeline/mocap/video_to_moves.py --video "<class video>.mp4" --start 18.5
   `content/choreo/moves.json` (its own beat measured from the hips' bounce).
 - Then `python pipeline/tools/make_routines.py` to put it into routines, and in Unreal `build_show.py` as usual.
 - Speed on 4 CPU cores: about 2.5 minutes per second of video (most of it the two ViT-H models). Clips up to 60 s.
+- `--music-beat` times the move to the class music (librosa beat track; records `beat0_s` so routines start
+  phrases on an 8-count). `--keep N` uses only the first N seconds (where the tracker stays on the right dancer).
+- Nakyung's Telephone routine is captured in three back-to-back takes (class video 5-18.5 s TelephoneA,
+  18.5-28.5 s Telephone, 28.5-34.6 s TelephoneC; after that she goes behind other dancers). `make_routines.py`
+  plays them in order as the Digital Halo hooks.
 - The tracker follows the dancer with the biggest box over the clip: crop the video first (`ffmpeg -vf crop=...`)
   if the one you want is not the front dancer. Camera moves are handled (background feature tracking).
 - Fingers are not captured by the body model (hands stay relaxed); GEM-X's hand model (EgoHand) is gated and

@@ -27,6 +27,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--cache", type=Path)
     ap.add_argument("--keep-travel", action="store_true")
+    ap.add_argument("--trim", type=int, nargs=2, help="first and last frame to keep (1-based)")
     ap.add_argument("--src-fbx", type=Path, help="also write the raw SOMA skeleton animation (debugging)")
     a = ap.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -37,7 +38,7 @@ def main() -> None:
             o.select_set(o is src)
         bpy.ops.export_scene.fbx(filepath=str(a.src_fbx), use_selection=True, object_types={"ARMATURE"},
                                  add_leaf_bones=False, bake_anim=True)
-    clip = rr.retarget(rig, src, None, not a.keep_travel)
+    clip = rr.retarget(rig, src, a.trim, not a.keep_travel)
     print(f"CLIP {a.npz.name}: {len(clip.quat)} frames at {clip.fps:.2f} fps, travel {clip.stride_m:.2f} m")
     if a.cache:
         a.cache.parent.mkdir(parents=True, exist_ok=True)

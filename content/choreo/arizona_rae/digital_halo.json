@@ -122,52 +122,52 @@
         "notes": "First hook: full unison, signature move on the hook line.",
         "routine": [
           {
-            "move": "Telephone",
-            "clip": "A_ArizonaRae_Telephone",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 32809,
             "endMs": 37658,
-            "rate": 1.0,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.048
           },
           {
-            "move": "HipHopFull",
-            "clip": "A_ArizonaRae_HipHopFull",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 37658,
             "endMs": 42507,
-            "rate": 1.2099,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 3.949
+          },
+          {
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
+            "startMs": 42507,
+            "endMs": 47356,
+            "rate": 0.8045,
+            "offsetS": 7.85
           },
           {
             "move": "Telephone",
             "clip": "A_ArizonaRae_Telephone",
-            "startMs": 42507,
-            "endMs": 47356,
-            "rate": 1.0,
-            "offsetS": 4.849
-          },
-          {
-            "move": "PopRoutine",
-            "clip": "A_ArizonaRae_PopRoutine",
             "startMs": 47356,
             "endMs": 52206,
-            "rate": 0.8799,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.372
           },
           {
             "move": "Telephone",
             "clip": "A_ArizonaRae_Telephone",
             "startMs": 52206,
             "endMs": 57055,
-            "rate": 1.0,
-            "offsetS": 4.58
+            "rate": 0.8045,
+            "offsetS": 4.273
           },
           {
-            "move": "BootyBounce",
-            "clip": "A_ArizonaRae_BootyBounce",
+            "move": "TelephoneC",
+            "clip": "A_ArizonaRae_TelephoneC",
             "startMs": 57055,
             "endMs": 61904,
-            "rate": 0.99,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.205
           }
         ]
       },
@@ -181,52 +181,52 @@
         "notes": "V with her at the point, unison.",
         "routine": [
           {
-            "move": "Telephone",
-            "clip": "A_ArizonaRae_Telephone",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 32809,
             "endMs": 37658,
-            "rate": 1.0,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.048
           },
           {
-            "move": "HipHopFull",
-            "clip": "A_ArizonaRae_HipHopFull",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 37658,
             "endMs": 42507,
-            "rate": 1.2099,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 3.949
+          },
+          {
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
+            "startMs": 42507,
+            "endMs": 47356,
+            "rate": 0.8045,
+            "offsetS": 7.85
           },
           {
             "move": "Telephone",
             "clip": "A_ArizonaRae_Telephone",
-            "startMs": 42507,
-            "endMs": 47356,
-            "rate": 1.0,
-            "offsetS": 4.849
-          },
-          {
-            "move": "PopRoutine",
-            "clip": "A_ArizonaRae_PopRoutine",
             "startMs": 47356,
             "endMs": 52206,
-            "rate": 0.8799,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.372
           },
           {
             "move": "Telephone",
             "clip": "A_ArizonaRae_Telephone",
             "startMs": 52206,
             "endMs": 57055,
-            "rate": 1.0,
-            "offsetS": 4.58
+            "rate": 0.8045,
+            "offsetS": 4.273
           },
           {
-            "move": "BootyBounce",
-            "clip": "A_ArizonaRae_BootyBounce",
+            "move": "TelephoneC",
+            "clip": "A_ArizonaRae_TelephoneC",
             "startMs": 57055,
             "endMs": 61904,
-            "rate": 0.99,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.205
           }
         ]
       },
@@ -379,36 +379,36 @@
         "notes": "Second hook on the edge, the closest she gets to the floor in this song.",
         "routine": [
           {
-            "move": "Telephone",
-            "clip": "A_ArizonaRae_Telephone",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 100728,
             "endMs": 105569,
-            "rate": 1.0,
-            "offsetS": 4.272
+            "rate": 0.8045,
+            "offsetS": 0.048
           },
           {
-            "move": "HipHopChorus",
-            "clip": "A_ArizonaRae_HipHopChorus",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 105569,
             "endMs": 110410,
-            "rate": 0.825,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 3.949
+          },
+          {
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
+            "startMs": 110410,
+            "endMs": 115252,
+            "rate": 0.8045,
+            "offsetS": 7.85
           },
           {
             "move": "Telephone",
             "clip": "A_ArizonaRae_Telephone",
-            "startMs": 110410,
-            "endMs": 115252,
-            "rate": 1.0,
-            "offsetS": 3.988
-          },
-          {
-            "move": "HipHopTravel",
-            "clip": "A_ArizonaRae_HipHopTravel",
             "startMs": 115252,
             "endMs": 120093,
-            "rate": 0.99,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.372
           }
         ]
       },
@@ -422,36 +422,36 @@
         "notes": "Diamond behind her, unison.",
         "routine": [
           {
-            "move": "Telephone",
-            "clip": "A_ArizonaRae_Telephone",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 100728,
             "endMs": 105569,
-            "rate": 1.0,
-            "offsetS": 4.272
+            "rate": 0.8045,
+            "offsetS": 0.048
           },
           {
-            "move": "HipHopChorus",
-            "clip": "A_ArizonaRae_HipHopChorus",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 105569,
             "endMs": 110410,
-            "rate": 0.825,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 3.949
+          },
+          {
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
+            "startMs": 110410,
+            "endMs": 115252,
+            "rate": 0.8045,
+            "offsetS": 7.85
           },
           {
             "move": "Telephone",
             "clip": "A_ArizonaRae_Telephone",
-            "startMs": 110410,
-            "endMs": 115252,
-            "rate": 1.0,
-            "offsetS": 3.988
-          },
-          {
-            "move": "HipHopTravel",
-            "clip": "A_ArizonaRae_HipHopTravel",
             "startMs": 115252,
             "endMs": 120093,
-            "rate": 0.99,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.372
           }
         ]
       },
@@ -515,32 +515,32 @@
             "clip": "A_ArizonaRae_Telephone",
             "startMs": 149188,
             "endMs": 154035,
-            "rate": 1.0,
-            "offsetS": 3.755
+            "rate": 0.8045,
+            "offsetS": 4.273
           },
           {
-            "move": "HipHopCombo",
-            "clip": "A_ArizonaRae_HipHopCombo",
+            "move": "TelephoneC",
+            "clip": "A_ArizonaRae_TelephoneC",
             "startMs": 154035,
             "endMs": 158882,
-            "rate": 0.9625,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.205
           },
           {
-            "move": "Telephone",
-            "clip": "A_ArizonaRae_Telephone",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 158882,
             "endMs": 163729,
-            "rate": 1.0,
-            "offsetS": 3.482
+            "rate": 0.8045,
+            "offsetS": 0.048
           },
           {
-            "move": "HipHopFull",
-            "clip": "A_ArizonaRae_HipHopFull",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 163729,
             "endMs": 168576,
-            "rate": 1.2099,
-            "offsetS": 5.133
+            "rate": 0.8045,
+            "offsetS": 3.949
           }
         ]
       },
@@ -558,32 +558,32 @@
             "clip": "A_ArizonaRae_Telephone",
             "startMs": 149188,
             "endMs": 154035,
-            "rate": 1.0,
-            "offsetS": 3.755
+            "rate": 0.8045,
+            "offsetS": 4.273
           },
           {
-            "move": "HipHopCombo",
-            "clip": "A_ArizonaRae_HipHopCombo",
+            "move": "TelephoneC",
+            "clip": "A_ArizonaRae_TelephoneC",
             "startMs": 154035,
             "endMs": 158882,
-            "rate": 0.9625,
-            "offsetS": 0.0
+            "rate": 0.8045,
+            "offsetS": 0.205
           },
           {
-            "move": "Telephone",
-            "clip": "A_ArizonaRae_Telephone",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 158882,
             "endMs": 163729,
-            "rate": 1.0,
-            "offsetS": 3.482
+            "rate": 0.8045,
+            "offsetS": 0.048
           },
           {
-            "move": "HipHopFull",
-            "clip": "A_ArizonaRae_HipHopFull",
+            "move": "TelephoneA",
+            "clip": "A_ArizonaRae_TelephoneA",
             "startMs": 163729,
             "endMs": 168576,
-            "rate": 1.2099,
-            "offsetS": 5.133
+            "rate": 0.8045,
+            "offsetS": 3.949
           }
         ]
       },

@@ -51,6 +51,21 @@ def beat_of(z: np.ndarray, fps: float) -> float:
     return round(lag / fps, 4) if ac[lag] > 0.25 else 0.0
 
 
+def music_beat(video: Path, start: float, dur: float, wav: Path):
+    """(beat_s, first beat s) of the video's music over the captured stretch (needs librosa)."""
+    import librosa  # only for --music-beat
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(dur), "-i", str(video), "-vn",
+                    "-ac", "1", "-ar", "22050", str(wav)], check=True)
+    y, sr = librosa.load(str(wav), sr=22050)
+    _, frames = librosa.beat.beat_track(y=y, sr=sr)
+    bt = librosa.frames_to_time(frames, sr=sr)
+    ibi = float(np.median(np.diff(bt)))
+    # beat phase: the offset (mod one beat) that best fits all detected beats
+    phase = float(np.angle(np.mean(np.exp(2j * np.pi * bt / ibi))) / (2 * np.pi) * ibi) % ibi
+    print(f"music: {60 / ibi:.1f} BPM, first beat {phase:.3f} s")
+    return round(ibi, 4), round(phase, 3)
+
+
 def run(cmd):
     print("+", " ".join(map(str, cmd)), flush=True)
     subprocess.run([str(c) for c in cmd], check=True)
@@ -74,6 +89,11 @@ def main() -> None:
     ap.add_argument("--keep-travel", action="store_true")
     ap.add_argument("--cache", type=Path, help="folder with arizona/ and dancer/ npz caches (previews)")
     ap.add_argument("--source", help="credit line for moves.json (default: the video file name)")
+    ap.add_argument("--keep", type=float, help="use only the first N seconds of the capture (e.g. where the tracker "
+                    "stays on the right dancer)")
+    ap.add_argument("--music-beat", action="store_true",
+                    help="take the move's beat from the video's music (librosa) instead of the hips' bounce; also "
+                         "records the first beat (beat0_s) so routines start phrases on an 8-count")
     a = ap.parse_args()
     a.work.mkdir(parents=True, exist_ok=True)
     stem = a.work / a.name
@@ -86,21 +106,29 @@ def main() -> None:
         run([a.gem_python, HERE / "gemx_to_npz.py", pt, "--soma-assets", a.gem / "assets/soma", "--out", npz])
     source = a.source or f"Video mocap (GEM-X): {a.video.name} {a.start:g}-{a.start + a.duration:g} s"
     beat = 0.0
+    music = music_beat(a.video, a.start, a.duration, a.work / f"{a.name}.wav") if a.music_beat else None
     for prefix, (rig, out_dir) in RIGS.items():
         clip = f"{prefix}{a.name}"
         cache = (a.cache / ("arizona" if "Arizona" in prefix else "dancer") / f"{clip}.npz") if a.cache \
             else a.work / f"{clip}.npz"
         cmd = [a.blender_python, HERE / "mocap_to_clip.py", "--npz", npz, "--rig", rig, "--out", out_dir / f"{clip}.fbx",
                "--cache", cache]
+        if a.keep:
+            cmd += ["--trim", "1", str(int(round(a.keep * 30)) + 1)]  # GEM-X output is 30 fps
         run(cmd + (["--keep-travel"] if a.keep_travel else []))
         c = np.load(cache)
         F, fps = len(c["quat"]), float(c["fps"])
         beat = beat_of(c["hips_z"], fps) if a.kind == "dance" else 0.0
+        if music:
+            beat = music[0]
         side = out_dir / "clips.json"
         clips = json.loads(side.read_text()) if side.exists() else {}
         clips[clip] = {"fps": round(fps, 3), "frames": [1, F], "kind": a.kind, "seconds": round((F - 1) / fps, 3),
                        "source": source, "speed_mps": round(float(c["speed"]), 3), "stride_m": round(float(c["stride"]), 3),
                        "beat_s": beat, "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)"}
+        if music:
+            clips[clip]["beat0_s"] = music[1]
+            clips[clip]["bpm"] = round(60.0 / music[0], 2)
         side.write_text(json.dumps(clips, indent=2, sort_keys=True) + "\n")
         print(f"MOVE {clip}: {F} frames, {clips[clip]['seconds']} s, beat {beat} s")
     lib_path = REPO / "content/choreo/moves.json"
@@ -111,6 +139,8 @@ def main() -> None:
     m.update({"clip": f"A_ArizonaRae_{a.name}", "kind": a.kind, "style": m.get("style", a.style),
               "energy": m.get("energy", a.energy), "tags": m.get("tags", a.tags), "seconds": c["seconds"],
               "travel_mps": c["speed_mps"], "beat_s": c["beat_s"], "source": source})
+    if "beat0_s" in c:
+        m["beat0_s"] = c["beat0_s"]
     lib["moves"][a.name] = m
     lib_path.write_text(json.dumps(lib, indent=1, sort_keys=True) + "\n")
     print(f"moves.json: {a.name} -> {m['clip']}")

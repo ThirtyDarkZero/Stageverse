@@ -796,7 +796,8 @@
    "travel_mps": 0.291
   },
   "Telephone": {
-   "beat_s": 0.0,
+   "beat0_s": 0.372,
+   "beat_s": 0.4876,
    "clip": "A_ArizonaRae_Telephone",
    "energy": 4,
    "kind": "dance",
@@ -809,6 +810,38 @@
     "signature"
    ],
    "travel_mps": 0.095
+  },
+  "TelephoneA": {
+   "beat0_s": 0.048,
+   "beat_s": 0.4876,
+   "clip": "A_ArizonaRae_TelephoneA",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 13.467,
+   "source": "Telephone class video (Nakyung), GEM-X video mocap",
+   "style": "pop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.171
+  },
+  "TelephoneC": {
+   "beat0_s": 0.205,
+   "beat_s": 0.4876,
+   "clip": "A_ArizonaRae_TelephoneC",
+   "energy": 4,
+   "kind": "dance",
+   "seconds": 6.1,
+   "source": "Telephone class video (Nakyung), GEM-X video mocap",
+   "style": "pop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.145
   },
   "TurnLeft90": {
    "beat_s": 0.0,

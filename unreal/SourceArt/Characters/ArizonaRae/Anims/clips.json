@@ -798,7 +798,9 @@
     "stride_m": 2.271
   },
   "A_ArizonaRae_Telephone": {
-    "beat_s": 0.0,
+    "beat0_s": 0.372,
+    "beat_s": 0.4876,
+    "bpm": 123.05,
     "fps": 30.0,
     "frames": [
       1,
@@ -810,6 +812,38 @@
     "source": "Telephone class video (Nakyung), GEM-X video mocap",
     "speed_mps": 0.095,
     "stride_m": 0.951
+  },
+  "A_ArizonaRae_TelephoneA": {
+    "beat0_s": 0.048,
+    "beat_s": 0.4876,
+    "bpm": 123.05,
+    "fps": 30.0,
+    "frames": [
+      1,
+      405
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 13.467,
+    "source": "Telephone class video (Nakyung), GEM-X video mocap",
+    "speed_mps": 0.171,
+    "stride_m": 2.302
+  },
+  "A_ArizonaRae_TelephoneC": {
+    "beat0_s": 0.205,
+    "beat_s": 0.4876,
+    "bpm": 123.05,
+    "fps": 30.0,
+    "frames": [
+      1,
+      184
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 6.1,
+    "source": "Telephone class video (Nakyung), GEM-X video mocap",
+    "speed_mps": 0.145,
+    "stride_m": 0.885
   },
   "A_ArizonaRae_TurnLeft90": {
     "beat_s": 0.0,
