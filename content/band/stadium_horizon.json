@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stageKit": "stadium_horizon",
+  "name": "Arizona Rae live band",
+  "concept": "Two stepped LED terraces rising toward the centre, like a grandstand split down the middle. The DJ and the drummer stand on the two tallest towers either side of the gap where she walks on, and the band steps down and out toward the wings. Everyone is angled in toward her. The terraces stay upstage of every dancer formation and clear of the walk-on path.",
+  "wardrobe": "Thirty Dark Zero Football Club home kit: black jersey with the club crest and wordmark on the chest, white sleeve stripes and the 85 on the back, black track pants with a white side stripe.",
+  "frame": "kit metres: field centre at the origin, +x toward the audience, z 0 = field floor; riser h is above the main deck top (z 2.5)",
+  "deck_z": 2.5,
+  "risers": [
+    {"id": "sr_tower", "x": -68.0, "y": -11.5, "w": 3.6, "d": 5.0, "h": 2.4, "stairs": "none"},
+    {"id": "sr_mid",   "x": -68.0, "y": -16.5, "w": 3.6, "d": 5.0, "h": 1.6, "stairs": "none"},
+    {"id": "sr_low",   "x": -68.0, "y": -21.5, "w": 3.6, "d": 5.0, "h": 0.8, "stairs": "out"},
+    {"id": "sl_tower", "x": -68.0, "y": 11.5,  "w": 3.6, "d": 5.0, "h": 2.4, "stairs": "none"},
+    {"id": "sl_mid",   "x": -68.0, "y": 16.5,  "w": 3.6, "d": 5.0, "h": 1.6, "stairs": "none"},
+    {"id": "sl_low",   "x": -68.0, "y": 21.5,  "w": 3.6, "d": 5.0, "h": 0.8, "stairs": "out"}
+  ],
+  "players": [
+    {"role": "DJ",       "person": "rp_manuel_rigged_001_ue4", "riser": "sr_tower", "x": -68.5, "y": -11.5, "turn_deg": 15, "rig": "DJBooth"},
+    {"role": "Keys",     "person": "rp_carla_rigged_001_ue4",  "riser": "sr_mid",   "x": -68.2, "y": -16.5, "turn_deg": 15, "rig": "KeysRig"},
+    {"role": "Guitar",   "person": "rp_nathan_rigged_003_ue4", "riser": "sr_low",   "x": -67.4, "y": -21.5, "turn_deg": 18, "rig": "GuitarAmp"},
+    {"role": "Drums",    "person": "rp_eric_rigged_001_ue4",   "riser": "sl_tower", "x": -68.6, "y": 11.5,  "turn_deg": 15, "rig": "DrumKit"},
+    {"role": "Bass",     "person": "rp_sophia_rigged_003_ue4", "riser": "sl_mid",   "x": -67.6, "y": 16.5,  "turn_deg": 15, "rig": "BassAmp"},
+    {"role": "Lead",     "person": "rp_claudia_rigged_002_ue4","riser": "sl_low",   "x": -67.4, "y": 21.5,  "turn_deg": 18, "rig": "GuitarAmp"}
+  ]
+}

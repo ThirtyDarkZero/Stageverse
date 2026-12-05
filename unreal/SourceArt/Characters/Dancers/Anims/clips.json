@@ -798,18 +798,52 @@
     "stride_m": 2.462
   },
   "A_Dancer_Telephone": {
-    "beat_s": 0.0,
-    "fps": 23.976,
+    "beat0_s": 0.372,
+    "beat_s": 0.4876,
+    "bpm": 123.05,
+    "fps": 30.0,
     "frames": [
       1,
-      241
+      300
     ],
     "kind": "dance",
-    "retarget": "rotation (retarget_rot.py)",
-    "seconds": 10.01,
-    "source": "Telephone class video (Nakyung)",
-    "speed_mps": 0.0,
-    "stride_m": 0.0
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 9.967,
+    "source": "Telephone class video (Nakyung), GEM-X video mocap",
+    "speed_mps": 0.103,
+    "stride_m": 1.031
+  },
+  "A_Dancer_TelephoneA": {
+    "beat0_s": 0.048,
+    "beat_s": 0.4876,
+    "bpm": 123.05,
+    "fps": 30.0,
+    "frames": [
+      1,
+      405
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 13.467,
+    "source": "Telephone class video (Nakyung), GEM-X video mocap",
+    "speed_mps": 0.185,
+    "stride_m": 2.496
+  },
+  "A_Dancer_TelephoneC": {
+    "beat0_s": 0.205,
+    "beat_s": 0.4876,
+    "bpm": 123.05,
+    "fps": 30.0,
+    "frames": [
+      1,
+      184
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 6.1,
+    "source": "Telephone class video (Nakyung), GEM-X video mocap",
+    "speed_mps": 0.157,
+    "stride_m": 0.959
   },
   "A_Dancer_TurnLeft90": {
     "beat_s": 0.0,

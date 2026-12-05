@@ -562,35 +562,35 @@
             "offsetS": 0.0
           },
           {
-            "move": "SambaE",
-            "clip": "A_ArizonaRae_SambaE",
+            "move": "HipHopChorus",
+            "clip": "A_ArizonaRae_HipHopChorus",
             "startMs": 152291,
             "endMs": 156734,
-            "rate": 1.0,
-            "offsetS": 0.0
+            "rate": 0.9,
+            "offsetS": 3.5
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_ArizonaRae_HipHopTravel",
+            "startMs": 156734,
+            "endMs": 161177,
+            "rate": 1.08,
+            "offsetS": 4.2
           },
           {
             "move": "SoulSpin",
             "clip": "A_ArizonaRae_SoulSpin",
-            "startMs": 156734,
-            "endMs": 161177,
+            "startMs": 161177,
+            "endMs": 165619,
             "rate": 1.0,
             "offsetS": 0.0
           },
           {
             "move": "SoulSpinCombo",
             "clip": "A_ArizonaRae_SoulSpinCombo",
-            "startMs": 161177,
-            "endMs": 165619,
-            "rate": 1.11,
-            "offsetS": 0.0
-          },
-          {
-            "move": "ArmsWave",
-            "clip": "A_ArizonaRae_ArmsWave",
             "startMs": 165619,
             "endMs": 170062,
-            "rate": 1.2001,
+            "rate": 1.11,
             "offsetS": 0.0
           }
         ]
@@ -621,35 +621,35 @@
             "offsetS": 0.0
           },
           {
-            "move": "SambaE",
-            "clip": "A_ArizonaRae_SambaE",
+            "move": "HipHopChorus",
+            "clip": "A_ArizonaRae_HipHopChorus",
             "startMs": 152291,
             "endMs": 156734,
-            "rate": 1.0,
-            "offsetS": 0.0
+            "rate": 0.9,
+            "offsetS": 3.5
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_ArizonaRae_HipHopTravel",
+            "startMs": 156734,
+            "endMs": 161177,
+            "rate": 1.08,
+            "offsetS": 4.2
           },
           {
             "move": "SoulSpin",
             "clip": "A_ArizonaRae_SoulSpin",
-            "startMs": 156734,
-            "endMs": 161177,
+            "startMs": 161177,
+            "endMs": 165619,
             "rate": 1.0,
             "offsetS": 0.0
           },
           {
             "move": "SoulSpinCombo",
             "clip": "A_ArizonaRae_SoulSpinCombo",
-            "startMs": 161177,
-            "endMs": 165619,
-            "rate": 1.11,
-            "offsetS": 0.0
-          },
-          {
-            "move": "ArmsWave",
-            "clip": "A_ArizonaRae_ArmsWave",
             "startMs": 165619,
             "endMs": 170062,
-            "rate": 1.2001,
+            "rate": 1.11,
             "offsetS": 0.0
           }
         ]

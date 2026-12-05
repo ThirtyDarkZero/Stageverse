@@ -5,22 +5,68 @@
   "description": "One song's choreography and stage blocking, made by the tour-choreographer skill. Times in ms from the start of the master track; marks are the stage kit's performer mark ids.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "song", "stageKit", "bpm", "showJob", "sections"],
+  "required": [
+    "schemaVersion",
+    "song",
+    "stageKit",
+    "bpm",
+    "showJob",
+    "sections"
+  ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "song": { "type": "string" },
-    "artist": { "type": "string" },
-    "audio": { "type": "string", "description": "File name of the master track." },
-    "stageKit": { "type": "string" },
-    "bpm": { "type": "number", "minimum": 40, "maximum": 240 },
-    "showJob": { "enum": ["opener", "runway", "ballad", "dance_break", "bstage", "closer", "other"] },
-    "summary": { "type": "string" },
-    "credits": { "type": "array", "items": { "type": "string" } },
-    "photoMoment": { "type": "string" },
+    "schemaVersion": {
+      "const": 1
+    },
+    "song": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "audio": {
+      "type": "string",
+      "description": "File name of the master track."
+    },
+    "stageKit": {
+      "type": "string"
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 40,
+      "maximum": 240
+    },
+    "showJob": {
+      "enum": [
+        "opener",
+        "runway",
+        "ballad",
+        "dance_break",
+        "bstage",
+        "closer",
+        "other"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "credits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "photoMoment": {
+      "type": "string"
+    },
     "clips": {
       "type": "object",
       "description": "Move name -> animation clip id in the artist's library, or null if still to capture.",
-      "additionalProperties": { "type": ["string", "null"] }
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
     },
     "sections": {
       "type": "array",
@@ -28,64 +74,270 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["label", "startMs", "endMs", "bars", "performer"],
+        "required": [
+          "label",
+          "startMs",
+          "endMs",
+          "bars",
+          "performer"
+        ],
         "properties": {
-          "label": { "enum": ["intro", "verse", "prechorus", "chorus", "postchorus", "bridge", "drop", "breakdown", "dance_break", "outro", "other"] },
-          "startMs": { "type": "integer", "minimum": 0 },
-          "endMs": { "type": "integer", "minimum": 1 },
-          "bars": { "type": "integer", "minimum": 1 },
-          "energy": { "type": "number", "minimum": 0, "maximum": 1 },
+          "label": {
+            "enum": [
+              "intro",
+              "verse",
+              "prechorus",
+              "chorus",
+              "postchorus",
+              "bridge",
+              "drop",
+              "breakdown",
+              "dance_break",
+              "outro",
+              "other"
+            ]
+          },
+          "startMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bars": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "energy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
           "performer": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["moves"],
+            "required": [
+              "moves"
+            ],
             "properties": {
-              "at": { "type": "string", "description": "Mark id she holds for the section (omit when travelling)." },
+              "at": {
+                "type": "string",
+                "description": "Mark id she holds for the section (omit when travelling)."
+              },
               "travel": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["from", "to", "style", "startMs", "endMs"],
+                "required": [
+                  "from",
+                  "to",
+                  "style",
+                  "startMs",
+                  "endMs"
+                ],
                 "properties": {
-                  "from": { "type": "string" },
-                  "to": { "type": "string" },
-                  "style": { "enum": ["walk", "strut", "run", "dance_travel"] },
-                  "startMs": { "type": "integer", "minimum": 0 },
-                  "endMs": { "type": "integer", "minimum": 1 },
+                  "from": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "style": {
+                    "enum": [
+                      "walk",
+                      "strut",
+                      "run",
+                      "dance_travel"
+                    ]
+                  },
+                  "startMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "endMs": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
                   "pauses": {
                     "type": "array",
                     "description": "Pause-and-play moments on the way.",
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
-                      "required": ["atMs", "forMs", "action"],
+                      "required": [
+                        "atMs",
+                        "forMs",
+                        "action"
+                      ],
                       "properties": {
-                        "atMs": { "type": "integer", "minimum": 0 },
-                        "forMs": { "type": "integer", "minimum": 0 },
-                        "action": { "type": "string" }
+                        "atMs": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "forMs": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "action": {
+                          "type": "string"
+                        }
                       }
                     }
                   }
                 }
               },
-              "facing": { "enum": ["audience", "stage_left", "stage_right", "upstage", "around"] },
-              "moves": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-              "notes": { "type": "string" }
+              "facing": {
+                "enum": [
+                  "audience",
+                  "stage_left",
+                  "stage_right",
+                  "upstage",
+                  "around"
+                ]
+              },
+              "moves": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              },
+              "routine": {
+                "type": "array",
+                "description": "Phrase-by-phrase moves written by pipeline/tools/make_routines.py (ms from song start; rate = playback speed; offsetS = start point in the clip).",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "move",
+                    "clip",
+                    "startMs",
+                    "endMs",
+                    "rate",
+                    "offsetS"
+                  ],
+                  "properties": {
+                    "move": {
+                      "type": "string"
+                    },
+                    "clip": {
+                      "type": "string"
+                    },
+                    "startMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "endMs": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "rate": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "offsetS": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
             }
           },
           "dancers": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["count", "formation"],
+            "required": [
+              "count",
+              "formation"
+            ],
             "properties": {
-              "count": { "type": "integer", "minimum": 0, "maximum": 24 },
-              "formation": { "enum": ["none", "line", "v", "diamond", "stagger", "split_wings", "circle", "canon", "flank"] },
-              "at": { "type": "string" },
-              "moves": { "type": "array", "items": { "type": "string" } },
-              "notes": { "type": "string" }
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 24
+              },
+              "formation": {
+                "enum": [
+                  "none",
+                  "line",
+                  "v",
+                  "diamond",
+                  "stagger",
+                  "split_wings",
+                  "circle",
+                  "canon",
+                  "flank"
+                ]
+              },
+              "at": {
+                "type": "string"
+              },
+              "moves": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              },
+              "routine": {
+                "type": "array",
+                "description": "Phrase-by-phrase moves written by pipeline/tools/make_routines.py (ms from song start; rate = playback speed; offsetS = start point in the clip).",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "move",
+                    "clip",
+                    "startMs",
+                    "endMs",
+                    "rate",
+                    "offsetS"
+                  ],
+                  "properties": {
+                    "move": {
+                      "type": "string"
+                    },
+                    "clip": {
+                      "type": "string"
+                    },
+                    "startMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "endMs": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "rate": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "offsetS": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
             }
           },
-          "camera": { "type": "string", "description": "IMAG / show camera direction." },
-          "cues": { "type": "array", "items": { "type": "string" }, "description": "Hooks for the show designer (lights, LED, pyro, kinetic)." }
+          "camera": {
+            "type": "string",
+            "description": "IMAG / show camera direction."
+          },
+          "cues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Hooks for the show designer (lights, LED, pyro, kinetic)."
+          }
         }
       }
     }

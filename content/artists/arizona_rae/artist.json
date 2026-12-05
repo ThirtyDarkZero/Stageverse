@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "name": "Arizona Rae",
+  "slug": "arizona_rae",
+  "id": "ArizonaRae",
+  "band": "content/band/stadium_horizon.json",
+  "about": "StageVerse launch artist. Everything an artist uploads is listed here; pipeline/artist/onboard.py turns it into her show. Paths under /mnt/project-files are the uploads; repo paths are where the pipeline puts things.",
+  "avatar": {
+    "meshy_fbx": "unreal/SourceArt/Characters/ArizonaRae/SK_ArizonaRae.fbx",
+    "notes": "Meshy single-photo model, auto-rigged; rig_ue4.py puts it on the UE4 mannequin skeleton."
+  },
+  "stageKit": "stadium_horizon",
+  "set": {
+    "name": "Arizona Rae Live",
+    "gapMs": 3000,
+    "notes": "Four-song set on Stadium Horizon. Opener on the main stage, runway song out to the B-stage, dance song in the round at the B-stage and back up the runway, anthem closer home on the main stage."
+  },
+  "songs": [
+    {"key": "digital_halo", "title": "Digital Halo", "audio": "/mnt/project-files/Digital Halo - Arizona Rae.wav",
+     "plan": "digital_halo.json", "job": "opener", "starts": "center", "ends": "center",
+     "styles": ["hip hop", "pop"], "signature_hooks": true, "avoid": []},
+    {"key": "heaven_in_high_heels", "title": "Heaven in High Heels (Jack Traid Radio Remix)",
+     "audio": "/mnt/project-files/Heaven in High Heels Jack Traid Radio Remix - Arizona Rae.wav",
+     "plan": "heaven_in_high_heels.json", "job": "runway", "starts": "center", "ends": "bstage (lift up 4 m)",
+     "styles": ["pop", "latin", "hip hop"], "signature_hooks": false, "avoid": []},
+    {"key": "velvet_electricity", "title": "Velvet Electricity (5pm Shadow Remix)",
+     "audio": "/mnt/project-files/Velvet Electricity 5pm Shadow Remix - Arizona Rae.wav",
+     "plan": "velvet_electricity.json", "job": "dance_break", "starts": "bstage (lift comes down)", "ends": "runway_mid",
+     "styles": ["hip hop", "edm", "soul"], "signature_hooks": false, "avoid": ["belly"]},
+    {"key": "cathedral_heart", "title": "Cathedral Heart", "audio": "/mnt/project-files/Cathedral Heart - Arizona Rae.wav",
+     "plan": "cathedral_heart.json", "job": "closer", "starts": "runway_mid", "ends": "downstage",
+     "styles": ["pop", "belly", "hype", "soul", "jazz"], "signature_hooks": false, "avoid": ["hip hop", "latin", "edm"]}
+  ],
+  "dance_videos": [
+    {"name": "TelephoneA", "video": "/mnt/project-files/Telephone Master Class @NAKYUNG - 1MILLION Dance Studio (1080p).mp4",
+     "start": 5.0, "duration": 13.5, "style": "pop", "energy": 4, "tags": ["chorus", "hook", "signature"]},
+    {"name": "Telephone", "video": "/mnt/project-files/Telephone Master Class @NAKYUNG - 1MILLION Dance Studio (1080p).mp4",
+     "start": 18.5, "duration": 10.0, "style": "pop", "energy": 4, "tags": ["chorus", "hook", "signature"]},
+    {"name": "TelephoneC", "video": "/mnt/project-files/Telephone Master Class @NAKYUNG - 1MILLION Dance Studio (1080p).mp4",
+     "start": 28.5, "duration": 15.0, "keep": 6.1, "style": "pop", "energy": 4, "tags": ["chorus", "hook", "signature"]}
+  ],
+  "dance_credit": "Telephone class video (Nakyung), GEM-X video mocap",
+  "signature": ["TelephoneA", "Telephone", "TelephoneC"],
+  "credits": ["Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file)."]
+}

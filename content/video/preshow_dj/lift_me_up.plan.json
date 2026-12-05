@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "song": "Lift Me Up",
+  "artist": "Rob Hayes",
+  "audio": "unreal/SourceArt/Audio/RobHayes/LiftMeUp.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 119.42,
+  "showJob": "other",
+  "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
+  "credits": [],
+  "clips": {},
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 7058,
+      "bars": 4,
+      "energy": 0.83,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Still silhouette while the track builds."
+      }
+    },
+    {
+      "label": "verse",
+      "startMs": 7058,
+      "endMs": 23034,
+      "bars": 8,
+      "energy": 0.91,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ]
+      }
+    },
+    {
+      "label": "verse",
+      "startMs": 23034,
+      "endMs": 39055,
+      "bars": 8,
+      "energy": 0.96,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ]
+      }
+    },
+    {
+      "label": "verse",
+      "startMs": 39055,
+      "endMs": 55054,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ]
+      }
+    },
+    {
+      "label": "prechorus",
+      "startMs": 55054,
+      "endMs": 71053,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ]
+      },
+      "dancers": {
+        "count": 0,
+        "formation": "split_wings",
+        "at": "center",
+        "moves": [
+          "HipHopBounce"
+        ]
+      }
+    },
+    {
+      "label": "chorus",
+      "startMs": 71053,
+      "endMs": 87214,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ]
+      },
+      "dancers": {
+        "count": 0,
+        "formation": "flank",
+        "at": "center",
+        "moves": [
+          "HipHopFull"
+        ]
+      }
+    },
+    {
+      "label": "chorus",
+      "startMs": 87214,
+      "endMs": 103305,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "travel": {
+          "from": "center",
+          "to": "downstage",
+          "style": "strut",
+          "startMs": 87214,
+          "endMs": 91233
+        },
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "Struts to the downstage edge on the hook."
+      },
+      "dancers": {
+        "count": 0,
+        "formation": "line",
+        "at": "center",
+        "moves": [
+          "HipHopFull"
+        ]
+      }
+    },
+    {
+      "label": "prechorus",
+      "startMs": 103305,
+      "endMs": 119304,
+      "bars": 8,
+      "energy": 0.98,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ]
+      },
+      "dancers": {
+        "count": 0,
+        "formation": "v",
+        "at": "center",
+        "moves": [
+          "HipHopBounce"
+        ]
+      }
+    },
+    {
+      "label": "chorus",
+      "startMs": 119304,
+      "endMs": 135558,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ]
+      },
+      "dancers": {
+        "count": 0,
+        "formation": "stagger",
+        "at": "center",
+        "moves": [
+          "HipHopFull"
+        ]
+      }
+    },
+    {
+      "label": "chorus",
+      "startMs": 135558,
+      "endMs": 151765,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ]
+      },
+      "dancers": {
+        "count": 0,
+        "formation": "diamond",
+        "at": "center",
+        "moves": [
+          "HipHopFull"
+        ]
+      }
+    },
+    {
+      "label": "verse",
+      "startMs": 151765,
+      "endMs": 167810,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ]
+      },
+      "dancers": {
+        "count": 0,
+        "formation": "split_wings",
+        "at": "center",
+        "moves": [
+          "HipHopBounce"
+        ]
+      }
+    },
+    {
+      "label": "outro",
+      "startMs": 167810,
+      "endMs": 176000,
+      "bars": 4,
+      "energy": 0.1,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Freeze on the last hit."
+      }
+    }
+  ]
+}
