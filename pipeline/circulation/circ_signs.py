@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 SANS = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 SANS_FALLBACK = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-SIZE = 2048
+SIZE = 2048         # the atlas is this wide
+HEIGHT = 4096       # and this tall
 PANEL = (16, 18, 22)
 WHITE = (244, 244, 240)
 GREY = (170, 174, 180)
@@ -191,6 +192,15 @@ def arts():
         "to_bowl_R": blade(2.0, 0.5, None, "LOWER BOWL & FLOOR SEATS", "THIS WAY", GREEN, "R"),
         "bowl_door": blade(1.6, 0.4, None, "LOWER BOWL", "FLOOR SEATS: DOWN ANY AISLE", GREEN, "U"),
         "totem_up": totem(0.6, 1.2),
+        # backstage (pipeline/circulation/backstage.py)
+        "bs_stage_ahead": blade(1.6, 0.4, None, "STAGE", "THIS WAY", GREEN, "U"),
+        "bs_stage_L": blade(1.6, 0.45, None, "STAGE", "THIS WAY", GREEN, "L"),
+        "bs_backstage": blade(1.6, 0.4, None, "BACKSTAGE", "ARTISTS AND CREW ONLY"),
+        "bs_artist": plate(1.6, 0.4, "ARIZONA RAE"),
+        "bs_dancers": plate(1.2, 0.3, "DANCERS"),
+        "bs_wardrobe": plate(1.2, 0.3, "WARDROBE"),
+        "bs_catering": plate(1.2, 0.3, "CATERING"),
+        "bs_production": plate(1.2, 0.3, "PRODUCTION OFFICE"),
     }
     img, d, w, h = panel(0.5, 0.5)
     icon_lift(d, (w * 0.28, h * 0.2, w * 0.76, h * 0.8), WHITE)
@@ -204,14 +214,14 @@ def arts():
 
 def build():
     """-> (atlas image, {art: (x0, y0, x1, y1)}), packed in rows."""
-    A = Image.new("RGB", (SIZE, SIZE), PANEL)
+    A = Image.new("RGB", (SIZE, HEIGHT), PANEL)
     regions = {}
     x = y = row = 0
     gap = 8
     for name, img in sorted(arts().items(), key=lambda kv: (-kv[1].height, kv[0])):
         if x + img.width > SIZE:
             x, y, row = 0, y + row + gap, 0
-        if y + img.height > SIZE:
+        if y + img.height > HEIGHT:
             raise RuntimeError("the sign atlas is full")
         A.paste(img, (x, y))
         regions[name] = (x, y, x + img.width, y + img.height)
@@ -222,7 +232,7 @@ def build():
 
 def uv_rect(region):
     x0, y0, x1, y1 = region
-    return (x0 / SIZE, 1 - y1 / SIZE, x1 / SIZE, 1 - y0 / SIZE)
+    return (x0 / SIZE, 1 - y1 / HEIGHT, x1 / SIZE, 1 - y0 / HEIGHT)
 
 
 if __name__ == "__main__":
