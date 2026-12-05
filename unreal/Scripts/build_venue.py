@@ -17,6 +17,7 @@ Steps:
   concourse    stands, bars, murals, lights, fans                        build_concourse.py
   circulation  stair towers, elevators, tunnels, signs, backstage        build_circulation.py
   walkable     solid floors and seats, aisle stairs, the player          make_walkable.py
+  look         surface detail on every finish, lens, a quality read-out  build_look.py
 """
 import argparse
 import os
@@ -34,8 +35,9 @@ STEPS = [("suites", "build_suites.py", []),
          ("merch", "build_merch.py", ["--start", "keep"]),
          ("concourse", "build_concourse.py", []),
          ("circulation", "build_circulation.py", []),
-         ("walkable", "make_walkable.py", ["--kit", "{kit}", "--start", "{start}"])]
-DEFAULT = ("suites", "obsidian", "concourse", "circulation", "walkable")
+         ("walkable", "make_walkable.py", ["--kit", "{kit}", "--start", "{start}"]),
+         ("look", "build_look.py", [])]
+DEFAULT = ("suites", "obsidian", "concourse", "circulation", "walkable", "look")
 
 
 def args():
