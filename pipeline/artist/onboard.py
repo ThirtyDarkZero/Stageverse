@@ -172,6 +172,8 @@ class Onboard:
         rel = lambda p: f"{repo}/{Path(p).relative_to(REPO)}"  # noqa: E731
         # the show opens with the artist in the backstage dressing room, walking the tunnel to the stage
         walk = f" --walk-on {rel(CIRCULATION)}" if self.art.get("walkOn", True) else ""
+        if self.art.get("band"):  # live band + DJ on risers (pipeline/band/build_band.py output)
+            walk += f" --band {rel(REPO / 'unreal/SourceArt/Band')}"
         print("\nIn Unreal (editor closed), from the project folder:")
         print(f'  UnrealEditor-Cmd <Project>.uproject -run=pythonscript -script="{repo}/unreal/Scripts/place_performer.py '
               f'--kit {rel(kit)} --level {level} --fbx {rel(self.rig)} --name {self.id} --reimport"')

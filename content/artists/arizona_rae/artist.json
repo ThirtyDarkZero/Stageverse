@@ -3,6 +3,7 @@
   "name": "Arizona Rae",
   "slug": "arizona_rae",
   "id": "ArizonaRae",
+  "band": "content/band/stadium_horizon.json",
   "about": "StageVerse launch artist. Everything an artist uploads is listed here; pipeline/artist/onboard.py turns it into her show. Paths under /mnt/project-files are the uploads; repo paths are where the pipeline puts things.",
   "avatar": {
     "meshy_fbx": "unreal/SourceArt/Characters/ArizonaRae/SK_ArizonaRae.fbx",

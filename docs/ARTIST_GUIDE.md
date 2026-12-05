@@ -62,8 +62,18 @@ the level and press Play.
 - Check a capture against its video with `pipeline/mocap/render_compare.py`, and a show section on stage with
   `pipeline/motion/preview_routine.py`.
 
+## The band and DJ
+
+`"band": "content/band/stadium_horizon.json"` in artist.json puts a live band and DJ behind the artist: two
+stepped LED riser terraces with the DJ and drummer on the tall towers either side of the walk-on gap, keys, bass and
+two guitars stepping down to the wings, all in the Thirty Dark Zero FC home kit. `pipeline/band/build_band.py`
+(Blender) makes the risers, the gear, the dressed players and their playing loops into `unreal/SourceArt/Band`;
+`build_show.py --band` places them and plays every loop in time with each song (`--preview out.png` renders the
+band in the cloud first). Edit the layout file to move risers or swap who plays what.
+
 ## Under the hood
 
 `pipeline/artist/` (onboard, auto_plan), `pipeline/characters/rig_ue4.py`, `pipeline/motion/` (retarget,
 library, previews), `pipeline/mocap/` (video to dance, see its README for setup and licences),
-`pipeline/tools/` (analyze_song, make_routines), `unreal/Scripts/` (place_performer, build_show).
+`pipeline/tools/` (analyze_song, make_routines), `pipeline/band/` (band, DJ, club kit), `unreal/Scripts/`
+(place_performer, build_show, sv_band).

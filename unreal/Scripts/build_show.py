@@ -19,6 +19,10 @@ What it builds:
     dressing room (artist_start); she walks the gold-line path through the tunnel and up to her mark at a human
     pace (about 33 s for the 39 m walk), turning at each corner, then the first song starts. The IMAG camera
     follows her the whole way.
+  - With --band <repo>/unreal/SourceArt/Band (pipeline/band/build_band.py): the live band and DJ on their LED riser
+    terraces in the Thirty Dark Zero FC kit, each playing a loop at the song's BPM from its first downbeat.
+  - Realism pass (unless --no-realism): her, the dancers and the band get M_SV_Person, skin with subsurface
+    scattering and a soft sheen, matte fabric and hair, keeping their own textures.
   - A Level Sequence actor that auto-plays it, so pressing Play starts the show.
   - If the level has the IMAG camera (build_production.py, step "bowl"), it is keyed to follow the performer, so
     the sky board and IMAG screens show her live all show.
@@ -84,6 +88,9 @@ def args():
     ap.add_argument("--dancer-mesh", help="skeletal mesh asset path for the dancers")
     ap.add_argument("--dancer-fbx", help="dancer FBX to import onto the performer's skeleton")
     ap.add_argument("--no-dancers", action="store_true")
+    ap.add_argument("--no-realism", action="store_true", help="keep the imported materials on her and the dancers")
+    ap.add_argument("--band", help="unreal/SourceArt/Band (pipeline/band/build_band.py): the live band and DJ on their "
+                    "risers, playing in time with every song")
     ap.add_argument("--walk-on", help="venue circulation.json with a 'backstage' block: the show opens with her in "
                     "the dressing room (artist_start) and she walks path_m to the stage before the first song")
     ap.add_argument("--walk-on-speed", type=float, default=1.25, help="her backstage walking pace, m/s")
@@ -438,11 +445,13 @@ def main():
     if a.setlist:
         sl = json.load(open(a.setlist))
         base = os.path.dirname(os.path.abspath(a.setlist))
-        songs = [(json.load(open(os.path.join(base, s["plan"]))), repo_path(s["audio"])) for s in sl["songs"]]
+        plan_paths = [os.path.join(base, s["plan"]) for s in sl["songs"]]
+        songs = [(json.load(open(pp)), repo_path(s["audio"])) for pp, s in zip(plan_paths, sl["songs"])]
         gap = sl.get("gapMs", 3000)
         show_name = sl.get("name", "Show")
     else:
         songs, gap = [(json.load(open(a.plan)), a.audio)], 0
+        plan_paths = [a.plan]
         show_name = songs[0][0]["song"].split("(")[0]
     for p, au in songs:
         if not os.path.isfile(au):
@@ -823,6 +832,21 @@ def main():
         build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, dclips, dest, kit,
                       marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed, people, zoff)
 
+    # ---- realism pass: skin with subsurface scattering, matte fabric, for her and the dancers ----
+    if not a.no_realism:
+        import sv_band
+        sv_band.person_look(perf.get_editor_property("skeletal_mesh_component"), a.name, log)
+        for x in sub.get_all_level_actors():
+            if x.get_actor_label().startswith("SV_Dancer_") and isinstance(x, unreal.SkeletalMeshActor):
+                sv_band.person_look(x.get_editor_property("skeletal_mesh_component"), x.get_actor_label(), log)
+
+    # ---- the band and DJ on their risers ----
+    if a.band:
+        import sv_band
+        sv_band.build({"a": argparse.Namespace(band=repo_path(a.band)), "seq": seq, "sub": sub, "songs": songs,
+                       "plan_paths": plan_paths, "offsets": offsets, "end_ms": end_ms, "world_pt": world_pt,
+                       "to_yaw": to_yaw, "anim_track": anim_track, "import_anim": import_anim, "log": log})
+
     # ---- lighting: the rig from build_production.py runs the lighting script, locked to these songs ----
     lm = sv_lights.manifest_for(REPO, kit["stageKit"])
     if lm and unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH):
@@ -964,7 +988,8 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
         if deck_of(*pt[:2]) is not main_deck:  # coming back from the runway / B-stage: judge from its top end
             pt = (lo_x if not runway else runway["x"] - runway["w"] / 2, runway["y"] + (0.6 if i % 2 else -0.6) if runway else 0)
         wing = (min(max(pt[0], lo_x), hi_x), wing_y if pt[1] >= 0 else -wing_y)
-        up = (up_x, max(-wing_y, min(wing_y, pt[1])))
+        up_w = 6.0 if getattr(a, "band", None) else wing_y  # with the band on, only the centre gap is open upstage
+        up = (up_x, max(-up_w, min(up_w, pt[1])))
         return min((wing, up), key=lambda q: math.hypot(q[0] - pt[0], q[1] - pt[1]))
 
     loc = [[] for _ in range(n)]   # (ms, (wx, wy, wz))

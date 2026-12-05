@@ -1,0 +1,197 @@
+{
+  "band": "Arizona Rae live band",
+  "stageKit": "stadium_horizon",
+  "loopBpm": 120.0,
+  "loopBeats": 8,
+  "fps": 30,
+  "frames": 121,
+  "risers": "SM_Band_Risers.fbx",
+  "players": [
+    {
+      "role": "DJ",
+      "person": "rp_manuel_rigged_001_ue4",
+      "riser": "sr_tower",
+      "at_m": [
+        -68.5,
+        -11.5,
+        4.9
+      ],
+      "heading_deg": 14.999999999999998,
+      "gear": "SM_Band_DJGear.fbx",
+      "mesh": "SK_Band_DJ.fbx",
+      "clips": {
+        "Play": {
+          "file": "A_Band_DJ_Play.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        },
+        "Idle": {
+          "file": "A_Band_DJ_Idle.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        }
+      }
+    },
+    {
+      "role": "Keys",
+      "person": "rp_carla_rigged_001_ue4",
+      "riser": "sr_mid",
+      "at_m": [
+        -68.2,
+        -16.5,
+        4.1
+      ],
+      "heading_deg": 14.999999999999998,
+      "gear": "SM_Band_KeysGear.fbx",
+      "mesh": "SK_Band_Keys.fbx",
+      "clips": {
+        "Play": {
+          "file": "A_Band_Keys_Play.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        },
+        "Idle": {
+          "file": "A_Band_Keys_Idle.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        }
+      }
+    },
+    {
+      "role": "Guitar",
+      "person": "rp_nathan_rigged_003_ue4",
+      "riser": "sr_low",
+      "at_m": [
+        -67.4,
+        -21.5,
+        3.3
+      ],
+      "heading_deg": 18.0,
+      "gear": "SM_Band_GuitarGear.fbx",
+      "mesh": "SK_Band_Guitar.fbx",
+      "clips": {
+        "Play": {
+          "file": "A_Band_Guitar_Play.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        },
+        "Idle": {
+          "file": "A_Band_Guitar_Idle.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        }
+      }
+    },
+    {
+      "role": "Drums",
+      "person": "rp_eric_rigged_001_ue4",
+      "riser": "sl_tower",
+      "at_m": [
+        -68.6,
+        11.5,
+        4.9
+      ],
+      "heading_deg": -14.999999999999998,
+      "gear": "SM_Band_DrumsGear.fbx",
+      "mesh": "SK_Band_Drums.fbx",
+      "clips": {
+        "Play": {
+          "file": "A_Band_Drums_Play.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        },
+        "Idle": {
+          "file": "A_Band_Drums_Idle.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        }
+      }
+    },
+    {
+      "role": "Bass",
+      "person": "rp_sophia_rigged_003_ue4",
+      "riser": "sl_mid",
+      "at_m": [
+        -67.6,
+        16.5,
+        4.1
+      ],
+      "heading_deg": -14.999999999999998,
+      "gear": "SM_Band_BassGear.fbx",
+      "mesh": "SK_Band_Bass.fbx",
+      "clips": {
+        "Play": {
+          "file": "A_Band_Bass_Play.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        },
+        "Idle": {
+          "file": "A_Band_Bass_Idle.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        }
+      }
+    },
+    {
+      "role": "Lead",
+      "person": "rp_claudia_rigged_002_ue4",
+      "riser": "sl_low",
+      "at_m": [
+        -67.4,
+        21.5,
+        3.3
+      ],
+      "heading_deg": -18.0,
+      "gear": "SM_Band_LeadGear.fbx",
+      "mesh": "SK_Band_Lead.fbx",
+      "clips": {
+        "Play": {
+          "file": "A_Band_Lead_Play.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        },
+        "Idle": {
+          "file": "A_Band_Lead_Idle.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
+        }
+      }
+    }
+  ]
+}

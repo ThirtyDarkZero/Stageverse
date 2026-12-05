@@ -1,0 +1,400 @@
+"""Arizona Rae's live band in the show (used by build_show.py --band).
+
+Reads unreal/SourceArt/Band/band_manifest.json (pipeline/band/build_band.py) and:
+  - imports the LED risers (kit frame, placed at the kit origin like the steel) and each player's gear (drum kit,
+    keys rig, DJ booth, amps), placed at the player's spot facing the crowd, turned in toward the centre;
+  - imports each player (the scanned people in the Thirty Dark Zero FC kit, holding their instruments) with their
+    own skeleton, and their two loops (Play, Idle);
+  - gives the players and the risers real materials: skin with subsurface scattering where the texture's alpha says
+    skin, matte fabric elsewhere; glowing LED fascia; chrome, cymbal brass, gloss drum shells;
+  - keys each player in the show sequence: Play for every song at song BPM / 120 from the song's first downbeat
+    (so every strum and hit lands on the music), Idle in the gaps and during the walk-on.
+"""
+import json
+import math
+import os
+
+import unreal
+
+DEST = "/Game/Band"
+# slot: (colour, roughness, metallic, emissive)
+SURF = {
+    "BandBlack": ((0.02, 0.02, 0.02), 0.6, 0.0, 0.0), "BandCarpet": ((0.012, 0.012, 0.012), 0.95, 0.0, 0.0),
+    "BandLED": ((0.05, 0.35, 1.0), 0.3, 0.0, 6.0), "BandTape": ((0.9, 0.9, 0.9), 0.5, 0.0, 0.0),
+    "Chrome": ((0.85, 0.85, 0.87), 0.12, 1.0, 0.0), "DrumShell": ((0.03, 0.03, 0.035), 0.12, 0.3, 0.0),
+    "DrumHead": ((0.88, 0.86, 0.8), 0.5, 0.0, 0.0), "Cymbal": ((0.75, 0.55, 0.2), 0.22, 1.0, 0.0),
+    "KickLogo": ((1.0, 1.0, 1.0), 0.4, 0.0, 4.0), "DrumThrone": ((0.02, 0.02, 0.02), 0.7, 0.0, 0.0),
+    "DrumRug": ((0.05, 0.04, 0.04), 1.0, 0.0, 0.0), "Speaker": ((0.03, 0.03, 0.03), 0.9, 0.0, 0.0),
+    "AmpHead": ((0.02, 0.02, 0.02), 0.5, 0.0, 0.0), "AmpPanel": ((0.7, 0.6, 0.3), 0.3, 1.0, 0.0),
+    "KeysBody": ((0.02, 0.02, 0.02), 0.35, 0.0, 0.0), "KeysWhite": ((0.92, 0.92, 0.9), 0.3, 0.0, 0.0),
+    "KeysBlack": ((0.01, 0.01, 0.01), 0.3, 0.0, 0.0), "KeysPanel": ((0.4, 0.05, 0.05), 0.4, 0.0, 2.0),
+    "BoothFacade": ((0.9, 0.75, 0.3), 0.3, 0.0, 5.0), "DJGear": ((0.04, 0.04, 0.045), 0.4, 0.2, 0.0),
+    "Screen": ((0.2, 0.4, 0.9), 0.2, 0.0, 3.0), "GuitarBody": ((0.01, 0.01, 0.01), 0.08, 0.1, 0.0),
+    "BassBody": ((0.75, 0.6, 0.15), 0.1, 0.3, 0.0), "GuitarNeck": ((0.75, 0.55, 0.3), 0.4, 0.0, 0.0),
+    "Fretboard": ((0.1, 0.06, 0.03), 0.5, 0.0, 0.0), "Pickguard": ((0.06, 0.06, 0.06), 0.15, 0.0, 0.0),
+    "Strap": ((0.03, 0.03, 0.03), 0.8, 0.0, 0.0), "Stick": ((0.8, 0.65, 0.4), 0.5, 0.0, 0.0),
+    "Headphones": ((0.02, 0.02, 0.02), 0.3, 0.2, 0.0),
+}
+
+
+def _setp(o, k, v, log):
+    try:
+        o.set_editor_property(k, v)
+    except Exception as e:  # engine-version differences: warn, keep going
+        log(f"band: could not set {k}: {e}")
+
+
+def _tools():
+    return unreal.AssetToolsHelpers.get_asset_tools()
+
+
+def _fresh(path):
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        unreal.EditorAssetLibrary.delete_asset(path)
+
+
+# ---------------------------------------------------------------- materials
+def surface_master(log):
+    mel = unreal.MaterialEditingLibrary
+    path = f"{DEST}/Materials/M_Band_Surface"
+    _fresh(path)
+    mat = _tools().create_asset("M_Band_Surface", f"{DEST}/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    c = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -500, 0)
+    _setp(c, "parameter_name", "Color", log)
+    mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    for i, (n, prop) in enumerate((("Roughness", unreal.MaterialProperty.MP_ROUGHNESS),
+                                   ("Metallic", unreal.MaterialProperty.MP_METALLIC))):
+        s = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -500, 200 + 120 * i)
+        _setp(s, "parameter_name", n, log)
+        mel.connect_material_property(s, "", prop)
+    g = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -700, 500)
+    _setp(g, "parameter_name", "Glow", log)
+    m = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 450)
+    mel.connect_material_expressions(c, "", m, "A")
+    mel.connect_material_expressions(g, "", m, "B")
+    mel.connect_material_property(m, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    return mat
+
+
+def surface_instance(master, slot, log):
+    mel = unreal.MaterialEditingLibrary
+    name = f"MI_Band_{slot}"
+    _fresh(f"{DEST}/Materials/{name}")
+    mi = _tools().create_asset(name, f"{DEST}/Materials", unreal.MaterialInstanceConstant,
+                               unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, master)
+    col, rough, metal, glow = SURF.get(slot, SURF["BandBlack"])
+    mel.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(*col, 1.0))
+    mel.set_material_instance_scalar_parameter_value(mi, "Roughness", rough)
+    mel.set_material_instance_scalar_parameter_value(mi, "Metallic", metal)
+    mel.set_material_instance_scalar_parameter_value(mi, "Glow", glow)
+    unreal.EditorAssetLibrary.save_loaded_asset(mi)
+    return mi
+
+
+SKIN_HLSL = r"""
+float3 c = pow(saturate(C), 1.0 / 2.2);
+float mx = max(max(c.r, c.g), c.b);
+float mn = min(min(c.r, c.g), c.b);
+float sat = (mx - mn) / max(mx, 1e-3);
+float s = smoothstep(-0.01, 0.02, c.r - c.g) * smoothstep(-0.02, 0.01, c.g - c.b * 0.85)
+        * smoothstep(0.15, 0.22, sat) * (1.0 - smoothstep(0.7, 0.8, sat))
+        * smoothstep(0.13, 0.18, mx) * smoothstep(0.04, 0.08, c.r - c.b);
+return UseAlpha > 0.5 ? A : s;
+"""
+
+
+def person_master(log):
+    """M_SV_Person, the realism pass for everyone on stage (band, dancers, Arizona): their own albedo, and a skin
+    mask (the texture's alpha for the band, otherwise worked out from the colour in the shader). Skin gets
+    subsurface scattering with a warm scatter colour, a soft sheen (roughness 0.42, specular 0.38); hair and fabric
+    stay matte (roughness 0.8, specular 0.25), so faces stop looking like painted plastic under the show lights."""
+    mel = unreal.MaterialEditingLibrary
+    path = f"{DEST}/Materials/M_SV_Person"
+    _fresh(path)
+    mat = _tools().create_asset("M_SV_Person", f"{DEST}/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    _setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_SUBSURFACE, log)
+    _setp(mat, "used_with_skeletal_mesh", True, log)
+    t = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -900, 0)
+    _setp(t, "parameter_name", "Albedo", log)
+    mel.connect_material_property(t, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    ua = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -900, 300)
+    _setp(ua, "parameter_name", "UseAlpha", log)
+    sk = mel.create_material_expression(mat, unreal.MaterialExpressionCustom, -600, 200)
+    _setp(sk, "code", SKIN_HLSL, log)
+    _setp(sk, "output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT1, log)
+    _setp(sk, "description", "skin mask", log)
+    ins = []
+    for n in ("C", "A", "UseAlpha"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", n)
+        ins.append(ci)
+    _setp(sk, "inputs", ins, log)
+    mel.connect_material_expressions(t, "RGB", sk, "C")
+    mel.connect_material_expressions(t, "A", sk, "A")
+    mel.connect_material_expressions(ua, "", sk, "UseAlpha")
+
+    def lerp(a, b, y):
+        n = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -300, y)
+        for pin, v in (("A", a), ("B", b)):
+            k = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -450, y + (0 if pin == "A" else 60))
+            _setp(k, "r", v, log)
+            mel.connect_material_expressions(k, "", n, pin)
+        mel.connect_material_expressions(sk, "", n, "Alpha")
+        return n
+
+    mel.connect_material_property(lerp(0.8, 0.42, 200), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(lerp(0.25, 0.38, 350), "", unreal.MaterialProperty.MP_SPECULAR)
+    mel.connect_material_property(lerp(0.0, 0.6, 500), "", unreal.MaterialProperty.MP_OPACITY)  # scatter amount
+    sc = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 650)
+    mel.connect_material_expressions(t, "RGB", sc, "A")
+    k = mel.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -500, 720)
+    _setp(k, "constant", unreal.LinearColor(1.0, 0.35, 0.25, 1), log)
+    mel.connect_material_expressions(k, "", sc, "B")
+    try:
+        mel.connect_material_property(sc, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)
+    except Exception as e:
+        log(f"realism: no subsurface colour pin ({e})")
+    mel.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    return mat
+
+
+_MASTER = []
+
+
+def person_look_slots(comp, label, log, tex, slots):
+    if not _MASTER:
+        _MASTER.append(person_master(log))
+    mel = unreal.MaterialEditingLibrary
+    name = f"MI_SV_Person_{label}"
+    _fresh(f"{DEST}/Looks/{name}")
+    mi = _tools().create_asset(name, f"{DEST}/Looks", unreal.MaterialInstanceConstant,
+                               unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, _MASTER[0])
+    mel.set_material_instance_texture_parameter_value(mi, "Albedo", tex)
+    mel.set_material_instance_scalar_parameter_value(mi, "UseAlpha", 1.0)
+    unreal.EditorAssetLibrary.save_loaded_asset(mi)
+    for i in slots:
+        comp.set_material(i, mi)
+
+
+def person_look(comp, label, log, tex=None, use_alpha=False):
+    """Give a skeletal mesh component the M_SV_Person look, keeping each slot's own albedo texture (found from its
+    current material) unless tex is given. Overrides on the actor only; the imported assets stay as they are."""
+    if not _MASTER:
+        _MASTER.append(person_master(log))
+    mel = unreal.MaterialEditingLibrary
+    n = 0
+    for i, cur in enumerate(comp.get_materials()):
+        albedo = tex
+        if albedo is None and cur is not None:
+            try:
+                used = mel.get_used_textures(cur)
+            except Exception:
+                used = []
+            used = [u for u in used if isinstance(u, unreal.Texture2D)]
+            if used:  # the biggest texture is the albedo atlas on the scans and on Arizona's Meshy texture
+                albedo = max(used, key=lambda u: u.blueprint_get_size_x() * u.blueprint_get_size_y())
+        if albedo is None:
+            continue
+        name = f"MI_SV_Person_{label}_{i}"
+        _fresh(f"{DEST}/Looks/{name}")
+        mi = _tools().create_asset(name, f"{DEST}/Looks", unreal.MaterialInstanceConstant,
+                                   unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, _MASTER[0])
+        mel.set_material_instance_texture_parameter_value(mi, "Albedo", albedo)
+        mel.set_material_instance_scalar_parameter_value(mi, "UseAlpha", 1.0 if use_alpha else 0.0)
+        unreal.EditorAssetLibrary.save_loaded_asset(mi)
+        comp.set_material(i, mi)
+        n += 1
+    log(f"realism: {label} {n} material(s) on the skin/fabric look")
+    return n
+
+
+def import_texture(png, dest, log):
+    name = os.path.splitext(os.path.basename(png))[0]
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", png), ("destination_path", dest), ("destination_name", name), ("replace_existing", True),
+                 ("automated", True), ("save", True)):
+        task.set_editor_property(k, v)
+    _tools().import_asset_tasks([task])
+    return unreal.EditorAssetLibrary.load_asset(f"{dest}/{name}")
+
+
+# ---------------------------------------------------------------- imports
+def import_static(fbx, dest, log):
+    name = os.path.splitext(os.path.basename(fbx))[0]
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", fbx), ("destination_path", dest), ("destination_name", name), ("replace_existing", True),
+                 ("automated", True), ("save", True)):
+        task.set_editor_property(k, v)
+    ui = unreal.FbxImportUI()
+    for k, v in (("import_mesh", True), ("import_as_skeletal", False), ("import_materials", False),
+                 ("import_textures", False), ("import_animations", False),
+                 ("automated_import_should_detect_type", False)):
+        _setp(ui, k, v, log)
+    _setp(ui, "mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH, log)
+    sm = ui.get_editor_property("static_mesh_import_data")
+    for k, v in (("combine_meshes", True), ("generate_lightmap_u_vs", False), ("auto_generate_collision", False),
+                 ("remove_degenerates", False)):
+        _setp(sm, k, v, log)
+    task.set_editor_property("options", ui)
+    _tools().import_asset_tasks([task])
+    return unreal.EditorAssetLibrary.load_asset(f"{dest}/{name}")
+
+
+def import_person(fbx, dest, log):
+    """The player's skeletal mesh with its own new skeleton (same import scale as place_performer.py)."""
+    name = os.path.splitext(os.path.basename(fbx))[0]
+    ui = unreal.FbxImportUI()
+    for k, v in (("import_mesh", True), ("import_as_skeletal", True), ("import_animations", False),
+                 ("import_materials", False), ("import_textures", False),
+                 ("automated_import_should_detect_type", False)):
+        _setp(ui, k, v, log)
+    _setp(ui, "mesh_type_to_import", unreal.FBXImportType.FBXIT_SKELETAL_MESH, log)
+    sk = ui.skeletal_mesh_import_data
+    _setp(sk, "convert_scene", True, log)
+    _setp(sk, "convert_scene_unit", False, log)
+    _setp(sk, "import_uniform_scale", 100.0, log)
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", fbx), ("destination_path", dest), ("destination_name", name), ("automated", True),
+                 ("replace_existing", True), ("save", True), ("options", ui)):
+        task.set_editor_property(k, v)
+    _tools().import_asset_tasks([task])
+    for p in task.get_editor_property("imported_object_paths"):
+        o = unreal.EditorAssetLibrary.load_asset(p)
+        if isinstance(o, unreal.SkeletalMesh):
+            return o
+    raise RuntimeError(f"band: no skeletal mesh came out of {fbx}")
+
+
+def import_clip(fbx, skeleton, dest, log):
+    name = os.path.splitext(os.path.basename(fbx))[0]
+    ui = unreal.FbxImportUI()
+    for k, v in (("import_mesh", False), ("import_animations", True), ("import_materials", False),
+                 ("import_textures", False), ("automated_import_should_detect_type", False)):
+        _setp(ui, k, v, log)
+    _setp(ui, "skeleton", skeleton, log)
+    _setp(ui, "mesh_type_to_import", unreal.FBXImportType.FBXIT_ANIMATION, log)
+    ad = ui.anim_sequence_import_data
+    _setp(ad, "convert_scene", True, log)
+    _setp(ad, "convert_scene_unit", False, log)
+    _setp(ad, "import_uniform_scale", 100.0, log)
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", fbx), ("destination_path", dest), ("destination_name", name), ("automated", True),
+                 ("replace_existing", True), ("save", True), ("options", ui)):
+        task.set_editor_property(k, v)
+    _tools().import_asset_tasks([task])
+    for p in task.get_editor_property("imported_object_paths"):
+        o = unreal.EditorAssetLibrary.load_asset(p)
+        if isinstance(o, unreal.AnimSequence):
+            return o
+    return unreal.EditorAssetLibrary.load_asset(f"{dest}/{name}")
+
+
+def apply_surfaces(comp, mesh, master, cache, log):
+    for i, slot in enumerate(mesh.get_editor_property("static_materials")):
+        n = str(slot.get_editor_property("material_slot_name"))
+        key = next((k for k in SURF if n == k or n.startswith(k + "_") or n.startswith(k + ".")), None) or "BandBlack"
+        if key not in cache:
+            cache[key] = surface_instance(master, key, log)
+        comp.set_material(i, cache[key])
+
+
+# ---------------------------------------------------------------- the show
+def first_downbeat_ms(plan, plan_path):
+    """The song's first downbeat (ms) from its analysis (content/analysis/<artist>/<plan stem>.beats.json)."""
+    try:
+        base = os.path.dirname(os.path.abspath(plan_path))
+        repo = os.path.abspath(os.path.join(base, "..", "..", ".."))
+        slug = os.path.basename(base)
+        stem = os.path.splitext(os.path.basename(plan_path))[0]
+        b = json.load(open(os.path.join(repo, "content/analysis", slug, f"{stem}.beats.json")))
+        return float(b["downbeats"][0])
+    except Exception:
+        return 0.0
+
+
+def build(ctx):
+    """ctx: dict with a, seq, sub, songs, plan_paths, offsets, end_ms, fr, world_pt, to_yaw, anim_track, log."""
+    a, log, sub = ctx["a"], ctx["log"], ctx["sub"]
+    src = a.band if os.path.isdir(a.band) else os.path.dirname(a.band)
+    man = json.load(open(os.path.join(src, "band_manifest.json")))
+    for x in sub.get_all_level_actors():
+        if x.get_actor_label().startswith("SV_Band_"):
+            sub.destroy_actor(x)
+    master, cache = surface_master(log), {}
+    world_pt, to_yaw = ctx["world_pt"], ctx["to_yaw"]
+    folder = f"Show/{man['stageKit']}/Band"
+    risers = import_static(os.path.join(src, man["risers"]), f"{DEST}/Meshes", log)
+    ra = sub.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(*world_pt(0, 0, 0)))
+    ra.set_actor_label("SV_Band_Risers")
+    ra.set_folder_path(folder)
+    ra.static_mesh_component.set_static_mesh(risers)
+    apply_surfaces(ra.static_mesh_component, risers, master, cache, log)
+    seq = ctx["seq"]
+    n = 0
+    for pl in man["players"]:
+        role = pl["role"]
+        x, y, z = pl["at_m"]
+        h = math.radians(pl["heading_deg"])
+        loc = unreal.Vector(*world_pt(x, y, z))
+        yaw = to_yaw(math.cos(h), -math.sin(h))  # kit heading -> world (kit +y is world -y)
+        rot = unreal.Rotator(0, 0, yaw)
+        gear = import_static(os.path.join(src, pl["gear"]), f"{DEST}/Meshes", log)
+        ga = sub.spawn_actor_from_class(unreal.StaticMeshActor, loc, rot)
+        ga.set_actor_label(f"SV_Band_{role}_Gear")
+        ga.set_folder_path(folder)
+        ga.static_mesh_component.set_static_mesh(gear)
+        apply_surfaces(ga.static_mesh_component, gear, master, cache, log)
+        dest = f"{DEST}/{role}"
+        mesh = import_person(os.path.join(src, pl["mesh"]), dest, log)
+        skel = mesh.get_editor_property("skeleton")
+        tex = import_texture(os.path.join(src, f"T_Band_{role}.png"), dest, log)
+        imp = ctx.get("import_anim")  # build_show.import_anim: the clip import that works on Rob's Mac
+        clips = {m: (imp(os.path.join(src, c["file"]), skel, f"{dest}/Anims") if imp else
+                     import_clip(os.path.join(src, c["file"]), skel, f"{dest}/Anims", log))
+                 for m, c in pl["clips"].items()}
+        pa = sub.spawn_actor_from_class(unreal.SkeletalMeshActor, loc, rot)
+        pa.set_actor_label(f"SV_Band_{role}")
+        pa.set_folder_path(folder)
+        comp = pa.get_editor_property("skeletal_mesh_component")
+        try:
+            comp.set_skeletal_mesh_asset(mesh)
+        except Exception:
+            comp.set_editor_property("skeletal_mesh", mesh)
+        mats = mesh.get_editor_property("materials")
+        for i, m in enumerate(mats):
+            slot = str(m.get_editor_property("material_slot_name")).split(".")[0]
+            if not (slot.startswith("M_rp") or "rigged" in slot):  # held instruments: guitar, sticks, headphones
+                comp.set_material(i, cache.setdefault(slot, surface_instance(master, slot, log)))
+        if tex:  # the person: club-kit texture, skin from its alpha
+            skin_slots = [i for i, m in enumerate(mats)
+                          if str(m.get_editor_property("material_slot_name")).startswith("M_rp")]
+            person_look_slots(comp, role, log, tex, skin_slots)
+        # the loops: Play for each song at song BPM / 120 from its first downbeat; Idle everywhere else
+        spans, t = [], 0.0
+        play, idle = clips.get("Play"), clips.get("Idle")
+        loop_bpm = float(man.get("loopBpm", 120.0))
+        for (p, _), off, ppath in zip(ctx["songs"], ctx["offsets"], ctx["plan_paths"]):
+            dur = p["sections"][-1]["endMs"]
+            bpm = float(p["bpm"])
+            rate = bpm / loop_bpm
+            if rate > 1.3:  # very fast songs: play in half time
+                rate /= 2
+            if off > t and idle:
+                spans.append((t, off, idle, 1.0))
+            db = first_downbeat_ms(p, ppath)
+            spans.append((off, off + dur, play, rate, db * rate))
+            t = off + dur
+        if ctx["end_ms"] > t and idle:
+            spans.append((t, ctx["end_ms"], idle, 1.0))
+        binding = seq.add_possessable(pa)
+        ctx["anim_track"](binding, spans)
+        n += 1
+        log(f"band: {role} ({pl['person']}) on {pl['riser']}, {len(spans)} sections")
+    log(f"band: {n} players, risers and gear placed")
+    return n
