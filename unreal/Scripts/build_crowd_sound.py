@@ -14,7 +14,11 @@ What it does (safe to re-run; it rebuilds the Outliner folder Venue/CrowdSound a
   - places 4 show emitters round the house and keys the show's crowd onto them in every built show (SV_Show_*), from
     the same choreography plans as the lights, and writes crowd_sound_script.md next to the setlist;
   - raises the project's voice limit to 96 (DefaultEngine.ini) so the stadium is not cut short at Unreal's default 32.
-Options: --volume 1.0 scales the whole crowd; --no-concourse skips the concourse chatter.
+  - uses any real crowd recordings in the project (a crowd sound pack such as the free Fab "Free Crowd Cheering
+    Sounds") for the roles they cover: house chatter, the crowd under the songs, screams, hits, roars and the ovation;
+    lists what it found in content/inventory/crowd_recordings.json. The synthesised library fills the rest;
+  - puts a stadium reverb (Audio Volume, RV_Stadium) over the bowl.
+Options: --volume 1.0 scales the synthesised crowd; --no-concourse; --no-reverb; --synth-only.
 build_show.py keys the crowd automatically on every rebuild once this has run.
 """
 import argparse
@@ -44,6 +48,8 @@ def args():
     ap.add_argument("--setlist", default=os.path.join(REPO, "content/choreo/arizona_rae/setlist.json"))
     ap.add_argument("--volume", type=float, default=1.0)
     ap.add_argument("--no-concourse", action="store_true")
+    ap.add_argument("--no-reverb", action="store_true", help="no stadium reverb volume over the bowl")
+    ap.add_argument("--synth-only", action="store_true", help="ignore crowd recordings in the project")
     return ap.parse_args(argv)
 
 
@@ -69,9 +75,17 @@ def main():
         floor_z = o.z + e.z
 
     sounds = cs.import_library(log, a.volume)
+    # real crowd recordings in the project (a crowd sound pack) take over the roles they cover
+    roles, waves = ({}, {}) if a.synth_only else cs.find_recordings(
+        log, os.path.join(REPO, "content/inventory/crowd_recordings.json"))
+    cs.prepare_recordings(waves, roles, log)
+    sounds.update(waves)
+    by_kind = cs.merge_recordings(cs.library()[1], roles)
     seats_json = os.path.join(REPO, "unreal/SourceArt/Venues/Stadium_Main/seats.json")
     conc_json = None if a.no_concourse else os.path.join(REPO, "unreal/SourceArt/Concourse/concourse_manifest.json")
-    emitters = cs.place(actors(), venue_loc, seats_json, conc_json, sounds, floor_z, log)
+    emitters = cs.place(actors(), venue_loc, seats_json, conc_json, sounds, floor_z, log, by_kind=by_kind)
+    if not a.no_reverb:
+        cs.stadium_reverb(actors(), venue_loc, seats_json, log)
 
     songs, title = cs.songs_from_setlist(a.setlist)
     script = os.path.join(os.path.dirname(os.path.abspath(a.setlist)), "crowd_sound_script.md")
@@ -87,7 +101,7 @@ def main():
         if not seq:
             continue
         fps = seq.get_display_rate().numerator / max(seq.get_display_rate().denominator, 1)
-        n = cs.bind(seq, songs, fps, emitters, sounds, log, script, title)
+        n = cs.bind(seq, songs, fps, emitters, sounds, log, script, title, by_kind)
         unreal.EditorAssetLibrary.save_loaded_asset(seq)
         log(f"crowd keyed into {seq.get_name()}: {n} sound sections; script {script}")
     cs.raise_voice_count(log)

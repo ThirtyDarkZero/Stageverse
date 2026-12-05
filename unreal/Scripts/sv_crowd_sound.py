@@ -131,6 +131,61 @@ def library(src=SRC):
     return man, by_kind
 
 
+# ---- real recordings (a crowd sound pack added to the project, e.g. the free Fab "Free Crowd Cheering Sounds") ----
+# Recorded stadium crowds beat anything synthesised. Any crowd recording found in the project (outside our own
+# library) takes over the roles below; the synthesised library fills whatever the pack does not cover.
+REC_WORDS = {
+    "applause": r"applau|clap|ovation",
+    "cheer": r"cheer|roar|scream|celebrat|goal|hooray|yell|excit|woo|reaction|stadium|arena|concert",
+    "ambience": r"ambien|walla|murmur|chatter|idle|background|talk|crowd|audience|people",
+}
+REC_SKIP = r"boo|jeer|laugh|kid|child|sport_?commentat|whistle_?ref|footstep"
+# role -> section volume when a recording plays it
+REC_GAIN = {"walla_bowl": 0.55, "bed_low": 0.35, "bed_mid": 0.6, "bed_high": 0.9, "cheer": 1.0, "hit": 0.85,
+            "roar": 1.0, "ovation": 1.0}
+
+
+def classify_recordings(items):
+    """items: [{"path", "name", "seconds"}] crowd recordings found in the project ->
+    {role: [entry]} where entry = {"name": path, "seconds", "recorded": True, "gain"}; longest first."""
+    import re
+    groups = {"applause": [], "cheer": [], "ambience": []}
+    for it in items:
+        full = it["name"].lower()
+        if re.search(REC_SKIP, full) or it["seconds"] < 1.5:
+            continue
+        # the file's own name decides; the pack's folder name only when the file name says nothing
+        for n in (full.rsplit("/", 1)[-1], full):
+            g = next((g for g in ("applause", "cheer", "ambience") if re.search(REC_WORDS[g], n)), None)
+            if g:
+                groups[g].append(it)
+                break
+    for g in groups.values():
+        g.sort(key=lambda it: -it["seconds"])
+    roles = {}
+
+    def give(role, lst):
+        if lst:
+            roles[role] = [{"name": it["path"], "seconds": it["seconds"], "recorded": True, "gain": REC_GAIN[role]}
+                           for it in lst[:4]]
+    cheer, appl, amb = groups["cheer"], groups["applause"], groups["ambience"]
+    give("hit", [c for c in cheer if c["seconds"] <= 8] or cheer[-4:])
+    give("cheer", [c for c in cheer if 3 <= c["seconds"] <= 20] or cheer)
+    give("roar", [c for c in cheer if c["seconds"] >= 6] or cheer)
+    give("ovation", appl or [c for c in cheer if c["seconds"] >= 15])
+    give("bed_high", [c for c in cheer if c["seconds"] >= 15] or amb)
+    give("bed_mid", amb or [c for c in cheer if c["seconds"] >= 15])
+    give("bed_low", amb)
+    give("walla_bowl", amb)
+    return roles
+
+
+def merge_recordings(by_kind, roles):
+    out = dict(by_kind)
+    out.update(roles)
+    return out
+
+
 def clap_kind(bpm):
     return f"clap_{round(bpm, 2):g}".replace(".", "p")
 
@@ -144,6 +199,9 @@ def emitter_plan(songs, by_kind, n_emitters):
 
     def pick(kind, i):
         vs = by_kind.get(kind) or []
+        if vs and vs[0].get("recorded"):
+            # a real recording plays from one emitter only: the same take from two places at once echoes
+            return vs[i] if i < len(vs) else None
         return vs[i % len(vs)] if vs else None
 
     for i in range(n_emitters):
@@ -199,7 +257,7 @@ def _setp(o, k, v, log=print):
 
 ATTENUATION = {
     # name: (inner radius m, falloff m, non-spatialised radius m, occlusion volume, occlusion low-pass Hz)
-    "ATT_CrowdShow": (70.0, 200.0, 25.0, 0.35, 1100.0),      # the whole house: carries across the bowl, muffled outside
+    "ATT_CrowdShow": (90.0, 200.0, 70.0, 0.3, 900.0),        # the whole house: all round you in the bowl, muffled outside
     "ATT_CrowdWalla": (18.0, 55.0, 6.0, 0.4, 1500.0),        # chatter of a block of seats
     "ATT_CrowdConcourse": (7.0, 28.0, 3.0, 0.3, 1200.0),     # chatter along a stretch of concourse
 }
@@ -266,19 +324,118 @@ def import_library(log=print, volume=1.0):
     return sounds
 
 
+def find_recordings(log=print, out_json=None):
+    """Every crowd recording in the project outside our own library -> {role: [entry]}, plus {path: SoundWave}."""
+    unreal = _u()
+    import re
+    reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    items, waves = [], {}
+    for ad in reg.get_assets_by_path("/Game", recursive=True):
+        try:
+            cls = str(ad.asset_class_path.asset_name)
+        except Exception:
+            cls = str(ad.asset_class)
+        if cls != "SoundWave":
+            continue
+        path = str(ad.package_name)
+        if path.startswith((DEST, "/Game/Shows", "/Game/Audio/ArizonaRae")):
+            continue
+        name = path.rsplit("/", 1)[-1]
+        if not re.search("|".join(REC_WORDS.values()), (path + name).lower()):
+            continue
+        sw = unreal.EditorAssetLibrary.load_asset(path)
+        try:
+            secs = float(sw.get_editor_property("duration"))
+        except Exception:
+            secs = 0.0
+        items.append({"path": path, "name": path.lower().replace("/game/", ""), "seconds": round(secs, 2)})
+        waves[path] = sw
+    roles = classify_recordings(items)
+    if out_json:
+        os.makedirs(os.path.dirname(out_json), exist_ok=True)
+        json.dump({"found": items, "roles": roles}, open(out_json, "w"), indent=1)
+    if items:
+        log(f"crowd sound: {len(items)} real crowd recordings in the project; they play "
+            f"{', '.join(sorted(roles))} (the synthesised library fills the rest)")
+    else:
+        log("crowd sound: no real crowd recordings in the project yet: using the synthesised library. "
+            "Add a crowd pack (for example the free Fab 'Free Crowd Cheering Sounds') and re-run for a real stadium crowd.")
+    return roles, waves
+
+
+def prepare_recordings(waves, roles, log=print):
+    """Recordings play through the house attenuation; ones used as chatter loop."""
+    unreal = _u()
+    att = ensure_attenuation("ATT_CrowdShow", log)
+    loopers = {e["name"] for r in ("walla_bowl", "bed_low", "bed_mid", "bed_high") for e in roles.get(r, [])}
+    for path, sw in waves.items():
+        _setp(sw, "attenuation_settings", att, log)
+        if path in loopers:
+            _setp(sw, "looping", True, log)
+        unreal.EditorAssetLibrary.save_loaded_asset(sw)
+
+
+def full_set(log=print):
+    """(by_kind with recordings taking over their roles, {name: SoundWave}) for everything the crowd can play."""
+    unreal = _u()
+    man, by_kind = library()
+    sounds = {n: unreal.EditorAssetLibrary.load_asset(f"{DEST}/{n}") for n in man["sounds"]
+              if unreal.EditorAssetLibrary.does_asset_exist(f"{DEST}/{n}")}
+    roles, waves = find_recordings(log)
+    sounds.update(waves)
+    return merge_recordings(by_kind, roles), sounds
+
+
+def stadium_reverb(level_actors, venue_loc, seats_json, log=print):
+    """An Audio Volume over the bowl with a big-stadium reverb (long, open, a slap off the far stands)."""
+    unreal = _u()
+    path = f"{DEST}/RV_Stadium"
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        rv = unreal.EditorAssetLibrary.load_asset(path)
+    else:
+        rv = unreal.AssetToolsHelpers.get_asset_tools().create_asset("RV_Stadium", DEST, unreal.ReverbEffect,
+                                                                     unreal.ReverbEffectFactory())
+    for k, v in [("density", 0.9), ("diffusion", 1.0), ("gain", 0.45), ("gain_hf", 0.6), ("decay_time", 3.4),
+                 ("decay_hf_ratio", 0.55), ("reflections_gain", 0.4), ("reflections_delay", 0.06),
+                 ("late_gain", 1.4), ("late_delay", 0.09), ("air_absorption_gain_hf", 0.99)]:
+        _setp(rv, k, v, log)
+    unreal.EditorAssetLibrary.save_loaded_asset(rv)
+    seats = json.load(open(seats_json))
+    xs, ys, zs = [], [], []
+    for sec in seats["sections"]:
+        for x, y, z, *_ in sec["seats"][::25]:
+            xs.append(x)
+            ys.append(y)
+            zs.append(z)
+    sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    c = unreal.Vector(venue_loc.x + (min(xs) + max(xs)) / 2, venue_loc.y + (min(ys) + max(ys)) / 2,
+                      venue_loc.z + (min(zs) + max(zs)) / 2)
+    vol = sub.spawn_actor_from_class(unreal.AudioVolume, c)
+    vol.set_actor_label("SV_CrowdReverb_Bowl")
+    vol.set_folder_path(f"{FOLDER}/Acoustics")
+    # the default brush is a 200 cm cube: scale it to the seating bowl (the concourses sit outside it)
+    vol.set_actor_scale3d(unreal.Vector((max(xs) - min(xs)) / 200.0, (max(ys) - min(ys)) / 200.0,
+                                        (max(zs) - min(zs) + 3000.0) / 200.0))
+    st = vol.get_editor_property("settings")
+    for k, v in [("apply_reverb", True), ("reverb_effect", rv), ("volume", 0.7), ("fade_time", 1.0)]:
+        _setp(st, k, v, log)
+    _setp(vol, "settings", st, log)
+    log("crowd sound: stadium reverb over the bowl")
+    return vol
+
+
 def show_emitters(actors):
     unreal = _u()
     return sorted([a for a in actors if isinstance(a, unreal.AmbientSound) and a.get_actor_label().startswith(SHOW_PREFIX)],
                   key=lambda a: a.get_actor_label())
 
 
-def bind(seq, songs, fps, emitters, sounds=None, log=print, script_path=None, title="Show"):
+def bind(seq, songs, fps, emitters, sounds=None, log=print, script_path=None, title="Show", by_kind=None):
     """Key the crowd into a show sequence: an audio track on every show emitter. Safe to re-run (replaces its tracks)."""
     unreal = _u()
-    man, by_kind = library()
-    if sounds is None:
-        sounds = {n: unreal.EditorAssetLibrary.load_asset(f"{DEST}/{n}") for n in man["sounds"]
-                  if unreal.EditorAssetLibrary.does_asset_exist(f"{DEST}/{n}")}
+    if sounds is None or by_kind is None:
+        by_kind, sounds = full_set(log)
+    gains = {e["name"]: e["gain"] for v in by_kind.values() for e in v if e.get("recorded")}
     if not sounds:
         log("crowd sound: library not imported yet (build_crowd_sound.py): the show runs without the crowd")
         return 0
@@ -331,6 +488,11 @@ def bind(seq, songs, fps, emitters, sounds=None, log=print, script_path=None, ti
             sec = tracks[lane].add_section()
             sec.set_sound(sw)
             sec.set_range(fr(t0), max(fr(t0) + 1, fr(t1)))
+            if name in gains:        # a recording: its level for this role (synthesised files carry their own)
+                try:
+                    sec.get_all_channels()[0].set_default(float(gains[name]))
+                except Exception as exc:
+                    log(f"crowd sound: no section volume ({exc})")
             if lane == "event":
                 row = next((i for i, e in enumerate(row_end) if e <= t0), None)
                 if row is None:
@@ -346,7 +508,8 @@ def bind(seq, songs, fps, emitters, sounds=None, log=print, script_path=None, ti
     return n
 
 
-def place(level_actors, venue_loc, seats_json, concourse_json, sounds, floor_z_cm=0.0, log=print, show_count=4):
+def place(level_actors, venue_loc, seats_json, concourse_json, sounds, floor_z_cm=0.0, log=print, show_count=4,
+          by_kind=None):
     """Place the chatter round the bowl and the concourses, and the show emitters. Returns the show emitters."""
     unreal = _u()
     sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -354,9 +517,13 @@ def place(level_actors, venue_loc, seats_json, concourse_json, sounds, floor_z_c
         f = str(a.get_folder_path())
         if f == FOLDER or f.startswith(FOLDER + "/"):
             sub.destroy_actor(a)
-    man, by_kind = library()
-    walla_b = [sounds[e["name"]] for e in by_kind.get("walla_bowl", []) if e["name"] in sounds]
+    if by_kind is None:
+        by_kind = library()[1]
+    walla_e = [e for e in by_kind.get("walla_bowl", []) if e["name"] in sounds]
+    walla_b = [sounds[e["name"]] for e in walla_e]
+    walla_g = [e.get("gain", 1.0) if e.get("recorded") else 1.0 for e in walla_e]
     walla_c = [sounds[e["name"]] for e in by_kind.get("walla_concourse", []) if e["name"] in sounds]
+    att_walla = ensure_attenuation("ATT_CrowdWalla", log) if any(e.get("recorded") for e in walla_e) else None
 
     def spawn(label, folder, loc, sound=None):
         a = sub.spawn_actor_from_class(unreal.AmbientSound, unreal.Vector(*loc))
@@ -366,6 +533,9 @@ def place(level_actors, venue_loc, seats_json, concourse_json, sounds, floor_z_c
         if sound:
             comp.set_sound(sound)
             _setp(comp, "auto_activate", True, log)
+            if att_walla is not None and sound in walla_b:      # a recording: chatter level and reach
+                _setp(comp, "volume_multiplier", walla_g[walla_b.index(sound)], log)
+                _setp(comp, "attenuation_settings", att_walla, log)
         else:
             _setp(comp, "auto_activate", False, log)
         return a

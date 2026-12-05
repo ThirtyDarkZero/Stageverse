@@ -34,3 +34,18 @@ def test_quiet_ballad_bridge_stays_hushed():
     beds, *_ = cs.cue_list(songs)
     closer = songs[-1][0]["song"]
     assert all(b[2] == "low" for b in beds if b[3] == closer and b[4] == "bridge")
+
+
+def test_real_recordings_take_over_their_roles_and_never_repeat_across_emitters():
+    items = [{"path": f"/Game/CrowdCheer/{n}", "name": f"crowdcheer/{n.lower()}", "seconds": s} for n, s in
+             [("Crowd_Cheering_Big_01", 12.0), ("Crowd_Cheer_Short_02", 4.0), ("Stadium_Applause_Long", 40.0),
+              ("Crowd_Ambience_Loop", 60.0), ("Crowd_Boo_01", 5.0)]]
+    roles = cs.classify_recordings(items)
+    assert roles["ovation"][0]["name"].endswith("Stadium_Applause_Long")
+    assert roles["walla_bowl"][0]["name"].endswith("Crowd_Ambience_Loop")
+    assert not any("Boo" in e["name"] for v in roles.values() for e in v)
+    songs, _ = cs.songs_from_setlist(SETLIST)
+    by_kind = cs.merge_recordings({"cheer": [{"name": "SW_Synth", "seconds": 9.0}]}, roles)
+    plan, _ = cs.emitter_plan(songs, by_kind, 4)
+    # one ovation recording: it plays from one emitter only
+    assert sum(1 for rows in plan for r in rows if r[0] == "ovation") == 1
