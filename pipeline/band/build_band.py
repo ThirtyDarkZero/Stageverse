@@ -136,6 +136,7 @@ def main():
     ap.add_argument("--cams", default="", help="preview cameras: wide and/or role names (default all)")
     ap.add_argument("--samples", type=int, default=32)
     ap.add_argument("--beat", type=float, default=0.0, help="preview: the moment of the loop to show")
+    ap.add_argument("--mode", default="play", help="preview: play, idle or hype (the DJ's crowd work)")
     ap.add_argument("--no-kit", action="store_true", help="keep their own clothes (skip the club kit texture)")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     a = ap.parse_args(argv)
@@ -188,7 +189,7 @@ def main():
         export_static(gob, a.out / f"SM_Band_{pl['role']}Gear.fbx")
         export_person(arm, meshes + held, a.out / f"SK_Band_{pl['role']}.fbx")
         rig = rr.Rig(arm, p.names, [], [], [], p.w3n, [])
-        for mode in ("Play", "Idle"):
+        for mode in getattr(role, "MODES", ("Play", "Idle")):
             clip = capture(p, role, mode.lower())
             name = f"A_Band_{pl['role']}_{mode}"
             p.reset()
@@ -203,7 +204,14 @@ def main():
     if a.preview:
         render_preview(a, band)
         return
-    (a.out / "band_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    mf = a.out / "band_manifest.json"
+    if only and mf.exists():  # rebuilt some players: keep the others' entries
+        old = json.loads(mf.read_text())
+        mine = {e["role"] for e in manifest["players"]}
+        manifest["players"] = [e if e["role"] not in mine else next(m for m in manifest["players"] if m["role"] == e["role"])
+                               for e in old["players"]] + [m for m in manifest["players"]
+                                                          if m["role"] not in {e["role"] for e in old["players"]}]
+    mf.write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"band manifest: {len(manifest['players'])} players -> {a.out}")
 
 
@@ -258,7 +266,7 @@ def snapshot(a, p, role, arm, roots, gob, held, M, beats, name):
     """Copy the posed person (mesh + held) at each beat into the scene at its stage place, side by side in time."""
     deps = bpy.context.evaluated_depsgraph_get()
     for k, t in enumerate(beats):
-        role.frame(t, "play")
+        role.frame(t, a.mode)
         deps.update()
         Mt = Matrix.Translation((0, 0, 0)) if k == 0 else Matrix.Translation((0.0, 0.0, 0.0))
         for o in [x for x in arm.children if x.type == "MESH"]:

@@ -1119,4 +1119,6 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
     log(f"dancers: {n} SV_Dancer actors keyed")
 
 
-main()
+# build_video.py imports this file for its sequence helpers (SV_BUILD_SHOW_IMPORT=1): then nothing runs
+if __name__ == "__main__" or not os.environ.get("SV_BUILD_SHOW_IMPORT"):
+    main()

@@ -322,7 +322,47 @@ class DJ(Role):
     def held_parts(self):
         return [(headphones_soup(self.p), "head")]
 
+    MODES = ("Play", "Idle", "Hype")
+
+    def hype(self, t):
+        """Crowd work for the big sections: bar 1 claps overhead on every beat; bar 2 beats 1-2 the right arm points
+        out and sweeps across the crowd (left hand riding the deck), beats 3-4 both fists pump up on the beat."""
+        p, b = self.p, self.b
+        stand(p, b, t, down=0.08, nod=10, sway=0.3, lean=2, feet=((0.22, 0.0), (-0.22, 0.0)), knee=0.03,
+              head_turn=0 if t < 4 else 12 * math.sin(math.pi * (t - 4) / 2))
+        sh = {s_: p.head(f"upperarm_{s_}") for s_ in "lr"}
+        out = {s_: (1.0 if sh[s_].x > (sh["l"].x + sh["r"].x) / 2 else -1.0) for s_ in "lr"}  # away from the body centre
+        mid = (sh["l"] + sh["r"]) / 2
+        if t < 4:  # overhead claps: hands meet on the beat, open between
+            gap = 0.03 + 0.22 * (1 - pulse(t, 0.22))
+            for s_ in "lr":
+                wrist = Vector((mid.x + out[s_] * gap, mid.y - 0.24, mid.z + 0.64))
+                p.two_bone(f"upperarm_{s_}", f"lowerarm_{s_}", wrist, Vector((out[s_], 0.3, -0.3)))
+                p.orient(f"hand_{s_}", Vector((0, -0.2, 1)), Vector((-out[s_], 0, 0)), s_)
+                p.curl(s_, 8, thumb_deg=5)
+            return
+        pts = {k: Vector(v) for k, v in self.pts.items()}
+        if t < 6:  # the point: right arm out over the crowd, sweeping across
+            a = math.radians(-35 + 70 * smooth(4.0, 6.0, t))
+            d = Vector((out["r"] * 0.35 + math.sin(a), -math.cos(a) - 0.3, 0.45)).normalized()
+            p.two_bone("upperarm_r", "lowerarm_r", sh["r"] + d * (b.arm_len["r"] * 0.95), Vector((0, 0, -1)))
+            p.orient("hand_r", d, Vector((0, 0, -1)), "r")
+            p.curl("r", [10, 80, 85, 85], thumb_deg=40)
+            wrist = pts["deck_l"] + Vector((0.02 * math.sin(math.pi * t), 0.1, 0.05 + 0.015 * pulse(t)))
+            p.two_bone("upperarm_l", "lowerarm_l", wrist, Vector((1.0, 0.5, -0.6)))
+            p.orient("hand_l", Vector((0.1, -1, -0.5)), Vector((0, 0, -1)), "l")
+            p.curl("l", 25, thumb_deg=10, spread=5)
+            return
+        up = bob(t)  # fists punch up on the beat
+        for s_ in "lr":
+            wrist = sh[s_] + Vector((out[s_] * 0.12, -0.18, 0.3 + 0.28 * up))
+            p.two_bone(f"upperarm_{s_}", f"lowerarm_{s_}", wrist, Vector((out[s_], 0.2, -0.5)))
+            p.orient(f"hand_{s_}", Vector((0, -0.3, 1)), Vector((0, -1, 0)), s_)
+            p.curl(s_, 85, thumb_deg=40)
+
     def frame(self, t, mode="play"):
+        if mode == "hype":
+            return self.hype(t)
         p, b = self.p, self.b
         play = mode == "play"
         bar = int(t // 4) % 2

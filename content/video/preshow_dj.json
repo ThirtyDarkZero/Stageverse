@@ -1,0 +1,40 @@
+{
+  "schema": "stageverse-video.v1",
+  "title": "Obsidian Stadium: the DJ warms up the crowd",
+  "note": "Pre-show YouTube video before Arizona Rae comes out (Rob, 2026-12-05). A fan in the TDZ Golf Club polo set starts in the Obsidian showroom on the main concourse, walks to his suite; the DJ plays Rob Hayes' My Situation Critical then Lift Me Up and works the crowd. Plan the cut with pipeline/video/plan_cut.py, build and render it with unreal/Scripts/build_video.py.",
+  "fps": 30,
+  "resolution": [1920, 1080],
+  "seed": 11,
+  "gapMs": 1500,
+  "tailMs": 3000,
+  "songs": [
+    {"plan": "content/video/preshow_dj/my_situation_critical.plan.json",
+     "beats": "content/analysis/rob_hayes/my_situation_critical.beats.json",
+     "audio": "unreal/SourceArt/Audio/RobHayes/MySituationCritical.wav"},
+    {"plan": "content/video/preshow_dj/lift_me_up.plan.json",
+     "beats": "content/analysis/rob_hayes/lift_me_up.beats.json",
+     "audio": "unreal/SourceArt/Audio/RobHayes/LiftMeUp.wav"}
+  ],
+  "fan": {
+    "person": "rp_nathan_rigged_003_ue4",
+    "texture": "unreal/SourceArt/Fan/T_Fan_Golf.png",
+    "walk_mps": 1.35,
+    "stride_m": 0.75,
+    "walk_clip_s": 1.542,
+    "route": {
+      "store": {"id": "OBS-L6-W", "theta_deg": 250.0, "back_r": 136.0, "floor_z": 33.08},
+      "car_local": [6.0, 0.0],
+      "stand_local": [11.0, -2.6],
+      "store_exit_local": [[11.0, -2.6], [13.0, -3.2], [15.0, -2.0], [15.6, 1.5]],
+      "tower_door": [15.822, -125.905, 33.095],
+      "concourse_offsets": [[3.2, 5.0], [1.6, 1.2], [-0.8, 0.0]],
+      "corridor": [[22.35, -118.3, 30.81], [22.35, -116.8, 30.81], [24.6, -116.8, 30.81], [24.6, -115.3, 30.81]],
+      "suite": "P5W-18",
+      "suite_spot": [23.2, -103.2, 30.81],
+      "stage_dir_target": [-62.0, 0.0, 5.0]
+    }
+  },
+  "dj": {"actor": "SV_Band_DJ", "at_kit": [-68.5, -11.5, 4.9], "heading_deg": 15.0, "loop_bpm": 120.0},
+  "crowd_kit": [-25.0, 0.0, 1.0],
+  "hide": ["ArizonaRae", "SV_Dancer_", "SV_Band_Keys", "SV_Band_Guitar", "SV_Band_Drums", "SV_Band_Bass", "SV_Band_Lead"]
+}

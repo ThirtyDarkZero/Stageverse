@@ -10,6 +10,11 @@ The scan's own light and folds are kept: every repainted texel is the kit colour
 was there, so the fabric still creases where the scan creased.
 
 Kit photos (Rob's label store, the TDZ Kit Authentic Player Jersey) live in content/band/kit/ (front.png, back.png).
+
+outfit="golf" dresses them in the TDZ Golf Club polo set instead (content/band/kit/golf/): the black oversized polo
+(the GOLF CLUB arch print on the chest, TIME TO GOLF on the back) with short sleeves (forearms become bare skin in the
+person's own skin tone), and the camel golf club joggers with the thigh patch and the back-pocket badge, each leg
+mapped from the store photo along the leg so the print lands on the thigh.
 """
 from __future__ import annotations
 
@@ -26,6 +31,12 @@ LOWER = ("pelvis", "thigh", "calf")
 ARMS = ("upperarm", "lowerarm")
 # photo frame (750 px product shots): shirt centre column, collar top row, metres per pixel (chest ~0.38 m)
 PHOTO = {"cx": 375.0, "top": 138.0, "k": 0.00118}
+# golf set photos (500 px): polo centre column, collar row, metres per pixel across (ky: down); pants waist and hem rows, and each
+# leg's centre column at the crotch and at the hem (image-left leg is the wearer's right)
+GOLF = {"polo": {"cx": 250.0, "top": 90.0, "k": 0.0022, "ky": 0.00165, "front": "golf/polo_front.png", "back": "golf/polo_back.png"},
+        "pants": {"cx": 250.0, "waist": 52.0, "crotch": 208.0, "hem": 446.0, "k": 0.00262,
+                  "legs": {"r": (201.0, 168.0), "l": (299.0, 325.0)},
+                  "front": "golf/pants_front.png", "back": "golf/pants_back.png"}}
 
 
 def _cat(bone: str) -> str:
@@ -61,13 +72,23 @@ def _sample(img, u, v):
     return img[vi, ui]
 
 
-def make(arm, meshes, src_png, out_png, number="85", res=None):
+def make(arm, meshes, src_png, out_png, number="85", res=None, outfit="fc"):
     src = Image.open(src_png).convert("RGBA")
     S = np.asarray(src, np.float32) / 255.0
     H, W = S.shape[:2]
     out = S.copy()
     painted = np.zeros((H, W), bool)
-    front, back = _photo("front.png"), _photo("back.png")
+    bare = np.zeros((H, W), bool)  # repainted as skin (the polo's short sleeves leave the forearms bare)
+    golf = outfit == "golf"
+    if golf:
+        front, back = _photo(GOLF["polo"]["front"]), _photo(GOLF["polo"]["back"])
+        pfront, pback = _photo(GOLF["pants"]["front"]), _photo(GOLF["pants"]["back"])
+        sk = _skin_mask(S[..., :3])
+        skin_tone = np.median(S[..., :3][sk], 0) if sk.any() else np.array([0.62, 0.45, 0.36], np.float32)
+        polo_cloth = np.median(front[front.min(2) < 0.9], 0) * 0.55
+        pants_cloth = np.median(pfront[pfront.min(2) < 0.9], 0) * 0.8
+    else:
+        front, back = _photo("front.png"), _photo("back.png")
     neck = arm.matrix_world @ arm.data.bones["neck_01"].head_local
     neck_z = neck.z + 0.02
     waist_z = (arm.matrix_world @ arm.data.bones["pelvis"].head_local).z + 0.1
@@ -147,6 +168,14 @@ def make(arm, meshes, src_png, out_png, number="85", res=None):
             # top or bottom: arms are always top; the torso splits at the waist per texel (no zig-zag hem)
             top = np.ones(len(p), bool) if cat == "arm" else (p[:, 2] > waist_z)
             new = np.empty((len(p), 3), np.float32)
+            if golf:
+                new, sleeve_skin = _golf(p, top, cat, n, shade, neck_z, waist_z, limbs, front, back, pfront, pback,
+                                         polo_cloth, pants_cloth, skin_tone, arm)
+                keep = skin[:, None]
+                out[py, px, :3] = np.where(keep, col, new)
+                painted[py[~skin], px[~skin]] = True
+                bare[py[sleeve_skin & ~skin], px[sleeve_skin & ~skin]] = True
+                continue
             if top.any():
                 pt = p[top]
                 kit = np.full((len(pt), 3), 0.03, np.float32)
@@ -177,10 +206,75 @@ def make(arm, meshes, src_png, out_png, number="85", res=None):
             out[py, px, :3] = np.where(keep, col, new)
             painted[py[~skin], px[~skin]] = True
     # alpha = skin (the Unreal material gives skin subsurface scattering and a softer sheen there)
-    out[..., 3] = (_skin_mask(S[..., :3]) & ~painted).astype(np.float32)
+    out[..., 3] = ((_skin_mask(S[..., :3]) & ~painted) | bare).astype(np.float32)
     img = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGBA")
     if res:
         img = img.resize((res, res), Image.LANCZOS)
     img.save(out_png)
     print(f"KIT texture {Path(out_png).name}")
     return out_png
+
+
+def _golf(p, top, cat, n, shade, neck_z, waist_z, limbs, front, back, pfront, pback, polo_cloth, pants_cloth,
+          skin_tone, arm):
+    """The TDZ Golf Club set on one triangle's texels: (colours, which texels became bare forearm skin)."""
+    new = np.empty((len(p), 3), np.float32)
+    bare = np.zeros(len(p), bool)
+    G, Pn = GOLF["polo"], GOLF["pants"]
+
+    def cloth_from(ph, base):
+        bg = ph.min(1) > 0.93  # outside the garment in the photo: plain cloth
+        return np.where(bg[:, None], base, ph)
+    if top.any():
+        pt = p[top]
+        kit = np.tile(polo_cloth, (len(pt), 1)).astype(np.float32)
+        if cat == "arm":
+            # short oversized sleeves end a little above the elbow; below that the forearm is bare skin
+            fore = np.zeros(len(pt), bool)
+            for s_ in "lr":
+                a_, h_ = limbs[("arm", s_)]
+                el = np.array(tuple(arm.matrix_world @ arm.data.bones[f"lowerarm_{s_}"].head_local))
+                ax = (h_ - a_) / np.linalg.norm(h_ - a_)
+                cut = (el - a_) @ ax - 0.04
+                sel = (pt[:, 0] > 0) == (s_ == "l")
+                fore |= sel & ((pt - a_) @ ax > cut)
+            kit[fore] = skin_tone
+            bare[np.nonzero(top)[0][fore]] = True
+        else:
+            v = G["top"] + (neck_z - pt[:, 2]) / G["ky"]  # a little squashed so GOLF CLUB fits above the waist
+            if n[1] < -0.25:
+                kit = cloth_from(_sample(front, G["cx"] + pt[:, 0] / G["k"], v), kit)
+            elif n[1] > 0.25:
+                kit = cloth_from(_sample(back, G["cx"] - pt[:, 0] / G["k"], v), kit)
+            kit = np.where((kit.mean(1) < 0.45)[:, None], kit * 0.55, kit)  # cloth deep black, prints stay bright
+        new[top] = np.clip(kit * shade[top], 0, 1)
+    if (~top).any():
+        pb = p[~top]
+        kit = np.tile(pants_cloth, (len(pb), 1)).astype(np.float32)
+        if abs(n[1]) > 0.25:
+            ph_img = pfront if n[1] < 0 else pback
+            mirror = 1.0 if n[1] < 0 else -1.0
+            u = np.empty(len(pb))
+            v = np.empty(len(pb))
+            hip = waist_z - 0.12
+            for s_ in "lr":
+                a_, f_ = limbs[("leg", s_)]
+                sel = (pb[:, 0] > 0) == (s_ == "l")
+                if not sel.any():
+                    continue
+                q = pb[sel]
+                L = np.linalg.norm(f_ - a_)
+                ax = (f_ - a_) / L
+                t = np.clip(((q - a_) @ ax) / L, 0, 1.05)
+                axis_x = a_[0] + t * (f_[0] - a_[0])
+                c0, c1 = Pn["legs"][s_ if mirror > 0 else ("r" if s_ == "l" else "l")]
+                row = Pn["crotch"] + t * (Pn["hem"] - Pn["crotch"])
+                col = c0 + t * (c1 - c0) + mirror * (q[:, 0] - axis_x) / Pn["k"]
+                above = q[:, 2] > hip  # hips and seat: straight projection about the centre
+                col = np.where(above, Pn["cx"] + mirror * q[:, 0] / Pn["k"], col)
+                row = np.where(above, Pn["waist"] + (waist_z + 0.05 - q[:, 2]) / Pn["k"], row)
+                u[sel], v[sel] = col, row
+            kit = cloth_from(_sample(ph_img, u, v), kit)
+            kit = np.where((kit.mean(1) > 0.55)[:, None] & (kit.std(1) < 0.06)[:, None], kit * 0.8, kit)
+        new[~top] = np.clip(kit * shade[~top], 0, 1)
+    return new, bare

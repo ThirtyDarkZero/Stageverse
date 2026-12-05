@@ -35,6 +35,14 @@
             121
           ],
           "seconds": 4.0
+        },
+        "Hype": {
+          "file": "A_Band_DJ_Hype.fbx",
+          "frames": [
+            1,
+            121
+          ],
+          "seconds": 4.0
         }
       }
     },
