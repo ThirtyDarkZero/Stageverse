@@ -489,4 +489,71 @@ def ceiling(n=512, seed=13):
     return Image.fromarray(np.clip(np.stack([v, v, v * 1.04], -1) * 255, 0, 255).astype(np.uint8))
 
 
+# ---------------- LED: the ribbon board along the concourse wall and round the columns, the ceiling light chase ----------------
+RIBBON_SIZE = (8192, 256)     # T_CC_Ribbon: one run of the ribbon, 1 m high (256 px to the metre); it repeats and scrolls
+RIBBON_M = 32.0
+CHASE_SIZE = (2048, 16)       # T_CC_Chase: one run of the ceiling light lines; pulses of colour travel along the white
+CHASE_M = 48.0
+GOLD, CYAN, MAGENTA, WHITE = (236, 188, 98), (48, 214, 240), (236, 56, 140), (250, 250, 250)
+
+
+def led_dots(img, pitch=8, lit=6):
+    """The picture as an LED board shows it: a grid of lit squares on black."""
+    a = np.asarray(img, np.uint8).copy()
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    a[((yy % pitch) >= lit) | ((xx % pitch) >= lit)] = 0
+    return Image.fromarray(a)
+
+
+def ribbon():
+    W, H = RIBBON_SIZE
+    img = Image.new("RGB", (W, H), (3, 3, 5))
+    d = ImageDraw.Draw(img)
+    cy = H // 2
+
+    def diamond(x, c):
+        d.polygon([(x, cy - 44), (x + 44, cy), (x, cy + 44), (x - 44, cy)], fill=c)
+        return 44
+
+    def chevrons(x, c):
+        for i in range(4):
+            x0 = x + i * 70
+            d.polygon([(x0, cy - 62), (x0 + 30, cy - 62), (x0 + 84, cy), (x0 + 30, cy + 62), (x0, cy + 62), (x0 + 54, cy)],
+                      fill=tuple(int(v * (0.35 + 0.65 * i / 3)) for v in c))
+        return 4 * 70 + 30
+
+    items = [("t", "OBSIDIAN STADIUM", BLACK, 146, GOLD, 0.06), ("d", GOLD), ("t", "ARIZONA RAE", BLACK, 168, WHITE, 0.04),
+             ("t", "LIVE TONIGHT", BOLD, 122, MAGENTA, 0.08), ("c", CYAN), ("t", "WELCOME", MED, 122, WHITE, 0.14),
+             ("d", CYAN), ("t", "STAGEVERSE", BLACK, 146, CYAN, 0.12), ("c", MAGENTA)]
+    widths = []
+    for it in items:
+        widths.append(text_w(d, it[1], font(it[2], it[3]), it[5]) if it[0] == "t" else 88 if it[0] == "d" else 310)
+    gap = (W - sum(widths)) / len(items)
+    assert gap > 60, f"the ribbon's messages do not fit ({gap:.0f} px between them)"
+    x = gap / 2
+    for it, w in zip(items, widths):
+        if it[0] == "t":
+            tracked(d, (x, cy - 4), it[1], font(it[2], it[3]), it[4], it[5])
+        elif it[0] == "d":
+            diamond(x + 44, it[1])
+        else:
+            chevrons(x, it[1])
+        x += w + gap
+    for y0 in (10, H - 22):                                     # a gold line top and bottom, unbroken round the building
+        d.rectangle([0, y0, W, y0 + 11], fill=GOLD)
+    return led_dots(glow(img, 7, 0.55))
+
+
+def chase():
+    W, H = CHASE_SIZE
+    a = np.zeros((H, W, 3), float)
+    a[:] = np.array((255, 246, 232)) * 0.5
+    x = np.arange(W)
+    for at, c in ((0.06, GOLD), (0.31, CYAN), (0.56, MAGENTA), (0.81, WHITE)):
+        dx = (x - at * W) % W                                    # a bright head with a long tail behind it
+        tail = np.exp(-dx / (0.085 * W)) * (dx < 0.2 * W)
+        a = a * (1.0 - tail[None, :, None]) + tail[None, :, None] * np.array(c, float)[None, None, :]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 TILES = {"T_CC_Concrete": concrete, "T_CC_Mosaic": mosaic, "T_CC_Wood": wood, "T_CC_Ceiling": ceiling}

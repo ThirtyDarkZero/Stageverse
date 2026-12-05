@@ -76,7 +76,7 @@ def apply_looks(mats):
             looks[name] = dict(color=lin(m["color"]), rough=0.03, alpha=m["opacity"])
         elif k == "tex":
             looks[name] = dict(color=(1, 1, 1), rough=m["rough"], metal=m["metal"], image=str(KIT / f"{m['tex']}.png"))
-        elif k == "screen":
+        elif k in ("screen", "led"):
             looks[name] = dict(color=(1, 1, 1), emit=m["strength"] * 1.6, image=str(KIT / f"{m['tex']}.png"), emit_image=True)
         elif k == "print":
             looks[name] = dict(color=(1, 1, 1), rough=m["rough"], emit=m["strength"], image=str(KIT / f"{m['tex']}.png"),

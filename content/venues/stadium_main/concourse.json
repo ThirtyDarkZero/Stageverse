@@ -657,25 +657,10 @@
    "type": "concession",
    "brand": "BACKLINE PIZZA",
    "width_m": 12.0,
-   "theta_deg": 282.8,
+   "theta_deg": 286.2,
    "pos_m": [
-    28.46,
-    -125.59,
-    33.08
-   ],
-   "for_sale": true
-  },
-  {
-   "id": "L6-CART-09",
-   "level": 6,
-   "quadrant": "W",
-   "type": "cart",
-   "brand": "Fresh Lemonade",
-   "width_m": 2.6,
-   "theta_deg": 282.8,
-   "pos_m": [
-    29.52,
-    -138.92,
+    36.44,
+    -125.18,
     33.08
    ],
    "for_sale": true
@@ -1280,20 +1265,6 @@
    "type": "totem, 2 faces 1.1 x 1.65 m",
    "level": 6,
    "theta_deg": 231.8,
-   "for_sale": true
-  },
-  {
-   "id": "L6-MURAL-17",
-   "type": "mural 12 x 3 m",
-   "level": 6,
-   "theta_deg": 289.2,
-   "for_sale": true
-  },
-  {
-   "id": "L6-TOTEM-17",
-   "type": "totem, 2 faces 1.1 x 1.65 m",
-   "level": 6,
-   "theta_deg": 289.2,
    "for_sale": true
   },
   {

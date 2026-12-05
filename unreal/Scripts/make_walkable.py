@@ -36,7 +36,7 @@ import sv_walk  # noqa: E402
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 EAL = unreal.EditorAssetLibrary
 # label prefixes and mesh-name words that must never be solid
-SOFT_LABELS = ("Prod_Crowd", "Prod_Lights_", "Prod_AisleLights", "Prod_HouseLight", "Light_", "Prod_IMAG_Camera",
+SOFT_LABELS = ("Circ_Signs", "Prod_Crowd", "Prod_Lights_", "Prod_AisleLights", "Prod_HouseLight", "Light_", "Prod_IMAG_Camera",
                "Prod_LowFog", "Prod_Haze")
 SOFT_MESH_WORDS = ("Beam", "Cone", "LowFog", "Fog", "Haze", "Laser", "Glow", "Crowd", "Fx_", "Aisle")
 # venue parts out of reach (the roof, the centre-hung board) or flat decals: no collision, nothing to cook
@@ -71,6 +71,8 @@ def args():
     ap.add_argument("--kit", required=True)
     ap.add_argument("--level", required=True)
     ap.add_argument("--fan", default=sv_player.FANS[0], help="which scanned fan the player wears: " + ", ".join(sv_player.FANS))
+    ap.add_argument("--start", choices=("floor", "backstage"), default="floor",
+                    help="where Play begins: on the floor behind the last row, or in the artist's dressing room")
     return ap.parse_args(argv)
 
 
@@ -301,7 +303,7 @@ def main():
     collision()
     bowl_stairs(a.kit)
     game_mode(sv_player.build(Helpers, a.fan))
-    place_start(a.kit)
+    place_start(a.kit, a.start)
     les.save_current_level()
     log("walkable: press Play to walk the building (the editor camera itself always flies through walls)")
 
@@ -321,8 +323,21 @@ def bowl_stairs(kit_path):
     log("bowl exits: " + ", ".join(f"{k} {v}" for k, v in sorted(st.items()) if k.startswith(("top", "front", "aisle breaks"))))
 
 
-def place_start(kit_path):
-    """On the floor, in the perimeter aisle behind the last row of floor chairs, facing the stage (-X)."""
+def backstage_start():
+    """The artist's dressing room, facing the door and the way to the stage (None when backstage is not built)."""
+    path = os.path.join(REPO, "content/venues/stadium_main/circulation.json")
+    part = next((x for x in sub().get_all_level_actors() if x.get_actor_label() == "Circ_Backstage"), None)
+    bs = json.load(open(path)).get("backstage") if os.path.exists(path) else None
+    if not (part and bs):
+        warn("backstage is not in this level (run build_circulation.py): starting on the floor instead")
+        return None
+    o = part.get_actor_location()
+    x, y, z = bs["artist_start"]["at_m"]
+    return unreal.Vector(o.x + x * 100.0, o.y - y * 100.0, o.z + z * 100.0 + 110.0), -float(bs["artist_start"]["yaw_deg"])
+
+
+def place_start(kit_path, where="floor"):
+    """On the floor, in the perimeter aisle behind the last row of floor chairs, facing the stage (-X); or backstage."""
     plan = json.load(open(os.path.splitext(kit_path)[0] + ".floor.json"))
     x_m = max(c[0] for c in plan["chairs"]) + plan["standards"]["perimeter_aisle_m"] * 0.6
     floor = next((x for x in sub().get_all_level_actors() if x.get_actor_label() == "Floor_ConcreteSubfloor"), None)
@@ -333,10 +348,15 @@ def place_start(kit_path):
     for x in sub().get_all_level_actors():
         if isinstance(x, unreal.PlayerStart):
             sub().destroy_actor(x)
+    back = backstage_start() if where == "backstage" else None
+    if back:
+        ps = sub().spawn_actor_from_class(unreal.PlayerStart, back[0], unreal.Rotator(0.0, 0.0, back[1]))
+        ps.set_actor_label("SV_PlayerStart_Backstage")
+        log("player start: backstage, in the artist's dressing room, facing the door; the gold line on the floor leads to the stage")
+        return
     ps = sub().spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(x_m * 100.0, 0.0, z + 110.0),
                                       unreal.Rotator(0.0, 0.0, 180.0))
     ps.set_actor_label("SV_PlayerStart_Floor")
     log(f"player start: floor, {x_m:.0f} m from the field centre, behind the last floor row, facing the stage")
-
 
 main()

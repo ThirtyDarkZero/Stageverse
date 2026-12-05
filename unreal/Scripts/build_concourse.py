@@ -36,7 +36,7 @@ CROWD_HOSTS = ("Prod_CrowdBowl", "Prod_CrowdFloor")
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
 # ring meshes: thin finishes on top of the building's own (solid) slabs and walls
-NO_COLLISION = ("SM_CC_L6_Floor", "SM_CC_L6_Wall", "SM_CC_L6_Ceiling", "SM_CC_L6_Columns", "SM_CC_L300_Decks")
+NO_COLLISION = ("SM_CC_L6_Floor", "SM_CC_L6_Wall", "SM_CC_L6_Ceiling", "SM_CC_L6_Columns", "SM_CC_L6_LED", "SM_CC_L300_Decks")
 
 
 def log(m):
@@ -253,6 +253,24 @@ def sheet(name, tex, strength, rough, screen):
     return finish(mat)
 
 
+def led(name, tex, strength, pan):
+    """A moving LED surface: the texture scrolls along its length (pan = runs of the texture a second) and glows."""
+    mat = fresh(f"{MAT}/M_{name}", unreal.Material, unreal.MaterialFactoryNew())
+    uv = expr(mat, unreal.MaterialExpressionTextureCoordinate, -1100, 0)
+    p = expr(mat, unreal.MaterialExpressionPanner, -850, 0, speed_x=pan, speed_y=0.0)
+    MEL.connect_material_expressions(uv, "", p, "Coordinate")
+    t = expr(mat, unreal.MaterialExpressionTextureSample, -600, 0, texture=tex)
+    MEL.connect_material_expressions(p, "", t, "UVs")
+    for k, prop, y in ((strength, unreal.MaterialProperty.MP_EMISSIVE_COLOR, 100), (0.15, unreal.MaterialProperty.MP_BASE_COLOR, 300)):
+        c = expr(mat, unreal.MaterialExpressionConstant, -600, y + 150, r=k)
+        mul = expr(mat, unreal.MaterialExpressionMultiply, -300, y)
+        MEL.connect_material_expressions(t, "RGB", mul, "A")
+        MEL.connect_material_expressions(c, "", mul, "B")
+        MEL.connect_material_property(mul, "", prop)
+    const(mat, 0.35, unreal.MaterialProperty.MP_ROUGHNESS, 600)
+    return finish(mat)
+
+
 def glass(name, color, opacity):
     mat = fresh(f"{MAT}/M_{name}", unreal.Material, unreal.MaterialFactoryNew())
     setp(mat, "blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
@@ -297,6 +315,8 @@ def materials(table):
             out[slot] = glass(slot, lin(m["color"]), m["opacity"])
         elif k == "tex":
             out[slot] = textured(slot, tex[m["tex"]], m["tile_m"], m["rough"], m["metal"], lin(m["color"]))
+        elif k == "led":
+            out[slot] = led(slot, tex[m["tex"]], m["strength"], m["pan"])
         elif k in ("screen", "print"):
             out[slot] = sheet(slot, tex[m["tex"]], m["strength"], m.get("rough", 0.3), k == "screen")
         else:

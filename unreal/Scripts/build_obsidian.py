@@ -145,6 +145,12 @@ def import_mesh(name, normals=False, clean=False):
         setp(sm, k, v)
     if normals:   # the car: keep the smooth normals made in Blender
         setp(sm, "normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+        # Tangents: Unreal's own, each triangle counting equally. With MikkTSpace, or with area-weighted tangents,
+        # the car's tiny triangles (the raised lettering, a few body slivers) come out with zero tangents; the import
+        # then warns, and on a Mac a warning from a headless import opens the Message Log window and crashes the
+        # editor. The car has no normal map, so the tangent method does not change its look.
+        setp(sm, "normal_generation_method", unreal.FBXNormalGenerationMethod.BUILT_IN)
+        setp(sm, "compute_weighted_normals", False)
     setp(task, "options", ui)
     tools().import_asset_tasks([task])
     mesh = EAL.load_asset(f"{DEST}/Meshes/{name}")
