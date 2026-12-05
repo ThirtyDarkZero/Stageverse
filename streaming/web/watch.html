@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StageVerse Live</title>
+<!--
+  StageVerse "Watch live" player.
+
+  Loads a Pixel Streaming URL (Eagle 3D Streaming or our own server) in a frame
+  ONLY after the fan presses the button, and ends it when they leave, so we
+  never pay for a stream nobody is watching.
+
+  Settings come from the address:
+    watch.html?stream=<stream URL>&artist=Arizona%20Rae&show=Stadium%20Tour
+              &minutes=120   (hard stop, default 150)
+              &away=3        (minutes hidden before the stream ends, default 3)
+  The page also tells a parent page (TDZ Distribution) what happens, with
+  window.parent.postMessage({source:"stageverse", event:...}).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blackout: #080808; --concrete: #141414; --paper: #F1EEE8;
+    --riot: #FF1F2E; --ice: #A8E8FF; --laser: #2E6BFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--blackout); color: var(--paper);
+    font-family: "Space Mono", ui-monospace, monospace; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #stage iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
+  /* Lobby: lasers through haze behind the poster type */
+  #lobby { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+    background: radial-gradient(ellipse at 50% 110%, rgba(46,107,255,.28), transparent 60%), var(--blackout); }
+  #lobby::before, #lobby::after { content: ""; position: absolute; left: 50%; bottom: -10%; width: 2px; height: 140%;
+    background: linear-gradient(to top, var(--ice), transparent 80%); transform-origin: bottom center;
+    filter: blur(1px); opacity: .55; animation: sweep 6s ease-in-out infinite alternate; }
+  #lobby::after { background: linear-gradient(to top, var(--riot), transparent 75%); animation-duration: 4.5s; animation-direction: alternate-reverse; }
+  @keyframes sweep { from { transform: rotate(-38deg); } to { transform: rotate(38deg); } }
+  .card { position: relative; z-index: 1; max-width: 640px; }
+  .live { font-family: "UnifrakturMaguntia", serif; color: var(--riot); font-size: clamp(40px, 9vw, 72px); line-height: 1; }
+  h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
+    font-size: clamp(44px, 11vw, 104px); line-height: .9; margin: 8px 0 4px; }
+  .show { color: var(--ice); text-transform: uppercase; letter-spacing: .18em; font-size: 13px; margin-bottom: 28px; }
+  button { font: 700 16px "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+    border: 0; padding: 18px 34px; color: var(--paper); background: var(--riot); box-shadow: 0 0 32px rgba(255,31,46,.45); }
+  button:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+  button:disabled { opacity: .5; cursor: progress; }
+  .small { font-size: 12px; color: #9a978f; margin-top: 18px; line-height: 1.6; }
+  .err { color: var(--riot); }
+
+  /* In-show bar */
+  #bar { position: fixed; top: 10px; right: 10px; z-index: 3; display: none; gap: 8px; }
+  #bar button { padding: 10px 14px; font-size: 12px; background: rgba(8,8,8,.75); border: 1px solid #333; box-shadow: none; }
+  #bar .tally { color: var(--riot); }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 4; display: none;
+    background: var(--concrete); border: 1px solid #333; padding: 14px 18px; font-size: 13px; text-align: center; }
+  #toast button { margin-top: 10px; padding: 10px 16px; font-size: 12px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<section id="lobby" aria-live="polite">
+  <div class="card">
+    <div class="live">Live</div>
+    <h1 id="artist">StageVerse</h1>
+    <div class="show" id="show">Tonight</div>
+    <button id="go" type="button">Enter the show</button>
+    <div class="small" id="note">Plays right here in your browser. No download.<br>Headphones on. Best on Wi-Fi.</div>
+  </div>
+</section>
+
+<div id="bar">
+  <button id="full" type="button" aria-label="Full screen">Full screen</button>
+  <button id="leave" type="button" class="tally">Leave show</button>
+</div>
+
+<div id="toast" role="dialog" aria-live="assertive">
+  <div id="toastText">Still watching?</div>
+  <button id="stay" type="button">I'm here</button>
+</div>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const streamUrl = q.get("stream") || "";
+  const maxMinutes = Number(q.get("minutes") || 150);
+  const awayMinutes = Number(q.get("away") || 3);
+  const askEveryMinutes = Number(q.get("ask") || 45);
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage"), lobby = $("lobby"), bar = $("bar"), toast = $("toast");
+  if (q.get("artist")) $("artist").textContent = q.get("artist");
+  if (q.get("show")) $("show").textContent = q.get("show");
+  document.title = `${$("artist").textContent} Live | StageVerse`;
+
+  const tell = (event, extra = {}) => {
+    try { window.parent.postMessage({ source: "stageverse", event, ...extra }, "*"); } catch (_) {}
+  };
+
+  function isSafeStream(url) {
+    try {
+      const u = new URL(url);
+      return u.protocol === "https:" || (u.protocol === "http:" && ["localhost", "127.0.0.1"].includes(u.hostname));
+    } catch (_) { return false; }
+  }
+
+  if (!isSafeStream(streamUrl)) {
+    $("go").disabled = true;
+    $("note").innerHTML = '<span class="err">This show isn\'t streaming yet.</span>';
+  }
+
+  let hardStop = null, awayTimer = null, askTimer = null, answerTimer = null, startedAt = 0;
+
+  function start() {
+    if (stage.firstChild) return;
+    const f = document.createElement("iframe");
+    f.src = streamUrl;
+    f.title = "StageVerse live show";
+    f.allow = "autoplay; fullscreen; microphone; clipboard-read; clipboard-write; gamepad; xr-spatial-tracking";
+    f.allowFullscreen = true;
+    stage.appendChild(f);
+    lobby.classList.add("hidden");
+    bar.style.display = "flex";
+    startedAt = Date.now();
+    hardStop = setTimeout(() => stop("time_limit"), maxMinutes * 60e3);
+    scheduleAsk();
+    f.focus();
+    tell("started");
+  }
+
+  // Removing the frame closes the stream, which frees the server and stops billing.
+  function stop(reason) {
+    clearTimeout(hardStop); clearTimeout(awayTimer); clearTimeout(askTimer); clearTimeout(answerTimer);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    stage.replaceChildren();
+    bar.style.display = "none";
+    toast.style.display = "none";
+    lobby.classList.remove("hidden");
+    $("go").textContent = "Back to the show";
+    const mins = startedAt ? Math.round((Date.now() - startedAt) / 60e3) : 0;
+    $("note").textContent = reason === "left" ? "You left the show." :
+      reason === "away" ? "We paused your spot while you were away." :
+      reason === "idle" ? "We paused your spot. Press to jump back in." :
+      "The show has ended. Thanks for coming.";
+    startedAt = 0;
+    tell("stopped", { reason, minutes: mins });
+  }
+
+  // Ask now and then if anyone is there; no answer in 60 s ends the stream.
+  function scheduleAsk() {
+    clearTimeout(askTimer);
+    askTimer = setTimeout(() => {
+      toast.style.display = "block";
+      answerTimer = setTimeout(() => stop("idle"), 60e3);
+    }, askEveryMinutes * 60e3);
+  }
+  $("stay").onclick = () => { clearTimeout(answerTimer); toast.style.display = "none"; scheduleAsk(); };
+
+  // Tab hidden (phone locked, switched app) for a few minutes ends the stream.
+  document.addEventListener("visibilitychange", () => {
+    if (!stage.firstChild) return;
+    clearTimeout(awayTimer);
+    if (document.hidden) awayTimer = setTimeout(() => stop("away"), awayMinutes * 60e3);
+  });
+
+  $("go").onclick = start;
+  $("leave").onclick = () => stop("left");
+  $("full").onclick = () => {
+    const el = document.documentElement;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  };
+  window.addEventListener("pagehide", () => { if (stage.firstChild) tell("stopped", { reason: "closed" }); });
+
+  // A parent page can start or stop the show: postMessage({stageverse:"start"|"stop"}).
+  window.addEventListener("message", (e) => {
+    if (e.data && e.data.stageverse === "start") start();
+    if (e.data && e.data.stageverse === "stop") stop("left");
+  });
+})();
+</script>
+</body>
+</html>
