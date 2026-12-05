@@ -94,7 +94,15 @@ def main() -> None:
     ap.add_argument("--music-beat", action="store_true",
                     help="take the move's beat from the video's music (librosa) instead of the hips' bounce; also "
                          "records the first beat (beat0_s) so routines start phrases on an 8-count")
+    ap.add_argument("--artist", type=Path, help="artist.json: put the move on that artist (A_<Id>_<name>) instead of "
+                    "Arizona Rae; the move is kept for that artist only")
     a = ap.parse_args()
+    rigs, main_prefix, only = dict(RIGS), "A_ArizonaRae_", None
+    if a.artist:
+        art = json.loads(a.artist.read_text())
+        main_prefix, only = f"A_{art['id']}_", [art["slug"]]
+        char = REPO / "unreal/SourceArt/Characters" / art["id"]
+        rigs = {main_prefix: (char / f"SK_{art['id']}_UE4.fbx", char / "Anims"), "A_Dancer_": RIGS["A_Dancer_"]}
     a.work.mkdir(parents=True, exist_ok=True)
     stem = a.work / a.name
     pt, npz = stem.with_suffix(".pt"), stem.with_suffix(".npz")
@@ -107,9 +115,9 @@ def main() -> None:
     source = a.source or f"Video mocap (GEM-X): {a.video.name} {a.start:g}-{a.start + a.duration:g} s"
     beat = 0.0
     music = music_beat(a.video, a.start, a.duration, a.work / f"{a.name}.wav") if a.music_beat else None
-    for prefix, (rig, out_dir) in RIGS.items():
+    for prefix, (rig, out_dir) in rigs.items():
         clip = f"{prefix}{a.name}"
-        cache = (a.cache / ("arizona" if "Arizona" in prefix else "dancer") / f"{clip}.npz") if a.cache \
+        cache = (a.cache / {"A_Dancer_": "dancer", "A_ArizonaRae_": "arizona"}.get(prefix, prefix[2:-1].lower()) / f"{clip}.npz") if a.cache \
             else a.work / f"{clip}.npz"
         cmd = [a.blender_python, HERE / "mocap_to_clip.py", "--npz", npz, "--rig", rig, "--out", out_dir / f"{clip}.fbx",
                "--cache", cache]
@@ -134,13 +142,15 @@ def main() -> None:
     lib_path = REPO / "content/choreo/moves.json"
     lib = json.loads(lib_path.read_text())
     m = lib["moves"].get(a.name, {})
-    clips = json.loads((RIGS["A_ArizonaRae_"][1] / "clips.json").read_text())
-    c = clips[f"A_ArizonaRae_{a.name}"]
-    m.update({"clip": f"A_ArizonaRae_{a.name}", "kind": a.kind, "style": m.get("style", a.style),
+    clips = json.loads((rigs[main_prefix][1] / "clips.json").read_text())
+    c = clips[f"{main_prefix}{a.name}"]
+    m.update({"clip": f"{main_prefix}{a.name}", "kind": a.kind, "style": m.get("style", a.style),
               "energy": m.get("energy", a.energy), "tags": m.get("tags", a.tags), "seconds": c["seconds"],
               "travel_mps": c["speed_mps"], "beat_s": c["beat_s"], "source": source})
     if "beat0_s" in c:
         m["beat0_s"] = c["beat0_s"]
+    if only:
+        m["only"] = only
     lib["moves"][a.name] = m
     lib_path.write_text(json.dumps(lib, indent=1, sort_keys=True) + "\n")
     print(f"moves.json: {a.name} -> {m['clip']}")

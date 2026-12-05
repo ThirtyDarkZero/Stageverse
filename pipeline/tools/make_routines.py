@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -54,17 +55,21 @@ NOT_PICKED_FOR_HER = {"JoyJump"}                  # big jumps only when the plan
 UNISON = {"chorus", "drop", "dance_break"}
 
 
-def load_library():
+def load_library(prefix="A_ArizonaRae_", artist=None):
+    """Dance moves that have a clip, with clip names for this performer (prefix A_<Id>_). Moves captured from an
+    artist's own videos carry "only": [artist slugs] and are left out for everyone else."""
     lib = json.loads((REPO / "content/choreo/moves.json").read_text())["moves"]
-    side = REPO / "unreal/SourceArt/Characters/ArizonaRae/Anims/clips.json"
+    side = REPO / f"unreal/SourceArt/Characters/{prefix[2:-1]}/Anims/clips.json"  # the performer's own clips
     clips = json.loads(side.read_text()) if side.exists() else {}
     moves = {}
     for name, m in lib.items():
-        c = clips.get(m["clip"], {})
+        c = clips.get(m["clip"].replace("A_ArizonaRae_", prefix), {})
         if m["kind"] != "dance" or not c:
             continue
-        moves[name] = dict(m, seconds=c.get("seconds", m.get("seconds") or 0), beat_s=c.get("beat_s", m.get("beat_s", 0.0)),
-                           beat0_s=c.get("beat0_s", m.get("beat0_s")), travel=c.get("speed_mps", m.get("travel_mps", 0.0)))
+        if m.get("only") and artist not in m["only"]:
+            continue
+        moves[name] = dict(m, clip=m["clip"].replace("A_ArizonaRae_", prefix), seconds=c.get("seconds", m.get("seconds") or 0),
+                           beat_s=c.get("beat_s", m.get("beat_s", 0.0)), beat0_s=c.get("beat0_s", m.get("beat0_s")), travel=c.get("speed_mps", m.get("travel_mps", 0.0)))
     return moves
 
 
@@ -84,12 +89,13 @@ class Picker:
         self.moves = moves
         self.set_uses = {}
         self.sig_at = (0, 0.0)
+        self.sig_seq = [x for x in SIGNATURE_SEQ if x in moves]
 
     def pick(self, label, energy, styles, song_uses, last, dancer, avoid=()):
         want = LABEL_TAGS.get(label, ["verse"])
         best, best_s = None, -1e9
         for name, m in self.moves.items():
-            if name == last or name in SIGNATURE_SEQ or m["style"] in avoid or \
+            if name == last or name in self.sig_seq or m["style"] in avoid or \
                     (not dancer and (name in HER_NEVER or name in NOT_PICKED_FOR_HER)):
                 continue
             if m["travel"] > 0.4:  # big travelling moves fight the stage path
@@ -112,7 +118,7 @@ class Picker:
 def next_signature(picker, seconds: float, song_beat: float):
     """The next stretch of her signature routine, in order: (move, rate, offset). The three takes play back to back
     like one routine; a phrase that would run past the end of a take starts the next take on its first 8-count."""
-    seq = [x for x in SIGNATURE_SEQ if x in picker.moves] or [SIGNATURE]
+    seq = picker.sig_seq
     i, pos = picker.sig_at
     mv = seq[i % len(seq)]
     m = picker.moves[mv]
@@ -147,7 +153,7 @@ def routine(sec, first, picker, styles, song_beat, song_uses, signature_hooks, d
             n = round((sec["endMs"] - t) / bar)
         end = sec["endMs"] if abs(t + n * bar - sec["endMs"]) < bar / 2 else t + n * bar
         sig = None
-        if (k == 0 and first == SIGNATURE) or (hook and signature_hooks and SIGNATURE in picker.moves):
+        if (k == 0 and first == SIGNATURE and picker.sig_seq) or (hook and signature_hooks and picker.sig_seq):
             sig = next_signature(picker, (end - t) / 1000.0, song_beat)  # hooks: the real routine, straight through
             mv = sig[0]
         elif k == 0 and first:
@@ -178,11 +184,11 @@ def routine(sec, first, picker, styles, song_beat, song_uses, signature_hooks, d
 
 def first_dance(moves_list, moves, clips_map, dancer):
     for mv in moves_list or []:
-        if mv == "telephone_a":
+        if mv in ("telephone_a", "signature"):
             return SIGNATURE
         name = mv
         if mv in clips_map and clips_map[mv]:
-            name = clips_map[mv].replace("A_ArizonaRae_", "")
+            name = re.sub(r"^A_[A-Za-z0-9]+_", "", clips_map[mv])
         if name in moves and (dancer or name not in HER_NEVER):
             return name
     return None
@@ -192,8 +198,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plans", type=Path, default=REPO / "content/choreo/arizona_rae")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--artist", type=Path, help="artist.json (content/artists/<slug>): clip prefix, signature routine, "
+                    "song styles; default Arizona Rae")
     a = ap.parse_args()
-    moves = load_library()
+    global SIGNATURE_SEQ, SONGS
+    prefix, slug = "A_ArizonaRae_", "arizona_rae"
+    if a.artist:
+        art = json.loads(a.artist.read_text())
+        prefix, slug = f"A_{art['id']}_", art["slug"]
+        SIGNATURE_SEQ = art.get("signature", [])
+        SONGS = {Path(sg["plan"]).stem: (sg.get("styles", ["pop", "hip hop"]), sg.get("signature_hooks", False),
+                                         sg.get("avoid", [])) for sg in art.get("songs", []) if sg.get("plan")}
+        if a.plans == REPO / "content/choreo/arizona_rae":
+            a.plans = REPO / "content/choreo" / slug
+    moves = load_library(prefix, slug)
     picker = Picker(moves)
     setlist = json.loads((a.plans / "setlist.json").read_text())
     used_all = set()
