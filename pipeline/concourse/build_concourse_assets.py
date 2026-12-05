@@ -518,13 +518,16 @@ def ring_ceiling(L, so, lights):
         r = mid(th) + 1.5
         for dr in (-0.62, 0.62):
             so.vcyl(*P(r + dr, th, 0)[:2], zc - 1.25, zc, 0.012, "CCSteelDark", 4, caps=False)
+    tile = L.length / round(L.length / art.CHASE_M)                    # a whole number of runs: no seam
     for frac in (0.26, 0.80):                                          # light lines
         for th in np.arange(0, 360, 0.5):
             ra = L.face_r(th) + (L.outer_r(th) - L.face_r(th)) * frac
             rb = L.face_r(th + 0.5) + (L.outer_r(th + 0.5) - L.face_r(th + 0.5)) * frac
             z0, z1 = zc - 1.05, zc - 0.95
             a0, a1, b0, b1 = P(ra - 0.08, th, z0), P(ra + 0.08, th, z0), P(rb - 0.08, th + 0.5, z0), P(rb + 0.08, th + 0.5, z0)
-            so.quad(a0, b0, b1, a1, "CCGlowWhite")                     # faces down
+            u0 = L.s_at(th) / tile                                     # the chase runs along the line
+            u1 = (L.length if th + 0.5 >= 360 else L.s_at(th + 0.5)) / tile
+            so.quad(a0, b0, b1, a1, "CCLedLine", [(u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0)])   # faces down
             c0, c1, d0, d1 = P(ra - 0.09, th, z1), P(ra + 0.09, th, z1), P(rb - 0.09, th + 0.5, z1), P(rb + 0.09, th + 0.5, z1)
             so.quad(c0, c1, d1, d0, "CCBlack")
             so.quad(a0, c0, d0, b0, "CCBlack")
@@ -550,6 +553,53 @@ def column_wraps(L, so):
         q = quadrant(math.degrees(math.atan2(y, x)))
         for z0, z1, mat in ((0.0, 0.35, "CCCharcoal"), (0.35, 3.0, f"CCBand_{q}"), (3.0, 3.15, "CCWhite")):
             so.vcyl(x, y, L.z + z0, L.z + z1, r + 0.035, mat, 24, caps=False)
+
+
+def led_fitout(L, so, slots):
+    """The concourse's LED: a 1 m ribbon board along the head of the long wall wherever no stand or store covers it,
+    and a ribbon band round every big column. Both show T_CC_Ribbon, scrolling. -> metres of ribbon, columns"""
+    tile = L.length / round(L.length / art.RIBBON_M)
+    covered = [(s0 - 0.6, s0 + w + 0.6) for s0, w, _ in slots] + [(L.s_at(t - w) - 0.6, L.s_at(t + w) + 0.6) for t, w in TAKEN]
+
+    def free(a, b):
+        for c0, c1 in covered:
+            if c0 <= c1:
+                if b > c0 and a < c1:
+                    return False
+            elif b > c0 or a < c1:
+                return False
+        return True
+
+    z0, z1 = L.z + 4.5, L.z + 5.5
+    step, run = 0.5, 0.0
+    n = int(L.length / step)
+    for i in range(n):
+        a, b = i * L.length / n, (i + 1) * L.length / n
+        if not free(a, b):
+            continue
+        run += b - a
+        ta, tb = L.theta_at(a), L.theta_at(b) if i + 1 < n else L.theta_at(0.0)
+        for off, lo, hi, mat in ((0.13, z0 - 0.07, z1 + 0.07, "CCBlack"), (0.16, z0, z1, "CCLedRibbon")):
+            p, q = L.wall(ta, off), L.wall(tb, off)
+            uv = [(a / tile, 0.0), (b / tile, 0.0), (b / tile, 1.0), (a / tile, 1.0)] if mat == "CCLedRibbon" else None
+            so.quad((p[0], p[1], lo), (q[0], q[1], lo), (q[0], q[1], hi), (p[0], p[1], hi), mat, uv)
+        p0, p1 = L.wall(ta, 0.13), L.wall(ta, 0.16)                      # the cabinet's top and bottom edges
+        q0, q1 = L.wall(tb, 0.13), L.wall(tb, 0.16)
+        so.quad((p0[0], p0[1], z1 + 0.07), (q0[0], q0[1], z1 + 0.07), (q1[0], q1[1], z1 + 0.07), (p1[0], p1[1], z1 + 0.07), "CCBlack")
+        so.quad((p1[0], p1[1], z0 - 0.07), (q1[0], q1[1], z0 - 0.07), (q0[0], q0[1], z0 - 0.07), (p0[0], p0[1], z0 - 0.07), "CCBlack")
+    seg = 24
+    for k, (x, y, r) in enumerate(L.columns):
+        rr, u_at = r + 0.06, (k * 0.37) % 1.0                            # each column shows a different part of the run
+        for z_lo, z_hi, mat in ((3.22, 3.28, "CCBlack"), (3.28, 4.48, "CCLedColumn"), (4.48, 4.54, "CCBlack")):
+            rad = rr if mat == "CCLedColumn" else rr + 0.02
+            for j in range(seg):
+                w0, w1 = 2 * math.pi * j / seg, 2 * math.pi * (j + 1) / seg
+                a = (x + rad * math.cos(w0), y + rad * math.sin(w0))
+                b = (x + rad * math.cos(w1), y + rad * math.sin(w1))
+                u0, u1 = u_at + rr * w0 / tile * 1.2, u_at + rr * w1 / tile * 1.2   # the band is 1.2 m high: keep letters square
+                uv = [(u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0)] if mat == "CCLedColumn" else None
+                so.quad((a[0], a[1], L.z + z_lo), (b[0], b[1], L.z + z_lo), (b[0], b[1], L.z + z_hi), (a[0], a[1], L.z + z_hi), mat, uv)
+    return run, len(L.columns)
 
 
 def digits_sign(so, c, normal, number, height=0.55):
@@ -952,6 +1002,10 @@ def materials():
     glass("CCBottleAmber", (150, 80, 20), 0.6)
     glass("CCBottleGreen", (30, 110, 50), 0.6)
     glass("CCBottleClear", (220, 230, 236), 0.3)
+    # LED that moves: the texture scrolls along its length (pan = runs of the texture per second)
+    m["CCLedRibbon"] = {"kind": "led", "tex": "T_CC_Ribbon", "strength": 3.4, "pan": 0.02}
+    m["CCLedColumn"] = {"kind": "led", "tex": "T_CC_Ribbon", "strength": 3.0, "pan": 0.03}
+    m["CCLedLine"] = {"kind": "led", "tex": "T_CC_Chase", "strength": 9.0, "pan": 0.05}
     m["CCScreen"] = {"kind": "screen", "tex": "T_CC_Signs", "strength": 1.6}
     m["CCPrint"] = {"kind": "print", "tex": "T_CC_Signs", "strength": 0.12, "rough": 0.6}
     m["CCMural"] = {"kind": "print", "tex": "T_CC_Murals", "strength": 0.05, "rough": 0.8}
@@ -967,24 +1021,27 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     art.atlas().save(OUT / "T_CC_Signs.png", optimize=True)
     art.murals().save(OUT / "T_CC_Murals.png", optimize=True)
+    art.ribbon().save(OUT / "T_CC_Ribbon.png", optimize=True)
+    art.chase().save(OUT / "T_CC_Chase.png", optimize=True)
     for name, fn in art.TILES.items():
         fn().save(OUT / f"{name}.png", optimize=True)
     rng = random.Random(606)
     L = Level6(sv)
     place, lights, people, units, ads = [], [], [], [], []
-    floor6, wall6, ceil6, cols6, deck300 = Kit(), Kit(), Kit(), Kit(), Kit()
+    floor6, wall6, ceil6, cols6, deck300, led6 = Kit(), Kit(), Kit(), Kit(), Kit(), Kit()
     ring_floor(L, floor6)
     ring_wall(L, wall6)
     ring_ceiling(L, ceil6, lights)
     column_wraps(L, cols6)
     slots = layout_level6(L, place, lights, people, units, ads, wall6, rng)
     n6 = (len(lights), len(people))
+    led_m, led_cols = led_fitout(L, led6, slots)
     level300(sv, deck300, place, lights, people, units, rng)
     n3 = (len(lights), len(people))
     poles = level400(sv, place, lights, people, units, ads, rng)
     parts = kit_parts()
     venue = {"SM_CC_L6_Floor": floor6, "SM_CC_L6_Wall": wall6, "SM_CC_L6_Ceiling": ceil6, "SM_CC_L6_Columns": cols6,
-             "SM_CC_L300_Decks": deck300}
+             "SM_CC_L6_LED": led6, "SM_CC_L300_Decks": deck300}
     mats = materials()
     man = {"parts": [], "placements": place, "lights": lights, "people": people, "materials": mats,
            "regions": art.REGIONS}
@@ -1009,6 +1066,7 @@ def main():
     for p in place:
         kinds[p["mesh"]] = kinds.get(p["mesh"], 0) + 1
     print(f"level 6: {len(slots)} units on the wall ({L.length:.0f} m), lights {n6[0]}, people {n6[1]}")
+    print(f"LED: {led_m:.0f} m of ribbon board on the wall, a band round {led_cols} columns, 2 ceiling light chases")
     print(f"300 decks: lights {n3[0] - n6[0]}, people {n3[1] - n6[1]}; 400 level: {poles} pole lights, people {len(people) - n3[1]}")
     print(f"placements {len(place)}: " + ", ".join(f"{k[6:]} {v}" for k, v in sorted(kinds.items())))
     print(f"vendor units {len(units)}, ad faces {len(ads)}, lights {len(lights)}, people {len(people)}")
