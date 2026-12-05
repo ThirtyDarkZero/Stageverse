@@ -39,8 +39,10 @@ python3 pipeline/video/plan_cut.py --video "${CUT%.cut.json}.json" --out "$CUT"
   -script="$LINK/unreal/Scripts/build_video.py --level $LEVEL --cut $CUT --name $NAME"
 EXTRA=""
 [ -n "$SECONDS_ARG" ] && EXTRA="--seconds $SECONDS_ARG"
+# -ExecCmds "py ..." and not -ExecutePythonScript: with the latter the editor quits as soon as the script returns, which
+# stops Movie Render Queue during its warm-up; render_video.py quits the editor itself when the render is done
 "$UE" "$PROJECT" -windowed -resx=1280 -resy=720 -nosplash \
-  -ExecutePythonScript="$LINK/unreal/Scripts/render_video.py --level $LEVEL --cut $CUT --name $NAME --quality $QUALITY $EXTRA"
+  -ExecCmds="py $LINK/unreal/Scripts/render_video.py --level $LEVEL --cut $CUT --name $NAME --quality $QUALITY $EXTRA"
 FRAMES="$(dirname "$PROJECT")/Saved/MovieRenders/${NAME}_${QUALITY}"
 OUT="$REPO/../${NAME}_${QUALITY}${SECONDS_ARG:+_$SECONDS_ARG}.mp4"
 python3 pipeline/video/mux_video.py --frames "$FRAMES" --cut "$CUT" --out "$OUT" ${SECONDS_ARG:+--seconds $SECONDS_ARG}
