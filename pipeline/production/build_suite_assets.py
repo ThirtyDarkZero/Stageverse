@@ -44,7 +44,10 @@ INVENTORY = REPO / "content/venues/stadium_main/suites.json"
 CIRCULATION = REPO / "content/venues/stadium_main/circulation.json"   # stair towers (pipeline/circulation): their
 #                                                                       doors into the corridors, their cuts in the bowl
 NEW_SLOTS = ["Carpet", "Tile", "Plaster", "WoodVeneer", "Stone", "Upholstery", "Leather", "BrushedSteel", "GlassClear",
-             "Screen", "CeilingLight", "Bottle", "Mirror", "Porcelain", "Concrete", "Fascia"]
+             "Screen", "CeilingLight", "Bottle", "Mirror", "Porcelain", "Concrete", "Fascia",
+             # the luxury fit-out (the Obsidian store's black and gold): smoked panels, piano black, black marble,
+             # a dark ceiling, gold trim, warm cove light, cream boucle
+             "LuxWall", "LuxGloss", "LuxMarble", "LuxCeiling", "Gold", "CoveLight", "Velvet"]
 for s in NEW_SLOTS:
     if s not in bfa.M:
         bfa.SLOTS.append(s)
@@ -214,12 +217,18 @@ def shell(lv, z_top, doors=()):
     corr = back + CORR_D
     # floors: balcony deck (concrete), suites (carpet), corridor (tile); a 0.3 m slab under it all
     strip(m, lv, 0, s_end, 0.45, GLASS_OUT, z + 0.01, "Concrete")
-    strip(m, lv, 0, s_end, GLASS_OUT, back, z + 0.01, "Carpet")
-    strip(m, lv, 0, s_end, back, corr, z + 0.01, "Tile")
+    # suites: black marble by the glass, a gold inlay, then carpet; corridor: black marble between two gold lines
+    strip(m, lv, 0, s_end, GLASS_OUT, GLASS_OUT + 1.7, z + 0.01, "LuxMarble")
+    strip(m, lv, 0, s_end, GLASS_OUT + 1.7, GLASS_OUT + 1.74, z + 0.012, "Gold")
+    strip(m, lv, 0, s_end, GLASS_OUT + 1.74, back, z + 0.01, "Carpet")
+    strip(m, lv, 0, s_end, back, corr, z + 0.01, "LuxMarble")
+    for o in (back + 0.22, corr - 0.26):
+        strip(m, lv, 0, s_end, o, o + 0.04, z + 0.012, "Gold")
     strip(m, lv, 0, s_end, 0.45, corr, z - 0.3, "Concrete", up=False)
     wall_along(m, lv, 0, s_end, 0.45, z - 0.3, z + 0.01, "Fascia", face_in=False, thick=0.02)
     # ceilings: suites and corridor, with light panels; balcony soffit
-    strip(m, lv, 0, s_end, GLASS_OUT, corr, z + CEIL, "Plaster", up=False)
+    strip(m, lv, 0, s_end, GLASS_OUT, corr, z + CEIL, "LuxCeiling", up=False)
+    strip(m, lv, 0, s_end, back + CORR_D / 2 - 0.05, back + CORR_D / 2 + 0.05, z + CEIL - 0.004, "CoveLight", up=False)
     strip(m, lv, 0, s_end, 0.45, GLASS_OUT, z_top - 0.02, "Plaster", up=False)
     # fascia between the ceiling and the level above (or the zone top), on the glass line and at the balcony edge
     wall_along(m, lv, 0, s_end, GLASS_OUT, z + CEIL, z_top, "Fascia", face_in=False, thick=0.3)
@@ -249,20 +258,46 @@ def shell(lv, z_top, doors=()):
         Rh = np.array([[-math.sin(ang), -math.cos(ang), 0], [math.cos(ang), -math.sin(ang), 0], [0, 0, 1]])
         m.box((h[0], h[1], z + 1.12), (0.05, dw - 0.04, 2.22), "WoodVeneer", Rh)
         q, _ = at(lv, dpos + 0.88, back + 0.09)
-        m.box((q[0], q[1], z + 1.6), (0.02, 0.28, 0.16), "BrushedSteel", R)        # suite number plate
+        m.box((q[0], q[1], z + 1.6), (0.02, 0.28, 0.16), "Gold", R)                # suite number plate
+        # the room's back wall in piano black, with a gold line at dado height
+        for a0, a1 in ((s0 + 0.08, dpos - dw / 2), (dpos + dw / 2, s1 - 0.08)):
+            wall_along(m, lv, a0, a1, back - 0.085, z, z + CEIL, "LuxGloss", thick=0.02)
+            wall_along(m, lv, a0, a1, back - 0.10, z + 1.0, z + 1.03, "Gold", thick=0.02)
         # party wall between suites (rooms) and a glass divider on the balcony
         if i > 0:
-            wall_across(m, lv, s0, GLASS_OUT, back, z, z + CEIL, "Plaster", thick=0.15)
+            # smoked-walnut panels with gold reveals, a gold band and a warm cove light under the ceiling
+            wall_across(m, lv, s0, GLASS_OUT, back, z, z + CEIL, "LuxWall", thick=0.15)
+            for o in np.arange(GLASS_OUT + 1.0, back - 0.4, 1.4):
+                wall_across(m, lv, s0, float(o), float(o) + 0.025, z + 0.1, z + CEIL - 0.24, "Gold", thick=0.17)
+            wall_across(m, lv, s0, GLASS_OUT + 0.2, back - 0.2, z + CEIL - 0.24, z + CEIL - 0.20, "Gold", thick=0.19)
+            wall_across(m, lv, s0, GLASS_OUT + 0.2, back - 0.2, z + CEIL - 0.17, z + CEIL - 0.11, "CoveLight", thick=0.21)
             wall_across(m, lv, s0, 0.5, GLASS_OUT, z, z + 1.1, "GlassClear", thick=0.03)
         # balcony drink rail just behind the back row
         # (open at the -v end: the way down from the balcony to the suite's own seats)
-        wall_along(m, lv, s0 + RAIL_GAP, s1 - 0.3, 1.05, z + 1.02, z + 1.07, "Stone", thick=0.32)
+        wall_along(m, lv, s0 + RAIL_GAP, s1 - 0.3, 1.05, z + 1.02, z + 1.07, "LuxMarble", thick=0.32)
         wall_along(m, lv, s0 + RAIL_GAP, s1 - 0.3, 1.05, z, z + 1.02, "WoodVeneer", thick=0.10)
-        # ceiling light panels: two rows of three
-        for fo in (GLASS_OUT + 2.0, GLASS_OUT + 5.5):
-            for f in (0.2, 0.5, 0.8):
-                c, nn = at(lv, s0 + (s1 - s0) * f, fo)
-                m.box((c[0], c[1], z + CEIL - 0.01), (0.6, 0.6, 0.02), "CeilingLight")
+        # a cream ceiling tray floating under the dark ceiling: gold edge, a glowing cove round it, slim light lines
+        W = s1 - s0
+        # (it stops short of the restroom pod in the back corner)
+        c, nn = at(lv, (s0 + s1) / 2, GLASS_OUT + 3.5)
+        ang = math.atan2(nn[1], nn[0])
+        Rc = np.array([[math.cos(ang), -math.sin(ang), 0], [math.sin(ang), math.cos(ang), 0], [0, 0, 1]])
+        m.box((c[0], c[1], z + CEIL - 0.09), (4.1, W - 1.6, 0.06), "Plaster", Rc)
+        m.box((c[0], c[1], z + CEIL - 0.09), (4.16, W - 1.54, 0.02), "Gold", Rc)
+        m.box((c[0], c[1], z + CEIL - 0.035), (4.34, W - 1.36, 0.02), "CoveLight", Rc)
+        for fo in (GLASS_OUT + 2.3, GLASS_OUT + 4.7):
+            for f in (0.26, 0.5, 0.74):
+                c2, _ = at(lv, s0 + W * f, fo)
+                m.box((c2[0], c2[1], z + CEIL - 0.125), (1.3, 0.09, 0.012), "CeilingLight", Rc)
+        # over the lounge: a gold ring pendant with a lit underside, and a cream rug with a gold border under it
+        c3, _ = at(lv, (s0 + s1) / 2 - 0.35, GLASS_OUT + 3.9)
+        m.cyl((c3[0], c3[1], z + CEIL - 0.74), 0.55, 0.06, "Gold", 28)
+        m.cyl((c3[0], c3[1], z + CEIL - 0.752), 0.49, 0.012, "CoveLight", 28)
+        for k in range(3):
+            w = 2 * math.pi * k / 3
+            m.cyl((c3[0] + 0.45 * math.cos(w), c3[1] + 0.45 * math.sin(w), z + CEIL - 0.68), 0.006, 0.56, "Gold", 6)
+        m.box((c3[0], c3[1], z + 0.016), (3.3, 3.0, 0.012), "Gold", Rc)
+        m.box((c3[0], c3[1], z + 0.020), (3.2, 2.9, 0.012), "Velvet", Rc)
         # corridor downlights
         c, _ = at(lv, (s0 + s1) / 2, back + CORR_D / 2)
         m.box((c[0], c[1], z + CEIL - 0.01), (0.25, 0.25, 0.02), "CeilingLight")
@@ -271,22 +306,28 @@ def shell(lv, z_top, doors=()):
 
 # ---------------- furniture (own frame: +X into the room, Y along the wall, Z up, metres) ----------------
 def bar():
-    """3.0 m bar parallel to its wall (wall at +Y): stone top, veneer front, foot rail, back bar with shelves,
-    bottles, mirror, under-counter glass-door fridge and a sink."""
+    """3.0 m bar parallel to its wall (wall at +Y): black marble top on a gold edge, piano-black front with a lit
+    toe line and a gold foot rail, back bar with lit glass shelves, bottles, mirror, fridge and a sink."""
     m = Mesh()
     L = 3.0
-    m.box((0, -0.35, 0.53), (L, 0.62, 1.06), "WoodVeneer")              # counter body
-    m.box((0, -0.38, 1.08), (L + 0.1, 0.78, 0.04), "Stone")              # top with overhang
-    m.beam((-L / 2, -0.74, 0.2), (L / 2, -0.74, 0.2), 0.04, "BrushedSteel")  # foot rail
-    m.box((0, 0.42, 0.45), (L, 0.55, 0.9), "WoodVeneer")                  # back bar cabinet
-    m.box((0, 0.42, 0.92), (L + 0.04, 0.58, 0.03), "Stone")
+    m.box((0, -0.35, 0.53), (L, 0.62, 1.06), "LuxGloss")                # counter body
+    m.box((0, -0.38, 1.052), (L + 0.12, 0.80, 0.016), "Gold")            # gold edge under the top
+    m.box((0, -0.38, 1.08), (L + 0.1, 0.78, 0.04), "LuxMarble")          # top with overhang
+    m.box((0, -0.665, 0.05), (L - 0.1, 0.012, 0.03), "CoveLight")        # lit toe line
+    for x in (-L / 2 + 0.5, 0.0, L / 2 - 0.5):                            # gold reveals down the front
+        m.box((x, -0.665, 0.56), (0.02, 0.012, 0.9), "Gold")
+    m.beam((-L / 2, -0.74, 0.2), (L / 2, -0.74, 0.2), 0.04, "Gold")      # foot rail
+    m.box((0, 0.42, 0.45), (L, 0.55, 0.9), "LuxGloss")                   # back bar cabinet
+    m.box((0, 0.42, 0.92), (L + 0.04, 0.58, 0.03), "LuxMarble")
     m.box((0.85, 0.15, 0.42), (0.6, 0.02, 0.7), "GlassClear")            # fridge door
     m.box((0.85, 0.16, 0.42), (0.64, 0.02, 0.74), "BrushedSteel")
     m.box((-0.8, 0.40, 0.935), (0.45, 0.35, 0.02), "BrushedSteel")       # sink
-    m.cyl((-0.8, 0.58, 0.94), 0.015, 0.3, "BrushedSteel", 8)             # faucet
+    m.cyl((-0.8, 0.58, 0.94), 0.015, 0.3, "Gold", 8)                     # faucet
     m.box((0, 0.69, 1.65), (L, 0.02, 1.0), "Mirror")                     # mirror back
-    for h in (1.3, 1.65, 2.0):                                            # glass shelves with bottles
+    m.box((0, 0.685, 2.17), (L, 0.03, 0.04), "Gold")
+    for h in (1.3, 1.65, 2.0):                                            # glass shelves, lit along the back, bottles
         m.box((0, 0.60, h), (L - 0.2, 0.18, 0.02), "GlassClear")
+        m.box((0, 0.675, h - 0.015), (L - 0.2, 0.012, 0.02), "CoveLight")
         for k in range(14):
             x = -L / 2 + 0.25 + k * (L - 0.5) / 13
             m.cyl((x, 0.60, h + 0.01), 0.04, 0.28 if k % 3 else 0.22, "Bottle", 8)
@@ -296,8 +337,10 @@ def bar():
 def buffet():
     """2.4 m catering counter against a wall (+Y), four chafing dishes and plates."""
     m = Mesh()
-    m.box((0, 0, 0.45), (2.4, 0.6, 0.9), "WoodVeneer")
-    m.box((0, -0.02, 0.92), (2.5, 0.66, 0.04), "Stone")
+    m.box((0, 0, 0.45), (2.4, 0.6, 0.9), "LuxGloss")
+    m.box((0, -0.02, 0.895), (2.52, 0.68, 0.014), "Gold")
+    m.box((0, -0.02, 0.92), (2.5, 0.66, 0.04), "LuxMarble")
+    m.box((0, -0.305, 0.05), (2.3, 0.012, 0.03), "CoveLight")
     for k in range(4):
         x = -0.9 + k * 0.6
         m.box((x, -0.02, 1.0), (0.5, 0.32, 0.12), "BrushedSteel")
@@ -309,15 +352,15 @@ def buffet():
 def sofa():
     """2.3 m three-seat sofa, seat facing -X."""
     m = Mesh()
-    m.box((0.05, 0, 0.22), (0.95, 2.3, 0.28), "Upholstery")
+    m.box((0.05, 0, 0.22), (0.95, 2.3, 0.28), "Velvet")
     for y in (-0.75, 0, 0.75):
-        m.box((-0.03, y, 0.43), (0.72, 0.72, 0.16), "Upholstery")
-    m.box((0.43, 0, 0.62), (0.2, 2.3, 0.56), "Upholstery")
+        m.box((-0.03, y, 0.43), (0.72, 0.72, 0.16), "Velvet")
+    m.box((0.43, 0, 0.62), (0.2, 2.3, 0.56), "Velvet")
     for s in (-1, 1):
-        m.box((0.05, s * 1.08, 0.48), (0.95, 0.16, 0.26), "Upholstery")
+        m.box((0.05, s * 1.08, 0.48), (0.95, 0.16, 0.26), "Velvet")
     for x in (-0.38, 0.45):
         for y in (-1.05, 1.05):
-            m.box((x, y, 0.04), (0.05, 0.05, 0.08), "BrushedSteel")
+            m.box((x, y, 0.04), (0.05, 0.05, 0.08), "Gold")
     return m
 
 
@@ -327,39 +370,40 @@ def lounge_chair():
     m.box((0.38, 0, 0.6), (0.16, 0.8, 0.5), "Leather")
     for s in (-1, 1):
         m.box((0.05, s * 0.36, 0.48), (0.8, 0.1, 0.22), "Leather")
-    m.box((0.05, 0, 0.05), (0.7, 0.7, 0.1), "BrushedSteel")
+    m.box((0.05, 0, 0.05), (0.7, 0.7, 0.1), "Gold")
     return m
 
 
 def coffee_table():
     m = Mesh()
-    m.box((0, 0, 0.40), (0.7, 1.3, 0.04), "Stone")
-    m.box((0, 0, 0.19), (0.5, 1.1, 0.38), "WoodVeneer")
+    m.box((0, 0, 0.40), (0.7, 1.3, 0.04), "LuxMarble")
+    m.box((0, 0, 0.372), (0.72, 1.32, 0.014), "Gold")
+    m.box((0, 0, 0.19), (0.5, 1.1, 0.36), "LuxGloss")
     return m
 
 
 def high_top():
     """Round bar-height table (1.07 m) with four stools."""
     m = Mesh()
-    m.cyl((0, 0, 1.04), 0.4, 0.04, "Stone", 20)
-    m.cyl((0, 0, 0.0), 0.04, 1.04, "BrushedSteel", 10)
-    m.cyl((0, 0, 0.0), 0.25, 0.02, "BrushedSteel", 16)
+    m.cyl((0, 0, 1.04), 0.4, 0.04, "LuxMarble", 20)
+    m.cyl((0, 0, 0.0), 0.04, 1.04, "Gold", 10)
+    m.cyl((0, 0, 0.0), 0.25, 0.02, "Gold", 16)
     for k in range(4):
         a = math.pi / 4 + k * math.pi / 2
         x, y = 0.62 * math.cos(a), 0.62 * math.sin(a)
         m.cyl((x, y, 0.72), 0.19, 0.06, "Leather", 14)
-        m.cyl((x, y, 0.0), 0.025, 0.72, "BrushedSteel", 8)
-        m.cyl((x, y, 0.28), 0.17, 0.015, "BrushedSteel", 12)
-        m.cyl((x, y, 0.0), 0.2, 0.015, "BrushedSteel", 12)
+        m.cyl((x, y, 0.0), 0.025, 0.72, "Gold", 8)
+        m.cyl((x, y, 0.28), 0.17, 0.015, "Gold", 12)
+        m.cyl((x, y, 0.0), 0.2, 0.015, "Gold", 12)
     return m
 
 
 def stool():
     m = Mesh()
     m.cyl((0, 0, 0.72), 0.19, 0.06, "Leather", 14)
-    m.cyl((0, 0, 0.0), 0.025, 0.72, "BrushedSteel", 8)
-    m.cyl((0, 0, 0.28), 0.17, 0.015, "BrushedSteel", 12)
-    m.cyl((0, 0, 0.0), 0.2, 0.015, "BrushedSteel", 12)
+    m.cyl((0, 0, 0.0), 0.025, 0.72, "Gold", 8)
+    m.cyl((0, 0, 0.28), 0.17, 0.015, "Gold", 12)
+    m.cyl((0, 0, 0.0), 0.2, 0.015, "Gold", 12)
     return m
 
 
@@ -368,6 +412,8 @@ def tv():
     m = Mesh()
     m.box((0.03, 0, 0), (0.05, 1.46, 0.85), "Fixture")
     m.box((0.0, 0, 0), (0.01, 1.42, 0.80), "Screen")
+    m.box((0.062, 0, 0), (0.012, 1.66, 1.05), "CoveLight")               # a halo of light on the wall behind it
+    m.box((0.058, 0, 0), (0.012, 1.56, 0.95), "LuxGloss")
     return m
 
 
@@ -376,14 +422,14 @@ def restroom():
     m = Mesh()
     W, D, H = 2.2, 1.9, CEIL
     for (c, s) in (((0, -D / 2, H / 2), (W, 0.1, H)), ((0, D / 2, H / 2), (W, 0.1, H)), ((W / 2, 0, H / 2), (0.1, D, H))):
-        m.box(c, s, "Plaster")
+        m.box(c, s, "LuxWall")
     # front wall (facing the room, -X) with a door opening at its +Y end
-    m.box((-W / 2, -0.35, H / 2), (0.1, D - 0.9, H), "Plaster")
-    m.box((-W / 2, D / 2 - 0.45, H - 0.4), (0.1, 0.9, 0.8), "Plaster")
+    m.box((-W / 2, -0.35, H / 2), (0.1, D - 0.9, H), "LuxWall")
+    m.box((-W / 2, D / 2 - 0.45, H - 0.4), (0.1, 0.9, 0.8), "LuxWall")
     m.box((-W / 2 - 0.03, D / 2 - 0.45, 1.05), (0.04, 0.86, 2.1), "WoodVeneer")
     m.box((0.6, -0.55, 0.2), (0.6, 0.4, 0.4), "Porcelain")              # toilet
     m.box((0.85, -0.55, 0.55), (0.2, 0.4, 0.35), "Porcelain")
-    m.box((0.85, 0.5, 0.82), (0.45, 0.8, 0.06), "Stone")                 # vanity
+    m.box((0.85, 0.5, 0.82), (0.45, 0.8, 0.06), "LuxMarble")                 # vanity
     m.box((1.05, 0.5, 1.5), (0.02, 0.8, 0.9), "Mirror")
     m.box((0, 0, H - 0.02), (W, D, 0.04), "Plaster")                     # its own ceiling
     return m
@@ -417,14 +463,14 @@ def suite_layout(lv, s0, s1):
     put("SM_Suite_Bar", 4.3, W / 2 - 0.85, 0.0, "in")
     # buffet along the -v wall, near the glass half; TV above it
     put("SM_Suite_Buffet", 2.6, -W / 2 + 0.42, 0.0, "in")
-    put("SM_Suite_TV", 2.6, -W / 2 + 0.09, 1.75, "-v")
+    put("SM_Suite_TV", 2.6, -W / 2 + 0.16, 1.75, "-v")
     # restroom pod in the back -v corner, door toward the room
     put("SM_Suite_Restroom", ROOM_D - 1.15, -W / 2 + 1.02, 0.0, "out")
     # lounge: sofa facing the field, coffee table, two chairs; TV on the back wall
     put("SM_Suite_Sofa", 4.9, -0.35, 0.0, "in")
     put("SM_Suite_CoffeeTable", 3.75, -0.35, 0.0, "in")
     put("SM_Suite_LoungeChair", 3.6, -0.35 - 1.55, 0.0, "-v")
-    put("SM_Suite_TV", ROOM_D - 0.09, 0.15, 1.6, "out")
+    put("SM_Suite_TV", ROOM_D - 0.17, 0.15, 1.6, "in")      # its +X to the wall behind it: the screen faces the room
     # two high-tops by the glass
     for dv in (-W / 4, W / 4):
         put("SM_Suite_HighTop", 0.95, dv, 0.0, "in")
@@ -701,7 +747,10 @@ def preview(levels, suites, path):
             "Leather": (0.15, 0.08, 0.04), "BrushedSteel": (0.6, 0.6, 0.62), "Screen": (0.02, 0.05, 0.1),
             "CeilingLight": (1, 1, 1), "Bottle": (0.3, 0.5, 0.2), "Mirror": (0.7, 0.7, 0.75),
             "Porcelain": (0.95, 0.95, 0.95), "Concrete": (0.45, 0.45, 0.44), "Fascia": (0.05, 0.05, 0.06),
-            "Fixture": (0.02, 0.02, 0.02)}
+            "Fixture": (0.02, 0.02, 0.02), "LuxWall": (0.05, 0.034, 0.024), "LuxGloss": (0.008, 0.008, 0.009),
+            "LuxMarble": (0.01, 0.01, 0.012), "LuxCeiling": (0.02, 0.02, 0.022), "Gold": (0.8, 0.58, 0.27),
+            "CoveLight": (1.0, 0.78, 0.5), "Velvet": (0.52, 0.47, 0.40)}
+    shine = {"LuxGloss": (0.12, 0.0), "LuxMarble": (0.06, 0.2), "Gold": (0.3, 0.55), "LuxWall": (0.42, 0.0)}
     for mat in bpy.data.materials:
         mat.use_nodes = True
         b = mat.node_tree.nodes.get("Principled BSDF")
@@ -713,8 +762,10 @@ def preview(levels, suites, path):
             b.inputs["Base Color"].default_value = (0.6, 0.7, 0.8, 1)
         elif key:
             b.inputs["Base Color"].default_value = (*cols[key], 1)
-            if key == "CeilingLight":
-                b.inputs["Emission Color"].default_value = (1, 0.95, 0.85, 1)
+            if key in shine:
+                b.inputs["Roughness"].default_value, b.inputs["Metallic"].default_value = shine[key]
+            if key in ("CeilingLight", "CoveLight"):
+                b.inputs["Emission Color"].default_value = (1, 0.95, 0.85, 1) if key == "CeilingLight" else (1, 0.78, 0.5, 1)
                 b.inputs["Emission Strength"].default_value = 8.0
         else:
             b.inputs["Base Color"].default_value = (0.5, 0.5, 0.5, 1)

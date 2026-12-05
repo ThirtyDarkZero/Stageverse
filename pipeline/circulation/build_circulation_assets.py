@@ -629,33 +629,43 @@ def main() -> None:
         ob, n = bfa.to_blender(name, mesh)
         suites.bfa_export(ob, OUT / f"{name}.fbx")
         lift_files[name] = {"file": f"{name}.fbx", "tris": int(n), "slots": [q.name for q in ob.data.materials]}
+    import backstage  # noqa: E402
+    bs_lights = []
+    bs_mesh, bs_info, bs_cuts, bs_portals = backstage.build(bs_lights, signs)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    ob, bs_tris = bfa.to_blender("SM_Circ_Backstage", bs_mesh)
+    suites.bfa_export(ob, OUT / "SM_Circ_Backstage.fbx")
+    parts.append({"file": "SM_Circ_Backstage.fbx", "tris": int(bs_tris), "slots": [q.name for q in ob.data.materials]})
     atlas, regions = circ_signs.build()
     atlas.save(OUT / "T_Circ_Signs.png", optimize=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ob = bu.to_object("SM_Circ_Signs", sign_soup(signs, regions), merge=0.0)
     bu.export(ob, OUT / "SM_Circ_Signs.fbx")
-    cuts = [c for t in info for c in t["cuts"]]
+    cuts = [c for t in info for c in t["cuts"]] + bs_cuts
     swaps = cut_parts(cuts)
     data = {"venue": "Stadium_Main", "frame": "venue model metres; Unreal: (x, -y, z) * 100 at the venue actor",
             "parts": parts,
             "towers": info,
             "lifts": lifts,
+            "backstage": bs_info,
             "lift_parts": {"cab": lift_files["SM_Circ_LiftCab"], "leaf": lift_files["SM_Circ_LiftLeaf"],
                            "cab_m": [CAB_W, CAB_D, CAB_H], "leaf_m": [LEAF_W, LEAF_T, LIFT_DOOR_H]},
             "sign_boards": {"file": "SM_Circ_Signs.fbx", "atlas": "T_Circ_Signs.png", "slot": "CircSign", "count": len(signs),
                             "boards": signs},
             "cuts": cuts,
             "doors": [d for t in info for d in t["doors"]],
-            "portals": [p for t in info for p in t["portals"]],
+            "portals": [p for t in info for p in t["portals"]] + bs_portals,
             "swaps": swaps,
             "signs": [],
             "keep_clear": [{"theta_deg": t["theta_deg"], "half_width_deg": 2.5} for t in info]
                           + [{"theta_deg": q["theta_deg"], "half_width_deg": 2.0} for q in lifts],
             "wall_gaps": [t["wall_gap"] for t in info] + [q["wall_gap"] for q in lifts],
-            "lights_m": [p for t in info for p in t["lights_m"]]}
+            "lights_m": [p for t in info for p in t["lights_m"]] + bs_lights}
     DATA.write_text(json.dumps(data, indent=1) + "\n")
     print(f"SM_Circ_Towers: {len(info)} towers, {tris:,} triangles; " + ", ".join(f"{t['id']} at {t['theta_deg']:.0f} deg" for t in info))
     print(f"elevators: {', '.join(q['id'] for q in lifts)}; {len(signs)} signs")
+    print(f"backstage: {len(bs_info['rooms'])} rooms, {bs_tris:,} triangles, {len(bs_lights)} lamps; the artist walks "
+          f"{bs_info['walk_m']} m from the dressing room to the stage's centre mark")
     print("cut copies:", ", ".join(f"{q['replaces']} ({q['faces_cut']} faces)" for q in swaps) or "none")
 
 

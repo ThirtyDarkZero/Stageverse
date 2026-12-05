@@ -8,14 +8,16 @@ lists what ran and every warning, so nothing has to be read out of a long log.
         --level /Game/Venues/Stadium_Main/Stadium_Main_Blockout"
     add  --steps suites,circulation,walkable   to run only some steps (always in the order below)
          --from circulation                    to start at a step and run the rest
+         --start backstage                     to begin Play in the artist's dressing room (default: on the floor)
 
 Steps:
   suites       suite levels and the bowl cut for them                    build_suites.py
   obsidian     the naming sponsor's showrooms and stadium branding       build_obsidian.py
   merch        concourse stores                                          build_merch.py
   concourse    stands, bars, murals, lights, fans                        build_concourse.py
-  circulation  stair towers, elevators, tunnels, signs                   build_circulation.py
+  circulation  stair towers, elevators, tunnels, signs, backstage        build_circulation.py
   walkable     solid floors and seats, aisle stairs, the player          make_walkable.py
+  look         surface detail on every finish, lens, a quality read-out  build_look.py
 """
 import argparse
 import os
@@ -33,8 +35,9 @@ STEPS = [("suites", "build_suites.py", []),
          ("merch", "build_merch.py", ["--start", "keep"]),
          ("concourse", "build_concourse.py", []),
          ("circulation", "build_circulation.py", []),
-         ("walkable", "make_walkable.py", ["--kit", "{kit}"])]
-DEFAULT = ("suites", "obsidian", "concourse", "circulation", "walkable")
+         ("walkable", "make_walkable.py", ["--kit", "{kit}", "--start", "{start}"]),
+         ("look", "build_look.py", [])]
+DEFAULT = ("suites", "obsidian", "concourse", "circulation", "walkable", "look")
 
 
 def args():
@@ -47,6 +50,8 @@ def args():
                     help="the stage kit make_walkable.py needs (default: the stadium's Horizon stage)")
     ap.add_argument("--steps", default=",".join(DEFAULT), help="which steps: " + ", ".join(s[0] for s in STEPS))
     ap.add_argument("--from", dest="start", default="", help="start at this step and run every later one")
+    ap.add_argument("--start", dest="play_start", choices=("floor", "backstage"), default="floor",
+                    help="where Play begins: on the floor, or in the artist's dressing room backstage")
     return ap.parse_args(argv)
 
 
@@ -83,7 +88,7 @@ def main():
             if name not in want:
                 continue
             step_now[0] = name
-            line = ["--level", a.level] + [x.format(kit=a.kit) for x in extra]
+            line = ["--level", a.level] + [x.format(kit=a.kit, start=a.play_start) for x in extra]
             sys.argv = [script, " ".join(shlex.quote(x) for x in line)]
             t0 = time.time()
             unreal.log(f"[StageVerse] ===== {name}: {script} =====")

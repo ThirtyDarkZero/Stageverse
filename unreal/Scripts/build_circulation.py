@@ -6,6 +6,10 @@ content/venues/stadium_main/circulation.json). This places them in the level:
   - SM_Circ_Towers: six stair towers behind the suites (200 concourse, suite levels 4 and 5, main concourse, 300
     level), two of them carrying on down to tunnels that come out at the back of the lower bowl, and beside those
     two an elevator shaft with a door at every level; solid, with the suites' finishes;
+  - SM_Circ_Backstage: under the stand behind the stage, the artist's dressing room (the locker rooms, staged), rooms
+    for dancers, wardrobe, catering and production, and the way from there to the stage: a lit tunnel up to the
+    stand's own walkway, then a ramp and a walkway behind the LED columns onto the deck. A marker, SV_Artist_Start,
+    stands where the artist starts (content/venues/stadium_main/circulation.json "backstage" has the path);
   - the elevators: a cab in each shaft and a pair of sliding doors at each of its six stops, run by one Level
     Sequence (LS_Circ_Lifts) that plays on its own and loops for as long as the level is open. A cab calls at every
     level on the way up and again on the way down, its doors open while it waits and shut before it leaves, so a
@@ -193,7 +197,7 @@ def towers(venue_loc, part):
     name = os.path.splitext(part["file"])[0]
     mesh = import_mesh(os.path.join(SRC, part["file"]), name)
     solid_mesh(mesh)
-    a = spawn_mesh_actor(mesh, "Circ_Towers", venue_xf(venue_loc))
+    a = spawn_mesh_actor(mesh, name.replace("SM_", ""), venue_xf(venue_loc))
     comp = a.static_mesh_component
     finish(comp, mesh, part["slots"], "towers")
     solid(comp)
@@ -316,6 +320,20 @@ def sign_boards(venue_loc, sb):
     setp(comp, "cast_shadow", False)
     log(f"signs: {sb['count']} lit signs (stairs, elevators, lower bowl and floor, level names)")
     return sb["count"]
+
+
+def artist_start(venue_loc, bs):
+    """A marker where the artist starts, in the dressing room, facing the door (the show scripts read the same
+    place and the path to the stage from circulation.json)."""
+    if not bs:
+        return False
+    st = bs["artist_start"]
+    a = sub().spawn_actor_from_class(unreal.TargetPoint, ue_loc(venue_loc, st["at_m"]), unreal.Rotator(0.0, 0.0, -st["yaw_deg"]))
+    a.set_actor_label("SV_Artist_Start")
+    a.set_folder_path(f"{FOLDER}/Backstage")
+    log(f"backstage: {len(bs['rooms'])} rooms under the stand behind the stage; the artist starts in the dressing room "
+        f"(SV_Artist_Start) and walks {bs['walk_m']:.0f} m to the stage's {bs['stage_mark']['id']} mark")
+    return True
 
 
 # ---------------- the elevators ----------------
@@ -488,11 +506,13 @@ def main():
     if not a.no_lights:
         lamps(venue_loc, data.get("lights_m", []))
     n_signs = sign_boards(venue_loc, data.get("sign_boards"))
+    artist_start(venue_loc, data.get("backstage"))
     n_lifts = 0 if a.no_lifts else lifts(venue_loc, data.get("lifts", []), data.get("lift_parts"))
     les.save_current_level()
     low = [t["id"] for t in data["towers"] if t.get("lower_door_m")]
     log(f"circulation built: {len(data['towers'])} stair towers (200 concourse, suite levels 4 and 5, main concourse, "
         f"300 level), {len(low)} of them down to the lower bowl by tunnel; {n_lifts} elevators; {n_signs} signs; "
+        f"{'backstage and the way to the stage; ' if data.get('backstage') else ''}"
         f"{done} venue parts opened for their doors. Now run make_walkable.py.")
 
 
