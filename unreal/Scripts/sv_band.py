@@ -267,6 +267,12 @@ def import_person(fbx, dest, log):
     for p in task.get_editor_property("imported_object_paths"):
         o = unreal.EditorAssetLibrary.load_asset(p)
         if isinstance(o, unreal.SkeletalMesh):
+            # the task's save writes only the mesh: the new skeleton and physics asset would stay unsaved, and the
+            # clips imported onto that skeleton then fail to load in the next session (as place_performer.py does)
+            for dep in (o.get_editor_property("skeleton"), o.get_editor_property("physics_asset")):
+                if dep:
+                    unreal.EditorAssetLibrary.save_loaded_asset(dep, only_if_is_dirty=False)
+            unreal.EditorAssetLibrary.save_directory(dest, only_if_is_dirty=False, recursive=True)
             return o
     raise RuntimeError(f"band: no skeletal mesh came out of {fbx}")
 
@@ -370,7 +376,9 @@ def build(ctx):
         for i, m in enumerate(mats):
             slot = str(m.get_editor_property("material_slot_name")).split(".")[0]
             if not (slot.startswith("M_rp") or "rigged" in slot):  # held instruments: guitar, sticks, headphones
-                comp.set_material(i, cache.setdefault(slot, surface_instance(master, slot, log)))
+                if slot not in cache:  # not setdefault: surface_instance deletes and remakes the asset a cached one is
+                    cache[slot] = surface_instance(master, slot, log)
+                comp.set_material(i, cache[slot])
         if tex:  # the person: club-kit texture, skin from its alpha
             skin_slots = [i for i, m in enumerate(mats)
                           if str(m.get_editor_property("material_slot_name")).startswith("M_rp")]
