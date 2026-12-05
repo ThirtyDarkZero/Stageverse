@@ -111,10 +111,59 @@ def tools():
     return unreal.AssetToolsHelpers.get_asset_tools()
 
 
+def wav_16bit(path):
+    """Unreal on the Mac imports only 16-bit WAVs: a 24/32-bit master gets a 16-bit copy under the project's Saved
+    folder (the master in the repo stays as it is; the video's sound is muxed from the master)."""
+    import audioop
+    import struct
+    import wave
+    # read the chunks by hand: Python 3.9's wave module refuses WAVE_FORMAT_EXTENSIBLE (65534), which 24-bit masters use
+    fmt, frames = None, None
+    with open(path, "rb") as f:
+        head = f.read(12)
+        if head[:4] != b"RIFF" or head[8:12] != b"WAVE":
+            return path
+        while True:
+            h = f.read(8)
+            if len(h) < 8:
+                break
+            cid, size = h[:4], struct.unpack("<I", h[4:])[0]
+            if cid == b"fmt ":
+                body = f.read(size)
+                tag, ch, rate, _, _, bits = struct.unpack("<HHIIHH", body[:16])
+                if tag == 0xFFFE and size >= 26:
+                    tag = struct.unpack("<H", body[24:26])[0]  # the subformat GUID starts with the real tag
+                fmt = (tag, ch, rate, bits)
+            elif cid == b"data" and fmt:
+                if fmt[0] != 1 or fmt[3] == 16:  # not integer PCM (e.g. float), or already 16-bit: Unreal's call
+                    return path
+                frames = f.read(size)
+                break
+            else:
+                f.seek(size, 1)
+            if size % 2:
+                f.seek(1, 1)
+    if frames is None:
+        return path
+    tag, ch, rate, bits = fmt
+    out_dir = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()), "StageVerse",
+                           "Audio16")
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, os.path.basename(path))
+    with wave.open(out, "wb") as o:
+        o.setnchannels(ch)
+        o.setsampwidth(2)
+        o.setframerate(rate)
+        o.writeframes(audioop.lin2lin(frames, bits // 8, 2))
+    log(f"{os.path.basename(path)}: {bits}-bit, imported from a 16-bit copy ({out})")
+    return out
+
+
 def import_sound(path, dest):
     name = "SW_" + "".join(c if c.isalnum() else "_" for c in os.path.splitext(os.path.basename(path))[0])[:60]
+    path = wav_16bit(path) if path.lower().endswith(".wav") else path
     task = unreal.AssetImportTask()
-    for k, v in [("filename", path), ("destination_path", dest), ("destination_name", name),
+    for k, v in [("filename", path),("destination_path", dest), ("destination_name", name),
                  ("automated", True), ("replace_existing", True), ("save", True)]:
         task.set_editor_property(k, v)
     tools().import_asset_tasks([task])
