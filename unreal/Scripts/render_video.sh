@@ -25,6 +25,15 @@ cd "$REPO"
 # Unreal splits -script="<file> <args>" on spaces, and "Unreal Projects" has one: point at the repo by a link without
 LINK="/tmp/stageverse_repo"
 ln -sfn "$REPO" "$LINK"
+# Light editing mode (edit_mode.py) makes Unreal start with cheap shadows, no haze and short draw distances:
+# render in full mode, then put light mode back if it was on
+EDIT_MODE="$REPO/unreal/Scripts/edit_mode.py"
+if [ -f "$EDIT_MODE" ]; then
+  if python3 "$EDIT_MODE" --mode status --project "$(dirname "$PROJECT")" | grep -q "edit mode: light "; then
+    trap 'python3 "$EDIT_MODE" --mode light --project "$(dirname "$PROJECT")"' EXIT
+  fi
+  python3 "$EDIT_MODE" --mode full --project "$(dirname "$PROJECT")"
+fi
 python3 pipeline/video/plan_cut.py --video "${CUT%.cut.json}.json" --out "$CUT"
 "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
   -script="$LINK/unreal/Scripts/build_video.py --level $LEVEL --cut $CUT --name $NAME"
