@@ -1,0 +1,261 @@
+Fixture,Type,Group,Position,Universe,Address,Channels,X m,Y m,Z m,Pan deg,Tilt deg
+col_spots_01,Profile spot (moving head),column_tops,column_1,4,1,42,-70.4,-38.55,17.01,-15.83,-15.69
+col_beams_01,Beam (moving head),column_tops,column_1,1,1,24,-70.4,-37.821,17.01,-55.6,45.79
+col_spots_02,Profile spot (moving head),column_tops,column_1,4,43,42,-70.4,-37.093,17.01,-10.9,-11.6
+col_key_01,Beam (moving head),column_tops,column_1,3,1,24,-70.4,-36.364,17.01,-37.15,75.82
+col_beams_02,Beam (moving head),column_tops,column_1,1,25,24,-70.4,-35.636,17.01,-68.55,54.96
+col_spots_03,Profile spot (moving head),column_tops,column_1,4,85,42,-70.4,-34.907,17.01,-17.71,-11.26
+col_beams_03,Beam (moving head),column_tops,column_1,1,49,24,-70.4,-34.179,17.01,-43.21,52.99
+col_spots_04,Profile spot (moving head),column_tops,column_1,4,127,42,-70.4,-33.45,17.01,-19.8,-12.91
+strobes_01,LED strobe bar,strobes,column_1,19,1,16,-69.88,-37.5,16.52,0.0,-8.0
+strobes_02,LED strobe bar,strobes,column_1,19,17,16,-69.88,-34.5,16.52,0.0,-8.0
+lasers_01,Laser (DMX controlled),lasers,column_1,21,1,20,-70.45,-36.0,17.01,0.0,6.0
+col_spots_05,Profile spot (moving head),column_tops,column_2,4,169,42,-70.4,-29.55,23.01,-10.99,-21.02
+col_beams_04,Beam (moving head),column_tops,column_2,1,73,24,-70.4,-28.821,23.01,-49.25,49.9
+col_spots_06,Profile spot (moving head),column_tops,column_2,4,211,42,-70.4,-28.093,23.01,-7.33,-15.53
+col_key_02,Beam (moving head),column_tops,column_2,3,25,24,-70.4,-27.364,23.01,-29.69,76.95
+col_beams_05,Beam (moving head),column_tops,column_2,1,97,24,-70.4,-26.636,23.01,-62.27,61.14
+col_spots_07,Profile spot (moving head),column_tops,column_2,4,253,42,-70.4,-25.907,23.01,-14.32,-15.18
+col_beams_06,Beam (moving head),column_tops,column_2,1,121,24,-70.4,-25.179,23.01,-32.59,56.89
+col_spots_08,Profile spot (moving head),column_tops,column_2,4,295,42,-70.4,-24.45,23.01,-15.93,-17.43
+strobes_03,LED strobe bar,strobes,column_2,19,33,16,-69.88,-28.5,22.52,0.0,-8.0
+strobes_04,LED strobe bar,strobes,column_2,19,49,16,-69.88,-25.5,22.52,0.0,-8.0
+lasers_02,Laser (DMX controlled),lasers,column_2,21,21,20,-70.45,-27.0,23.01,0.0,6.0
+col_spots_09,Profile spot (moving head),column_tops,column_3,4,337,42,-70.4,-21.55,29.01,-6.55,-25.99
+col_beams_07,Beam (moving head),column_tops,column_3,1,145,24,-70.4,-20.536,29.01,-41.49,53.73
+col_spots_10,Profile spot (moving head),column_tops,column_3,4,379,42,-70.4,-19.521,29.01,-3.87,-19.31
+col_key_03,Beam (moving head),column_tops,column_3,3,49,24,-70.4,-18.507,29.01,-21.08,77.82
+col_beams_08,Beam (moving head),column_tops,column_3,1,169,24,-70.4,-17.493,29.01,-51.33,67.69
+col_spots_11,Profile spot (moving head),column_tops,column_3,4,421,42,-70.4,-16.479,29.01,-10.66,-19.04
+col_beams_09,Beam (moving head),column_tops,column_3,1,193,24,-70.4,-15.464,29.01,-17.51,60.05
+col_spots_12,Profile spot (moving head),column_tops,column_3,4,463,42,-70.4,-14.45,29.01,-11.45,-21.86
+strobes_05,LED strobe bar,strobes,column_3,19,65,16,-69.88,-20.0,28.52,0.0,-8.0
+strobes_06,LED strobe bar,strobes,column_3,19,81,16,-69.88,-16.0,28.52,0.0,-8.0
+col_spots_13,Profile spot (moving head),column_tops,column_4,5,1,42,-70.4,-11.55,21.01,-0.88,-19.71
+col_beams_10,Beam (moving head),column_tops,column_4,1,217,24,-70.4,-10.821,21.01,-29.28,57.79
+col_spots_14,Profile spot (moving head),column_tops,column_4,5,43,42,-70.4,-10.093,21.01,-0.04,-14.38
+col_key_04,Beam (moving head),column_tops,column_4,3,73,24,-70.4,-9.364,21.01,-11.04,78.41
+col_beams_11,Beam (moving head),column_tops,column_4,1,241,24,-70.4,-8.636,21.01,-31.67,73.23
+col_spots_15,Profile spot (moving head),column_tops,column_4,5,85,42,-70.4,-7.907,21.01,-7.25,-14.27
+col_beams_12,Beam (moving head),column_tops,column_4,1,265,24,-70.4,-7.179,21.01,-2.25,61.19
+col_spots_16,Profile spot (moving head),column_tops,column_4,5,127,42,-70.4,-6.45,21.01,-7.76,-16.5
+strobes_07,LED strobe bar,strobes,column_4,19,97,16,-69.88,-10.5,20.52,0.0,-8.0
+strobes_08,LED strobe bar,strobes,column_4,19,113,16,-69.88,-7.5,20.52,0.0,-8.0
+lasers_03,Laser (DMX controlled),lasers,column_4,21,41,20,-70.45,-9.0,21.01,0.0,6.0
+col_spots_17,Profile spot (moving head),column_tops,column_5,5,169,42,-70.4,-3.55,35.01,3.67,-30.49
+col_beams_13,Beam (moving head),column_tops,column_5,1,289,24,-70.4,-2.536,35.01,-15.88,60.26
+col_spots_18,Profile spot (moving head),column_tops,column_5,5,211,42,-70.4,-1.521,35.01,3.45,-22.86
+col_key_05,Beam (moving head),column_tops,column_5,3,97,24,-70.4,-0.507,35.01,-0.61,78.61
+col_beams_14,Beam (moving head),column_tops,column_5,1,313,24,-70.4,0.507,35.01,2.07,75.61
+col_spots_19,Profile spot (moving head),column_tops,column_5,5,253,42,-70.4,1.521,35.01,-3.45,-22.86
+col_beams_15,Beam (moving head),column_tops,column_5,1,337,24,-70.4,2.536,35.01,15.88,60.26
+col_spots_20,Profile spot (moving head),column_tops,column_5,5,295,42,-70.4,3.55,35.01,-3.06,-26.18
+strobes_09,LED strobe bar,strobes,column_5,19,129,16,-69.88,-2.0,34.52,0.0,-8.0
+strobes_10,LED strobe bar,strobes,column_5,19,145,16,-69.88,2.0,34.52,0.0,-8.0
+col_spots_21,Profile spot (moving head),column_tops,column_6,5,337,42,-70.4,6.45,21.01,9.28,-19.47
+col_beams_16,Beam (moving head),column_tops,column_6,1,361,24,-70.4,7.179,21.01,2.25,61.19
+col_spots_22,Profile spot (moving head),column_tops,column_6,5,379,42,-70.4,7.907,21.01,7.25,-14.27
+col_key_06,Beam (moving head),column_tops,column_6,3,121,24,-70.4,8.636,21.01,10.2,78.44
+col_beams_17,Beam (moving head),column_tops,column_6,1,385,24,-70.4,9.364,21.01,33.78,72.85
+col_spots_23,Profile spot (moving head),column_tops,column_6,5,421,42,-70.4,10.093,21.01,0.04,-14.38
+col_beams_18,Beam (moving head),column_tops,column_6,1,409,24,-70.4,10.821,21.01,29.28,57.79
+col_spots_24,Profile spot (moving head),column_tops,column_6,5,463,42,-70.4,11.55,21.01,0.74,-16.64
+strobes_11,LED strobe bar,strobes,column_6,19,161,16,-69.88,7.5,20.52,0.0,-8.0
+strobes_12,LED strobe bar,strobes,column_6,19,177,16,-69.88,10.5,20.52,0.0,-8.0
+lasers_04,Laser (DMX controlled),lasers,column_6,21,61,20,-70.45,9.0,21.01,0.0,6.0
+col_spots_25,Profile spot (moving head),column_tops,column_7,6,1,42,-70.4,14.45,29.01,13.65,-25.49
+col_beams_19,Beam (moving head),column_tops,column_7,1,433,24,-70.4,15.464,29.01,17.51,60.05
+col_spots_26,Profile spot (moving head),column_tops,column_7,6,43,42,-70.4,16.479,29.01,10.66,-19.04
+col_key_07,Beam (moving head),column_tops,column_7,3,145,24,-70.4,17.493,29.01,20.02,77.9
+col_beams_20,Beam (moving head),column_tops,column_7,1,457,24,-70.4,18.507,29.01,52.89,66.97
+col_spots_27,Profile spot (moving head),column_tops,column_7,6,85,42,-70.4,19.521,29.01,3.87,-19.31
+col_beams_21,Beam (moving head),column_tops,column_7,1,481,24,-70.4,20.536,29.01,41.49,53.73
+col_spots_28,Profile spot (moving head),column_tops,column_7,6,127,42,-70.4,21.55,29.01,5.47,-22.17
+strobes_13,LED strobe bar,strobes,column_7,19,193,16,-69.88,16.0,28.52,0.0,-8.0
+strobes_14,LED strobe bar,strobes,column_7,19,209,16,-69.88,20.0,28.52,0.0,-8.0
+col_spots_29,Profile spot (moving head),column_tops,column_8,6,169,42,-70.4,24.45,23.01,18.89,-20.32
+col_beams_22,Beam (moving head),column_tops,column_8,2,1,24,-70.4,25.179,23.01,32.59,56.89
+col_spots_30,Profile spot (moving head),column_tops,column_8,6,211,42,-70.4,25.907,23.01,14.32,-15.18
+col_key_08,Beam (moving head),column_tops,column_8,3,169,24,-70.4,26.636,23.01,29.03,77.03
+col_beams_23,Beam (moving head),column_tops,column_8,2,25,24,-70.4,27.364,23.01,62.9,60.62
+col_spots_31,Profile spot (moving head),column_tops,column_8,6,253,42,-70.4,28.093,23.01,7.33,-15.53
+col_beams_24,Beam (moving head),column_tops,column_8,2,49,24,-70.4,28.821,23.01,49.25,49.9
+col_spots_32,Profile spot (moving head),column_tops,column_8,6,295,42,-70.4,29.55,23.01,9.2,-17.86
+strobes_15,LED strobe bar,strobes,column_8,19,225,16,-69.88,25.5,22.52,0.0,-8.0
+strobes_16,LED strobe bar,strobes,column_8,19,241,16,-69.88,28.5,22.52,0.0,-8.0
+lasers_05,Laser (DMX controlled),lasers,column_8,21,81,20,-70.45,27.0,23.01,0.0,6.0
+col_spots_33,Profile spot (moving head),column_tops,column_9,6,337,42,-70.4,33.45,17.01,23.35,-15.01
+col_beams_25,Beam (moving head),column_tops,column_9,2,73,24,-70.4,34.179,17.01,43.21,52.99
+col_spots_34,Profile spot (moving head),column_tops,column_9,6,379,42,-70.4,34.907,17.01,17.71,-11.26
+col_key_09,Beam (moving head),column_tops,column_9,3,193,24,-70.4,35.636,17.01,36.59,75.92
+col_beams_26,Beam (moving head),column_tops,column_9,2,97,24,-70.4,36.364,17.01,68.94,54.48
+col_spots_35,Profile spot (moving head),column_tops,column_9,6,421,42,-70.4,37.093,17.01,10.9,-11.6
+col_beams_27,Beam (moving head),column_tops,column_9,2,121,24,-70.4,37.821,17.01,55.6,45.79
+col_spots_36,Profile spot (moving head),column_tops,column_9,6,463,42,-70.4,38.55,17.01,13.31,-13.34
+strobes_17,LED strobe bar,strobes,column_9,19,257,16,-69.88,34.5,16.52,0.0,-8.0
+strobes_18,LED strobe bar,strobes,column_9,19,273,16,-69.88,37.5,16.52,0.0,-8.0
+lasers_06,Laser (DMX controlled),lasers,column_9,21,101,20,-70.45,36.0,17.01,0.0,6.0
+floor_spots_01,Profile spot (moving head),upstage_floor,upstage floor,7,1,42,-69.2,-28.8,2.5,-27.81,16.63
+floor_washes_01,LED wash (moving head),upstage_floor,upstage floor,9,1,46,-69.2,-26.942,2.5,-40.1,83.96
+floor_spots_02,Profile spot (moving head),upstage_floor,upstage floor,7,43,42,-69.2,-25.084,2.5,-24.67,17.06
+floor_washes_02,LED wash (moving head),upstage_floor,upstage floor,9,47,46,-69.2,-23.226,2.5,-35.97,84.29
+floor_spots_03,Profile spot (moving head),upstage_floor,upstage floor,7,85,42,-69.2,-21.368,2.5,-21.37,17.45
+floor_washes_03,LED wash (moving head),upstage_floor,upstage floor,9,93,46,-69.2,-19.51,2.5,-31.37,84.58
+floor_spots_04,Profile spot (moving head),upstage_floor,upstage floor,7,127,42,-69.2,-17.652,2.5,-17.92,17.81
+floor_washes_04,LED wash (moving head),upstage_floor,upstage floor,9,139,46,-69.2,-15.794,2.5,-26.27,84.84
+floor_spots_05,Profile spot (moving head),upstage_floor,upstage floor,7,169,42,-69.2,-13.935,2.5,-14.32,18.12
+floor_washes_05,LED wash (moving head),upstage_floor,upstage floor,9,185,46,-69.2,-12.077,2.5,-20.68,85.05
+floor_spots_06,Profile spot (moving head),upstage_floor,upstage floor,7,211,42,-69.2,-10.219,2.5,-10.6,18.36
+floor_washes_06,LED wash (moving head),upstage_floor,upstage floor,9,231,46,-69.2,-8.361,2.5,-14.64,85.22
+floor_spots_07,Profile spot (moving head),upstage_floor,upstage floor,7,253,42,-69.2,-6.503,2.5,-6.79,18.53
+floor_washes_07,LED wash (moving head),upstage_floor,upstage floor,9,277,46,-69.2,-4.645,2.5,-8.26,85.32
+floor_spots_08,Profile spot (moving head),upstage_floor,upstage floor,7,295,42,-69.2,-2.787,2.5,-2.92,18.63
+floor_washes_08,LED wash (moving head),upstage_floor,upstage floor,9,323,46,-69.2,-0.929,2.5,-1.66,85.37
+floor_spots_09,Profile spot (moving head),upstage_floor,upstage floor,7,337,42,-69.2,0.929,2.5,0.97,18.65
+floor_washes_09,LED wash (moving head),upstage_floor,upstage floor,9,369,46,-69.2,2.787,2.5,4.98,85.35
+floor_spots_10,Profile spot (moving head),upstage_floor,upstage floor,7,379,42,-69.2,4.645,2.5,4.86,18.59
+floor_washes_10,LED wash (moving head),upstage_floor,upstage floor,9,415,46,-69.2,6.503,2.5,11.49,85.28
+floor_spots_11,Profile spot (moving head),upstage_floor,upstage floor,7,421,42,-69.2,8.361,2.5,8.71,18.46
+floor_washes_11,LED wash (moving head),upstage_floor,upstage floor,9,461,46,-69.2,10.219,2.5,17.71,85.14
+floor_spots_12,Profile spot (moving head),upstage_floor,upstage floor,7,463,42,-69.2,12.077,2.5,12.47,18.25
+floor_washes_12,LED wash (moving head),upstage_floor,upstage floor,10,1,46,-69.2,13.935,2.5,23.53,84.95
+floor_spots_13,Profile spot (moving head),upstage_floor,upstage floor,8,1,42,-69.2,15.794,2.5,16.13,17.97
+floor_washes_13,LED wash (moving head),upstage_floor,upstage floor,10,47,46,-69.2,17.652,2.5,28.88,84.72
+floor_spots_14,Profile spot (moving head),upstage_floor,upstage floor,8,43,42,-69.2,19.51,2.5,19.66,17.64
+floor_washes_14,LED wash (moving head),upstage_floor,upstage floor,10,93,46,-69.2,21.368,2.5,33.73,84.44
+floor_spots_15,Profile spot (moving head),upstage_floor,upstage floor,8,85,42,-69.2,23.226,2.5,23.04,17.26
+floor_washes_15,LED wash (moving head),upstage_floor,upstage floor,10,139,46,-69.2,25.084,2.5,38.09,84.13
+floor_spots_16,Profile spot (moving head),upstage_floor,upstage floor,8,127,42,-69.2,26.942,2.5,26.26,16.85
+floor_washes_16,LED wash (moving head),upstage_floor,upstage floor,10,185,46,-69.2,28.8,2.5,41.99,83.78
+edge_beams_01,Beam (moving head),downstage_edge,downstage edge,11,1,24,-54.45,3.0,2.5,-7.76,30.62
+edge_beams_02,Beam (moving head),downstage_edge,downstage edge,11,25,24,-54.45,-3.0,2.5,7.76,30.62
+edge_beams_03,Beam (moving head),downstage_edge,downstage edge,11,49,24,-54.45,8.0,2.5,-19.97,29.32
+edge_beams_04,Beam (moving head),downstage_edge,downstage edge,11,73,24,-54.45,-8.0,2.5,19.97,29.32
+edge_beams_05,Beam (moving head),downstage_edge,downstage edge,11,97,24,-54.45,14.0,2.5,-32.45,26.75
+edge_beams_06,Beam (moving head),downstage_edge,downstage edge,11,121,24,-54.45,-14.0,2.5,32.45,26.75
+edge_beams_07,Beam (moving head),downstage_edge,downstage edge,11,145,24,-54.45,20.0,2.5,-42.25,23.86
+edge_beams_08,Beam (moving head),downstage_edge,downstage edge,11,169,24,-54.45,-20.0,2.5,42.25,23.86
+edge_beams_09,Beam (moving head),downstage_edge,downstage edge,11,193,24,-54.45,26.0,2.5,-49.74,21.11
+edge_beams_10,Beam (moving head),downstage_edge,downstage edge,11,217,24,-54.45,-26.0,2.5,49.74,21.11
+strobes_19,LED strobe bar,strobes,downstage edge,19,289,16,-55.2,1.0,2.5,0.0,10.0
+strobes_20,LED strobe bar,strobes,downstage edge,19,305,16,-55.2,-1.0,2.5,0.0,10.0
+strobes_21,LED strobe bar,strobes,downstage edge,19,321,16,-55.2,6.5,2.5,0.0,10.0
+strobes_22,LED strobe bar,strobes,downstage edge,19,337,16,-55.2,-6.5,2.5,0.0,10.0
+strobes_23,LED strobe bar,strobes,downstage edge,19,353,16,-55.2,12.5,2.5,0.0,10.0
+strobes_24,LED strobe bar,strobes,downstage edge,19,369,16,-55.2,-12.5,2.5,0.0,10.0
+strobes_25,LED strobe bar,strobes,downstage edge,19,385,16,-55.2,18.5,2.5,0.0,10.0
+strobes_26,LED strobe bar,strobes,downstage edge,19,401,16,-55.2,-18.5,2.5,0.0,10.0
+strobes_27,LED strobe bar,strobes,downstage edge,19,417,16,-55.2,24.5,2.5,0.0,10.0
+strobes_28,LED strobe bar,strobes,downstage edge,19,433,16,-55.2,-24.5,2.5,0.0,10.0
+strobes_29,LED strobe bar,strobes,downstage edge,19,449,16,-55.2,28.0,2.5,0.0,10.0
+strobes_30,LED strobe bar,strobes,downstage edge,19,465,16,-55.2,-28.0,2.5,0.0,10.0
+lasers_07,Laser (DMX controlled),lasers,downstage edge,21,121,20,-54.6,28.8,2.5,-4.0,9.0
+lasers_08,Laser (DMX controlled),lasers,downstage edge,21,141,20,-54.6,-28.8,2.5,4.0,9.0
+runway_beams_01,Beam (moving head),runway_edges,runway,12,1,24,-50.0,1.75,2.0,54.78,84.01
+runway_beams_02,Beam (moving head),runway_edges,runway,12,25,24,-50.0,-1.75,2.0,-54.78,84.01
+runway_beams_03,Beam (moving head),runway_edges,runway,12,49,24,-46.0,1.75,2.0,54.78,84.01
+runway_beams_04,Beam (moving head),runway_edges,runway,12,73,24,-46.0,-1.75,2.0,-54.78,84.01
+runway_beams_05,Beam (moving head),runway_edges,runway,12,97,24,-42.0,1.75,2.0,54.78,84.01
+runway_beams_06,Beam (moving head),runway_edges,runway,12,121,24,-42.0,-1.75,2.0,-54.78,84.01
+runway_beams_07,Beam (moving head),runway_edges,runway,12,145,24,-38.0,1.75,2.0,54.78,84.01
+runway_beams_08,Beam (moving head),runway_edges,runway,12,169,24,-38.0,-1.75,2.0,-54.78,84.01
+runway_beams_09,Beam (moving head),runway_edges,runway,12,193,24,-34.0,1.75,2.0,54.78,84.01
+runway_beams_10,Beam (moving head),runway_edges,runway,12,217,24,-34.0,-1.75,2.0,-54.78,84.01
+runway_beams_11,Beam (moving head),runway_edges,runway,12,241,24,-30.0,1.75,2.0,54.78,84.01
+runway_beams_12,Beam (moving head),runway_edges,runway,12,265,24,-30.0,-1.75,2.0,-54.78,84.01
+runway_beams_13,Beam (moving head),runway_edges,runway,12,289,24,-26.0,1.75,2.0,54.78,84.01
+runway_beams_14,Beam (moving head),runway_edges,runway,12,313,24,-26.0,-1.75,2.0,-54.78,84.01
+runway_beams_15,Beam (moving head),runway_edges,runway,12,337,24,-22.0,1.75,2.0,54.78,84.01
+runway_beams_16,Beam (moving head),runway_edges,runway,12,361,24,-22.0,-1.75,2.0,-54.78,84.01
+runway_beams_17,Beam (moving head),runway_edges,runway,12,385,24,-18.0,1.75,2.0,54.78,84.01
+runway_beams_18,Beam (moving head),runway_edges,runway,12,409,24,-18.0,-1.75,2.0,-54.78,84.01
+runway_beams_19,Beam (moving head),runway_edges,runway,12,433,24,-14.0,1.75,2.0,54.78,84.01
+runway_beams_20,Beam (moving head),runway_edges,runway,12,457,24,-14.0,-1.75,2.0,-54.78,84.01
+runway_beams_21,Beam (moving head),runway_edges,runway,12,481,24,-10.0,1.75,2.0,54.78,84.01
+runway_beams_22,Beam (moving head),runway_edges,runway,13,1,24,-10.0,-1.75,2.0,-54.78,84.01
+runway_beams_23,Beam (moving head),runway_edges,runway,13,25,24,-6.0,1.75,2.0,54.78,84.01
+runway_beams_24,Beam (moving head),runway_edges,runway,13,49,24,-6.0,-1.75,2.0,-54.78,84.01
+strobes_31,LED strobe bar,strobes,runway,19,481,16,-44.0,1.85,2.0,90.0,60.0
+strobes_32,LED strobe bar,strobes,runway,19,497,16,-44.0,-1.85,2.0,-90.0,60.0
+strobes_33,LED strobe bar,strobes,runway,20,1,16,-32.0,1.85,2.0,90.0,60.0
+strobes_34,LED strobe bar,strobes,runway,20,17,16,-32.0,-1.85,2.0,-90.0,60.0
+strobes_35,LED strobe bar,strobes,runway,20,33,16,-20.0,1.85,2.0,90.0,60.0
+strobes_36,LED strobe bar,strobes,runway,20,49,16,-20.0,-1.85,2.0,-90.0,60.0
+strobes_37,LED strobe bar,strobes,runway,20,65,16,-8.0,1.85,2.0,90.0,60.0
+strobes_38,LED strobe bar,strobes,runway,20,81,16,-8.0,-1.85,2.0,-90.0,60.0
+bstage_beams_01,Beam (moving head),runway_edges,B-stage,14,1,24,14.837,2.832,2.0,22.5,74.23
+bstage_beams_02,Beam (moving head),runway_edges,B-stage,14,25,24,10.832,6.837,2.0,67.5,74.23
+bstage_beams_03,Beam (moving head),runway_edges,B-stage,14,49,24,5.168,6.837,2.0,112.5,74.23
+bstage_beams_04,Beam (moving head),runway_edges,B-stage,14,73,24,1.163,2.832,2.0,157.5,74.23
+bstage_beams_05,Beam (moving head),runway_edges,B-stage,14,97,24,1.163,-2.832,2.0,-157.5,74.23
+bstage_beams_06,Beam (moving head),runway_edges,B-stage,14,121,24,5.168,-6.837,2.0,-112.5,74.23
+bstage_beams_07,Beam (moving head),runway_edges,B-stage,14,145,24,10.832,-6.837,2.0,-67.5,74.23
+bstage_beams_08,Beam (moving head),runway_edges,B-stage,14,169,24,14.837,-2.832,2.0,-22.5,74.23
+side_spots_01,Profile spot (moving head),side_light,imag_sl,15,1,42,-61.32,37.7,9.5,-92.48,-7.63
+side_spots_02,Profile spot (moving head),side_light,imag_sl,15,43,42,-61.32,37.7,13.0,-90.84,-12.13
+side_spots_03,Profile spot (moving head),side_light,imag_sl,15,85,42,-61.32,37.7,16.5,-89.07,-16.81
+side_spots_04,Profile spot (moving head),side_light,imag_sl,15,127,42,-61.32,37.7,20.0,-87.16,-21.6
+side_spots_05,Profile spot (moving head),side_light,imag_sl,15,169,42,-61.32,37.7,23.5,-85.09,-26.43
+side_spots_06,Profile spot (moving head),side_light,imag_sl,15,211,42,-61.32,37.7,27.0,-82.85,-31.2
+blinders_01,4-lite blinder,stadium_blinders,imag_sl,18,1,4,-60.12,38.8,29.0,0.0,-6.0
+strobes_39,LED strobe bar,strobes,imag_sl,20,97,16,-60.07,39.956,29.0,0.0,-4.0
+blinders_02,4-lite blinder,stadium_blinders,imag_sl,18,5,4,-60.12,41.111,29.0,0.0,-6.0
+strobes_40,LED strobe bar,strobes,imag_sl,20,113,16,-60.07,42.267,29.0,0.0,-4.0
+blinders_03,4-lite blinder,stadium_blinders,imag_sl,18,9,4,-60.12,43.422,29.0,0.0,-6.0
+blinders_04,4-lite blinder,stadium_blinders,imag_sl,18,13,4,-60.12,44.578,29.0,0.0,-6.0
+strobes_41,LED strobe bar,strobes,imag_sl,20,129,16,-60.07,45.733,29.0,0.0,-4.0
+blinders_05,4-lite blinder,stadium_blinders,imag_sl,18,17,4,-60.12,46.889,29.0,0.0,-6.0
+strobes_42,LED strobe bar,strobes,imag_sl,20,145,16,-60.07,48.044,29.0,0.0,-4.0
+blinders_06,4-lite blinder,stadium_blinders,imag_sl,18,21,4,-60.12,49.2,29.0,0.0,-6.0
+side_spots_07,Profile spot (moving head),side_light,imag_sr,15,253,42,-61.32,-37.7,9.5,92.48,-7.63
+side_spots_08,Profile spot (moving head),side_light,imag_sr,15,295,42,-61.32,-37.7,13.0,90.84,-12.13
+side_spots_09,Profile spot (moving head),side_light,imag_sr,15,337,42,-61.32,-37.7,16.5,89.07,-16.81
+side_spots_10,Profile spot (moving head),side_light,imag_sr,15,379,42,-61.32,-37.7,20.0,87.16,-21.6
+side_spots_11,Profile spot (moving head),side_light,imag_sr,15,421,42,-61.32,-37.7,23.5,85.09,-26.43
+side_spots_12,Profile spot (moving head),side_light,imag_sr,15,463,42,-61.32,-37.7,27.0,82.85,-31.2
+blinders_07,4-lite blinder,stadium_blinders,imag_sr,18,25,4,-60.12,-49.2,29.0,0.0,-6.0
+strobes_43,LED strobe bar,strobes,imag_sr,20,161,16,-60.07,-48.044,29.0,0.0,-4.0
+blinders_08,4-lite blinder,stadium_blinders,imag_sr,18,29,4,-60.12,-46.889,29.0,0.0,-6.0
+strobes_44,LED strobe bar,strobes,imag_sr,20,177,16,-60.07,-45.733,29.0,0.0,-4.0
+blinders_09,4-lite blinder,stadium_blinders,imag_sr,18,33,4,-60.12,-44.578,29.0,0.0,-6.0
+blinders_10,4-lite blinder,stadium_blinders,imag_sr,18,37,4,-60.12,-43.422,29.0,0.0,-6.0
+strobes_45,LED strobe bar,strobes,imag_sr,20,193,16,-60.07,-42.267,29.0,0.0,-4.0
+blinders_11,4-lite blinder,stadium_blinders,imag_sr,18,41,4,-60.12,-41.111,29.0,0.0,-6.0
+strobes_46,LED strobe bar,strobes,imag_sr,20,209,16,-60.07,-39.956,29.0,0.0,-4.0
+blinders_12,4-lite blinder,stadium_blinders,imag_sr,18,45,4,-60.12,-38.8,29.0,0.0,-6.0
+key_front_01,Profile spot (moving head),key_front,PA wing,16,1,42,-56.4,30.6,25.01,-96.71,-35.08
+key_front_02,Profile spot (moving head),key_front,PA wing,16,43,42,-58.0,30.6,25.01,-85.33,-35.8
+blinders_13,4-lite blinder,stadium_blinders,PA wing,18,49,4,-57.98,30.6,8.0,0.0,-4.0
+blinders_14,4-lite blinder,stadium_blinders,PA wing,18,53,4,-57.98,30.6,11.0,0.0,-4.0
+blinders_15,4-lite blinder,stadium_blinders,PA wing,18,57,4,-57.98,30.6,14.0,0.0,-4.0
+key_front_03,Profile spot (moving head),key_front,PA wing,16,85,42,-56.4,36.6,25.01,-88.06,-39.76
+key_front_04,Profile spot (moving head),key_front,PA wing,16,127,42,-58.0,36.6,25.01,-86.93,-25.38
+blinders_16,4-lite blinder,stadium_blinders,PA wing,18,61,4,-57.98,36.6,8.0,0.0,-4.0
+blinders_17,4-lite blinder,stadium_blinders,PA wing,18,65,4,-57.98,36.6,11.0,0.0,-4.0
+blinders_18,4-lite blinder,stadium_blinders,PA wing,18,69,4,-57.98,36.6,14.0,0.0,-4.0
+key_front_05,Profile spot (moving head),key_front,PA wing,16,169,42,-56.4,-30.6,25.01,46.15,-28.08
+key_front_06,Profile spot (moving head),key_front,PA wing,16,211,42,-58.0,-30.6,25.01,92.57,-25.86
+blinders_19,4-lite blinder,stadium_blinders,PA wing,18,73,4,-57.98,-30.6,8.0,0.0,-4.0
+blinders_20,4-lite blinder,stadium_blinders,PA wing,18,77,4,-57.98,-30.6,11.0,0.0,-4.0
+blinders_21,4-lite blinder,stadium_blinders,PA wing,18,81,4,-57.98,-30.6,14.0,0.0,-4.0
+key_front_07,Profile spot (moving head),key_front,PA wing,16,253,42,-56.4,-36.6,25.01,99.05,-43.4
+key_front_08,Profile spot (moving head),key_front,PA wing,16,295,42,-58.0,-36.6,25.01,29.01,-16.7
+blinders_22,4-lite blinder,stadium_blinders,PA wing,18,85,4,-57.98,-36.6,8.0,0.0,-4.0
+blinders_23,4-lite blinder,stadium_blinders,PA wing,18,89,4,-57.98,-36.6,11.0,0.0,-4.0
+blinders_24,4-lite blinder,stadium_blinders,PA wing,18,93,4,-57.98,-36.6,14.0,0.0,-4.0
+key_front_09,Profile spot (moving head),key_front,tower_sl,16,337,42,28.15,28.3,20.21,-162.2,-10.31
+key_front_10,Profile spot (moving head),key_front,tower_sl,16,379,42,28.15,28.98,20.21,-165.55,-10.67
+key_front_11,Profile spot (moving head),key_front,tower_sl,16,421,42,28.15,29.66,20.21,-166.77,-11.41
+key_front_12,Profile spot (moving head),key_front,tower_sl,16,463,42,28.15,30.34,20.21,-154.25,-10.58
+key_front_13,Profile spot (moving head),key_front,tower_sl,17,1,42,28.15,31.02,20.21,-157.45,-10.18
+key_front_14,Profile spot (moving head),key_front,tower_sl,17,43,42,28.15,31.7,20.21,-168.65,-10.61
+follow_01,Follow spot (operated),follow_spots,tower_sl,,,,29.5,29.3,19.2,-162.42,-8.9
+follow_02,Follow spot (operated),follow_spots,tower_sl,,,,29.5,30.7,19.2,-161.64,-8.86
+key_front_15,Profile spot (moving head),key_front,tower_sr,17,85,42,28.15,-31.7,20.21,165.46,-11.35
+key_front_16,Profile spot (moving head),key_front,tower_sr,17,127,42,28.15,-31.02,20.21,164.32,-10.61
+key_front_17,Profile spot (moving head),key_front,tower_sr,17,169,42,28.15,-30.34,20.21,153.3,-9.69
+key_front_18,Profile spot (moving head),key_front,tower_sr,17,211,42,28.15,-29.66,20.21,169.93,-10.65
+key_front_19,Profile spot (moving head),key_front,tower_sr,17,253,42,28.15,-28.98,20.21,158.58,-10.26
+key_front_20,Profile spot (moving head),key_front,tower_sr,17,295,42,28.15,-28.3,20.21,162.2,-10.31
+follow_03,Follow spot (operated),follow_spots,tower_sr,,,,29.5,-30.7,19.2,161.64,-8.86
+follow_04,Follow spot (operated),follow_spots,tower_sr,,,,29.5,-29.3,19.2,162.42,-8.9

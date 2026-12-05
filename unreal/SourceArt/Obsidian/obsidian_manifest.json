@@ -1,0 +1,224 @@
+{
+ "frame": "showroom local: origin mid back wall on the floor, +X out through the storefront (m)",
+ "atlas": "T_Obsidian_Signs.png",
+ "regions": {
+  "wall": [
+   0,
+   0,
+   4096,
+   1024
+  ],
+  "specs": [
+   0,
+   1024,
+   2048,
+   2048
+  ],
+  "blueprint": [
+   2048,
+   1024,
+   3584,
+   2048
+  ],
+  "crest": [
+   3584,
+   1024,
+   4096,
+   1536
+  ],
+  "launch": [
+   0,
+   2048,
+   4096,
+   2304
+  ],
+  "wordmark": [
+   0,
+   2304,
+   4096,
+   2560
+  ],
+  "stadium": [
+   0,
+   2560,
+   4096,
+   2816
+  ],
+  "ribbon": [
+   0,
+   2816,
+   4096,
+   3072
+  ],
+  "banner0": [
+   0,
+   3072,
+   512,
+   4096
+  ],
+  "banner1": [
+   512,
+   3072,
+   1024,
+   4096
+  ],
+  "banner2": [
+   1024,
+   3072,
+   1536,
+   4096
+  ],
+  "banner3": [
+   1536,
+   3072,
+   2048,
+   4096
+  ],
+  "banner4": [
+   2048,
+   3072,
+   2560,
+   4096
+  ],
+  "banner5": [
+   2560,
+   3072,
+   3072,
+   4096
+  ],
+  "banner6": [
+   3072,
+   3072,
+   3584,
+   4096
+  ],
+  "banner7": [
+   3584,
+   3072,
+   4096,
+   4096
+  ]
+ },
+ "parts": [
+  {
+   "file": "SM_Obsidian_Showroom_H60.fbx",
+   "H": 6.0,
+   "solid": true,
+   "tris": 2740,
+   "slots": [
+    "ObsFloor",
+    "ObsGold",
+    "ObsWall",
+    "ObsGlass",
+    "ObsGloss",
+    "ObsRope",
+    "ObsStone"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_ShowroomGlow_H60.fbx",
+   "H": 6.0,
+   "solid": false,
+   "tris": 860,
+   "slots": [
+    "ObsScreen",
+    "ObsLightGold",
+    "ObsLightWhite"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_Showroom_H65.fbx",
+   "H": 6.5,
+   "solid": true,
+   "tris": 2740,
+   "slots": [
+    "ObsFloor",
+    "ObsGold",
+    "ObsWall",
+    "ObsGlass",
+    "ObsGloss",
+    "ObsRope",
+    "ObsStone"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_ShowroomGlow_H65.fbx",
+   "H": 6.5,
+   "solid": false,
+   "tris": 860,
+   "slots": [
+    "ObsScreen",
+    "ObsLightGold",
+    "ObsLightWhite"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_Turntable.fbx",
+   "solid": true,
+   "tris": 480,
+   "slots": [
+    "ObsFloor",
+    "ObsGloss",
+    "ObsGold"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_V8.fbx",
+   "solid": true,
+   "frame": "car: X forward, origin on the ground at the middle of the wheelbase"
+  },
+  {
+   "file": "SM_Obsidian_Ribbons.fbx",
+   "frame": "venue",
+   "tris": 22048,
+   "solid": false,
+   "slots": [
+    "ObsRibbon",
+    "ObsWall"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_CentreRing.fbx",
+   "frame": "venue",
+   "tris": 2064,
+   "solid": false,
+   "slots": [
+    "ObsRibbon",
+    "ObsGold"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_Roof.fbx",
+   "frame": "venue",
+   "tris": 1024,
+   "solid": false,
+   "slots": [
+    "ObsScreen"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_Monuments.fbx",
+   "frame": "venue",
+   "tris": 480,
+   "solid": true,
+   "slots": [
+    "ObsGloss",
+    "ObsWall",
+    "ObsGold",
+    "ObsScreen",
+    "ObsLightGold"
+   ]
+  },
+  {
+   "file": "SM_Obsidian_Banners.fbx",
+   "frame": "venue",
+   "tris": 2508,
+   "solid": false,
+   "slots": [
+    "ObsScreen",
+    "ObsGold"
+   ]
+  }
+ ],
+ "ribbon_texture": "T_Obsidian_Ribbon.png"
+}

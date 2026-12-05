@@ -1,0 +1,168 @@
+{
+ "frame": "venue model metres; Unreal: (x, -y, z) * 100 at the venue actor, yaw -> -yaw",
+ "parts": [
+  {
+   "file": "SM_Suite_Shell_L4.fbx",
+   "frame": "venue",
+   "tris": 94570,
+   "slots": [
+    "Carpet",
+    "Plaster",
+    "WoodVeneer",
+    "BrushedSteel",
+    "GlassClear",
+    "CeilingLight",
+    "Concrete",
+    "Fascia",
+    "LuxWall",
+    "LuxGloss",
+    "LuxMarble",
+    "LuxCeiling",
+    "Gold",
+    "CoveLight",
+    "Velvet"
+   ]
+  },
+  {
+   "file": "SM_Suite_Shell_L5.fbx",
+   "frame": "venue",
+   "tris": 94570,
+   "slots": [
+    "Carpet",
+    "Plaster",
+    "WoodVeneer",
+    "BrushedSteel",
+    "GlassClear",
+    "CeilingLight",
+    "Concrete",
+    "Fascia",
+    "LuxWall",
+    "LuxGloss",
+    "LuxMarble",
+    "LuxCeiling",
+    "Gold",
+    "CoveLight",
+    "Velvet"
+   ]
+  },
+  {
+   "file": "SM_Suite_Bar.fbx",
+   "frame": "own",
+   "tris": 1628,
+   "slots": [
+    "BrushedSteel",
+    "GlassClear",
+    "Bottle",
+    "Mirror",
+    "LuxGloss",
+    "LuxMarble",
+    "Gold",
+    "CoveLight"
+   ]
+  },
+  {
+   "file": "SM_Suite_Buffet.fbx",
+   "frame": "own",
+   "tris": 192,
+   "slots": [
+    "BrushedSteel",
+    "Porcelain",
+    "LuxGloss",
+    "LuxMarble",
+    "Gold",
+    "CoveLight"
+   ]
+  },
+  {
+   "file": "SM_Suite_Sofa.fbx",
+   "frame": "own",
+   "tris": 132,
+   "slots": [
+    "Gold",
+    "Velvet"
+   ]
+  },
+  {
+   "file": "SM_Suite_LoungeChair.fbx",
+   "frame": "own",
+   "tris": 60,
+   "slots": [
+    "Leather",
+    "Gold"
+   ]
+  },
+  {
+   "file": "SM_Suite_CoffeeTable.fbx",
+   "frame": "own",
+   "tris": 36,
+   "slots": [
+    "LuxGloss",
+    "LuxMarble",
+    "Gold"
+   ]
+  },
+  {
+   "file": "SM_Suite_HighTop.fbx",
+   "frame": "own",
+   "tris": 920,
+   "slots": [
+    "Leather",
+    "LuxMarble",
+    "Gold"
+   ]
+  },
+  {
+   "file": "SM_Suite_Stool.fbx",
+   "frame": "own",
+   "tris": 184,
+   "slots": [
+    "Leather",
+    "Gold"
+   ]
+  },
+  {
+   "file": "SM_Suite_TV.fbx",
+   "frame": "own",
+   "tris": 48,
+   "slots": [
+    "Fixture",
+    "Screen",
+    "LuxGloss",
+    "CoveLight"
+   ]
+  },
+  {
+   "file": "SM_Suite_Restroom.fbx",
+   "frame": "own",
+   "tris": 132,
+   "slots": [
+    "Plaster",
+    "WoodVeneer",
+    "Mirror",
+    "Porcelain",
+    "LuxWall",
+    "LuxMarble"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "level": 4,
+   "floor_z_m": 25.89,
+   "suites": 94,
+   "arc_m": 526.9
+  },
+  {
+   "level": 5,
+   "floor_z_m": 30.81,
+   "suites": 94,
+   "arc_m": 526.9
+  }
+ ],
+ "bowl": {
+  "file": "SM_Stadium_Main_Bowl_Suites.fbx",
+  "replaces": "SM_Stadium_Main_Bowl",
+  "faces_cut": 786
+ },
+ "suites": 188
+}

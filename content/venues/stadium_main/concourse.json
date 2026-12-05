@@ -1,0 +1,1432 @@
+{
+ "venue": "Stadium_Main",
+ "note": "Concourse vendor units and ad faces (venue frame, metres). Brands are StageVerse's own placeholders: sell a unit and swap its sign and menu.",
+ "quadrants": {
+  "N": {
+   "name": "North",
+   "colour_rgb": [
+    46,
+    124,
+    235
+   ]
+  },
+  "E": {
+   "name": "East",
+   "colour_rgb": [
+    226,
+    52,
+    134
+   ]
+  },
+  "S": {
+   "name": "South",
+   "colour_rgb": [
+    20,
+    178,
+    156
+   ]
+  },
+  "W": {
+   "name": "West",
+   "colour_rgb": [
+    244,
+    160,
+    28
+   ]
+  }
+ },
+ "brands": [
+  {
+   "id": "grill",
+   "name": "Encore Grill",
+   "tagline": "BURGERS  \u00b7  CHICKEN  \u00b7  FRIES",
+   "menu": [
+    {
+     "item": "Smash Burger",
+     "price_usd": 14
+    },
+    {
+     "item": "Double Encore",
+     "price_usd": 18
+    },
+    {
+     "item": "Crispy Chicken Sandwich",
+     "price_usd": 15
+    },
+    {
+     "item": "Chicken Tenders + Fries",
+     "price_usd": 16
+    },
+    {
+     "item": "Loaded Fries",
+     "price_usd": 11
+    },
+    {
+     "item": "Veggie Burger",
+     "price_usd": 14
+    },
+    {
+     "item": "Fountain Soda",
+     "price_usd": 7
+    },
+    {
+     "item": "Bottled Water",
+     "price_usd": 6
+    }
+   ]
+  },
+  {
+   "id": "pizza",
+   "name": "Backline Pizza",
+   "tagline": "HAND-TOSSED  \u00b7  BY THE SLICE",
+   "menu": [
+    {
+     "item": "Cheese Slice",
+     "price_usd": 9
+    },
+    {
+     "item": "Pepperoni Slice",
+     "price_usd": 10
+    },
+    {
+     "item": "Margherita Slice",
+     "price_usd": 10
+    },
+    {
+     "item": "Whole Pie",
+     "price_usd": 38
+    },
+    {
+     "item": "Garlic Knots",
+     "price_usd": 8
+    },
+    {
+     "item": "Caesar Salad",
+     "price_usd": 11
+    },
+    {
+     "item": "Fountain Soda",
+     "price_usd": 7
+    },
+    {
+     "item": "Draft Beer",
+     "price_usd": 14
+    }
+   ]
+  },
+  {
+   "id": "tacos",
+   "name": "Halo Tacos",
+   "tagline": "STREET TACOS  \u00b7  NACHOS  \u00b7  ELOTE",
+   "menu": [
+    {
+     "item": "Carne Asada Tacos (3)",
+     "price_usd": 16
+    },
+    {
+     "item": "Al Pastor Tacos (3)",
+     "price_usd": 15
+    },
+    {
+     "item": "Chicken Tinga Tacos (3)",
+     "price_usd": 15
+    },
+    {
+     "item": "Loaded Nachos",
+     "price_usd": 14
+    },
+    {
+     "item": "Street Corn",
+     "price_usd": 8
+    },
+    {
+     "item": "Chips + Guac",
+     "price_usd": 10
+    },
+    {
+     "item": "Agua Fresca",
+     "price_usd": 8
+    },
+    {
+     "item": "Margarita",
+     "price_usd": 17
+    }
+   ]
+  },
+  {
+   "id": "dogs",
+   "name": "Front Row Dogs",
+   "tagline": "HOT DOGS  \u00b7  SAUSAGES  \u00b7  PRETZELS",
+   "menu": [
+    {
+     "item": "Stadium Dog",
+     "price_usd": 9
+    },
+    {
+     "item": "Chili Cheese Dog",
+     "price_usd": 12
+    },
+    {
+     "item": "Spicy Sausage",
+     "price_usd": 12
+    },
+    {
+     "item": "Giant Pretzel",
+     "price_usd": 9
+    },
+    {
+     "item": "Popcorn",
+     "price_usd": 8
+    },
+    {
+     "item": "Peanuts",
+     "price_usd": 7
+    },
+    {
+     "item": "Fountain Soda",
+     "price_usd": 7
+    },
+    {
+     "item": "Draft Beer",
+     "price_usd": 14
+    }
+   ]
+  },
+  {
+   "id": "brews",
+   "name": "Soundcheck Brews",
+   "tagline": "DRAFT BEER  \u00b7  SELTZER  \u00b7  CIDER",
+   "menu": [
+    {
+     "item": "Domestic Draft 24oz",
+     "price_usd": 15
+    },
+    {
+     "item": "Craft IPA 20oz",
+     "price_usd": 17
+    },
+    {
+     "item": "Hazy Pale Ale",
+     "price_usd": 17
+    },
+    {
+     "item": "Hard Seltzer",
+     "price_usd": 15
+    },
+    {
+     "item": "Cider",
+     "price_usd": 15
+    },
+    {
+     "item": "Canned Wine",
+     "price_usd": 16
+    },
+    {
+     "item": "N/A Beer",
+     "price_usd": 9
+    },
+    {
+     "item": "Bottled Water",
+     "price_usd": 6
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "name": "Golden Hour",
+   "tagline": "COCKTAILS  \u00b7  WINE  \u00b7  SPIRITS",
+   "menu": [
+    {
+     "item": "Golden Hour Spritz",
+     "price_usd": 18
+    },
+    {
+     "item": "Spicy Margarita",
+     "price_usd": 18
+    },
+    {
+     "item": "Old Fashioned",
+     "price_usd": 19
+    },
+    {
+     "item": "Espresso Martini",
+     "price_usd": 19
+    },
+    {
+     "item": "Sparkling Wine",
+     "price_usd": 17
+    },
+    {
+     "item": "Red / White Wine",
+     "price_usd": 16
+    },
+    {
+     "item": "Premium Mixed Drink",
+     "price_usd": 17
+    },
+    {
+     "item": "Mocktail",
+     "price_usd": 11
+    }
+   ]
+  },
+  {
+   "id": "sweet",
+   "name": "Sweet Encore",
+   "tagline": "SOFT SERVE  \u00b7  CHURROS  \u00b7  SHAKES",
+   "menu": [
+    {
+     "item": "Soft Serve Cone",
+     "price_usd": 8
+    },
+    {
+     "item": "Sundae",
+     "price_usd": 11
+    },
+    {
+     "item": "Churros (3)",
+     "price_usd": 9
+    },
+    {
+     "item": "Milkshake",
+     "price_usd": 12
+    },
+    {
+     "item": "Cotton Candy",
+     "price_usd": 8
+    },
+    {
+     "item": "Funnel Cake",
+     "price_usd": 12
+    },
+    {
+     "item": "Lemonade",
+     "price_usd": 8
+    },
+    {
+     "item": "Bottled Water",
+     "price_usd": 6
+    }
+   ]
+  },
+  {
+   "id": "coffee",
+   "name": "Sub Floor Coffee",
+   "tagline": "ESPRESSO  \u00b7  COLD BREW  \u00b7  PASTRY",
+   "menu": [
+    {
+     "item": "Drip Coffee",
+     "price_usd": 5
+    },
+    {
+     "item": "Latte",
+     "price_usd": 7
+    },
+    {
+     "item": "Cold Brew",
+     "price_usd": 7
+    },
+    {
+     "item": "Iced Matcha",
+     "price_usd": 8
+    },
+    {
+     "item": "Hot Chocolate",
+     "price_usd": 6
+    },
+    {
+     "item": "Croissant",
+     "price_usd": 6
+    },
+    {
+     "item": "Cookie",
+     "price_usd": 5
+    },
+    {
+     "item": "Bottled Water",
+     "price_usd": 6
+    }
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "L6-S-01",
+   "level": 6,
+   "quadrant": "S",
+   "type": "concession",
+   "brand": "ENCORE GRILL",
+   "width_m": 12.0,
+   "theta_deg": 3.6,
+   "pos_m": [
+    160.15,
+    9.96,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-01",
+   "level": 6,
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 3.6,
+   "pos_m": [
+    173.47,
+    11.37,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-S-02",
+   "level": 6,
+   "quadrant": "S",
+   "type": "concession",
+   "brand": "HALO TACOS",
+   "width_m": 12.0,
+   "theta_deg": 14.3,
+   "pos_m": [
+    154.09,
+    39.24,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-02",
+   "level": 6,
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 24.7,
+   "pos_m": [
+    153.64,
+    72.27,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-S-04",
+   "level": 6,
+   "quadrant": "S",
+   "type": "concession",
+   "brand": "SOUNDCHECK BREWS",
+   "width_m": 12.0,
+   "theta_deg": 35.4,
+   "pos_m": [
+    124.59,
+    88.43,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-E-05",
+   "level": 6,
+   "quadrant": "E",
+   "type": "bar",
+   "brand": "GOLDEN HOUR",
+   "width_m": 16.0,
+   "theta_deg": 47.3,
+   "pos_m": [
+    99.42,
+    107.86,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-E-06",
+   "level": 6,
+   "quadrant": "E",
+   "type": "concession",
+   "brand": "BACKLINE PIZZA",
+   "width_m": 12.0,
+   "theta_deg": 64.6,
+   "pos_m": [
+    58.19,
+    122.33,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-E-07",
+   "level": 6,
+   "quadrant": "E",
+   "type": "concession",
+   "brand": "SWEET ENCORE",
+   "width_m": 12.0,
+   "theta_deg": 125.5,
+   "pos_m": [
+    -82.16,
+    115.12,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-04",
+   "level": 6,
+   "quadrant": "E",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 125.5,
+   "pos_m": [
+    -86.81,
+    127.73,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-N-09",
+   "level": 6,
+   "quadrant": "N",
+   "type": "concession",
+   "brand": "FRONT ROW DOGS",
+   "width_m": 12.0,
+   "theta_deg": 147.5,
+   "pos_m": [
+    -129.14,
+    82.35,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-05",
+   "level": 6,
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 147.5,
+   "pos_m": [
+    -138.91,
+    91.57,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-N-10",
+   "level": 6,
+   "quadrant": "N",
+   "type": "concession",
+   "brand": "SUB FLOOR COFFEE",
+   "width_m": 12.0,
+   "theta_deg": 158.4,
+   "pos_m": [
+    -146.17,
+    57.77,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-N-11",
+   "level": 6,
+   "quadrant": "N",
+   "type": "bar",
+   "brand": "GOLDEN HOUR",
+   "width_m": 16.0,
+   "theta_deg": 169.9,
+   "pos_m": [
+    -157.46,
+    27.97,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-06",
+   "level": 6,
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 169.9,
+   "pos_m": [
+    -169.9,
+    31.89,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-N-12",
+   "level": 6,
+   "quadrant": "N",
+   "type": "concession",
+   "brand": "ENCORE GRILL",
+   "width_m": 12.0,
+   "theta_deg": 181.3,
+   "pos_m": [
+    -160.7,
+    -3.77,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-N-13",
+   "level": 6,
+   "quadrant": "N",
+   "type": "concession",
+   "brand": "HALO TACOS",
+   "width_m": 12.0,
+   "theta_deg": 192.1,
+   "pos_m": [
+    -155.35,
+    -33.2,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-07",
+   "level": 6,
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 192.1,
+   "pos_m": [
+    -168.12,
+    -37.36,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-N-15",
+   "level": 6,
+   "quadrant": "N",
+   "type": "concession",
+   "brand": "SOUNDCHECK BREWS",
+   "width_m": 12.0,
+   "theta_deg": 213.2,
+   "pos_m": [
+    -127.58,
+    -83.44,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-08",
+   "level": 6,
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 213.2,
+   "pos_m": [
+    -137.41,
+    -92.6,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-W-16",
+   "level": 6,
+   "quadrant": "W",
+   "type": "bar",
+   "brand": "GOLDEN HOUR",
+   "width_m": 16.0,
+   "theta_deg": 225.2,
+   "pos_m": [
+    -103.46,
+    -104.15,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-W-17",
+   "level": 6,
+   "quadrant": "W",
+   "type": "concession",
+   "brand": "BACKLINE PIZZA",
+   "width_m": 12.0,
+   "theta_deg": 286.2,
+   "pos_m": [
+    36.44,
+    -125.18,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-W-18",
+   "level": 6,
+   "quadrant": "W",
+   "type": "concession",
+   "brand": "SWEET ENCORE",
+   "width_m": 12.0,
+   "theta_deg": 305.0,
+   "pos_m": [
+    81.32,
+    -116.06,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-10",
+   "level": 6,
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 316.1,
+   "pos_m": [
+    114.28,
+    -114.38,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-S-20",
+   "level": 6,
+   "quadrant": "S",
+   "type": "concession",
+   "brand": "FRONT ROW DOGS",
+   "width_m": 12.0,
+   "theta_deg": 326.9,
+   "pos_m": [
+    128.71,
+    -84.01,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-S-21",
+   "level": 6,
+   "quadrant": "S",
+   "type": "concession",
+   "brand": "SUB FLOOR COFFEE",
+   "width_m": 12.0,
+   "theta_deg": 337.8,
+   "pos_m": [
+    145.7,
+    -59.43,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-CART-11",
+   "level": 6,
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 337.8,
+   "pos_m": [
+    157.28,
+    -66.25,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L6-S-22",
+   "level": 6,
+   "quadrant": "S",
+   "type": "bar",
+   "brand": "GOLDEN HOUR",
+   "width_m": 16.0,
+   "theta_deg": 349.3,
+   "pos_m": [
+    157.03,
+    -29.65,
+    33.08
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L300-CART-01",
+   "level": "300",
+   "quadrant": "E",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 73.9,
+   "pos_m": [
+    34.77,
+    120.67,
+    38.7
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L300-CART-02",
+   "level": "300",
+   "quadrant": "E",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 99.9,
+   "pos_m": [
+    -21.45,
+    122.64,
+    38.7
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L300-CART-03",
+   "level": "300",
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 180.2,
+   "pos_m": [
+    -153.0,
+    -0.54,
+    38.7
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L300-CART-04",
+   "level": "300",
+   "quadrant": "W",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 254.0,
+   "pos_m": [
+    -34.71,
+    -120.66,
+    38.7
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L300-CART-05",
+   "level": "300",
+   "quadrant": "W",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 280.0,
+   "pos_m": [
+    21.44,
+    -121.62,
+    38.7
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L300-CART-06",
+   "level": "300",
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 358.9,
+   "pos_m": [
+    157.97,
+    -2.98,
+    38.7
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-01",
+   "level": "400",
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 9,
+   "pos_m": [
+    182.82,
+    28.96,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-02",
+   "level": "400",
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 33,
+   "pos_m": [
+    150.58,
+    97.79,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-03",
+   "level": "400",
+   "quadrant": "E",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 81,
+   "pos_m": [
+    23.83,
+    150.47,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-04",
+   "level": "400",
+   "quadrant": "E",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 105,
+   "pos_m": [
+    -38.05,
+    141.99,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-05",
+   "level": "400",
+   "quadrant": "E",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 129,
+   "pos_m": [
+    -108.43,
+    133.9,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-06",
+   "level": "400",
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 153,
+   "pos_m": [
+    -161.0,
+    82.04,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-07",
+   "level": "400",
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 177,
+   "pos_m": [
+    -169.62,
+    8.89,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-08",
+   "level": "400",
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 201,
+   "pos_m": [
+    -167.81,
+    -64.42,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-09",
+   "level": "400",
+   "quadrant": "N",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 225,
+   "pos_m": [
+    -121.62,
+    -121.62,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-10",
+   "level": "400",
+   "quadrant": "W",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 249,
+   "pos_m": [
+    -57.77,
+    -150.49,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-11",
+   "level": "400",
+   "quadrant": "W",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 273,
+   "pos_m": [
+    7.75,
+    -147.85,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-12",
+   "level": "400",
+   "quadrant": "W",
+   "type": "cart",
+   "brand": "Pretzels + Popcorn",
+   "width_m": 2.6,
+   "theta_deg": 297,
+   "pos_m": [
+    71.98,
+    -141.27,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-13",
+   "level": "400",
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Ice Cold Beer",
+   "width_m": 2.6,
+   "theta_deg": 321,
+   "pos_m": [
+    131.61,
+    -106.58,
+    48.52
+   ],
+   "for_sale": true
+  },
+  {
+   "id": "L400-CART-14",
+   "level": "400",
+   "quadrant": "S",
+   "type": "cart",
+   "brand": "Fresh Lemonade",
+   "width_m": 2.6,
+   "theta_deg": 345,
+   "pos_m": [
+    173.77,
+    -46.56,
+    48.52
+   ],
+   "for_sale": true
+  }
+ ],
+ "ad_faces": [
+  {
+   "id": "L6-MURAL-01",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 8.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-01",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 8.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-02",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 19.7,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-02",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 19.7,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-03",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 29.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-03",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 29.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-04",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 40.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-04",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 40.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-06",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 70.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-06",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 70.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-07",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 131.3,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-07",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 131.3,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-08",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 141.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-08",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 141.9,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-09",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 153.0,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-09",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 153.0,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-10",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 163.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-10",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 163.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-11",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 176.0,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-11",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 176.0,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-12",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 186.7,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-12",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 186.7,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-13",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 197.5,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-13",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 197.5,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-14",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 207.7,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-14",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 207.7,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-15",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 218.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-15",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 218.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-16",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 231.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-16",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 231.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-18",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 310.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-18",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 310.8,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-19",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 321.3,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-19",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 321.3,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-20",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 332.3,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-20",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 332.3,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-21",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 343.2,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-21",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 343.2,
+   "for_sale": true
+  },
+  {
+   "id": "L6-MURAL-22",
+   "type": "mural 12 x 3 m",
+   "level": 6,
+   "theta_deg": 355.4,
+   "for_sale": true
+  },
+  {
+   "id": "L6-TOTEM-22",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": 6,
+   "theta_deg": 355.4,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-00",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 3,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-04",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 27,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-16",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 99,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-20",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 123,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-24",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 147,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-28",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 171,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-32",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 195,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-36",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 219,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-40",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 243,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-44",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 267,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-48",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 291,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-52",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 315,
+   "for_sale": true
+  },
+  {
+   "id": "L400-TOTEM-56",
+   "type": "totem, 2 faces 1.1 x 1.65 m",
+   "level": "400",
+   "theta_deg": 339,
+   "for_sale": true
+  }
+ ]
+}

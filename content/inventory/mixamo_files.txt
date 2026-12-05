@@ -1,0 +1,76 @@
+# Files in ~/Documents/StageVerse_Mixamo (names and sizes only; the files are not in the repo)
+# bytes<TAB>path
+3412033	Arizona Dance Pack.zip
+1542656	Arizona Rae Walk 2.fbx
+394720	Arizona Rae Walk.fbx
+1982336	Arms Hip Hop Dance.fbx
+479072	Backward Walking Turn.fbx
+2255936	Bellydancing.fbx
+680976	Booty Hip Hop Dance.fbx
+502080	Cheering 1.fbx
+473776	Cheering 2.fbx
+509520	Cheering While Sitting 2.fbx
+647744	Cheering While Sitting 3.fbx
+564816	Cheering While Sitting 4.fbx
+494544	Cheering While Sitting.fbx
+354400	Clapping 1.fbx
+354384	Clapping sitting 1.fbx
+509840	Dancing 2.fbx
+779328	Dancing 3.fbx
+1938288	Dancing 4.fbx
+629072	Dancing Maraschino Step.fbx
+1545776	Dancing Twerk.fbx
+1237536	Dancing.fbx
+826000	Excited 2.fbx
+826000	Excited.fbx
+268144	Female Dance Pose 2.fbx
+268144	Female Dance Pose 3.fbx
+268144	Female Dance Pose 4.fbx
+268144	Female Dance Pose.fbx
+413616	Female Start Walking.fbx
+386624	Female Stop Walking.fbx
+356912	Female Walk.fbx
+490800	Fist Pump.fbx
+1095680	Happy.fbx
+1261152	Hip Hop Dancing 1.fbx
+1527424	Hip Hop Dancing 10.fbx
+1490064	Hip Hop Dancing 2.fbx
+567840	Hip Hop Dancing 3.fbx
+1213168	Hip Hop Dancing 4.fbx
+720656	Hip Hop Dancing 5.fbx
+1710816	Hip Hop Dancing 6.fbx
+587616	Hip Hop Dancing 7.fbx
+1417968	Hip Hop Dancing 8.fbx
+620496	Hip Hop Dancing 9.fbx
+472160	Jazz Dancing 2.fbx
+572368	Jazz Dancing 3.fbx
+438096	Jazz Dancing 4.fbx
+663600	Jazz Dancing.fbx
+470064	Joyful Jump.fbx
+1614336	Northern Soul Dance.fbx
+1188176	Northern Soul Floor Combo.fbx
+926880	Northern Soul Floor Spin.fbx
+1031920	Northern Soul Spin Combo.fbx
+724144	Northern Soul Spin.fbx
+1054608	Salsa Dancing 2.fbx
+1995952	Salsa Dancing.fbx
+2446576	Samba Dancing 2.fbx
+2091936	Samba Dancing 3.fbx
+1123824	Samba Dancing 4.fbx
+2544256	Samba Dancing 5.fbx
+1834176	Samba Dancing.fbx
+927376	Shuffling.fbx
+844192	Sitting Clap.fbx
+1626448	Slide Hip Hop Dance.fbx
+651760	Standing Cheering 1.fbx
+651760	Standing Cheering 2.fbx
+563376	Start Walking.fbx
+755616	Step Hip Hop Dance.fbx
+3308256	Talking On Phone.fbx
+944368	Walk In Circle.fbx
+380496	Walking 2.fbx
+372032	Walking 3.fbx
+364976	Walking Turn 180.fbx
+366208	Walking.fbx
+1521984	Wave Hip Hop Dance.fbx
+638800	crowd Dancing.fbx
