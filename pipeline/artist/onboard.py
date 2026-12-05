@@ -13,7 +13,8 @@ videos of their own. This runs every step we did by hand for Arizona Rae, skippi
   plans     a first-draft choreo plan for every song without one (auto_plan.py); hand-made plans are kept
   setlist   the set list (song order, show jobs) if there is none
   routines  phrase-by-phrase moves on every plan (make_routines.py), the signature routine on the hooks
-  unreal    prints the two Unreal commands that put the artist on stage and build the show
+  unreal    prints the two Unreal commands that put the artist on stage and build the show (opening with her walk
+            from the backstage dressing room to centre stage; "walkOn": false in artist.json skips it)
 
     python pipeline/artist/onboard.py content/artists/<slug>/artist.json --blender-python <bpy python> \
         [--audio-python <python with librosa>] [--gem <GEM-X dir> --gem-python <its python>] [--mixamo <dir>] \
@@ -35,6 +36,7 @@ REPO = Path(__file__).resolve().parents[2]
 STEPS = ["avatar", "library", "videos", "songs", "plans", "setlist", "routines", "unreal"]
 TEMPLATE = REPO / "unreal/SourceArt/Crowd/Scanned3DPeoplePack/People/rp_sophia_rigged_003_ue4.fbx"
 DANCER_ANIMS = REPO / "unreal/SourceArt/Characters/Dancers/Anims"
+CIRCULATION = REPO / "content/venues/stadium_main/circulation.json"  # backstage: dressing room -> stage path
 
 
 def camel(title: str) -> str:
@@ -168,12 +170,14 @@ class Onboard:
         level = "/Game/Venues/Stadium_Main/Stadium_Main_Blockout"
         repo = "<repo>"
         rel = lambda p: f"{repo}/{Path(p).relative_to(REPO)}"  # noqa: E731
+        # the show opens with the artist in the backstage dressing room, walking the tunnel to the stage
+        walk = f" --walk-on {rel(CIRCULATION)}" if self.art.get("walkOn", True) else ""
         print("\nIn Unreal (editor closed), from the project folder:")
         print(f'  UnrealEditor-Cmd <Project>.uproject -run=pythonscript -script="{repo}/unreal/Scripts/place_performer.py '
               f'--kit {rel(kit)} --level {level} --fbx {rel(self.rig)} --name {self.id} --reimport"')
         print(f'  UnrealEditor-Cmd <Project>.uproject -run=pythonscript -script="{repo}/unreal/Scripts/build_show.py '
               f'--setlist {rel(self.plans / "setlist.json")} --kit {rel(kit)} --anims {rel(self.anims)} --level {level} '
-              f'--name {self.id} --dancer-anims {rel(DANCER_ANIMS)}"')
+              f'--name {self.id} --dancer-anims {rel(DANCER_ANIMS)}{walk}"')
 
 
 def main() -> None:

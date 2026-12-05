@@ -49,7 +49,7 @@ It runs these steps in order and skips anything already done (`--force <step>` r
 | plans | A first-draft show for every song: pose intro, verses, hooks on the signature routine, downstage on the second hook, dancers from the first pre-chorus | seconds |
 | setlist | The running order | seconds |
 | routines | Every section broken into 8-count phrases of real moves, each played in time with the song | seconds |
-| unreal | Prints the two Unreal commands: put the artist on stage, build the show | - |
+| unreal | Prints the two Unreal commands: put the artist on stage, build the show. The show opens with the artist in the backstage dressing room, walking the tunnel to centre stage (`"walkOn": false` skips it) | - |
 
 Then, on the Mac with Unreal closed, run the two printed commands (Claude Code can run them for you), open
 the level and press Play.

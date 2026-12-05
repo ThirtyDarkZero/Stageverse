@@ -15,6 +15,10 @@ What it builds:
       a held pose for "pose" sections);
       background dancers (SV_Dancer_NN actors): formations from the plans' dancers blocks, walking or running
       between formations, entering from and leaving to the wings, dancing in unison or in canon.
+  - With --walk-on <repo>/content/venues/stadium_main/circulation.json: the show opens with her in the backstage
+    dressing room (artist_start); she walks the gold-line path through the tunnel and up to her mark at a human
+    pace (about 33 s for the 39 m walk), turning at each corner, then the first song starts. The IMAG camera
+    follows her the whole way.
   - A Level Sequence actor that auto-plays it, so pressing Play starts the show.
   - If the level has the IMAG camera (build_production.py, step "bowl"), it is keyed to follow the performer, so
     the sky board and IMAG screens show her live all show.
@@ -80,6 +84,9 @@ def args():
     ap.add_argument("--dancer-mesh", help="skeletal mesh asset path for the dancers")
     ap.add_argument("--dancer-fbx", help="dancer FBX to import onto the performer's skeleton")
     ap.add_argument("--no-dancers", action="store_true")
+    ap.add_argument("--walk-on", help="venue circulation.json with a 'backstage' block: the show opens with her in "
+                    "the dressing room (artist_start) and she walks path_m to the stage before the first song")
+    ap.add_argument("--walk-on-speed", type=float, default=1.25, help="her backstage walking pace, m/s")
     ap.add_argument("--dancer-anims", help="folder of A_Dancer_*.fbx (the moves on the scanned people's skeleton); with "
                     "it the dancers are the scanned people from the crowd pack, dressed as themselves")
     ap.add_argument("--dancer-people", help="comma list of scanned people (default: three women, three men)")
@@ -366,6 +373,64 @@ def unwrap(prev, yaw):
     return yaw
 
 
+WALK_ON_HOLD_MS = 2500  # she stands in the dressing room a moment before setting off
+WALK_ON_SETTLE_MS = 1500  # on her mark, a breath before the first song
+WALK_ON_EASE_MS = 600  # speeding up out of the room and slowing onto the mark
+
+
+def walk_on_ms(pts, speed):
+    """How long the backstage walk takes at a human pace (cm points), easing in and out."""
+    d = sum(math.dist(p, q) for p, q in zip(pts, pts[1:])) / 100.0
+    return d / speed * 1000.0 + WALK_ON_EASE_MS
+
+
+def key_walk_on(pts, speed, t0, key, turn, to_yaw, clip, natural_speed):
+    """Key her walk along pts (world cm) from t0: ease out of the room, cruise, turn at each corner (into the
+    tunnel, up the ramp, onto the deck), ease onto the mark. Returns the walk span for the animation track."""
+    seg = [math.dist(p, q) / 100.0 for p, q in zip(pts, pts[1:])]
+    total, ease = sum(seg), WALK_ON_EASE_MS / 1000.0
+    T = total / speed + ease  # trapezoid: half speed on average over each ease
+
+    def time_at(d):  # distance (m) along the path -> ms from t0
+        a_d = speed * ease / 2  # metres covered while speeding up (and while slowing down)
+        if d <= a_d:
+            s = math.sqrt(2 * d * ease / speed)
+        elif d >= total - a_d:
+            s = T - math.sqrt(max(2 * (total - d) * ease / speed, 0.0))
+        else:
+            s = ease + (d - a_d) / speed
+        return t0 + s * 1000.0
+
+    def at(d):
+        acc = 0.0
+        for p, q, L in zip(pts, pts[1:], seg):
+            if d <= acc + L:
+                g = (d - acc) / max(L, 1e-6)
+                return tuple(p[i] + (q[i] - p[i]) * g for i in range(3))
+            acc += L
+        return pts[-1]
+
+    a_d = speed * ease / 2
+    ks = [(t0, pts[0])] + [(time_at(d), at(d)) for d in (a_d * 0.25, a_d, total - a_d, total - a_d * 0.25)
+                           if 0 < d < total]
+    acc, corners = 0.0, []
+    for i, L in enumerate(seg):
+        if i:  # a corner: key it and turn toward the next leg over about two steps
+            tc = time_at(acc)
+            ks.append((tc, pts[i]))
+            p, q = pts[i], pts[i + 1]
+            corners.append((tc, to_yaw(q[0] - p[0], q[1] - p[1])))
+        acc += L
+    t1 = t0 + T * 1000.0
+    ks.append((t1, pts[-1]))
+    for ms, v in sorted(ks, key=lambda k: k[0]):
+        key(ms, v)
+    for tc, yaw in corners:
+        turn(tc - 300, tc + 400, yaw)
+    turn(t1 - 300, t1 + 500, to_yaw(1, 0))  # arrive facing the crowd
+    return (t0, t1, speed / natural_speed(clip), clip)
+
+
 def main():
     a = args()
     kit = json.load(open(a.kit))
@@ -446,8 +511,25 @@ def main():
         return sp or 2 * STEP_M / clip.get_editor_property("sequence_length")
     idle_any = None
 
-    # ---- timeline: songs back to back ----
-    offsets, t = [], 0
+    # ---- walk-on: from the dressing room, through the tunnel, to her mark (venue metres, same frame as the kit) ----
+    walk_on, walk_on_end = None, 0
+    wo_path = repo_path(a.walk_on) if a.walk_on else None
+    if wo_path and not os.path.isfile(wo_path):
+        log(f"no venue circulation file at {wo_path} (merge the stadium branch first): the show opens on stage")
+    elif wo_path and "backstage" not in json.load(open(wo_path)):
+        log(f"{wo_path} has no backstage block yet: the show opens on stage")
+    elif wo_path:
+        bs = json.load(open(wo_path))["backstage"]
+        sm = bs.get("stage_mark") or {"id": a.anchor_mark, "at_m": bs["path_m"][-1]}
+        mk = marks.get(sm["id"]) or am
+        dx, dy, dz = (mk["x"] - sm["at_m"][0], mk["y"] - sm["at_m"][1], mk["z"] - sm["at_m"][2])
+        walk_on = [world_pt(x + dx, y + dy, z + dz) for x, y, z in bs["path_m"]]
+        walk_on_end = WALK_ON_HOLD_MS + walk_on_ms(walk_on, a.walk_on_speed)
+        log(f"walk-on: {len(walk_on)} points, {sum(math.dist(p, q) for p, q in zip(walk_on, walk_on[1:])) / 100:.1f} m, "
+            f"{walk_on_end / 1000:.1f} s from the dressing room to {sm['id']}")
+
+    # ---- timeline: songs back to back (after the walk-on) ----
+    offsets, t = [], (walk_on_end + WALK_ON_SETTLE_MS if walk_on else 0)
     for p, _ in songs:
         offsets.append(t)
         t += p["sections"][-1]["endMs"] + gap
@@ -490,6 +572,13 @@ def main():
     def facing_yaw(f):
         return {"stage_left": to_yaw(0, -1), "stage_right": to_yaw(0, 1), "upstage": to_yaw(-1, 0)}.get(f, a.yaw)
     walk = None
+    if walk_on:
+        cm0 = songs[0][0].get("clips", {})
+        wc = clips.get(cm0.get("walk") or "") or next(iter(clips.values()))
+        idle_any = clips.get(cm0.get("idle") or "") or idle_any
+        yaw_keys[0] = (0, to_yaw(walk_on[1][0] - walk_on[0][0], walk_on[1][1] - walk_on[0][1]))
+        walk_spans.append(key_walk_on(walk_on, a.walk_on_speed, WALK_ON_HOLD_MS, key, turn, to_yaw, wc, natural_speed))
+        key(walk_on_end + WALK_ON_SETTLE_MS, walk_on[-1])
     for (p, _), off in zip(songs, offsets):
         cm = p.get("clips", {})
         dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
@@ -618,7 +707,7 @@ def main():
         if k1 is None:
             break
         z0, z1 = deck_of(*kit_of(k0[1], k0[2]))["z"], deck_of(*kit_of(k1[1], k1[2]))["z"]
-        if abs(z0 - z1) > 0.05 and k1[0] - k0[0] > 300:
+        if abs(z0 - z1) > 0.05 and k1[0] - k0[0] > 300 and k0[0] >= walk_on_end:
             lo, hi = k0[0], k1[0]  # find when she reaches the edge
             for _ in range(30):
                 mid = (lo + hi) / 2
@@ -631,9 +720,9 @@ def main():
                 x, y, _ = lerp_keys([k0, k1], ms)
                 stepped.append((ms, x, y, 0))
     keys = []
-    for ms, x, y, _ in stepped:
+    for ms, x, y, z in stepped:
         kx, ky = kit_of(x, y)
-        keys.append((ms, x, y, world_pt(0, 0, deck_of(kx, ky)["z"])[2]))
+        keys.append((ms, x, y, z if walk_on and ms <= walk_on_end else world_pt(0, 0, deck_of(kx, ky)["z"])[2]))
     keys = dedupe(keys)
 
     # lifts: height over time; she rides one when she stands on it
