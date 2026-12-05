@@ -58,6 +58,10 @@ def args():
     ap.add_argument("--look-speed", type=float, default=sv_player.CAMERA["look_speed"])
     ap.add_argument("--arm", type=float, default=sv_player.CAMERA["arm_cm"], help="camera distance behind you, cm")
     ap.add_argument("--height", type=float, default=sv_player.CAMERA["height_cm"], help="camera height over the shoulder, cm")
+    ap.add_argument("--controls", choices=("follow", "classic"), default=sv_player.CONTROLS["scheme"],
+                    help="follow: the camera stays behind the fan and A/D turn; classic: keys run in any direction")
+    ap.add_argument("--turn", type=float, default=sv_player.CONTROLS["turn_deg_s"], help="A/D turning, degrees a second")
+    ap.add_argument("--run", type=float, default=sv_player.CONTROLS["run_cm_s"], help="running speed, cm a second")
     ap.add_argument("--house-fill", type=float, default=0.3, help="share of the house lights left on during the show")
     ap.add_argument("--sky", type=float, default=0.6, help="sky light intensity (the night look had 0.2)")
     return ap.parse_args(argv)
@@ -123,6 +127,7 @@ def main():
     bp = unreal.EditorAssetLibrary.load_asset(bp_path) if unreal.EditorAssetLibrary.does_asset_exist(bp_path) else None
     if bp:
         sv_player.camera(bp, H, {"arm_cm": a.arm, "height_cm": a.height})
+        sv_player.steering(bp, H, {"scheme": a.controls, "turn_deg_s": a.turn, "run_cm_s": a.run})
     else:
         warn(f"{bp_path} not found: run make_walkable.py first (camera not changed)")
     sv_player.look_speed(H, a.look_speed)

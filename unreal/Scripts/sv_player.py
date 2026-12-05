@@ -24,6 +24,12 @@ IMC = "/Game/ThirdPerson/Input/IMC_Default"
 # the picture and the feet near the bottom, the fan left of centre, and the way ahead in clear view over the head.
 CAMERA = {"arm_cm": 320.0, "shoulder_cm": 50.0, "height_cm": 125.0, "look_down_deg": 12.0, "fov": 75.0,
           "follow_lag": 9.0, "turn_lag": 8.0, "look_speed": 0.35}
+# how you steer. "follow": the fan always faces the way the camera looks and the camera stays behind them, so the view
+# swings round as they turn (W forward, A and D or the arrow keys turn, the mouse turns and looks up and down, S steps
+# back). "classic" is the template's way: keys run in any direction and only the mouse moves the camera.
+CONTROLS = {"scheme": "follow", "turn_deg_s": 115.0, "body_turn_deg_s": 540.0, "back_step": 0.45, "run_cm_s": 400.0}
+TURN_KEYS = {"A": -1.0, "Left": -1.0, "D": 1.0, "Right": 1.0}
+BACK_KEYS = ("S", "Down")
 # the body that bumps into things: slim enough for the stepped aisles between seat sections (the template's is 84 cm
 # across), full height kept
 BODY = {"radius_cm": 30.0, "half_height_cm": 96.0}
@@ -83,6 +89,7 @@ def build(h, fan=FANS[0]):
 
     camera(bp, h)
     look_speed(h)
+    steering(bp, h)
 
     gm = _bp(TP_MODE, f"{DEST}/BP_SV_FanGameMode")
     gcdo = unreal.get_default_object(gm.generated_class())
@@ -179,3 +186,93 @@ def look_speed(h, scale=None):
               "mouse look: no mouse mapping on the look action found")
     except Exception as exc:
         h.warn(f"mouse speed not set: {exc}")
+
+
+def _modifier(cls, imc, tag, **props):
+    """A new input modifier inside the input asset (set while it is still loose: see look_speed)."""
+    m = unreal.new_object(cls)
+    for k, v in props.items():
+        m.set_editor_property(k, v)
+    name, i = f"SV_{tag}", 0
+    while unreal.find_object(imc, name):
+        i += 1
+        name = f"SV_{tag}_{i}"
+    if not m.rename(name, imc):
+        raise RuntimeError(f"could not move the {tag} modifier into the input asset")
+    return m
+
+
+def steering(bp, h, cfg=None):
+    """Steering where the camera always shows the way you are going. The fan turns to face where the camera looks
+    (smoothly, not snapped), so the camera sits behind them; the turn keys turn the view at a steady rate whatever
+    the frame rate, and the back keys take slow steps back. Re-running replaces what an earlier run set."""
+    c = dict(CONTROLS, **(cfg or {}))
+    follow = c["scheme"] == "follow"
+    try:
+        cdo = unreal.get_default_object(bp.generated_class())
+        move = cdo.get_editor_property("character_movement")
+        move.set_editor_property("orient_rotation_to_movement", not follow)
+        move.set_editor_property("use_controller_desired_rotation", follow)
+        move.set_editor_property("rotation_rate", unreal.Rotator(0.0, 0.0, c["body_turn_deg_s"]))
+        move.set_editor_property("max_walk_speed", c["run_cm_s"])
+        cdo.set_editor_property("use_controller_rotation_yaw", False)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        EAL.save_loaded_asset(bp)
+    except Exception as exc:
+        h.warn(f"steering: the fan's turning was not set ({exc})")
+    imc = EAL.load_asset(IMC)
+    if not imc:
+        h.warn(f"steering: {IMC} not found")
+        return
+    try:
+        maps = list(imc.get_editor_property("mappings"))
+
+        def info(m):
+            act = m.get_editor_property("action")
+            return (act.get_name() if act else ""), str(m.get_editor_property("key").get_editor_property("key_name"))
+
+        look = next((m.get_editor_property("action") for m in maps if "Look" in info(m)[0]), None)
+        walk = next((m.get_editor_property("action") for m in maps if "Move" in info(m)[0]), None)
+        if not look or not walk:
+            h.warn("steering: the template's Look and Move actions were not found in the input asset")
+            return
+        legacy = True       # Unreal multiplies turn input by 2.5 unless the project switched that off
+        try:
+            legacy = bool(unreal.get_default_object(unreal.InputSettings).get_editor_property("enable_legacy_input_scales"))
+        except Exception:
+            pass
+        per_s = c["turn_deg_s"] / (2.5 if legacy else 1.0)
+        by_time = getattr(unreal, "InputModifierScaleByDeltaTime", None)
+        turned = backed = 0
+        for m in maps:
+            name, key = info(m)
+            if key in TURN_KEYS and ("Move" in name or "Look" in name):
+                if follow:
+                    mods = [_modifier(unreal.InputModifierNegate, imc, "TurnLeft")] if TURN_KEYS[key] < 0 else []
+                    if by_time:
+                        mods.append(_modifier(by_time, imc, "TurnTime"))
+                    k = per_s if by_time else per_s / 60.0
+                    mods.append(_modifier(unreal.InputModifierScalar, imc, "TurnRate", scalar=unreal.Vector(k, k, 1.0)))
+                    m.set_editor_property("action", look)
+                else:       # the template's own: D runs right, A (negated) runs left
+                    mods = [_modifier(unreal.InputModifierNegate, imc, "RunLeft")] if TURN_KEYS[key] < 0 else []
+                    m.set_editor_property("action", walk)
+                m.set_editor_property("modifiers", mods)
+                turned += 1
+            elif key in BACK_KEYS and "Move" in name:
+                mods = [x for x in m.get_editor_property("modifiers") if not isinstance(x, unreal.InputModifierScalar)]
+                if follow:
+                    k = c["back_step"]
+                    mods.append(_modifier(unreal.InputModifierScalar, imc, "BackStep", scalar=unreal.Vector(k, k, k)))
+                m.set_editor_property("modifiers", mods)
+                backed += 1
+        imc.set_editor_property("mappings", maps)
+        EAL.save_loaded_asset(imc)
+        if follow:
+            h.log(f"steering: camera stays behind the fan; {turned} turn key(s) at {c['turn_deg_s']:.0f} degrees a second"
+                  f"{'' if by_time else ' (at 60 frames a second)'}, {backed} back key(s) at a slow step, "
+                  f"running at {c['run_cm_s'] / 100:.1f} m/s")
+        else:
+            h.log(f"steering: the template's run-in-any-direction keys ({turned} keys put back)")
+    except Exception as exc:
+        h.warn(f"steering: keys not set ({exc})")
