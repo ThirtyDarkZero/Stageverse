@@ -270,8 +270,8 @@ def main():
         return to_world[frame](spec)
 
     # ---- cameras: one per rig, keyed shot by shot; the cut track switches between them ----
-    for x in acts:
-        if x.get_actor_label().startswith(CAM_PREFIX):
+    for x in sub.get_all_level_actors():  # fresh: `acts` still holds the old SV_Fan destroyed above (None on a rebuild)
+        if x and x.get_actor_label().startswith(CAM_PREFIX):
             sub.destroy_actor(x)
     rigs = {}
     for s in cut["shots"]:
