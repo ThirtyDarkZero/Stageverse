@@ -55,9 +55,17 @@ FINISHES = {
     "Concrete":     ((0.30, 0.30, 0.29), 0.80, 0.0),      # balcony deck and slab edges
     "Fascia":       ((0.025, 0.025, 0.028), 0.55, 0.2),   # dark fascia bands between levels
     "Fixture":      ((0.012, 0.012, 0.014), 0.45, 0.3),   # TV bezels
+    # the luxury fit-out, in the Obsidian store's black and gold
+    "LuxWall":      ((0.050, 0.034, 0.024), 0.42, 0.0),   # smoked walnut wall panels
+    "LuxGloss":     ((0.008, 0.008, 0.009), 0.12, 0.0),   # piano black: bar, back wall, cabinets
+    "LuxMarble":    ((0.010, 0.010, 0.012), 0.06, 0.2),   # polished black marble: floors, tops
+    "LuxCeiling":   ((0.020, 0.020, 0.022), 0.80, 0.0),   # dark ceiling behind the cream tray
+    "Gold":         ((0.80, 0.58, 0.27), 0.30, 0.55),     # Obsidian gold trim (part metal: it reads without mirrors)
+    "Velvet":       ((0.52, 0.47, 0.40), 0.92, 0.0),      # cream boucle: sofa, rug
 }
 # glowing: colour, strength (ceiling light panels, TV screens)
-GLOWS = {"CeilingLight": ((1.0, 0.93, 0.82), 6.0), "Screen": ((0.10, 0.22, 0.45), 0.6)}
+GLOWS = {"CeilingLight": ((1.0, 0.93, 0.82), 6.0), "Screen": ((0.10, 0.22, 0.45), 0.6),
+         "CoveLight": ((1.0, 0.78, 0.50), 8.0)}
 PROP_COLLISION = {"SM_Suite_TV": False}   # everything else you can bump into
 
 
@@ -421,20 +429,21 @@ def furniture(venue_loc, man, suites, mats):
 
 
 def suite_lights(venue_loc, suites):
-    """One soft, shadowless ceiling light per suite (the lit panels carry the look; this fills the room)."""
+    """One soft, shadowless light per suite, just under its ring pendant (the lit coves and panels carry the look;
+    this fills the room: the walls and floor are dark now, so it is a little stronger)."""
     n = 0
     for s in suites:
         table = next((f for f in s["furniture"] if f["mesh"] == "SM_Suite_CoffeeTable"), None)
         if not table:
             continue
         x, y, z = table["pos_m"]
-        loc = unreal.Vector(venue_loc.x + x * 100.0, venue_loc.y - y * 100.0, venue_loc.z + z * 100.0 + 290.0)
+        loc = unreal.Vector(venue_loc.x + x * 100.0, venue_loc.y - y * 100.0, venue_loc.z + z * 100.0 + 225.0)
         a = sub().spawn_actor_from_class(unreal.PointLight, loc)
         a.set_actor_label(f"Suites_Light_{s['id']}")
         a.set_folder_path(f"{FOLDER}/Lights")
         c = a.get_editor_property("point_light_component")
         c.set_mobility(unreal.ComponentMobility.MOVABLE)
-        for k, v in (("intensity_units", unreal.LightUnits.CANDELAS), ("intensity", 120.0),
+        for k, v in (("intensity_units", unreal.LightUnits.CANDELAS), ("intensity", 170.0),
                      ("light_color", unreal.Color(255, 226, 190, 255)), ("attenuation_radius", 750.0),
                      ("source_radius", 60.0), ("cast_shadows", False), ("volumetric_scattering_intensity", 0.0)):
             setp(c, k, v)

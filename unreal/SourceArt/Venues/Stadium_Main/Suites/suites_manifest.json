@@ -4,59 +4,73 @@
   {
    "file": "SM_Suite_Shell_L4.fbx",
    "frame": "venue",
-   "tris": 44264,
+   "tris": 94570,
    "slots": [
     "Carpet",
-    "Tile",
     "Plaster",
     "WoodVeneer",
-    "Stone",
     "BrushedSteel",
     "GlassClear",
     "CeilingLight",
     "Concrete",
-    "Fascia"
+    "Fascia",
+    "LuxWall",
+    "LuxGloss",
+    "LuxMarble",
+    "LuxCeiling",
+    "Gold",
+    "CoveLight",
+    "Velvet"
    ]
   },
   {
    "file": "SM_Suite_Shell_L5.fbx",
    "frame": "venue",
-   "tris": 44264,
+   "tris": 94570,
    "slots": [
     "Carpet",
-    "Tile",
     "Plaster",
     "WoodVeneer",
-    "Stone",
     "BrushedSteel",
     "GlassClear",
     "CeilingLight",
     "Concrete",
-    "Fascia"
+    "Fascia",
+    "LuxWall",
+    "LuxGloss",
+    "LuxMarble",
+    "LuxCeiling",
+    "Gold",
+    "CoveLight",
+    "Velvet"
    ]
   },
   {
    "file": "SM_Suite_Bar.fbx",
    "frame": "own",
-   "tris": 1520,
+   "tris": 1628,
    "slots": [
-    "WoodVeneer",
-    "Stone",
     "BrushedSteel",
     "GlassClear",
     "Bottle",
-    "Mirror"
+    "Mirror",
+    "LuxGloss",
+    "LuxMarble",
+    "Gold",
+    "CoveLight"
    ]
   },
   {
    "file": "SM_Suite_Buffet.fbx",
    "frame": "own",
-   "tris": 168,
+   "tris": 192,
    "slots": [
-    "WoodVeneer",
-    "Stone",
     "BrushedSteel",
-    "Porcelain"
+    "Porcelain",
+    "LuxGloss",
+    "LuxMarble",
+    "Gold",
+    "CoveLight"
    ]
   },
   {
@@ -64,8 +78,8 @@
    "frame": "own",
    "tris": 132,
    "slots": [
-    "Upholstery",
-    "BrushedSteel"
+    "Gold",
+    "Velvet"
    ]
   },
   {
@@ -74,16 +88,17 @@
    "tris": 60,
    "slots": [
     "Leather",
-    "BrushedSteel"
+    "Gold"
    ]
   },
   {
    "file": "SM_Suite_CoffeeTable.fbx",
    "frame": "own",
-   "tris": 24,
+   "tris": 36,
    "slots": [
-    "WoodVeneer",
-    "Stone"
+    "LuxGloss",
+    "LuxMarble",
+    "Gold"
    ]
   },
   {
@@ -91,9 +106,9 @@
    "frame": "own",
    "tris": 920,
    "slots": [
-    "Stone",
     "Leather",
-    "BrushedSteel"
+    "LuxMarble",
+    "Gold"
    ]
   },
   {
@@ -102,16 +117,18 @@
    "tris": 184,
    "slots": [
     "Leather",
-    "BrushedSteel"
+    "Gold"
    ]
   },
   {
    "file": "SM_Suite_TV.fbx",
    "frame": "own",
-   "tris": 24,
+   "tris": 48,
    "slots": [
     "Fixture",
-    "Screen"
+    "Screen",
+    "LuxGloss",
+    "CoveLight"
    ]
   },
   {
@@ -121,9 +138,10 @@
    "slots": [
     "Plaster",
     "WoodVeneer",
-    "Stone",
     "Mirror",
-    "Porcelain"
+    "Porcelain",
+    "LuxWall",
+    "LuxMarble"
    ]
   }
  ],
