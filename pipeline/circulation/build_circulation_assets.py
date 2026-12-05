@@ -101,6 +101,22 @@ UX0, UX1 = 15.75, 15.75 + TUN_W  # the cross tunnel to the door in the well's en
 END_DOOR = (15.85, 17.75)       # which come down through here at u 14.7-15.7)
 
 
+# ---------------- elevators ----------------
+# One beside each lower-link tower, against the well's end wall on the side away from the tunnel: a shaft from the
+# tunnel level to a head house on the 300 deck, with a door at every level. Its floor plan is clear of the hall's
+# columns (they stand at u 14-16 from 6.5 m either side of the tower's middle).
+LIFT_U = (15.75, 17.85)         # the shaft's clear width (its outer wall carries on the line of the well's)
+LIFT_V0 = 4.12 + 0.15           # the shaft starts behind the well's end wall
+LIFT_DEPTH = 2.10
+LIFT_DOOR_W, LIFT_DOOR_H = 1.20, 2.10
+LIFT_HEAD = 2.75                # head house over the 300 deck
+LIFT_END_DOOR = (16.20, 17.40)  # the door into the well at the tunnel level
+CAB_W, CAB_D, CAB_H = 2.00, 2.00, 2.30
+LEAF_W, LEAF_T = 0.60, 0.04
+LEVEL_NAMES = {"lower bowl": "LOWER BOWL & FLOOR", "200 concourse": "200 LEVEL", "suite level 4": "SUITE LEVEL 4",
+               "suite level 5": "SUITE LEVEL 5", "main concourse": "MAIN CONCOURSE", "300 level": "300 LEVEL"}
+
+
 class Frame:
     """A tower's own frame on the venue: p(u, v, z) -> venue x, y, z; boxes laid along u and v."""
 
@@ -157,7 +173,24 @@ def lamp(fr, m, u, v, z, lights):
     lights.append(fr.p(u, v, z - 0.25))
 
 
-def lower_link(fr, m, link, zt, lights):
+def board(signs, art, at, facing, w, h):
+    """One lit sign: art from circ_signs, the middle of its face (venue x, y, z), the way it looks, its size (m)."""
+    signs.append({"art": art, "at_m": [round(float(q), 3) for q in at], "facing": [round(float(q), 4) for q in facing[:2]],
+                  "w_m": w, "h_m": h})
+
+
+def blade_sign(fr, m, signs, u_wall, v, zc, front_art, back_art, front_dir):
+    """A two-faced sign standing out from a wall on a bracket, across the way people walk; front_dir: the way its
+    front face looks (along the wall)."""
+    uc = u_wall + 0.95
+    fr.box(m, (uc - 0.6, uc + 0.6), (v - 0.02, v + 0.02), (zc - 0.225, zc + 0.225), "Fascia")
+    fr.box(m, (u_wall, uc + 0.6), (v - 0.012, v + 0.012), (zc + 0.225, zc + 0.26), "BrushedSteel")
+    base = np.array(fr.p(uc, v, zc))
+    for art, d in ((front_art, np.asarray(front_dir, float)), (back_art, -np.asarray(front_dir, float))):
+        board(signs, art, base + np.array([d[0], d[1], 0.0]) * 0.023, d, 1.2, 0.45)
+
+
+def lower_link(fr, m, link, zt, lights, signs):
     """The way from the foot of a tower to the lower bowl: a door in the well's end wall, a cross tunnel, the main
     tunnel under the 200 level, a door through the bowl's back wall, the levelled head of the aisle, and steps
     through the kerb at its foot. All in the tower's frame (the aisle runs along -u)."""
@@ -207,6 +240,13 @@ def lower_link(fr, m, link, zt, lights):
         fr.box(m, (uk - 0.12 - i * GOING, uk - 0.12 - (i - 1) * GOING), (va - sw, va + sw), (Z_CROSS - 0.05, link["rear"] - i * r), "Concrete")
     for v in ((va - sw - 0.06, va - sw), (va + sw, va + sw + 0.06)):
         fr.box(m, (uk - 0.3, uk + 0.2), v, (link["rear"], link["rear"] + 0.72), "Concrete")
+    # signs: where the cross tunnel meets the main one, over the door to the bowl, and a totem at the foot of the
+    # aisle that people in the lower bowl see from the cross aisle
+    board(signs, "to_bowl_L" if sg > 0 else "to_bowl_R", fr.p((UX0 + UX1) / 2, v_out - sg * 0.03, zt + 1.80), -sg * fr.t, 2.0, 0.5)
+    board(signs, "bowl_door", fr.p(u_bowl + 0.13, va, (Z_SOFFIT + top) / 2), fr.n, 1.6, 0.4)
+    vt = va + sw + 0.45
+    fr.box(m, (uk + 0.05, uk + 0.17), (vt - 0.31, vt + 0.31), (link["rear"] - 0.05, link["rear"] + 2.55), "Fascia")
+    board(signs, "totem_up", fr.p(uk + 0.045, vt, link["rear"] + 1.90), -fr.n, 0.6, 1.2)
     cuts = [fr.cut((ua - link["level"] - 0.3, u_bowl + 0.3), (va - hw, va + hw), (zt + 0.005, Z_SOFFIT),
                    "from the lower bowl's back row through its back wall"),
             fr.cut((u_bowl + 0.12, u_bowl + 1.5), span(v_in, v_out), (Z_SOFFIT - 0.1, Z_SOFFIT + 0.2),
@@ -220,7 +260,146 @@ def lower_link(fr, m, link, zt, lights):
                         {"at_m": [round(q, 3) for q in fr.p(ua, va, zt)], "radius_m": 0.4}]}
 
 
-def tower(m, lv4, lv5, spec):
+def lift(fr, m, spec, side, z, lv4, lv5, lights, signs):
+    """An elevator on the `side` (-1 or +1 along v) of a tower's well. z: the levels' heights (zt, z2, z4, z5, z6,
+    zd). -> its stops and doors for the Unreal step, and the cuts, corridor doors and wall gap it needs."""
+    zt, z2, z4, z5, z6, zd = z
+    u0, u1 = LIFT_U
+    v0, v1 = LIFT_V0, LIFT_V0 + LIFT_DEPTH
+    top = zd + LIFT_HEAD
+    sv = lambda a, b: (min(side * a, side * b), max(side * a, side * b))  # noqa: E731
+    vc = v0 + LIFT_DEPTH / 2
+    dv = sv(vc - LIFT_DOOR_W / 2, vc + LIFT_DOOR_W / 2)
+    stops = [("lower bowl", zt, "end"), ("200 concourse", z2, "in"), ("suite level 4", z4, "in"),
+             ("suite level 5", z5, "in"), ("main concourse", z6, "out"), ("300 level", zd, "out")]
+    # the shaft: pit, three walls of its own (the fourth is the well's end wall), a roof over the head house
+    fr.box(m, (u0, u1), sv(v0, v1), (zt - 0.45, zt - 0.15), "Concrete")
+    hole = lambda face: [(dv[0], dv[1], q, q + LIFT_DOOR_H) for _, q, f in stops if f == face]  # noqa: E731
+    wall(fr, m, (u0 - WALL, u0), sv(v0, v1 + WALL), (zt - 0.45, top), hole("in"), "Plaster")
+    wall(fr, m, (u1, u1 + WALL), sv(v0, v1 + WALL), (zt - 0.45, top), hole("out"), "Plaster")
+    fr.box(m, (u0, u1), sv(v1, v1 + WALL), (zt - 0.45, top), "Plaster")
+    fr.box(m, (u0 - WALL, u1 + WALL), sv(VE, VE + WALL), (zd + (1.1 if side > 0 else 0.0), top), "Plaster")
+    fr.box(m, (u0 - WALL, u1 + WALL), sv(VE, v1 + WALL), (top, top + 0.15), "Concrete")
+    for u in ((u0 - WALL - 0.02, u0 - WALL), (u1 + WALL, u1 + WALL + 0.02)):          # a steel band round the head house
+        fr.box(m, u, sv(VE, v1 + WALL), (top - 0.25, top + 0.17), "BrushedSteel")
+    # door frames (steel reveals in every opening)
+    def frame(face, q):
+        if face == "end":
+            a, b = LIFT_END_DOOR
+            for u in ((a - 0.05, a), (b, b + 0.05)):
+                fr.box(m, u, sv(VE - 0.02, VE + WALL + 0.02), (q, q + LIFT_DOOR_H), "BrushedSteel")
+            fr.box(m, (a - 0.05, b + 0.05), sv(VE - 0.02, VE + WALL + 0.02), (q + LIFT_DOOR_H, q + LIFT_DOOR_H + 0.06), "BrushedSteel")
+            return
+        u = (u0 - WALL - 0.02, u0 - WALL) if face == "in" else (u1 + WALL, u1 + WALL + 0.02)
+        for v in ((dv[0] - 0.06, dv[0]), (dv[1], dv[1] + 0.06)):
+            fr.box(m, u, v, (q, q + LIFT_DOOR_H + 0.06), "BrushedSteel")
+        fr.box(m, u, dv, (q + LIFT_DOOR_H, q + LIFT_DOOR_H + 0.06), "BrushedSteel")
+    for _, q, face in stops:
+        frame(face, q)
+    cuts = [fr.cut((u0 - WALL - 0.02, u1 + WALL + 0.02), sv(VE + WALL - 0.02, v1 + WALL + 0.02), (z2 - 0.35, zd + 0.3),
+                   "elevator shaft through the concourse slab and the 300 view deck")]
+    # 200 concourse: a lined passage under the lower suites, beside the stair's
+    pv, pw = sv(v0 + 0.15, v0 + 1.95), (sv(v0, v0 + 0.15), sv(v0 + 1.95, v0 + 2.10))
+    ue = spec["edge"]
+    fr.box(m, (ue - 0.6, u0 - WALL), pv, (z2 - SLAB, z2), "Concrete")
+    for v in pw:
+        fr.box(m, (ue + 0.15, u0 - WALL), v, (z2 - SLAB, z2 + PASS_H + 0.2), "Plaster")
+    fr.box(m, (ue + 0.15, u0 - WALL), sv(v0, v0 + 2.10), (z2 + PASS_H, z2 + PASS_H + 0.2), "Plaster")
+    for k in range(2):
+        lamp(fr, m, ue + 0.15 + (k + 0.5) * (u0 - WALL - ue - 0.15) / 2, side * vc, z2 + PASS_H, lights)
+    cuts.append(fr.cut((ue - 0.3, u0 - WALL), sv(v0 + 0.13, v0 + 1.97), (z2 + 0.04, z2 + PASS_H + 0.02),
+                       "elevator passage from the back of the 200 concourse"))
+    # suite levels: a short lobby between the shaft and a door in the corridor's back wall
+    dw = sv(vc - DOOR_W / 2, vc + DOOR_W / 2)
+    doors = []
+    for q, lv in ((z4, lv4), (z5, lv5)):
+        fr.box(m, (14.02, u0 - WALL), dw, (q - 0.2, q + 0.002), "Tile")
+        for v in ((dw[0] - 0.15, dw[0]), (dw[1], dw[1] + 0.15)):
+            fr.box(m, (14.22, u0 - WALL), v, (q - 0.2, q + DOOR_H + 0.15), "Plaster")
+        fr.box(m, (14.22, u0 - WALL), (dw[0] - 0.15, dw[1] + 0.15), (q + DOOR_H, q + DOOR_H + 0.15), "Plaster")
+        lamp(fr, m, (14.3 + u0 - WALL) / 2, side * vc, q + DOOR_H, lights)
+        doors.append({"level": lv["level"], "from": fr.p(14.2, dw[0]), "to": fr.p(14.2, dw[1]), "height": DOOR_H})
+        cuts.append(fr.cut((14.3, u0 - WALL), (dw[0] - 0.15, dw[1] + 0.15), (q + 0.02, q + DOOR_H + 0.15),
+                           f"elevator lobby on suite level {lv['level']} (a slab of the hall crosses it at 31.4)"))
+    # main concourse: a lined passage through the hall and the concourse wall, with a lit portal
+    u_out = spec["wall"][1]
+    uv = (u1 + WALL, u_out + 0.25)
+    fr.box(m, uv, pv, (z6 - 0.2, z6), "Tile")
+    for v in pw:
+        fr.box(m, uv, v, (z6 - 0.2, z6 + PASS_H + 0.2), "Plaster")
+    fr.box(m, uv, sv(v0, v0 + 2.10), (z6 + PASS_H, z6 + PASS_H + 0.2), "Plaster")
+    lamp(fr, m, (uv[0] + uv[1]) / 2, side * vc, z6 + PASS_H, lights)
+    for k, v in enumerate((sv(v0 - 0.25, v0), sv(v0 + 2.10, v0 + 2.35))):
+        if k == 0 and side < 0:
+            continue                # the stair's own doorway is on this side: its jamb serves both
+        fr.box(m, (u_out + 0.02, u_out + 0.32), v, (z6 - 0.03, z6 + PASS_H + 0.9), "Fascia")
+    fr.box(m, (u_out + 0.02, u_out + 0.32), sv(v0, v0 + 2.10), (z6 + PASS_H + 0.2, z6 + PASS_H + 0.9), "Fascia")
+    cuts.append(fr.cut((u1 + WALL - 0.05, u_out + 0.6), sv(v0 + 0.13, v0 + 1.97), (z6 + 0.02, z6 + PASS_H + 0.02),
+                       "elevator door through the main concourse wall"))
+    gap = {"from_m": [round(q, 3) for q in fr.p(u_out, min(sv(v0 - 0.25, v0 + 2.35)))],
+           "to_m": [round(q, 3) for q in fr.p(u_out, max(sv(v0 - 0.25, v0 + 2.35)))], "height_m": round(PASS_H + 0.9, 2)}
+    mid = fr.p(u_out, side * vc)
+    # signs: over the concourse door and a blade out from the wall beside it, a level plate by every door, a list of
+    # the levels in the lobbies
+    along = fr.t * side
+    board(signs, "door_lift", fr.p(u_out + 0.34, side * vc, z6 + PASS_H + 0.55), fr.n, 2.0, 0.5)
+    blade_sign(fr, m, signs, u_out, side * (v0 + 2.75), z6 + 3.0, "blade_lift", "blade_lift", along)
+    fr.box(m, (ue - 0.22, ue + 0.15), sv(v0, v0 + 2.10), (z2 + PASS_H + 0.2, z2 + PASS_H + 0.8), "Fascia")   # 200 concourse
+    board(signs, "door_lift", fr.p(ue - 0.245, side * vc, z2 + PASS_H + 0.5), -fr.n, 2.0, 0.5)
+    board(signs, "door_lift", fr.p(u1 + WALL + 0.025, side * vc, zd + LIFT_DOOR_H + 0.36), fr.n, 2.0, 0.5)         # head house
+    plate = {"in": (u0 - WALL - 0.025, -fr.n), "out": (u1 + WALL + 0.025, fr.n)}
+    for name, q, face in stops:
+        key = "level_" + name.replace(" ", "_")
+        if face == "end":
+            board(signs, key, fr.p(sum(LIFT_END_DOOR) / 2, side * (VE - 0.025), q + LIFT_DOOR_H + 0.28), -along, 1.2, 0.3)
+            board(signs, "plate_lift", fr.p(LIFT_END_DOOR[0] - 0.45, side * (VE - 0.025), q + 1.55), -along, 0.5, 0.5)
+        elif name != "300 level":
+            u, f = plate[face]
+            board(signs, key, fr.p(u, side * vc, q + LIFT_DOOR_H + 0.26), f, 1.2, 0.3)
+    stops_out = [{"name": name, "label": LEVEL_NAMES[name], "z_m": round(q, 3), "face": face} for name, q, face in stops]
+    door_list = []
+    for i, (name, q, face) in enumerate(stops):
+        if face == "end":
+            c, d, v = sum(LIFT_END_DOOR) / 2, fr.n, side * (VE + WALL / 2)
+            ends = [(fr.p(c + k * LEAF_W / 2, v, q), fr.p(c + k * 1.5 * LEAF_W, v, q)) for k in (-1, 1)]
+        else:
+            u, d = (u0 - WALL / 2 if face == "in" else u1 + WALL / 2), fr.t
+            ends = [(fr.p(u, side * vc + k * LEAF_W / 2, q), fr.p(u, side * vc + k * 1.5 * LEAF_W, q)) for k in (-1, 1)]
+        door_list.append({"stop": i, "yaw_deg": round(math.degrees(math.atan2(d[1], d[0])), 3),
+                          "leaves": [{"closed_m": [round(x, 3) for x in a], "open_m": [round(x, 3) for x in b]} for a, b in ends]})
+    front = fr.n * side             # the cab's own +x: its back wall is on the side away from the well
+    return {"id": spec["id"] + "-EL", "tower": spec["id"], "side": int(side),
+            "theta_deg": round(math.degrees(math.atan2(mid[1], mid[0])), 2),
+            "cab": {"at_m": [round(q, 3) for q in fr.p(sum(LIFT_U) / 2, side * vc)],
+                    "yaw_deg": round(math.degrees(math.atan2(front[1], front[0])), 3),
+                    "lamp_up_m": CAB_H - 0.25},
+            "stops": stops_out, "doors": door_list, "cuts": cuts, "suite_doors": doors, "wall_gap": gap,
+            "concourse_door_m": [round(mid[0], 3), round(mid[1], 3), round(z6, 3)]}
+
+
+def lift_parts():
+    """The cab (open to the three sides it has doors on, its back wall away from the well) and one door leaf, each in
+    its own frame: origin on the floor at the middle, z up; the cab's back wall at +y, a leaf's width along x."""
+    cab, leaf = Mesh(), Mesh()
+    hw, hd = CAB_W / 2, CAB_D / 2
+    cab.box((0, 0, -0.06), (CAB_W, CAB_D, 0.12), "Tile")
+    cab.box((0, 0, -0.13), (CAB_W + 0.02, CAB_D + 0.02, 0.03), "BrushedSteel")
+    cab.box((0, 0, CAB_H + 0.04), (CAB_W, CAB_D, 0.08), "BrushedSteel")
+    cab.box((0, -0.1, CAB_H - 0.015), (CAB_W - 0.5, CAB_D - 0.7, 0.03), "CeilingLight")
+    cab.box((0, hd - 0.025, CAB_H / 2), (CAB_W, 0.05, CAB_H), "WoodVeneer")
+    cab.box((0, hd - 0.06, 1.55), (CAB_W - 0.5, 0.02, 0.9), "Mirror")
+    cab.box((0, hd - 0.10, 0.92), (CAB_W - 0.3, 0.04, 0.04), "BrushedSteel")
+    for x in (-hw + 0.25, hw - 0.25):
+        cab.box((x, hd - 0.075, 0.92), (0.03, 0.05, 0.03), "BrushedSteel")
+    for x in (-hw + 0.03, hw - 0.03):
+        for y in (-hd + 0.03, hd - 0.03):
+            cab.box((x, y, CAB_H / 2), (0.06, 0.06, CAB_H), "BrushedSteel")
+    leaf.box((0, 0, LIFT_DOOR_H / 2), (LEAF_W, LEAF_T, LIFT_DOOR_H), "BrushedSteel")
+    leaf.box((0, 0, LIFT_DOOR_H / 2), (0.012, LEAF_T + 0.01, LIFT_DOOR_H - 0.2), "Fascia")
+    return cab, leaf
+
+
+def tower(m, lv4, lv5, spec, signs=None, lifts=None):
     """One stair tower. -> what the other builders need to know about it."""
     o, n = suites.at(lv4, spec["s"], 0.0)
     fr = Frame(o, n)
@@ -253,11 +432,14 @@ def tower(m, lv4, lv5, spec):
     fr.box(m, (UA1, UB0), (-VF, VF), (z0, zd + 1.1), "Plaster")
     dv = (VF + 0.10, VF + 0.10 + DOOR_W)
     holes = [(-VE, -VF, z2, z2 + PASS_H), (dv[0], dv[1], z4, z4 + DOOR_H), (dv[0], dv[1], z5, z5 + DOOR_H)]
-    lower = lower_link(fr, m, link, zt, lights) if link else None
+    signs = signs if signs is not None else []
+    lower = lower_link(fr, m, link, zt, lights, signs) if link else None
     wall(fr, m, (UA0 - WALL, UA0), (-VE - WALL, VE + WALL), (z0 - 0.3, zd), holes, "Plaster")
     wall(fr, m, (UB1, UB1 + WALL), (-VE - WALL, VE + WALL), (z0 - 0.3, zd), [(-VE, -VF, z6, z6 + PASS_H)], "Plaster")
     for end in (-1, 1):
         door = [(*END_DOOR, zt, zt + PASS_H)] if lower and lower["end"] == end else []
+        if lower and lower["end"] == -end:                      # the elevator's door at the tunnel level
+            door = [(*LIFT_END_DOOR, zt, zt + LIFT_DOOR_H)]
         wall(fr, m, (UA0 - WALL, UB1 + WALL), (min(end * VE, end * (VE + WALL)), max(end * VE, end * (VE + WALL))),
              (z0 - 0.3, zd), door, "Plaster", along="u")
     # at the 300 deck: a parapet round the opening, open where the top landing meets the deck
@@ -292,8 +474,28 @@ def tower(m, lv4, lv5, spec):
     fr.box(m, (u_out + 0.02, u_out + 0.32), (-VE - WALL, -VF + WALL), (z6 + PASS_H + 0.2, z6 + PASS_H + 0.9), "Fascia")
     fr.box(m, (u_out + 0.32, u_out + 0.34), (-VE - WALL + 0.05, -VF + WALL - 0.05), (z6 + PASS_H + 0.3, z6 + PASS_H + 0.8), "CeilingLight")
     mid = fr.p(u_out, -VE + LAND / 2)
-    sign = {"text": "STAIRS  ALL LEVELS", "at_m": [round(q, 3) for q in fr.p(u_out + 0.36, -VE + LAND / 2, z6 + PASS_H + 0.55)],
-            "facing": [round(float(q), 4) for q in fr.n], "letter_m": 0.16}
+    # signs. On the concourse: over the door and on a blade across the flow (the towers that do not reach the lower
+    # bowl point along the concourse to the one that does: toward = which way along v it is)
+    vm, toward = -VE + LAND / 2, spec.get("toward", 0)
+    way = "R" if toward > 0 else "L"                 # facing the wall, +v is on your right
+    board(signs, "door_stairs_link" if link else f"door_stairs_{way}", fr.p(u_out + 0.345, vm, z6 + PASS_H + 0.55), fr.n, 1.8, 0.5)
+    if link:
+        blade_sign(fr, m, signs, u_out, -VF + WALL + 0.40, z6 + 3.0, "blade_stairs_link", "blade_stairs_link", fr.t)
+    else:
+        blade_sign(fr, m, signs, u_out, -VF + WALL + 0.40, z6 + 3.0, "blade_ahead", "blade_stairs", -toward * fr.t)
+    # on the 200 concourse: a header block over the passage
+    fr.box(m, (spec["edge"] - 0.22, spec["edge"] + 0.15), (-VE - WALL, -VF + WALL), (z2 + PASS_H + 0.2, z2 + PASS_H + 0.8), "Fascia")
+    board(signs, "door_stairs_link" if link else "door_stairs", fr.p(spec["edge"] - 0.245, vm, z2 + PASS_H + 0.5), -fr.n, 1.8, 0.5)
+    # in the well: the level's name by each door, and at the concourse landing where the stair leads
+    board(signs, "level_200_concourse", fr.p(UA0 + 0.02, vm, z2 + PASS_H + 0.22), fr.n, 1.2, 0.3)
+    for q, key in ((z4, "level_suite_level_4"), (z5, "level_suite_level_5")):
+        board(signs, key, fr.p(UA0 + 0.02, sum(dv) / 2, q + DOOR_H + 0.22), fr.n, 1.2, 0.3)
+    board(signs, "level_main_concourse", fr.p(UB1 - 0.02, vm, z6 + PASS_H + 0.22), -fr.n, 1.2, 0.3)
+    board(signs, "well_dir_link" if link else "well_dir", fr.p((UA0 + UB1) / 2, -VE + 0.02, z6 + 1.70), fr.t, 1.4, 0.9)
+    if lower:
+        board(signs, "well_down", fr.p((UA0 + UB1) / 2, -VE + 0.02, z2 + 1.90), fr.t, 1.4, 0.45)
+        e = lower["end"]
+        board(signs, "to_bowl", fr.p(sum(END_DOOR) / 2, e * (VE - 0.02), zt + PASS_H + 0.25), -e * fr.t, 1.6, 0.4)
     gap = {"from_m": [round(q, 3) for q in fr.p(u_out, -VE - WALL - 0.25)], "to_m": [round(q, 3) for q in fr.p(u_out, -VF + WALL + 0.25)],
            "height_m": round(PASS_H + 0.9, 2)}
     cuts = [fr.cut((UA0 - WALL - 0.02, UB1 + WALL + 0.02), (-VE - WALL - 0.02, VE + WALL + 0.02), (z2 - 0.35, zd + 0.3),
@@ -303,9 +505,15 @@ def tower(m, lv4, lv5, spec):
             fr.cut((spec["edge"] - 0.3, UA0 - WALL), (-VE - 0.02, -VF + 0.02), (z2 + 0.04, z2 + PASS_H + 0.02),
                    "passage from the back of the 200 concourse")]
     levels = {}
+    el = None
     if lower:
         cuts += lower["cuts"]
         levels["lower bowl"] = round(zt, 3)
+        el = lift(fr, m, spec, -lower["end"], (zt, z2, z4, z5, z6, zd), lv4, lv5, lights, signs if signs is not None else [])
+        cuts += el.pop("cuts")
+        doors += el.pop("suite_doors")
+        if lifts is not None:
+            lifts.append(el)
     return {"id": spec["id"], "theta_deg": round(math.degrees(math.atan2(mid[1], mid[0])), 2),
             "origin_m": [round(float(q), 3) for q in fr.o], "out": [round(float(q), 4) for q in fr.n],
             "levels_m": {**levels, "200 concourse": round(z2, 3), "suite level 4": round(z4, 3), "suite level 5": round(z5, 3),
@@ -313,7 +521,7 @@ def tower(m, lv4, lv5, spec):
             "steps": [f"{k} x {r * 100:.1f} cm" for k, r in steps],
             "concourse_door_m": [round(mid[0], 3), round(mid[1], 3), round(z6, 3)],
             "deck_landing_m": fr.p((UA0 + UB1) / 2, -VE + LAND / 2, zd),
-            "sign": sign, "wall_gap": gap,
+            "wall_gap": gap, "lift": el,
             "lower_door_m": lower["door"] if lower else None, "portals": lower["portals"] if lower else [],
             "tunnels": lower["volumes"] if lower else [],
             "cuts": cuts, "doors": doors, "lights_m": [[round(q, 3) for q in p] for p in lights]}
@@ -323,7 +531,40 @@ def towers():
     seats = json.load(open(VENUE / "seats.json"))
     lv4, lv5 = suites.bays(seats)
     m = Mesh()
-    return m, [tower(m, lv4, lv5, spec) for spec in TOWERS]
+    signs, lifts = [], []
+    by_side = {}
+    for spec in TOWERS:                 # which way along the building the nearest tower with a lower link is
+        by_side.setdefault(spec["id"][0], []).append(spec)
+    for group in by_side.values():
+        link = next((q for q in group if q["id"] in LINKS), None)
+        for q in group:
+            q["toward"] = 0 if link is None or q is link else (1 if link["s"] > q["s"] else -1)
+    info = [tower(m, lv4, lv5, spec, signs, lifts) for spec in TOWERS]
+    return m, info, signs, lifts
+
+
+def sign_soup(signs, regions):
+    """The signs as one mesh of lit faces, each showing its art from the atlas."""
+    import circ_signs
+
+    class Soup:
+        def __init__(self):
+            self.v, self.f, self.m, self.uv = [], [], [], []
+    so = Soup()
+    for b in signs:
+        u0, v0, u1, v1 = circ_signs.uv_rect(regions[b["art"]])
+        c, f = np.array(b["at_m"], float), np.array(b["facing"], float)
+        r = np.array([-f[1], f[0], 0.0]) * b["w_m"] / 2            # the reader's right
+        up = np.array([0.0, 0.0, b["h_m"] / 2])
+        q = [c - r - up, c + r - up, c + r + up, c - r + up]
+        t = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+        for i, j, k in ((0, 1, 2), (0, 2, 3)):
+            n = len(so.v)
+            so.v += [q[i].tolist(), q[j].tolist(), q[k].tolist()]
+            so.uv += [t[i], t[j], t[k]]
+            so.f.append([n, n + 1, n + 2])
+            so.m.append("CircSign")
+    return so
 
 
 PARTS = ("Glass2", "BowlFrame", "InteriorStructure", "InteriorGlass", "FieldSurround", "Ground")
@@ -372,26 +613,49 @@ def cut_parts(cuts):
 def main() -> None:
     import bpy  # type: ignore
     OUT.mkdir(parents=True, exist_ok=True)
-    m, info = towers()
+    sys.path.insert(0, str(REPO / "pipeline/obsidian"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import blender_util as bu  # noqa: E402
+    import circ_signs  # noqa: E402
+    m, info, signs, lifts = towers()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ob, tris = bfa.to_blender("SM_Circ_Towers", m)
     suites.bfa_export(ob, OUT / "SM_Circ_Towers.fbx")
     slots = [q.name for q in ob.data.materials]
+    parts = [{"file": "SM_Circ_Towers.fbx", "tris": int(tris), "slots": slots}]
+    lift_files = {}
+    for name, mesh in zip(("SM_Circ_LiftCab", "SM_Circ_LiftLeaf"), lift_parts()):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        ob, n = bfa.to_blender(name, mesh)
+        suites.bfa_export(ob, OUT / f"{name}.fbx")
+        lift_files[name] = {"file": f"{name}.fbx", "tris": int(n), "slots": [q.name for q in ob.data.materials]}
+    atlas, regions = circ_signs.build()
+    atlas.save(OUT / "T_Circ_Signs.png", optimize=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    ob = bu.to_object("SM_Circ_Signs", sign_soup(signs, regions), merge=0.0)
+    bu.export(ob, OUT / "SM_Circ_Signs.fbx")
     cuts = [c for t in info for c in t["cuts"]]
     swaps = cut_parts(cuts)
     data = {"venue": "Stadium_Main", "frame": "venue model metres; Unreal: (x, -y, z) * 100 at the venue actor",
-            "parts": [{"file": "SM_Circ_Towers.fbx", "tris": int(tris), "slots": slots}],
+            "parts": parts,
             "towers": info,
+            "lifts": lifts,
+            "lift_parts": {"cab": lift_files["SM_Circ_LiftCab"], "leaf": lift_files["SM_Circ_LiftLeaf"],
+                           "cab_m": [CAB_W, CAB_D, CAB_H], "leaf_m": [LEAF_W, LEAF_T, LIFT_DOOR_H]},
+            "sign_boards": {"file": "SM_Circ_Signs.fbx", "atlas": "T_Circ_Signs.png", "slot": "CircSign", "count": len(signs),
+                            "boards": signs},
             "cuts": cuts,
             "doors": [d for t in info for d in t["doors"]],
             "portals": [p for t in info for p in t["portals"]],
             "swaps": swaps,
-            "signs": [t["sign"] for t in info],
-            "keep_clear": [{"theta_deg": t["theta_deg"], "half_width_deg": 2.5} for t in info],
-            "wall_gaps": [t["wall_gap"] for t in info],
+            "signs": [],
+            "keep_clear": [{"theta_deg": t["theta_deg"], "half_width_deg": 2.5} for t in info]
+                          + [{"theta_deg": q["theta_deg"], "half_width_deg": 2.0} for q in lifts],
+            "wall_gaps": [t["wall_gap"] for t in info] + [q["wall_gap"] for q in lifts],
             "lights_m": [p for t in info for p in t["lights_m"]]}
     DATA.write_text(json.dumps(data, indent=1) + "\n")
     print(f"SM_Circ_Towers: {len(info)} towers, {tris:,} triangles; " + ", ".join(f"{t['id']} at {t['theta_deg']:.0f} deg" for t in info))
+    print(f"elevators: {', '.join(q['id'] for q in lifts)}; {len(signs)} signs")
     print("cut copies:", ", ".join(f"{q['replaces']} ({q['faces_cut']} faces)" for q in swaps) or "none")
 
 

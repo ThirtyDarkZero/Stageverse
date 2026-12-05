@@ -36,7 +36,7 @@ import sv_walk  # noqa: E402
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 EAL = unreal.EditorAssetLibrary
 # label prefixes and mesh-name words that must never be solid
-SOFT_LABELS = ("Prod_Crowd", "Prod_Lights_", "Prod_AisleLights", "Prod_HouseLight", "Light_", "Prod_IMAG_Camera",
+SOFT_LABELS = ("Circ_Signs", "Prod_Crowd", "Prod_Lights_", "Prod_AisleLights", "Prod_HouseLight", "Light_", "Prod_IMAG_Camera",
                "Prod_LowFog", "Prod_Haze")
 SOFT_MESH_WORDS = ("Beam", "Cone", "LowFog", "Fog", "Haze", "Laser", "Glow", "Crowd", "Fx_", "Aisle")
 # venue parts out of reach (the roof, the centre-hung board) or flat decals: no collision, nothing to cook
