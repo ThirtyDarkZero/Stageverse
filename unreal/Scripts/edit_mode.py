@@ -17,7 +17,8 @@ Two ways to run it:
      This also gives the venue's small lights and the crowd a draw distance (1.5 km: far beyond anything in the
      stadium, so full quality does not change), which is what lets light mode drop the far ones.
 
-A video render reads the same settings: render_video.sh must run this with --mode full before it renders.
+A video render reads the same settings: render_video.sh runs this with --mode full before it renders and puts
+light mode back afterwards.
 """
 import argparse
 import os
@@ -185,6 +186,7 @@ def switch(mode, project):
         lines.pop()
     before = state(lines)
     if mode == "status":
+        # render_video.sh looks for the text "edit mode: light " in this line: keep the wording
         say(f"{before}  ({ini})")
         return before
     new = strip_block(lines)
