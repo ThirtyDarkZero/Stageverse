@@ -31,13 +31,13 @@ def main():
         sys.exit("ffmpeg is not installed (Mac: brew install ffmpeg)")
     cut = json.loads(a.cut.read_text())
     fps = cut["fps"]
-    jpgs = sorted(a.frames.glob("*.jpg"))
+    jpgs = sorted(a.frames.glob("*.jpg")) or sorted(a.frames.glob("*.jpeg"))  # Movie Render Queue 5.3 writes .jpeg
     if not jpgs:
         sys.exit(f"no frames in {a.frames}")
     start = int(jpgs[0].stem)
     t0 = start / fps
     out = a.out or a.frames.with_suffix(".mp4")
-    cmd = [ff, "-y", "-framerate", str(fps), "-start_number", str(start), "-i", str(a.frames / "%05d.jpg")]
+    cmd = [ff, "-y", "-framerate", str(fps), "-start_number", str(start), "-i", str(a.frames / ("%05d" + jpgs[0].suffix))]
     parts = []
     for i, s in enumerate(cut["songs"]):
         cmd += ["-i", str(REPO / s["audio"])]
