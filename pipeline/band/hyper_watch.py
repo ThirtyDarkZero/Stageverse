@@ -110,31 +110,41 @@ def wear(arm, body, glb: Path = SRC / "watch.glb", side="l", up_arm=0.03, name="
     t /= np.linalg.norm(t)
     dorsal = -np.cross(a, t) if side == "l" else np.cross(a, t)
     at = wrist - a * up_arm
-    # fit the strap to the wrist: the opening hugs his wrist's cross-section (plus 3 mm)
-    bvh = BVHTree.FromObject(body, bpy.context.evaluated_depsgraph_get())
-    r_w = []
-    for ang in np.linspace(0, 2 * math.pi, 16, endpoint=False):
-        d = np.cos(ang) * t + np.sin(ang) * dorsal
-        h = bvh.ray_cast(Vector(at + d * 0.2), Vector(-d), 0.2)
-        if h[0] is not None:
-            r_w.append(float(np.linalg.norm(np.array(h[0]) - at)))
-    if r_w:
-        want = max(r_w) + 0.003
-        s = want / (rad * k)
-        # the strap (behind the caseback, +y) is pulled in or out about the axis to hug his wrist; the case keeps its
-        # real size and moves with the caseback; the strap blends between the two over the lugs
-        back = -rad * k  # caseback, model y
-        ws = np.clip((co[:, 1] - back) / (rad * k * 0.6), 0.0, 1.0)[:, None]  # 0 at the case, 1 round the wrist
-        moved = co.copy()
-        moved[:, 1] += back * (s - 1)
-        scaled = co.copy()
-        scaled[:, 1:] *= s
-        co = moved * (1 - ws) + scaled * ws
-        print(f"watch: wrist radius {max(r_w) * 1000:.0f} mm, opening {rad * k * 1000:.0f} mm, strap x{s:.2f}")
     # model axes -> his arm: x along the forearm, -y (dial) to the back of the wrist, z completes it
+    Zw = np.cross(a, -dorsal)
+    # fit the strap snug to his wrist, angle by angle round the forearm: each part of the strap keeps its own thickness
+    # but its inside face sits 1.5 mm off his skin; the case stays rigid and real-size, its back resting on the wrist
+    bvh = BVHTree.FromObject(body, bpy.context.evaluated_depsgraph_get())
+    nb = 48
+    phis = (np.arange(nb) + 0.5) / nb * 2 * math.pi - math.pi
+
+    def skin(phi):
+        d = math.cos(phi) * -dorsal + math.sin(phi) * Zw
+        h = bvh.ray_cast(Vector(at), Vector(d), 0.12)  # from inside his forearm out to the skin
+        return h[3] if h[0] is not None else None
+    rs = np.array([skin(p) or np.nan for p in phis])
+    rs = np.where(np.isnan(rs), np.nanmedian(rs), rs)
+    phi = np.arctan2(co[:, 2], co[:, 1])
+    r = np.hypot(co[:, 1], co[:, 2])
+    bins = np.clip(((phi + math.pi) / (2 * math.pi) * nb).astype(int), 0, nb - 1)
+    r_in = np.array([np.percentile(r[bins == i], 3) if np.any(bins == i) else np.nan for i in range(nb)])
+    r_in = np.where(np.isnan(r_in), np.nanmedian(r_in), r_in)
+    dphi = np.abs((phi - math.pi + math.pi) % (2 * math.pi) - math.pi)  # angle from the dial side (-y)
+    ws = np.clip((dphi - 0.85) / 0.35, 0.0, 1.0)  # 0 = case (rigid), 1 = strap (fitted)
+    fit_r = rs[bins] + 0.0015 + (r - r_in[bins])
+    fitted = co.copy()
+    fitted[:, 1] = np.cos(phi) * fit_r
+    fitted[:, 2] = np.sin(phi) * fit_r
+    case_back = r_in[int((math.pi + math.pi) / (2 * math.pi) * nb) % nb]  # at phi = pi (the -y side)
+    dorsal_skin = skin(math.pi)
+    shift = ((dorsal_skin or case_back) + 0.0015) - case_back
+    moved = co.copy()
+    moved[:, 1] -= shift  # out along -y, the back of the wrist
+    co = moved * (1 - ws[:, None]) + fitted * ws[:, None]
+    print(f"watch: wrist {np.min(rs) * 1000:.0f}-{np.max(rs) * 1000:.0f} mm from its axis, strap fitted all round")
     X = a
     Ym = -dorsal
-    Z = np.cross(X, Ym)
+    Z = Zw
     R = np.stack([X, Ym, Z], 1)
     world = co @ R.T + at
     me.vertices.foreach_set("co", world.ravel())

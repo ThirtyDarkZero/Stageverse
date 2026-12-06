@@ -25,8 +25,9 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "unreal/SourceArt/Characters/RobHayes/Source"
 INCH = 0.0254
 # Rob's set: (chain length, pendant height), inches; the shorter chain carries the smaller pendant.
-# Rob 2026-12-06: "let them hang a little lower to the chest, extend the links": was 20 in and 22 in.
-SET = ((22.0, 2.5), (28.0, 3.0))
+# Rob 2026-12-06: "let them hang a little lower to the chest, extend the links" (was 20 in and 22 in), then from his
+# reference photo: both lie together in a soft U across the upper chest, the pendants overlapping, not a deep V.
+SET = ((22.0, 2.5), (26.0, 3.0))
 STONE = 0.0025  # pave stone size, metres: one sparkle facet per stone
 CHAIN_W = 0.018  # iced infinity/cross chain width across the crosses, metres (the infinity links are ~12 mm)
 
@@ -197,7 +198,7 @@ def _bvh(objs):
     return BVHTree.FromPolygons(verts, polys)
 
 
-def drape(arm, body, length, gap=0.005, n=240, pendant_g=70.0, chain_g=220.0, steps=1200, fric=0.1, under=()):
+def drape(arm, body, length, gap=0.005, n=240, pendant_g=25.0, chain_g=220.0, steps=1200, fric=0.5, under=()):
     """Hang a closed chain of the given length on him by simulation: a loop of beads (fixed spacing) dropped round
     the base of his neck, pulled down by gravity and by the pendant's weight at the front, pushed out of his body
     (jersey) and damped by friction where it touches. It comes to rest the way a real heavy chain does: on the
@@ -249,7 +250,10 @@ def drape(arm, body, length, gap=0.005, n=240, pendant_g=70.0, chain_g=220.0, st
             x[i] = np.array(hit[0] + hit[1] * gap)
     m = np.ones(N)
     front = N // 2
-    m[front] = pendant_g / (chain_g / N)  # the pendant (iced, ~90 g) hangs off the front bead
+    # the pendant hangs off the front bead; its weight is spread over the beads either side (the bail slides a little),
+    # so the chain lies in a soft U on his chest rather than a sharp V
+    for j, f in ((-2, 0.15), (-1, 0.2), (0, 0.3), (1, 0.2), (2, 0.15)):
+        m[(front + j) % N] += f * pendant_g / (chain_g / N)
     w = 1.0 / m
     prev = x.copy()
     dt, g = 1 / 240, np.array([0, 0, -9.81])
@@ -264,6 +268,10 @@ def drape(arm, body, length, gap=0.005, n=240, pendant_g=70.0, chain_g=220.0, st
             wi, wj = w[:, None], np.roll(w, -1)[:, None]
             x = x + corr * (wi / (wi + wj))
             x = x - np.roll(corr * (wj / (wi + wj)), 1, 0)
+        # he is near enough symmetric: keep the chain so (bead i mirrors bead N - i across his centre line)
+        mir = x[(-np.arange(N)) % N].copy()
+        mir[:, 0] = 2 * neck[0] - mir[:, 0]
+        x = (x + mir) / 2
         for i in range(N):  # his body: push out, and friction where touching
             hit = bvh.find_nearest(Vector(x[i]), 0.05)
             if hit[0] is None:
@@ -342,7 +350,10 @@ def hang_pendant(pend, at, height, bvh, gap=0.004):
     k = height / (hi[2] - lo[2])
     bail = _bail(height)
     R, r = bail["R"], bail["r"]
-    top = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, hi[2]])
+    # hang from the top of the medallion on its centre line (the arrow tips stick up higher at the sides)
+    cx = (lo[0] + hi[0]) / 2
+    mid = co[np.abs(co[:, 0] - cx) < 0.08 * (hi[0] - lo[0])]
+    top = np.array([cx, (lo[1] + hi[1]) / 2, mid[:, 2].max()])
     hang = np.asarray(at) - [0, 0, R * 1.6 + r * 0.5]  # the bail's bottom
     new = (co - top) * k
     # lean with the chest: tilt about x so the pendant's back follows the surface under it
@@ -366,7 +377,7 @@ def hang_pendant(pend, at, height, bvh, gap=0.004):
 
 def _bail(height):
     """Bail ring size for a pendant of this height: about a sixth of it, as on hip-hop pieces."""
-    R = max(0.004, height * 0.07)
+    R = max(0.0035, height * 0.05)
     return {"R": R, "r": R * 0.32}
 
 
