@@ -17,6 +17,7 @@ Steps:
   concourse    stands, bars, murals, lights, fans                        build_concourse.py
   circulation  stair towers, elevators, tunnels, signs, backstage        build_circulation.py
   walkable     solid floors and seats, aisle stairs, the player          make_walkable.py
+  led          the bowl's ribbon boards, sky board and stage screens      build_production.py --steps led
   look         surface detail on every finish, lens, a quality read-out  build_look.py
 """
 import argparse
@@ -36,6 +37,7 @@ STEPS = [("suites", "build_suites.py", []),
          ("concourse", "build_concourse.py", []),
          ("circulation", "build_circulation.py", []),
          ("walkable", "make_walkable.py", ["--kit", "{kit}", "--start", "{start}"]),
+         ("led", "build_production.py", ["--kit", "{kit}", "--steps", "led"]),
          ("look", "build_look.py", [])]
 DEFAULT = ("suites", "obsidian", "concourse", "circulation", "walkable", "look")
 
@@ -67,8 +69,8 @@ def main():
     if unknown:
         raise RuntimeError(f"no step called {', '.join(unknown)}: {', '.join(names)}")
     a.kit = os.path.abspath(a.kit)
-    if "walkable" in want and not os.path.exists(a.kit):
-        raise RuntimeError(f"the walkable step needs --kit: {a.kit} not found")
+    if ("walkable" in want or "led" in want) and not os.path.exists(a.kit):
+        raise RuntimeError(f"the walkable and led steps need --kit: {a.kit} not found")
 
     warnings = []
     real_warn, real_err = unreal.log_warning, unreal.log_error

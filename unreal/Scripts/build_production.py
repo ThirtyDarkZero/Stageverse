@@ -84,8 +84,10 @@ LEDS = {
     # clipped it to white on Rob's Mac (2026-11-30), so it runs at 0.45
 }
 LED_HLSL = r"""
-// UV0 metres along / up the face, UV1.x 0..1 round the bowl, UV1.y face height (m), UV2 camera picture coords
-float2 p = UV0;
+// UV0 metres inside a 4 m panel, UV3 which panel (along, up), UV1.x 0..1 round the building, UV1.y picture
+// height (m), UV2 camera picture coords. Metres along / up the whole screen = UV3 * 4 + UV0: the mesh keeps the big
+// number and the small number apart so the pixel grid stays sharp at any vertex precision.
+float2 p = UV3 * 4.0 + UV0;
 float ring = UV1.x;
 float H = max(UV1.y, 0.2);
 float beat = Beat;   // the show clock (MPC_ShowLights): keyed beats in a show, free-running at BPM otherwise
@@ -137,6 +139,15 @@ float2 m = 1.0 - smoothstep(0.30 - fw, 0.30 + fw, q);
 float die = m.x * m.y;
 float far = saturate(max(fw.x, fw.y) * 1.5 - 0.3);
 float mask = lerp(die * 2.6, 1.0, far);
+// LED cabinets, half a metre square: a hairline seam between them and a slight level difference from one to the
+// next, both gone at a distance like the pixel grid
+float2 cab = p * 2.0;
+float2 cw = max(fwidth(cab), 1e-4);
+float2 ce = abs(frac(cab) - 0.5);
+float seam = max(smoothstep(0.497 - cw.x, 0.497 + cw.x, ce.x), smoothstep(0.497 - cw.y, 0.497 + cw.y, ce.y));
+float lot = frac(sin(dot(floor(cab), float2(27.17, 61.31))) * 9731.37);
+float closeUp = 1.0 - saturate(max(cw.x, cw.y) * 6.0);
+mask *= (1.0 - 0.55 * seam * closeUp) * (1.0 - 0.07 * lot * closeUp);
 return col * Bright * mask;
 """
 
@@ -166,7 +177,7 @@ def args():
     ap.add_argument("--kit", required=True)
     ap.add_argument("--level", required=True)
     ap.add_argument("--nanite", action="store_true")
-    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights, crowd")
+    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights, crowd, led (only the LED screens of the bowl step)")
     ap.add_argument("--crowd-fill", type=float, default=0.97,
                     help="share of sold places with a fan in them (lower it if the Mac struggles)")
     ap.add_argument("--still", action="store_true", help="moving lights hold their positions (no pan sweep)")
@@ -526,7 +537,7 @@ def led_master(rt, mpc=None):
         return e
 
     uvs = []
-    for k in range(3):
+    for k in range(4):
         t = expr(unreal.MaterialExpressionTextureCoordinate, -1500, k * 120)
         setp(t, "coordinate_index", k)
         uvs.append(t)
@@ -562,7 +573,8 @@ def led_master(rt, mpc=None):
         beat = custom(mat, "return T * BPM / 60.0;", unreal.CustomMaterialOutputType.CMOT_FLOAT1,
                       {"T": (time, ""), "BPM": (scalar("BPM", 120.0, 700), "")}, -1200, 1500, "Clock")
         look = scalar("Look", -1.0, 800)
-    ins = {"UV0": (uvs[0], ""), "UV1": (uvs[1], ""), "UV2": (uvs[2], ""), "Beat": (beat, ""), "Feed": (feed, "RGB"),
+    ins = {"UV0": (uvs[0], ""), "UV1": (uvs[1], ""), "UV2": (uvs[2], ""), "UV3": (uvs[3], ""), "Beat": (beat, ""),
+           "Feed": (feed, "RGB"),
            "Pitch": (scalar("Pitch", 50.0, 500), ""), "Bright": (bright, ""), "Look": (look, ""),
            "FeedOn": (scalar("FeedOn", 1.0, 900), ""), "FeedGain": (scalar("FeedGain", 1.0, 1000), ""),
            "Ice": (vector("Ice", (0.66, 0.91, 1.0), 1100), ""), "Red": (vector("Red", (1.0, 0.12, 0.18), 1200), ""),
@@ -660,7 +672,22 @@ def bowl_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
         log("hid the venue's merged seat mesh (SM_Stadium_Main_Seats)")
     seat = seat_mesh(src, bm, dest)
     n = bowl_seats(f"{folder}/Bowl", venue_loc, seat, mats, a.seat_shadows, bm["seat"]["tread_below_seat_m"] * 100.0)
-    # LED
+    led_step(a, kit, src, folder, venue_loc, floor_z_cm, mats)
+    imag_camera(f"{folder}/IMAG", floor_z_cm, a.kit, render_target())
+    return n
+
+
+LED_LABELS = ("Prod_RibbonLED", "Prod_SkyBoardLED", "Prod_StageLED", "Prod_RibbonFrame", "Prod_SkyBoardFrame")
+
+
+def led_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
+    """Every LED screen of the building and the stage, and the cabinet frames round the bowl's screens. Runs inside
+    the bowl step, and on its own (--steps led) to renew the screens without touching the seats."""
+    bm = json.load(open(os.path.join(src, "bowl_manifest.json")))
+    dest = f"{DEST}/{kit['stageKit']}"
+    for x in list(actors()):
+        if x.get_actor_label() in LED_LABELS:
+            sub().destroy_actor(x)
     rt = render_target()
     mpc = unreal.EditorAssetLibrary.load_asset(sv_lights.MPC_PATH) if unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH) else None
     leds = led_master(rt, mpc)
@@ -668,18 +695,30 @@ def bowl_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
         name = os.path.splitext(p["file"])[0]
         mesh = import_mesh(os.path.join(src, p["file"]), name, dest, False)
         full_precision_uvs(mesh)
+        uv_sets = 0
+        try:
+            uv_sets = int(static_mesh_tools().get_num_uv_channels(mesh, 0))
+        except Exception:
+            pass
+        if uv_sets and uv_sets < 4:
+            warn(f"{name}: imported with {uv_sets} UV sets, the LED picture needs 4 (pull the repository again)")
         loc = unreal.Vector(0, 0, floor_z_cm) if p["frame"] == "floor" else unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z)
         role = {"RibbonLED": "Ribbon", "SkyBoardLED": "SkyBoard", "StageLED": "Stage"}[p["role"]]
         place(mesh, name.replace("SM_Prod_", "Prod_"), f"{folder}/Bowl", loc, {"LED": leds[role]}, p["bbox_m"])
         log(f"{name}: {p['tris']:,} triangles of LED ({role})")
+    for p in bm.get("frames", []):
+        name = os.path.splitext(p["file"])[0]
+        mesh = import_mesh(os.path.join(src, p["file"]), name, dest, False)
+        act = place(mesh, name.replace("SM_Prod_", "Prod_"), f"{folder}/Bowl",
+                    unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z), mats, p["bbox_m"])
+        setp(act.static_mesh_component, "cast_shadow", False)
+        log(f"{name}: cabinet frames round the screens ({p['tris']:,} triangles)")
     # the kit's greybox LED boxes become black cabinets behind the new LED faces
     ids = {e["id"] for e in kit["elements"] if e["kind"] == "led_surface"}
     for x in actors():
         lab = x.get_actor_label()
         if lab.startswith(kit["stageKit"] + "_") and lab[len(kit["stageKit"]) + 1:] in ids and isinstance(x, unreal.StaticMeshActor):
             x.static_mesh_component.set_material(0, mats["Console"])
-    imag_camera(f"{folder}/IMAG", floor_z_cm, a.kit, rt)
-    return n
 
 
 def steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
@@ -1329,8 +1368,13 @@ def main():
     seats = mesh_actor_of("SM_Stadium_Main_Seats")
     venue_loc = seats.get_actor_location() if seats else unreal.Vector(0, 0, 0)
 
-    master = surface_master()
-    mats = {slot: surface(master, slot) for slot in SURFACES}
+    eal = unreal.EditorAssetLibrary
+    if steps <= {"led"} and all(eal.does_asset_exist(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES):
+        # only the LED screens: keep the surface finishes as they are (and any detail the look step gave them)
+        mats = {slot: eal.load_asset(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES}
+    else:
+        master = surface_master()
+        mats = {slot: surface(master, slot) for slot in SURFACES}
     folder = f"Show/Production/{kit['stageKit']}"
 
     if "floor" in steps:
@@ -1377,6 +1421,11 @@ def main():
     if "crowd" in steps:
         crowd_step(a, kit, src, folder, venue_loc, floor_z_cm)
         les.save_current_level()
+
+    if "led" in steps and "bowl" not in steps:
+        led_step(a, kit, src, folder, venue_loc, floor_z_cm, mats)
+        les.save_current_level()
+        log("LED screens renewed: ribbon boards, sky board, stage screens and their cabinet frames.")
 
     if "bowl" in steps:
         clear_sub(f"{folder}/Bowl")

@@ -5,16 +5,22 @@ Builds (exported like build_floor_assets.py: apply_unit_scale, -Y forward, Z up)
                           seat), self-rising pan folded up like an empty bowl. Unreal instances it on every seat
                           in seats.json (unreal/Scripts/build_production_led.py).
   SM_Prod_RibbonLED       LED faces laid 3 cm proud of every field-facing ribbon board on the bowl frame (the
-                          venue model's ribbon bands), venue frame.
-  SM_Prod_SkyBoardLED     LED faces 4 cm proud of the centre-hung board, outside and inside, venue frame, with
-                          four live camera windows (both ends and both sides).
+                          venue model's ribbon bands), venue frame. Each band is rebuilt as whole screens, so the
+                          picture runs along a ribbon without a step; stray pieces under 20 m stay dark.
+  SM_Prod_SkyBoardLED     LED faces 4 cm proud of the centre-hung board, outside and inside, venue frame, one
+                          continuous picture per side with four live camera windows (both ends and both sides).
   SM_Prod_StageLED        LED faces on the front of every led_surface in the stage kit (columns and IMAG),
                           floor frame (z 0 = top of the show floor).
+  SM_Prod_RibbonFrame, SM_Prod_SkyBoardFrame
+                          the black cabinet frames along the top and bottom edge of those screens.
 
-Every LED face carries three UV sets (written so Unreal's FBX import, which flips V, ends up with these values):
-  UV0  metres: x along the screen as the viewer reads it, y up from the bottom of the face (pixel grid + graphics)
-  UV1  x: position 0..1 round the bowl (chases run all the way round), y: face height in metres
+Every LED face is cut into panels on a 4 m grid and carries four UV sets (written so Unreal's FBX import, which
+flips V, ends up with these values):
+  UV0  metres inside the panel: x along the screen as the viewer reads it, y up (0..4, so the pixel grid stays
+       sharp even if Unreal stores the numbers at half precision)
+  UV1  x: position 0..1 round the building (chases run all the way round), y: picture height in metres
   UV2  the live camera picture's texture coordinate (0..1 inside a camera window, -1 outside)
+  UV3  which panel: x counted along the screen, y counted up (metres = UV3 * 4 + UV0)
 Run with Blender's Python module (bpy 5.0.1):
     bpyenv/bin/python -I pipeline/production/build_bowl_assets.py --kit content/stages/stadium/stadium_horizon.json
 """
@@ -74,18 +80,23 @@ def stadium_seat(lod=0):
 
 
 # ---------------- LED faces ----------------
+CELL = 4.0          # every LED face is cut into panels on a 4 m grid, counted along and up the screen
+MIN_RUN_M = 20.0    # ribbon pieces shorter than this are left dark (stray steps in the venue model's bands)
+FRAME = 0.07        # the black cabinet frame round a screen (m)
+
+
 class LedMesh:
-    """Quads with three UV sets, written per corner."""
+    """Flat polygons with four UV sets, written per corner."""
 
     def __init__(self):
-        self.v, self.f, self.uv = [], [], [[], [], []]
+        self.v, self.f, self.uv = [], [], [[], [], [], []]
 
-    def quad(self, P, uvs):
-        """P: 4 corners (counter-clockwise seen from the front). uvs: three lists of 4 (u, v)."""
+    def poly(self, P, uvs):
+        """P: corners (counter-clockwise seen from the front). uvs: four lists of (u, v), one per corner."""
         n = len(self.v)
         self.v += [list(map(float, p)) for p in P]
-        self.f += [[n, n + 1, n + 2], [n, n + 2, n + 3]]
-        for k in range(3):
+        self.f += [[n, n + i, n + i + 1] for i in range(1, len(P) - 1)]
+        for k in range(4):
             self.uv[k] += [list(map(float, t)) for t in uvs[k]]
 
     def __len__(self):
@@ -140,114 +151,227 @@ def quad_corners(P, n):
     top = sorted([p for p in P if p[2] >= zc], key=lambda p: p @ right)
     if len(bot) != 2 or len(top) != 2:
         return None
-    return [bot[0], bot[1], top[1], top[0]]
+    return np.array([bot[0], bot[1], top[1], top[0]])
 
 
-def led_ring(faces, centre, lift, sign, windows=None, ring_len=None):
-    """faces: [(corners4, normal, centre)] -> LedMesh. windows: [(angle_deg, z_bottom, height)] camera windows."""
-    m = LedMesh()
-    good = []
-    for P, n, c in faces:
-        q = quad_corners(P, n)
-        if q is not None:
-            good.append((q, n, c))
-    th = lambda p: math.atan2(p[1] - centre[1], p[0] - centre[0])
-    # arc length at each corner: order the faces by the viewer's left-to-right and accumulate edge widths
-    order = sorted(good, key=lambda f: sign * th(f[2]))
-    s0, arcs = 0.0, []
-    for q, n, c in order:
-        w = float(np.linalg.norm((q[1] - q[0])[:2]))
-        arcs.append((s0, s0 + w))
-        s0 += w
-    total = s0
-    win = []
-    if windows:
-        for ang, zb, h in windows:
-            a = math.radians(ang)
-            k = min(range(len(order)), key=lambda i: abs(math.remainder(th(order[i][2]) - a, 2 * math.pi)))
-            q = order[k][0]
-            # arc position of the window centre: where the angle crosses inside that face
-            ta, tb = th(q[0]), th(q[1])
-            f = 0.5 if abs(math.remainder(tb - ta, 2 * math.pi)) < 1e-6 else \
-                min(max(math.remainder(a - ta, 2 * math.pi) / math.remainder(tb - ta, 2 * math.pi), 0.0), 1.0)
-            sc = arcs[k][0] + f * (arcs[k][1] - arcs[k][0])
-            win.append((a, sc, zb, h, h * FEED_ASPECT))
-    for (q, n, c), (sa, sb) in zip(order, arcs):
-        q = [p + n * lift for p in q]
-        zb = min(p[2] for p in q)
-        H = max(p[2] for p in q) - zb
-        u = [sa, sb, sb, sa]
-        uv0 = [(u[i], q[i][2] - zb) for i in range(4)]
-        ring = [((u[i] / total) if sign > 0 else 1 - u[i] / total) for i in range(4)]
-        uv1 = [(ring[i], H) for i in range(4)]
-        uv2 = [(-1.0, -1.0)] * 4
-        if win:
-            a = th(c)
-            w = min(win, key=lambda W: abs(math.remainder(a - W[0], 2 * math.pi)))
-            _, sc, wzb, wh, ww = w
-            uv2 = [((u[i] - sc) / ww + 0.5, (q[i][2] - wzb) / wh) for i in range(4)]
-        m.quad(q, [uv0, uv1, uv2])
-    return m, total
+def chains(faces):
+    """[(corners4, normal)] -> runs of faces joined edge to edge, each run left to right as the viewer reads it.
+    Returns [(run, closed)]. The venue model's bands are in no order and broken into pieces; a run is one screen."""
+    quads = [(q, n) for q, n in ((quad_corners(P, n), n) for P, n in faces) if q is not None]
+    key = lambda p: tuple(np.round(p, 2))
+    left = {}
+    for i, (q, _) in enumerate(quads):
+        left.setdefault(key(q[0]), []).append(i)
+    nxt, prev = {}, {}
+    for i, (q, _) in enumerate(quads):
+        for j in left.get(key(q[1]), []):
+            if j != i and j not in prev and np.linalg.norm(quads[j][0][3] - q[2]) < 0.05:
+                nxt[i], prev[j] = j, i
+                break
+    runs, seen = [], set()
+    for i in range(len(quads)):          # open runs start at a face with nothing on its left
+        if i in prev:
+            continue
+        r = [i]
+        while r[-1] in nxt:
+            r.append(nxt[r[-1]])
+        seen.update(r)
+        runs.append(([quads[k] for k in r], False))
+    for i in range(len(quads)):          # what is left are closed rings
+        if i in seen:
+            continue
+        r = [i]
+        seen.add(i)
+        while nxt[r[-1]] not in seen:
+            r.append(nxt[r[-1]])
+            seen.add(r[-1])
+        runs.append(([quads[k] for k in r], True))
+    return runs
+
+
+def clip(poly, axis, lo, hi):
+    """Cut a polygon of (s, v) points to lo <= coordinate <= hi."""
+    for sign, lim in ((1, lo), (-1, hi)):
+        out = []
+        for i, a in enumerate(poly):
+            b = poly[(i + 1) % len(poly)]
+            da, db = sign * (a[axis] - lim), sign * (b[axis] - lim)
+            if da >= 0:
+                out.append(a)
+            if (da > 0 > db) or (da < 0 < db):
+                t = da / (da - db)
+                out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+        poly = out
+        if len(poly) < 3:
+            return []
+    return poly
+
+
+def area(poly):
+    return 0.5 * sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1]))
+
+
+def led_face(m, q, n, lift, s0, datum, ring, feed=None, height=None):
+    """One screen face of the venue model -> LED panels on the 4 m grid.
+    q: corners (bottom-left, bottom-right, top-right, top-left); s0: metres along the screen at its left edge;
+    datum: (left, right) the height the picture counts up from, None for the face's own bottom edge;
+    ring: (left, right) position round the building;
+    feed: (s, z) -> camera picture coordinate, or None; height: the picture height (default: the face's own).
+    The picture is laid out in (s, v) = metres along and up the screen, so it runs through every face of a run
+    without a step, whatever the faces' slopes and heights."""
+    q = [p + n * lift for p in q]
+    w = float(np.linalg.norm((q[1] - q[0])[:2]))
+    if w < 1e-4:
+        return
+    s1 = s0 + w
+    if datum is None:
+        datum = (q[0][2], q[1][2])
+    vb = (q[0][2] - datum[0], q[1][2] - datum[1])
+    vt = (q[3][2] - datum[0], q[2][2] - datum[1])
+    H = (height, height) if height else (vt[0] - vb[0], vt[1] - vb[1])
+    face = [(s0, vb[0]), (s1, vb[1]), (s1, vt[1]), (s0, vt[0])]
+
+    def at(s, v):
+        t = (s - s0) / w
+        b, tp = q[0] + t * (q[1] - q[0]), q[3] + t * (q[2] - q[3])
+        lo, hi = vb[0] + t * (vb[1] - vb[0]), vt[0] + t * (vt[1] - vt[0])
+        k = (v - lo) / max(hi - lo, 1e-9)
+        return b + k * (tp - b), t
+
+    for ci in range(int(math.floor(s0 / CELL + 1e-9)), int(math.ceil(s1 / CELL - 1e-9))):
+        strip = clip(face, 0, ci * CELL, (ci + 1) * CELL)
+        if not strip:
+            continue
+        v_lo, v_hi = min(p[1] for p in strip), max(p[1] for p in strip)
+        for cj in range(int(math.floor(v_lo / CELL + 1e-9)), int(math.ceil(v_hi / CELL - 1e-9))):
+            cell = clip(strip, 1, cj * CELL, (cj + 1) * CELL)
+            if len(cell) < 3 or area(cell) < 1e-6:
+                continue
+            P, uv = [], [[], [], [], []]
+            for s, v in cell:
+                p, t = at(s, v)
+                P.append(p)
+                uv[0].append((s - ci * CELL, v - cj * CELL))
+                uv[1].append((ring[0] + t * (ring[1] - ring[0]), H[0] + t * (H[1] - H[0])))
+                uv[2].append(feed(s, p[2]) if feed else (-1.0, -1.0))
+                uv[3].append((ci, cj))
+            m.poly(P, uv)
+
+
+def ring_of(q, centre):
+    """Position round the building (0..1, anticlockwise from +X) at a face's left and right edge."""
+    a = math.atan2(q[0][1] - centre[1], q[0][0] - centre[0])
+    b = math.atan2(q[1][1] - centre[1], q[1][0] - centre[0])
+    ra = (a / (2 * math.pi)) % 1.0
+    return ra, ra + math.remainder(b - a, 2 * math.pi) / (2 * math.pi)
+
+
+def frame_run(fm, run, closed, proud=0.05):
+    """The black cabinet frame of one screen: a bar along its top and bottom edge and one at each open end."""
+    for q, n in run:
+        o = n * proud
+        up = np.array([0, 0, FRAME / 2])
+        fm.beam(q[0] + o - up, q[1] + o - up, FRAME, "SteelBlack")
+        fm.beam(q[3] + o + up, q[2] + o + up, FRAME, "SteelBlack")
+    if not closed:
+        for (q, n), (a, b) in ((run[0], (0, 3)), (run[-1], (1, 2))):
+            o = n * proud
+            fm.beam(q[a] + o - [0, 0, FRAME], q[b] + o + [0, 0, FRAME], FRAME, "SteelBlack")
+
+
+def start_at(run, centre, angle_deg):
+    """Turn a closed ring so its first face is the one at this angle (where the picture's join will sit)."""
+    a = math.radians(angle_deg)
+    th = lambda q: math.atan2(q[:2, 1].mean() - centre[1], q[:2, 0].mean() - centre[0])
+    k = min(range(len(run)), key=lambda i: abs(math.remainder(th(run[i][0]) - a, 2 * math.pi)))
+    return run[k:] + run[:k]
 
 
 def ribbon_boards(frame):
-    """Field-facing ribbon bands on the bowl frame (material 'Material.001' in the venue model)."""
+    """LED on every field-facing ribbon band of the bowl frame (material 'Material.001' in the venue model).
+    Each band is rebuilt as whole screens: runs of faces joined edge to edge, the picture counted along the run and
+    up from its own bottom edge. Where the model's twin band on the other sideline has its faces turned inside out,
+    they are used too, so both sidelines carry the same ribbons."""
     k = next(i for i, n in enumerate(frame["mats"]) if n.startswith("Material.001"))
-    faces = [(P, n, c) for P, n, c in poly_faces(frame, k)
-             if abs(n[2]) < 0.3 and (P[:, 2].max() - P[:, 2].min()) < 2.5
-             and float(n[:2] @ (-c[:2] / np.linalg.norm(c[:2]))) > 0.5]
-    # bands: cluster by height
-    faces.sort(key=lambda f: f[2][2])
-    bands, cur = [], [faces[0]]
-    for f in faces[1:]:
-        if f[2][2] - cur[-1][2][2] > 0.8:
-            bands.append(cur)
-            cur = []
-        cur.append(f)
-    bands.append(cur)
-    out = LedMesh()
-    info = []
-    for b in bands:
-        if len(b) < 6:
+    inward = lambda n, c: float(n[:2] @ (-c[:2] / np.linalg.norm(c[:2])))
+    band = [(P, n, c) for P, n, c in poly_faces(frame, k) if abs(n[2]) < 0.3 and (P[:, 2].max() - P[:, 2].min()) < 2.5]
+    faces = [(P, n, c) for P, n, c in band if inward(n, c) > 0.5]
+    C = np.array([c for _, _, c in faces])
+    flipped = 0
+    for P, n, c in band:
+        if inward(n, c) < -0.5:
+            # its twin: an inward-facing band face at the same place on the other sideline, and none in front of it
+            twin = (np.abs(C[:, 0] - c[0]) < 1.5) & (np.abs(C[:, 2] - c[2]) < 0.3) & (C[:, 1] * c[1] < 0) \
+                & (np.abs(np.abs(C[:, 1]) - abs(c[1])) < 8.0)
+            if twin.any() and np.linalg.norm(C - c, axis=1).min() > 3.0:
+                faces.append((P, -n, c))
+                flipped += 1
+    led, fm, info = LedMesh(), Mesh(), []
+    for run, closed in sorted(chains([(P, n) for P, n, _ in faces]), key=lambda r: r[0][0][0][0][2]):
+        length = sum(float(np.linalg.norm((q[1] - q[0])[:2])) for q, _ in run)
+        if length < MIN_RUN_M:
             continue
-        m, L = led_ring(b, (0.0, 0.0), 0.03, -1)
-        out.v += [list(p) for p in np.array(m.v)]
-        base = len(out.v) - len(m.v)
-        out.f += [[i + base for i in f] for f in m.f]
-        for j in range(3):
-            out.uv[j] += m.uv[j]
-        info.append({"z_m": round(float(np.median([c[2] for _, _, c in b])), 1), "faces": len(b), "length_m": round(L, 1)})
-    return out, info
+        if closed:
+            run = start_at(run, (0.0, 0.0), 180.0)   # the join sits behind the stage
+        s = 0.0
+        for q, n in run:
+            led_face(led, q, n, 0.03, s, None, ring_of(q, (0.0, 0.0)))
+            s += float(np.linalg.norm((q[1] - q[0])[:2]))
+        frame_run(fm, run, closed)
+        zs = [q[0][2] for q, _ in run]
+        info.append({"z_m": round(float(np.median(zs)), 1), "faces": len(run), "length_m": round(length, 1),
+                     "height_m": round(float(run[0][0][3][2] - run[0][0][0][2]), 2), "ring": closed})
+    return led, fm, info, flipped
 
 
 def sky_board(board):
-    """Both faces of the centre-hung board with four live camera windows each (the ends and the long sides)."""
+    """Both faces of the centre-hung board as one continuous picture each, with four live camera windows (the
+    ends and the long sides). The board is taller on its long sides than at its ends: the picture is one canvas as
+    tall as the tallest part, counted up from the board's lowest edge, so nothing steps where the height changes."""
     faces = poly_faces(board, None)
     v = board["v"]
     centre = ((v[:, 0].min() + v[:, 0].max()) / 2, (v[:, 1].min() + v[:, 1].max()) / 2)
-    out, info = LedMesh(), []
+    led, fm, info = LedMesh(), Mesh(), []
     for label, sign in (("outside", 1), ("inside", -1)):
         sel = []
         for P, n, c in faces:
             r = np.array([c[0] - centre[0], c[1] - centre[1]])
             if abs(n[2]) < 0.3 and sign * float(n[:2] @ (r / np.linalg.norm(r))) > 0.5:
-                sel.append((P, n, c))
-        # each window fills the face height where it sits, 16:9
+                sel.append((P, n))
+        runs = chains(sel)
+        run, closed = max(runs, key=lambda r: len(r[0]))
+        if closed:
+            run = start_at(run, centre, -135.0)      # the join sits at a corner, between two camera windows
+        z0 = min(float(q[:, 2].min()) for q, _ in run)
+        z1 = max(float(q[:, 2].max()) for q, _ in run)
+        arcs, s = [], 0.0
+        for q, _ in run:
+            w = float(np.linalg.norm((q[1] - q[0])[:2]))
+            arcs.append((s, s + w))
+            s += w
+        total = s
+        th = lambda p: math.atan2(p[1] - centre[1], p[0] - centre[0])
         wins = []
-        for ang in (0, 90, 180, -90):
+        for ang in (0, 90, 180, -90):   # each window fills the board's height where it sits, 16:9
             a = math.radians(ang)
-            P, n, c = min(sel, key=lambda f: abs(math.remainder(math.atan2(f[2][1] - centre[1], f[2][0] - centre[0]) - a, 2 * math.pi)))
-            zb, zt = P[:, 2].min(), P[:, 2].max()
-            wins.append((ang, zb, zt - zb))
-        m, L = led_ring(sel, centre, 0.04, sign, windows=wins)
-        base = len(out.v)
-        out.v += m.v
-        out.f += [[i + base for i in f] for f in m.f]
-        for j in range(3):
-            out.uv[j] += m.uv[j]
-        info.append({"side": label, "faces": len(sel), "length_m": round(L, 1),
-                     "windows": [{"angle": w[0], "height_m": round(float(w[2]), 2), "width_m": round(float(w[2] * FEED_ASPECT), 2)} for w in wins]})
-    return out, info
+            k = min(range(len(run)), key=lambda i: abs(math.remainder(th(run[i][0][:2].mean(0)) - a, 2 * math.pi)))
+            q = run[k][0]
+            ta, tb = th(q[0]), th(q[1])
+            d = math.remainder(tb - ta, 2 * math.pi)
+            f = 0.5 if abs(d) < 1e-6 else min(max(math.remainder(a - ta, 2 * math.pi) / d, 0.0), 1.0)
+            zb, zt = float(q[:, 2].min()), float(q[:, 2].max())
+            wins.append((a, arcs[k][0] + f * (arcs[k][1] - arcs[k][0]), zb, zt - zb, (zt - zb) * FEED_ASPECT, ang))
+        for (q, n), (sa, sb) in zip(run, arcs):
+            a = th(q[:2].mean(0))
+            _, sc, wzb, wh, ww, _ = min(wins, key=lambda W: abs(math.remainder(a - W[0], 2 * math.pi)))
+            # metres from the window's centre, the short way round the ring (the join must not cut a window)
+            shift = round(((sa + sb) / 2 - sc) / total) * total if closed else 0.0
+            feed = lambda s_, z_, sc=sc + shift, ww=ww, wzb=wzb, wh=wh: ((s_ - sc) / ww + 0.5, (z_ - wzb) / wh)
+            led_face(led, q, n, 0.04, sa, (z0, z0), ring_of(q, centre), feed, height=z1 - z0)
+        frame_run(fm, run, closed, proud=0.06)
+        info.append({"side": label, "faces": len(run), "length_m": round(total, 1), "canvas_m": round(z1 - z0, 2),
+                     "windows": [{"angle": w[5], "height_m": round(w[3], 2), "width_m": round(w[4], 2)} for w in wins]})
+    return led, fm, info
 
 
 def stage_screens(kit):
@@ -257,22 +381,18 @@ def stage_screens(kit):
     for e in kit["elements"]:
         if e["kind"] != "led_surface" or e.get("shape") != "rect":
             continue
-        x = e["x"] + e["w"] / 2 + 0.03
+        x = e["x"] + e["w"] / 2
         y0, y1 = e["y"] - e["d"] / 2, e["y"] + e["d"] / 2
         z0, z1 = e["z"], e["z"] + e["h"]
         W, H = e["d"], e["h"]
-        P = [(x, y0, z0), (x, y1, z0), (x, y1, z1), (x, y0, z1)]  # seen from +X: +Y is the viewer's right
-        uv0 = [(0, 0), (W, 0), (W, H), (0, H)]
-        ring = [((y + 45.0) / 90.0) for y in (y0, y1, y1, y0)]
-        uv1 = [(r, H) for r in ring]
+        q = np.array([(x, y0, z0), (x, y1, z0), (x, y1, z1), (x, y0, z1)], float)  # seen from +X: +Y is the viewer's right
+        feed = None
         if e["id"].startswith("imag"):
             a = W / H
             cu = min(1.0, a / FEED_ASPECT)   # fraction of the frame width shown
             cv = min(1.0, FEED_ASPECT / a)   # fraction of the frame height shown
-            uv2 = [(0.5 - cu / 2, 0.5 - cv / 2), (0.5 + cu / 2, 0.5 - cv / 2), (0.5 + cu / 2, 0.5 + cv / 2), (0.5 - cu / 2, 0.5 + cv / 2)]
-        else:
-            uv2 = [(-1.0, -1.0)] * 4
-        m.quad(P, [uv0, uv1, uv2])
+            feed = lambda s, z, W=W, H=H, z0=z0, cu=cu, cv=cv: (0.5 + (s / W - 0.5) * cu, 0.5 + ((z - z0) / H - 0.5) * cv)
+        led_face(m, q, np.array([1.0, 0, 0]), 0.03, 0.0, (z0, z0), ((y0 + 45.0) / 90.0, (y1 + 45.0) / 90.0), feed)
     return m
 
 
@@ -292,7 +412,7 @@ def led_to_blender(name, m, slot):
     me.update(calc_edges=True)
     me.validate()
     me.materials.append(bpy.data.materials.get(slot) or bpy.data.materials.new(slot))
-    for k in range(3):
+    for k in range(4):
         uv = np.array(m.uv[k], float)[F.ravel()]
         uv[:, 1] = 1.0 - uv[:, 1]  # Unreal's FBX import flips V back
         layer = me.uv_layers.new(name=f"UV{k}")
@@ -322,10 +442,12 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     frame = load_fbx("SM_Stadium_Main_BowlFrame")
-    ribbons, rinfo = ribbon_boards(frame)
+    ribbons, ribbon_frame, rinfo, flipped = ribbon_boards(frame)
     board = load_fbx("SM_Stadium_Main_CenterBoard")
-    sky, sinfo = sky_board(board)
+    sky, sky_frame, sinfo = sky_board(board)
     stage = stage_screens(kit)
+    print(f"ribbons: {len(rinfo)} screens, {sum(r['length_m'] for r in rinfo):.0f} m; {flipped} faces taken from the "
+          f"model's inside-out twin band")
 
     manifest = {"stageKit": kit["stageKit"], "seat": {}, "led": []}
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -349,6 +471,18 @@ def main() -> None:
         manifest["led"].append({"file": f"{name}.fbx", "frame": frame_kind, "tris": tris, "role": name.split("_")[-1],
                                 "bbox_m": [[round(float(x), 2) for x in V.min(0)], [round(float(x), 2) for x in V.max(0)]], **extra})
         print(f"{name}: {tris} tris {extra}")
+    # the black cabinet frames round the ribbon boards and the sky board
+    manifest["frames"] = []
+    for name, mesh in (("SM_Prod_RibbonFrame", ribbon_frame), ("SM_Prod_SkyBoardFrame", sky_frame)):
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o, do_unlink=True)
+        ob, tris = to_blender(name, mesh)
+        export(ob, out / f"{name}.fbx")
+        V = mesh.arrays()[0]
+        manifest["frames"].append({"file": f"{name}.fbx", "frame": "venue", "tris": tris,
+                                   "bbox_m": [[round(float(x), 2) for x in V.min(0)], [round(float(x), 2) for x in V.max(0)]]})
+        print(f"{name}: {tris} tris")
+    manifest["led_cell_m"] = CELL
     (out / "bowl_manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
 
