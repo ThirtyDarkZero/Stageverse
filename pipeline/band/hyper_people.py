@@ -14,6 +14,7 @@ from pathlib import Path
 import bpy  # type: ignore
 import numpy as np
 from mathutils import Vector  # type: ignore
+from mathutils.bvhtree import BVHTree  # type: ignore
 from PIL import Image
 
 
@@ -181,6 +182,67 @@ Rodin models stand with their arms against their sides, fused into one surface, 
           f"entries removed, {int(orphan.sum())} re-homed, {len(bridge)} arm-to-hip triangles cut")
 
 
+def seg_dist(P,a,b):
+    d=b-a; t=np.clip(((P-a)@d)/(d@d),0,1); return np.linalg.norm(P-(a+np.outer(t,d)),axis=1)
+def tuck_flaps(arm, mesh, z=(0.5,0.98), inset=0.004, arm_clear=0.11):
+    """Fold stray flaps that hang off her thighs (Rodin's leftover of the clutch we asked it to drop) flat onto her
+    leg: a point is part of a flap when a ray from the thigh's centre out to it meets her leg surface first. Folding
+    keeps the mesh closed (cutting left holes). Sleeves and hands near the hips are left alone. Re-skin afterwards."""
+    mw=arm.matrix_world; me=mesh.data
+    co=np.array([v.co[:] for v in me.vertices])
+    bvh=BVHTree.FromObject(mesh, bpy.context.evaluated_depsgraph_get())
+    near_arm=np.zeros(len(co),bool)
+    for b in arm.data.bones:
+        if b.name.split("_")[0] in ("upperarm","lowerarm","hand","thumb","index","middle","ring","pinky"):
+            near_arm|=seg_dist(co,np.array(mw@b.head_local),np.array(mw@b.tail_local))<arm_clear
+    axes={sd:(np.array(mw@arm.data.bones[f"thigh_{sd}"].head_local),np.array(mw@arm.data.bones[f"thigh_{sd}"].tail_local)) for sd in "lr"}
+    cand=np.where((co[:,2]>z[0])&(co[:,2]<z[1])&(np.abs(co[:,0])>0.12)&~near_arm)[0]
+    moved=[]
+    def test(ids, margin):
+      out=[]
+      for i in ids:
+        h,t=axes["l" if co[i,0]>0 else "r"]
+        s=(co[i,2]-h[2])/(t[2]-h[2]); a=h+s*(t-h); a[2]=co[i,2]
+        d=a-co[i]; L=np.linalg.norm(d)
+        if L<1e-4: continue
+        d/=L
+        hit=bvh.ray_cast(Vector(a),Vector(-d),L)  # from the thigh's centre outwards: the first surface is her leg
+        if hit[0] is not None and hit[3] < L-margin:
+            out.append((i,np.array(hit[0])+d*inset))
+      return out
+    moved=test(cand, 0.012)
+    nb=[[] for _ in co]
+    for e in me.edges:
+        a_,b_=e.vertices; nb[a_].append(b_); nb[b_].append(a_)
+    ok=set(cand.tolist()); done={i for i,_ in moved}
+    for _ in range(4):  # the flaps' edge rows: neighbours of folded points that are still outside her leg
+        ring={j for i in done for j in nb[i] if j in ok and j not in done}
+        more=test(sorted(ring), 0.003)
+        if not more: break
+        moved+=more; done|={i for i,_ in more}
+    for i,p in moved: co[i]=p
+    # the stubs where a flap joined her leg: clamp points past the leg's usual radius at their height and angle
+    zone=np.zeros(len(co),bool); zone[cand]=True
+    for sd,sg in (("l",1),("r",-1)):
+        h,t=axes[sd]
+        m=zone&(np.sign(co[:,0])==sg)&(co[:,2]>min(h[2],t[2]))&(co[:,2]<max(h[2],t[2]))
+        idx=np.where(m)[0]
+        sc=(co[idx,2]-h[2])/(t[2]-h[2]); A=h+sc[:,None]*(t-h); A[:,2]=co[idx,2]
+        v=co[idx]-A; r=np.hypot(v[:,0],v[:,1]); ang=np.arctan2(v[:,1],v[:,0])
+        zb=((co[idx,2]-co[idx,2].min())/0.03).astype(int); ab=((ang+np.pi)/(2*np.pi)*16).astype(int)%16
+        key=zb*16+ab
+        for k in np.unique(key):
+            j=np.where(key==k)[0]
+            if len(j)<4: continue
+            lim=np.percentile(r[j],35)*1.06+0.003
+            big=j[r[j]>lim]
+            co[idx[big],:2]=A[big,:2]+v[big,:2]*(lim/r[big])[:,None]
+            moved+=[(int(idx[b]),None) for b in big]
+    me.vertices.foreach_set("co",co.ravel()); me.update()
+    print(f"person: folded {len({i for i,_ in moved}):,} flap points onto the legs")
+    return [i for i,_ in moved]
+
+
 def texels(mesh, W, H, keep):
     """Rasterise the UV triangles kept by keep(centroid, normal): texel rows, cols, 3D positions and normals."""
     me = mesh.data
@@ -330,14 +392,17 @@ def prep_band(raw: Path, out: Path = PEOPLE_SRC, only=(), faces=60000):
 AZ_DIR = Path(__file__).resolve().parents[2] / "unreal/SourceArt/Characters/ArizonaRae"
 
 
-def prep_arizona(raw: Path, height=1.76, faces=120000, moves=True):
+def prep_arizona(raw: Path, height=1.76, faces=120000, moves=True, anims_from: Path | None = None):
     """Her Hyper3D model (black faux-fur off-shoulder top, sheer floral-lace catsuit over a black bodysuit, clear
     heels) -> SK_ArizonaRae_UE4.fbx with her texture embedded (place_performer imports it from the FBX), then every
-    move in Anims/ carried onto her new skeleton (the old clips are on the same UE4 bone names: rotation retarget)."""
+    move in Anims/ carried onto her new skeleton (the old clips are on the same UE4 bone names: rotation retarget).
+    anims_from: read the clips from this folder instead (e.g. the committed originals, if Anims/ was overwritten)."""
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motion"))
     import retarget_rot as rr
-    arm, mesh = normalize(raw / "arizona_rig.fbx", height, faces, split=True)
+    arm, mesh = normalize(raw / "arizona_rig.fbx", height, faces)
+    tuck_flaps(arm, mesh)
+    reweight(arm, mesh)
     m = bpy.data.materials.new("M_ArizonaRae")
     m.use_nodes = True
     t = m.node_tree.nodes.new("ShaderNodeTexImage")
@@ -353,12 +418,12 @@ def prep_arizona(raw: Path, height=1.76, faces=120000, moves=True):
     print(f"arizona: {sk}")
     if not moves:
         return
-    anims = sorted((AZ_DIR / "Anims").glob("A_ArizonaRae_*.fbx"))
+    anims = sorted((anims_from or AZ_DIR / "Anims").glob("A_ArizonaRae_*.fbx"))
     for f in anims:  # read each old clip before its file is replaced by the new one
         bpy.ops.wm.read_factory_settings(use_empty=True)
         rig = rr.load_rig(sk)
         clip = rr.retarget(rig, f, in_place=False)  # the old clips are already in place where they should be
-        rr.write_fbx(rig, clip, f, name=f.stem)
+        rr.write_fbx(rig, clip, AZ_DIR / "Anims" / f.name, name=f.stem)
         print(f"arizona: {f.stem} {len(clip.quat)} frames")
 
 
@@ -370,10 +435,11 @@ def main():
     ap.add_argument("--only", nargs="*", default=())
     ap.add_argument("--arizona", action="store_true", help="Arizona Rae instead of the band")
     ap.add_argument("--no-moves", action="store_true")
+    ap.add_argument("--anims-from", type=Path, help="Arizona: read her clips from this folder")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     a = ap.parse_args(argv)
     if a.arizona:
-        prep_arizona(a.prep, moves=not a.no_moves)
+        prep_arizona(a.prep, moves=not a.no_moves, anims_from=a.anims_from)
     else:
         prep_band(a.prep, only=a.only)
 
