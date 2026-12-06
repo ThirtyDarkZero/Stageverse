@@ -276,23 +276,114 @@ def _is_normal_map(t):
     return n.endswith("_n") or "normal" in n
 
 
+FACET_HLSL = r"""
+// one random tilt per pave stone: cells of UVFacets (1 unit = 1 stone), a hashed tilt per cell
+float2 i = floor(UV);
+float2 h = frac(sin(float2(dot(i, float2(127.1, 311.7)), dot(i, float2(269.5, 183.3)))) * 43758.5453) * 2.0 - 1.0;
+float3 f = normalize(float3(h * Tilt, 1.0));
+float3 n = N * 2.0 - 1.0;  // Rodin's normal (stone shapes), unpacked
+return lerp(n, normalize(float3(n.xy + f.xy, n.z)), On);
+"""
+
+
 def jewel_master(log):
-    """M_SV_Jewel: polished white metal and stones for the iced chains and pendants (FBX does not carry metalness)."""
+    """M_SV_Accessory: Rob's chains, pendants and watch. Rodin's own colour and normal maps (pave, engraving, the
+    watch dial and brand), with Metallic/Roughness/Specular per instance. Facets=1 (the ice) adds a random tilt per
+    stone from the second UV set (UVFacets, one unit per stone, written by hyper_jewellery.py), so each stone flashes
+    on its own under the show lights instead of the piece reading as chrome, which goes black on a dark stage."""
     mel = unreal.MaterialEditingLibrary
-    path = f"{DEST}/Materials/M_SV_Jewel"
+    path = f"{DEST}/Materials/M_SV_Accessory"
     _fresh(path)
-    mat = _tools().create_asset("M_SV_Jewel", f"{DEST}/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    mat = _tools().create_asset("M_SV_Accessory", f"{DEST}/Materials", unreal.Material, unreal.MaterialFactoryNew())
     _setp(mat, "used_with_skeletal_mesh", True, log)
-    for (prop, v, y) in ((unreal.MaterialProperty.MP_METALLIC, 1.0, 0), (unreal.MaterialProperty.MP_ROUGHNESS, 0.12, 120)):
-        k = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, y)
-        _setp(k, "r", v, log)
-        mel.connect_material_property(k, "", prop)
-    c = mel.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -300, -150)
-    _setp(c, "constant", unreal.LinearColor(0.92, 0.92, 0.95, 1), log)
-    mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    white = unreal.EditorAssetLibrary.load_asset("/Engine/EngineResources/WhiteSquareTexture")
+    flat = unreal.EditorAssetLibrary.load_asset("/Engine/EngineMaterials/FlatNormal")
+    t = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -900, -300)
+    _setp(t, "parameter_name", "Albedo", log)
+    if white:
+        _setp(t, "texture", white, log)
+    mel.connect_material_property(t, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    nm = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -900, 0)
+    _setp(nm, "parameter_name", "Normal", log)
+    if flat:
+        _setp(nm, "texture", flat, log)
+    _setp(nm, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, log)
+    uv1 = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -900, 250)
+    _setp(uv1, "coordinate_index", 1, log)
+    fc = mel.create_material_expression(mat, unreal.MaterialExpressionCustom, -500, 100)
+    _setp(fc, "code", FACET_HLSL, log)
+    _setp(fc, "output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3, log)
+    _setp(fc, "description", "ice facets", log)
+    ins = []
+    for n in ("UV", "N", "Tilt", "On"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", n)
+        ins.append(ci)
+    _setp(fc, "inputs", ins, log)
+    # the normal sampler unpacks to -1..1; repack so the custom node sees 0..1 like a texture
+    rp = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -700, 0)
+    mel.connect_material_expressions(nm, "RGB", rp, "A")
+    k5 = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -800, 80)
+    _setp(k5, "r", 0.5, log)
+    mel.connect_material_expressions(k5, "", rp, "B")
+    ad = mel.create_material_expression(mat, unreal.MaterialExpressionAdd, -600, 0)
+    mel.connect_material_expressions(rp, "", ad, "A")
+    mel.connect_material_expressions(k5, "", ad, "B")
+    mel.connect_material_expressions(uv1, "", fc, "UV")
+    mel.connect_material_expressions(ad, "", fc, "N")
+    y = 300
+    for name, v, pin in (("Tilt", 0.3, "Tilt"), ("Facets", 0.0, "On")):
+        sp = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -800, y)
+        _setp(sp, "parameter_name", name, log)
+        _setp(sp, "default_value", v, log)
+        mel.connect_material_expressions(sp, "", fc, pin)
+        y += 100
+    mel.connect_material_property(fc, "", unreal.MaterialProperty.MP_NORMAL)
+    for name, v, prop in (("Metallic", 0.6, unreal.MaterialProperty.MP_METALLIC),
+                          ("Roughness", 0.05, unreal.MaterialProperty.MP_ROUGHNESS),
+                          ("Specular", 1.0, unreal.MaterialProperty.MP_SPECULAR)):
+        sp = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, y)
+        _setp(sp, "parameter_name", name, log)
+        _setp(sp, "default_value", v, log)
+        mel.connect_material_property(sp, "", prop)
+        y += 100
     mel.recompile_material(mat)
     unreal.EditorAssetLibrary.save_loaded_asset(mat)
     return mat
+
+
+# slot name -> (Metallic, Roughness, Specular, Facets): pave diamonds on white gold, and the carbon/rubber watch
+ACCESSORY = {"jewel": (0.6, 0.05, 1.0, 1.0), "watch": (0.0, 0.35, 0.5, 0.0)}
+
+
+def accessory_look(comp, i, cur, label, kind, log):
+    if not _JEWEL:
+        _JEWEL.append(jewel_master(log))
+    mel = unreal.MaterialEditingLibrary
+    try:
+        used = [u for u in mel.get_used_textures(cur) if isinstance(u, unreal.Texture2D)]
+    except Exception:
+        used = []
+    name = f"MI_SV_{kind.title()}_{label}_{i}"
+    _fresh(f"{DEST}/Looks/{name}")
+    mi = _tools().create_asset(name, f"{DEST}/Looks", unreal.MaterialInstanceConstant,
+                               unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, _JEWEL[0])
+    for u in used:
+        if _is_normal_map(u):
+            try:
+                u.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+                u.set_editor_property("srgb", False)
+                unreal.EditorAssetLibrary.save_loaded_asset(u)
+            except Exception as e:
+                log(f"realism: normal map settings ({e})")
+            mel.set_material_instance_texture_parameter_value(mi, "Normal", u)
+        else:
+            mel.set_material_instance_texture_parameter_value(mi, "Albedo", u)
+    for pname, v in zip(("Metallic", "Roughness", "Specular", "Facets"), ACCESSORY[kind]):
+        mel.set_material_instance_scalar_parameter_value(mi, pname, v)
+    unreal.EditorAssetLibrary.save_loaded_asset(mi)
+    comp.set_material(i, mi)
 
 
 _JEWEL = []
@@ -301,16 +392,16 @@ _JEWEL = []
 def person_look(comp, label, log, tex=None, use_alpha=False):
     """Give a skeletal mesh component the M_SV_Person look, keeping each slot's own albedo texture (found from its
     current material) unless tex is given, and its normal map when it has one (Hyper3D people). A slot whose material
-    is M_Jewel (Rob's chains) gets M_SV_Jewel. Overrides on the actor only; the imported assets stay as they are."""
+    is M_Jewel_* (Rob's chains and pendants) or M_Watch gets M_SV_Accessory with its own textures. Overrides on the
+    actor only; the imported assets stay as they are."""
     if not _MASTER:
         _MASTER.append(person_master(log))
     mel = unreal.MaterialEditingLibrary
     n = 0
     for i, cur in enumerate(comp.get_materials()):
-        if cur is not None and "jewel" in cur.get_name().lower():
-            if not _JEWEL:
-                _JEWEL.append(jewel_master(log))
-            comp.set_material(i, _JEWEL[0])
+        kind = next((k for k in ACCESSORY if cur is not None and k in cur.get_name().lower()), None)
+        if kind:
+            accessory_look(comp, i, cur, label, kind, log)
             n += 1
             continue
         albedo, normal = tex, None

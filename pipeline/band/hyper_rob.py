@@ -3,8 +3,8 @@
     python pipeline/band/hyper_rob.py -- --prep <folder with rob_rig.fbx and rob_diffuse.png> [--no-moves]
 
 Black taped-mesh jersey (AUTHORITY, 85; back "85 ROBHAYES" repainted from the product photo, which Rodin garbled),
-black flared sweats, white sneakers, and his two TDZ Distribution iced pieces: the 2.5 in pendant on the 20 in chain
-and the 3 in pendant on the 22 in chain (hyper_jewellery). Writes unreal/SourceArt/Characters/RobHayes/
+black flared sweats, white sneakers, and his two TDZ Distribution iced pieces: the 2.5 in pendant on the 22 in chain
+and the 3 in pendant on the 28 in chain (hyper_jewellery), and his Richard Mille on the left wrist (hyper_watch). Writes unreal/SourceArt/Characters/RobHayes/
 SK_RobHayes_UE4.fbx (texture embedded, like Arizona's) and carries a set of Arizona's moves onto him.
 """
 from __future__ import annotations
@@ -19,12 +19,13 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hyper_jewellery as hj  # noqa: E402
 import hyper_people as hp  # noqa: E402
+import hyper_watch as hw  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "unreal/SourceArt/Characters/RobHayes"
 AZ_ANIMS = REPO / "unreal/SourceArt/Characters/ArizonaRae/Anims"
 OUTFIT = Path("/mnt/project-files/assets/rob-hayes/set-outfit")
-HEIGHT = 1.83  # his height is not given yet: change here and re-run
+HEIGHT = 1.727  # Rob 2026-12-06: 5 ft 8 in
 # jersey_back.png (1400 px flat lay): back collar row, centre column, metres per pixel (flat-lay width = half his
 # chest round), and the box round "85 ROBHAYES" with its card suits
 BACK_PRINT = {"cx": 700.0, "top": 345.0, "k": 0.00083, "box": (530, 585, 900, 1005)}
@@ -52,9 +53,13 @@ def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=200000):
     mesh.data.materials.clear()
     mesh.data.materials.append(m)
     mesh.name = "SK_RobHayes"
-    jewels = [hj.necklace(arm, mesh, hj.SRC / "chain.glb", hj.SRC / "pendant.glb", c, pd, f"Jewel_{c:g}in")
-              for c, pd in hj.SET]
-    # one mesh with two material slots (body, M_Jewel), so Unreal sees one skeletal mesh
+    # longest chain first: the shorter one and its pendant then lie over it
+    jewels = []
+    for c, pd in sorted(hj.SET, reverse=True):
+        jewels.append(hj.necklace(arm, mesh, hj.SRC / "chain.glb", hj.SRC / "pendant.glb", c, pd, f"Jewel_{c:g}in",
+                                  under=jewels))
+    jewels.append(hw.wear(arm, mesh))
+    # one skeletal mesh: body, M_Jewel_Chain, M_Jewel_Pendant and M_Watch slots
     bpy.ops.object.select_all(action="DESELECT")
     for o in (mesh, *jewels):
         o.select_set(True)

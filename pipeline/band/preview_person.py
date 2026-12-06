@@ -1,9 +1,9 @@
 """Stage-lit preview stills of a performer FBX (Blender, Cycles), shaded like Unreal's realism pass (sv_band.person_look):
-skin with subsurface scattering and a soft sheen, matte cloth, the Hyper3D normal map, polished metal on M_Jewel.
+skin with subsurface scattering and a soft sheen, matte cloth, the Hyper3D normal map, pave diamonds on the M_Jewel_* slots and the watch as M_SV_Accessory has them.
 
     python pipeline/band/preview_person.py -- <SK_<Name>_UE4.fbx> <Anims dir> <out prefix> [Clip:frame ...]
 
-Writes <out>_front.png, <out>_back.png, <out>_face.png and one still per Clip:frame (e.g. HipHopFull:90), plus
+Writes <out>_front.png, <out>_back.png, <out>_face.png and one still per Clip:frame (e.g. HipHopFull:90), <out>_chest.png and <out>_wrist.png when he wears jewellery or a watch, plus
 <out>_sheet.png with them side by side.
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "motion"))
+import hyper_jewellery as hj  # noqa: E402
 import hyper_people as hp  # noqa: E402
 import retarget_rot as rr  # noqa: E402
 
@@ -31,10 +32,14 @@ def skin_shading(mat):
                 and n.image.colorspace_settings.name != "Non-Color"), None)
     if bsdf is None:
         return
+    if "watch" in mat.name.lower():  # carbon case and rubber strap, as M_SV_Accessory's watch instance
+        bsdf.inputs["Metallic"].default_value = 0.0
+        bsdf.inputs["Roughness"].default_value = 0.35
+        return
     if "jewel" in mat.name.lower():
-        bsdf.inputs["Base Color"].default_value = (0.92, 0.92, 0.95, 1)
-        bsdf.inputs["Metallic"].default_value = 1.0
-        bsdf.inputs["Roughness"].default_value = 0.1
+        if tex is None:
+            bsdf.inputs["Base Color"].default_value = (0.92, 0.92, 0.95, 1)
+        hj.ice(mat)
         return
     if tex is None:
         return
@@ -74,7 +79,8 @@ def stage(sc):
     for loc, en, col, size in (((2.2, -3.2, 3.6), 1400, (1.0, 0.92, 0.82), 1.6),   # key: warm follow spot
                                ((-2.6, -2.2, 2.0), 350, (0.8, 0.85, 1.0), 2.5),    # fill
                                ((-2.0, 2.8, 3.0), 1600, (0.95, 0.2, 0.75), 1.0),   # rim: magenta wash
-                               ((2.4, 2.6, 2.6), 1300, (0.2, 0.55, 1.0), 1.0)):    # rim: blue wash
+                               ((2.4, 2.6, 2.6), 1300, (0.2, 0.55, 1.0), 1.0),     # rim: blue wash
+                               ((1.2, -3.0, 2.4), 300, (1.0, 1.0, 1.0), 0.03)):    # a hard beam light: stone glints
         lt = bpy.data.lights.new("k", "AREA")
         lt.energy, lt.size, lt.color = en, size, col
         o = bpy.data.objects.new("k", lt)
@@ -124,6 +130,17 @@ def main():
     frames = [("front", None, 1, (0.5, -4.0, 1.15), (0, 0, 0.95), 50),
               ("back", None, 1, (-0.5, 4.0, 1.15), (0, 0, 0.95), 50),
               ("face", None, 1, (0.25, -1.2, head + 0.06), (0, 0, head - 0.02), 85)]
+    if any("jewel" in m.name.lower() for m in bpy.data.materials):
+        frames.append(("chest", None, 1, (0.1, -0.85, head - 0.12), (0, 0, head - 0.24), 70))
+    if "M_Watch" in bpy.data.materials:  # the left wrist, from the back of the hand (dial side)
+        mw = arm.matrix_world
+        el, wr, th = (np.array(mw @ arm.data.bones[b].head_local) for b in ("lowerarm_l", "hand_l", "thumb_01_l"))
+        a = (wr - el) / np.linalg.norm(wr - el)
+        t = th - wr - a * ((th - wr) @ a)
+        dors = -np.cross(a, t / np.linalg.norm(t))
+        at = wr - a * 0.03
+        eye = at + dors * 0.32 + a * 0.08 + np.array([0, 0, 0.06])
+        frames.append(("wrist", None, 1, tuple(eye), tuple(at), 85))
     frames += [(c.lower(), c, int(fr), (0.6, -4.2, 1.1), None, 50) for c, fr in shots]
     paths = []
     for label, clip, fr, eye, tgt, lens in frames:
@@ -142,7 +159,7 @@ def main():
         cam.location = e
         cam.rotation_euler = (t - e).to_track_quat("-Z", "Y").to_euler()
         cam.data.lens = lens
-        sc.render.resolution_x, sc.render.resolution_y = (800, 800) if label == "face" else (600, 1000)
+        sc.render.resolution_x, sc.render.resolution_y = (800, 800) if label in ("face", "chest", "wrist") else (600, 1000)
         sc.render.filepath = f"{out}_{label}.png"
         bpy.ops.render.render(write_still=True)
         paths.append(sc.render.filepath)
