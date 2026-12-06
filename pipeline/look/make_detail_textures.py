@@ -41,7 +41,35 @@ KINDS = {
     "polished": {"tile_m": 0.9, "tone": 0.02, "rough": 0.05,  "bump": 0.0},
     "tile":     {"tile_m": 1.2, "tone": 0.22, "rough": -0.18, "bump": 0.50},
     "plastic":  {"tile_m": 0.25, "tone": 0.03, "rough": 0.05, "bump": 0.10},
+    # the building itself: cast concrete in formwork panels with joints, tie holes and run-off stains, and seamed
+    # metal cladding. "macro" lays the same texture on again 13 times larger, so a whole stand is not one even tone
+    "precast":  {"tile_m": 4.8, "tone": 0.30, "rough": 0.12,  "bump": 0.60, "macro": 0.22},
+    "panel":    {"tile_m": 2.4, "tone": 0.22, "rough": 0.10,  "bump": 0.45, "macro": 0.10},
+    "paint":    {"tile_m": 1.6, "tone": 0.07, "rough": 0.08,  "bump": 0.08, "macro": 0.08},
 }
+# The stadium's own shell (the purchased model's parts) comes into Unreal with one flat colour per material and no
+# surface at all. build_look.py gives each part's materials a finish from this table:
+# (part of the venue, the model's material name, our name for the finish, kind, colour, roughness, metallic)
+SHELL = [
+    ("Bowl", "Sofi_stadium_B_C_Gray", "BowlConcrete", "precast", (0.40, 0.39, 0.375), 0.84, 0.0),
+    ("Bowl", "Sofi_stadium_", "BowlConcrete", "precast", (0.40, 0.39, 0.375), 0.84, 0.0),
+    ("Bowl", "Sofi_stadium_B_C_Gray.001", "BowlSealed", "concrete", (0.20, 0.20, 0.205), 0.70, 0.0),
+    ("Bowl", "Sofi_stadium_B_C_Gray.002", "BowlSealed", "concrete", (0.20, 0.20, 0.205), 0.70, 0.0),
+    ("Bowl", "Sofi_stadium_B_C_Gray.003", "BowlSealed", "concrete", (0.20, 0.20, 0.205), 0.70, 0.0),
+    ("Bowl", "Sofi_stadium_Matle", "BowlMetal", "brushed", (0.60, 0.60, 0.61), 0.38, 0.9),
+    ("BowlFrame", "Sofi_stadium_B_C_", "FramePaint", "paint", (0.020, 0.036, 0.052), 0.42, 0.0),
+    ("BowlFrame", "Material_#431", "FramePrecast", "precast", (0.52, 0.515, 0.50), 0.80, 0.0),
+    ("BowlFrame", "Sofi_stadium_B_C_White", "FrameWhite", "paint", (0.70, 0.70, 0.68), 0.50, 0.0),
+    ("BowlFrame", "Material_#689", "FramePanel", "panel", (0.022, 0.038, 0.055), 0.30, 0.25),
+    ("BowlFrame", "Material.001", "LedCabinet", "plastic", (0.012, 0.012, 0.014), 0.42, 0.0),
+    ("Canopy", "Sofi_stadium_B_C_Gray", "RoofSteel", "paint", (0.50, 0.51, 0.52), 0.48, 0.0),
+    ("Canopy", "Sofi_stadium_", "RoofConcrete", "precast", (0.40, 0.39, 0.375), 0.84, 0.0),
+    ("CanopyBody", "Sofi_stadium_Pattern", "RoofPanel", "panel", (0.24, 0.245, 0.25), 0.46, 0.35),
+    ("CanopyFrame", "Sofi_stadium_Clading", "RoofCladding", "panel", (0.19, 0.195, 0.20), 0.50, 0.35),
+    ("CenterBoard", "Sofi_stadium_Material_Smart", "LedCabinet", "plastic", (0.012, 0.012, 0.014), 0.42, 0.0),
+    ("InteriorStructure", "Sofi_stadium_B_C_Gray", "InnerConcrete", "precast", (0.38, 0.375, 0.36), 0.84, 0.0),
+    ("InteriorStructure", "Sofi_stadium_B_C_Balak", "InnerBlack", "paint", (0.020, 0.020, 0.022), 0.55, 0.0),
+]
 # which finish gets which kind. SKIP: names (regular expressions, case kept) that stay as they are: the car has its
 # own paint, glass and lights are not surfaces of this kind. RULES: the first word found in the lower-cased name wins.
 SKIP = (r"Car[A-Z]", "Mirror", "Glass", "Bottle", r"L[Ee][Dd]", "Glow", "Screen", "Lens", "Beam", "Tape", "Hedge", "Soil",
@@ -197,6 +225,49 @@ def make(kind):
         pebble = fractal(rng, 0.3, 40, 160)
         tone = np.clip(0.5 + 0.5 * (fractal(rng, 2.0, 1, 12) - 0.5) + 0.2 * (pebble - 0.5), 0, 1)
         return tone, pebble, 2.5
+    if kind == "precast":
+        # formwork panels 2.4 m x 1.2 m (2 x 4 to the tile), each cast a slightly different grey, a sunk joint
+        # between them, four tie holes a panel, bug holes, and stains that run down from the joints
+        pw, ph = N // 2, N // 4
+        yy, xx = np.mgrid[0:N, 0:N]
+        tint = (rng.random((4, 2)) - 0.5)[yy // ph, xx // pw]
+        dx, dy = np.minimum(xx % pw, pw - 1 - xx % pw), np.minimum(yy % ph, ph - 1 - yy % ph)
+        joint = np.clip(1.0 - np.minimum(dx, dy) / 1.6, 0, 1)
+        ties = np.zeros((N, N))
+        for fy in (0.25, 0.75):
+            for fx in (0.2, 0.8):
+                cx, cy = (xx % pw) - fx * pw, (yy % ph) - fy * ph
+                ties = np.maximum(ties, np.clip(1.0 - np.hypot(cx, cy) / 2.6, 0, 1))
+        blotch = fractal(rng, 2.3, 1, 20)
+        fine = fractal(rng, 0.6, 30, 200)
+        pits = blur((rng.random((N, N)) > 0.9988).astype(float), 1)
+        pits = np.clip(pits / pits.max(), 0, 1)
+        runs = streaks(rng, "v", (10, 90), 2.0, beta=0.9)                 # streaks down the face
+        below = np.clip(1.0 - (yy % ph) / (ph * 0.55), 0, 1)             # strongest just under a joint
+        stain = np.clip(runs - 0.52, 0, 1) * below * 1.6
+        tone = 0.5 + 0.34 * tint + 0.5 * (blotch - 0.5) + 0.16 * (fine - 0.5) - 0.42 * joint - 0.5 * ties \
+            - 0.45 * pits - 0.5 * stain
+        height = 0.6 + 0.25 * (fine - 0.5) - 0.55 * joint - 0.6 * ties - 0.7 * pits
+        return np.clip(tone, 0, 1), np.clip(height, 0, 1), 4.0
+    if kind == "panel":
+        # metal cladding: standing seams every 0.6 m, a cross joint every 2.4 m, a little oil-canning in each tray
+        sw = N // 4
+        yy, xx = np.mgrid[0:N, 0:N]
+        seam = np.clip(1.0 - np.minimum(xx % sw, sw - 1 - xx % sw) / 2.2, 0, 1)
+        cross = np.clip(1.0 - np.minimum(yy, N - 1 - yy) / 1.4, 0, 1)
+        tray = (rng.random(4) - 0.5)[xx // sw]
+        can = blur(fractal(rng, 2.6, 1, 6), 3)
+        grain = streaks(rng, "v", (40, 250), 3.0, beta=0.3)
+        tone = 0.5 + 0.28 * tray + 0.35 * (can - 0.5) + 0.25 * (grain - 0.5) - 0.45 * seam - 0.35 * cross
+        height = 0.5 + 0.5 * (can - 0.5) + 0.45 * seam - 0.4 * cross
+        return np.clip(tone, 0, 1), np.clip(height, 0, 1), 3.0
+    if kind == "paint":
+        # paint on steel or block: almost even, a soft mottle, a few runs and scuffs
+        mottle = fractal(rng, 2.2, 1, 16)
+        orange = fractal(rng, 0.4, 40, 180)
+        runs = streaks(rng, "v", (8, 60), 2.0, beta=1.0)
+        tone = np.clip(0.5 + 0.6 * (mottle - 0.5) + 0.12 * (orange - 0.5) - 0.35 * np.clip(runs - 0.6, 0, 1), 0, 1)
+        return tone, orange, 1.5
     raise KeyError(kind)
 
 
@@ -224,6 +295,7 @@ def shade(rgb, base, k):
 
 
 BASES = {"concrete": (0.3, 0.3, 0.29), "plaster": (0.62, 0.6, 0.56), "carpet": (0.12, 0.1, 0.09), "fabric": (0.52, 0.47, 0.4),
+         "precast": (0.40, 0.39, 0.375), "panel": (0.24, 0.245, 0.25), "paint": (0.50, 0.51, 0.52),
          "leather": (0.2, 0.1, 0.05), "wood": (0.2, 0.11, 0.055), "marble": (0.02, 0.02, 0.024), "brushed": (0.55, 0.55, 0.56),
          "polished": (0.8, 0.58, 0.27), "tile": (0.42, 0.41, 0.39), "plastic": (0.1, 0.1, 0.11), "none": (0.5, 0.5, 0.5)}
 
@@ -247,7 +319,9 @@ def main():
               f"slope {np.abs(rgb[..., 1:].astype(float) / 255 - 0.5).mean() * 2:.3f}")
     table = {"note": "Surface detail kinds for build_look.py. Made by pipeline/look/make_detail_textures.py.",
              "kinds": {k: dict(v, tex=f"T_SV_Detail_{k}") for k, v in KINDS.items()},
-             "skip": list(SKIP), "rules": [list(r) for r in RULES]}
+             "skip": list(SKIP), "rules": [list(r) for r in RULES],
+             "shell": [{"part": pt, "slot": sl, "name": nm, "kind": kd, "color": list(col), "roughness": ro, "metallic": me}
+                       for pt, sl, nm, kd, col, ro, me in SHELL]}
     (OUT / "look.json").write_text(json.dumps(table, indent=1) + "\n")
     if a.preview:
         cols = 4

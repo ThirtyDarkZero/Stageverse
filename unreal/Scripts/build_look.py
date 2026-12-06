@@ -12,6 +12,11 @@ Run headless with the Unreal Editor CLOSED, after the venue is built (build_venu
     wood, marble, brushed metal, leather, fabric, tile, plaster, plastic) from unreal/SourceArt/Look/look.json.
     With the detail values at zero the material is exactly the old flat one, and
         --surfaces flat   puts the old flat material back.
+  - Shell. The stadium itself (bowl, frame, roof, inner structure: the purchased model) comes in with one flat
+    colour per material. Each part gets our own finish on top: cast concrete in formwork panels with joints, tie
+    holes and run-off stains, painted steel, seamed roof cladding, black cabinets behind the LED boards. The
+    model's own materials are not edited, and
+        --shell original  puts them back.
   - Lens (--lens off to skip): an unbound post-process volume, SV_LookPost, that only adds what the night look
     does not set: contact shading in corners, screen-space reflections on polished floors and metal, a little film
     grain and lens fringe, slightly firmer contrast.
@@ -47,6 +52,7 @@ POST = "SV_LookPost"
 
 # one node: the detail texture laid on three planes by position, blended by which way the surface faces.
 # D: position relative to the object (cm); N: the surface normal; Scale: cm per tile.
+# Macro: how much of the same texture, laid on again 13 times larger, shifts the tone (big surfaces only).
 # -> xyz: the normal with the fine bump, w: the tone (0.5 = leave alone)
 DETAIL_HLSL = r"""
 float3 p = D / max(Scale, 1.0);
@@ -58,6 +64,9 @@ float3 tx = Texture2DSample(Tex, TexSampler, p.yz).rgb;
 float3 ty = Texture2DSample(Tex, TexSampler, p.xz).rgb;
 float3 tz = Texture2DSample(Tex, TexSampler, p.xy).rgb;
 float tone = tx.r * w.x + ty.r * w.y + tz.r * w.z;
+float2 mu = lerp(lerp(p.xz, p.yz, step(abs(N.y), abs(N.x))), p.xy, step(0.7, abs(N.z))) / 13.0;
+float big = Texture2DSample(Tex, TexSampler, mu).r;
+tone = saturate(tone + Macro * (big * 2.0 - 1.0));
 float2 gx = (tx.gb - 0.50196) * 2.0;
 float2 gy = (ty.gb - 0.50196) * 2.0;
 float2 gz = (tz.gb - 0.50196) * 2.0;
@@ -98,6 +107,8 @@ def args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--level", required=True)
     ap.add_argument("--surfaces", choices=("detail", "flat"), default="detail")
+    ap.add_argument("--shell", choices=("detail", "original"), default="detail",
+                    help="the stadium's own concrete, steel and roof: our finishes, or the purchased model's flat colours")
     ap.add_argument("--lens", choices=("on", "off"), default="on")
     ap.add_argument("--gi", choices=("off", "screen"), default="off")
     return ap.parse_args(argv)
@@ -179,8 +190,8 @@ def flat_graph(mat):
 
 
 def detail_graph(mat, neutral):
-    """Color, Roughness, Metallic as before, plus DetailTex / DetailScale / ColorVar / RoughVar / Bump / Accent /
-    AccentAmt. At their defaults (all zero, the neutral texture) the result is the flat material."""
+    """Color, Roughness, Metallic as before, plus DetailTex / DetailScale / ColorVar / RoughVar / Bump / Macro /
+    Accent / AccentAmt. At their defaults (all zero, the neutral texture) the result is the flat material."""
     MP = unreal.MaterialProperty
     CM = unreal.CustomMaterialOutputType
     MEL.delete_all_material_expressions(mat)
@@ -191,6 +202,7 @@ def detail_graph(mat, neutral):
 
     scale, cvar, rvar = scalar("DetailScale", 100.0, 550), scalar("ColorVar", 0.0, 700), scalar("RoughVar", 0.0, 850)
     bump, amt = scalar("Bump", 0.0, 1000), scalar("AccentAmt", 0.0, 1150)
+    macro = scalar("Macro", 0.0, 1220)
     accent = node(mat, unreal.MaterialExpressionVectorParameter, -1500, 1300, parameter_name="Accent",
                   default_value=unreal.LinearColor(0.5, 0.5, 0.5, 1.0))
     tex = node(mat, unreal.MaterialExpressionTextureObjectParameter, -1500, 1550, parameter_name="DetailTex",
@@ -203,7 +215,8 @@ def detail_graph(mat, neutral):
             raise RuntimeError("position did not connect")
     nrm = node(mat, unreal.MaterialExpressionVertexNormalWS, -1500, 2100)
     det = custom(mat, DETAIL_HLSL, CM.CMOT_FLOAT4,
-                 {"D": (rel, ""), "N": (nrm, ""), "Scale": (scale, ""), "Bump": (bump, ""), "Tex": (tex, "")},
+                 {"D": (rel, ""), "N": (nrm, ""), "Scale": (scale, ""), "Bump": (bump, ""), "Macro": (macro, ""),
+                  "Tex": (tex, "")},
                  -1000, 1500, "Surface detail")
     col = custom(mat, COLOR_HLSL, CM.CMOT_FLOAT3,
                  {"Base": (c, ""), "Acc": (accent, ""), "Det": (det, ""), "CVar": (cvar, ""),
@@ -253,6 +266,16 @@ def kind_of(name, table):
     return next((kind for word, kind in table["rules"] if word in low), None)
 
 
+def detail_values(mi, k, texture):
+    """One kind's detail on one material instance."""
+    MEL.set_material_instance_texture_parameter_value(mi, "DetailTex", texture)
+    ok = True
+    for pn, val in (("DetailScale", k["tile_m"] * 100.0), ("ColorVar", k["tone"]), ("RoughVar", k["rough"]),
+                    ("Bump", k["bump"]), ("AccentAmt", k.get("accent", 0.0)), ("Macro", k.get("macro", 0.0))):
+        ok = MEL.set_material_instance_scalar_parameter_value(mi, pn, float(val)) and ok
+    return ok
+
+
 def instances(mats, table, tex):
     """Give every instance of the surface materials the detail of its kind."""
     parents = {m.get_name() for m in mats}
@@ -277,11 +300,7 @@ def instances(mats, table, tex):
                 plain.append(base)
                 continue
             k = table["kinds"][kind]
-            MEL.set_material_instance_texture_parameter_value(mi, "DetailTex", tex[kind])
-            ok = True
-            for pn, val in (("DetailScale", k["tile_m"] * 100.0), ("ColorVar", k["tone"]), ("RoughVar", k["rough"]),
-                            ("Bump", k["bump"]), ("AccentAmt", k.get("accent", 0.0))):
-                ok = MEL.set_material_instance_scalar_parameter_value(mi, pn, float(val)) and ok
+            ok = detail_values(mi, k, tex[kind])
             if k.get("accent"):
                 c = MEL.get_material_instance_vector_parameter_value(mi, "Color")
                 dark = (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) < 0.15
@@ -298,6 +317,98 @@ def instances(mats, table, tex):
     if plain:
         log(f"left plain: {len(plain)} ({', '.join(sorted(plain)[:12])}{', ...' if len(plain) > 12 else ''})")
     return total
+
+
+# ---------------- the stadium's own shell ----------------
+SHELL_DEST = f"{DEST}/Shell"
+SHELL_MESH = "SM_Stadium_Main_"
+WALK_LABEL = "SV_Walk_"          # the bowl's treads and aisle stairs (sv_walk.py): the same concrete as the bowl
+WALK_FINISH = "BowlConcrete"
+WALK_ORIGINAL = "/Game/Venues/Stadium_Main/Sofi_stadium_B_C_Gray"   # what sv_walk.py gives them
+
+
+def plain(name):
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+
+
+def shell_finish(table, tex, parent, detailed, name, made):
+    """MI_Shell_<name>: one finish of the shell, from look.json's "shell" table."""
+    if name in made:
+        return made[name]
+    row = next(r for r in table["shell"] if r["name"] == name)
+    path = f"{SHELL_DEST}/MI_Shell_{name}"
+    if EAL.does_asset_exist(path):
+        mi = EAL.load_asset(path)
+    else:
+        mi = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+            f"MI_Shell_{name}", SHELL_DEST, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    MEL.set_material_instance_parent(mi, parent)
+    MEL.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(*row["color"], 1.0))
+    MEL.set_material_instance_scalar_parameter_value(mi, "Roughness", float(row["roughness"]))
+    MEL.set_material_instance_scalar_parameter_value(mi, "Metallic", float(row["metallic"]))
+    if detailed and tex.get(row["kind"]) is not None:
+        detail_values(mi, table["kinds"][row["kind"]], tex[row["kind"]])
+    MEL.update_material_instance(mi)
+    EAL.save_loaded_asset(mi)
+    made[name] = mi
+    return mi
+
+
+def shell(how, table, tex, mats):
+    """The purchased stadium model arrives with one flat colour per material. Every part of it that is in the level
+    (the bowl, its frame, the roof, the inner structure, also the cut copies the other steps place) gets our own
+    finishes instead: cast concrete in formwork panels, paint, seamed cladding. Nothing in the model's own assets
+    is changed: the finishes are set on the actors, and --shell original takes them off again."""
+    sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    parts = sorted({r["part"] for r in table.get("shell", [])}, key=len, reverse=True)
+    rows = {(r["part"], plain(r["slot"])): r["name"] for r in table.get("shell", [])}
+    parent = mats[0] if mats else (EAL.load_asset(MASTERS[0]) if EAL.does_asset_exist(MASTERS[0]) else None)
+    if how == "detail" and parent is None:
+        warn("shell finishes not applied: M_Prod_Surface is not in the project yet (build the production first)")
+        return
+    made, n_set, n_back, missed = {}, 0, 0, set()
+    for a in sub.get_all_level_actors():
+        if how == "detail" and a.get_actor_label().startswith(WALK_LABEL):
+            mi = shell_finish(table, tex, parent, bool(mats), WALK_FINISH, made)
+            for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
+                c.set_material(0, mi)
+                n_set += 1
+            continue
+        if how != "detail" and a.get_actor_label().startswith(WALK_LABEL) and EAL.does_asset_exist(WALK_ORIGINAL):
+            for c in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
+                c.set_material(0, EAL.load_asset(WALK_ORIGINAL))
+                n_back += 1
+            continue
+        if isinstance(a, unreal.StaticMeshActor):
+            comp = a.static_mesh_component
+            mesh = comp.get_editor_property("static_mesh") if comp else None
+            name = mesh.get_name() if mesh else ""
+            rest = name[len(SHELL_MESH):]
+            part = next((p for p in parts if rest == p or rest.startswith(p + "_")), None) if name.startswith(SHELL_MESH) else None
+            if part is None:
+                continue
+            for i, slot in enumerate(mesh.get_editor_property("static_materials")):
+                if how != "detail":
+                    comp.set_material(i, slot.get_editor_property("material_interface"))
+                    n_back += 1
+                    continue
+                keys = [plain(slot.get_editor_property("material_slot_name"))]
+                src = slot.get_editor_property("material_interface")
+                if src:
+                    keys.append(plain(src.get_name()))
+                finish = next((rows[(part, k)] for k in keys if (part, k) in rows), None)
+                if finish is None:
+                    missed.add(f"{part}: {slot.get_editor_property('material_slot_name')}")
+                    continue
+                comp.set_material(i, shell_finish(table, tex, parent, bool(mats), finish, made))
+                n_set += 1
+    if how == "detail":
+        log(f"shell: {n_set} surfaces of the stadium itself given {len(made)} finishes"
+            + ("" if mats else " (flat colours: the detail material was not built)"))
+        if missed:
+            log(f"shell: left as they were: {', '.join(sorted(missed))}")
+    else:
+        log(f"shell: {n_back} surfaces back on the stadium model's own materials")
 
 
 # ---------------- lens ----------------
@@ -375,6 +486,7 @@ def main():
         instances(mats, table, tex)
     elif a.surfaces == "detail":
         warn("surface detail not applied: no surface material was upgraded")
+    shell(a.shell, table, tex, mats)
     if a.lens == "on":
         lens(a.gi)
     else:
