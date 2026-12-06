@@ -11,7 +11,25 @@
   "Console",
   "Glass",
   "SeatPlastic",
-  "SeatFrame"
+  "SeatFrame",
+  "SteelBlack",
+  "Ballast",
+  "Chain",
+  "Motor",
+  "PABox",
+  "PAGrille",
+  "Skirt",
+  "Tape",
+  "CableRamp",
+  "Fixture",
+  "Lens",
+  "Beam",
+  "LowFog",
+  "Screen",
+  "WorkLight",
+  "EdgeLight",
+  "BrandBanner",
+  "BrandScrim"
  ],
  "parts": [
   {
@@ -59,24 +77,35 @@
   {
    "file": "SM_Prod_FOH.fbx",
    "frame": "floor",
-   "tris": 324,
+   "tris": 25702,
    "slots": [
     "Steel",
+    "Aluminium",
     "DeckBlack",
     "TentFabric",
     "Console",
-    "Glass"
+    "SteelBlack",
+    "PABox",
+    "PAGrille",
+    "Skirt",
+    "Tape",
+    "CableRamp",
+    "Screen",
+    "WorkLight",
+    "EdgeLight",
+    "BrandBanner",
+    "BrandScrim"
    ],
    "bbox_m": [
     [
-     29.97,
-     -7.2,
+     29.75,
+     -8.5,
      0.0
     ],
     [
-     40.03,
-     7.2,
-     4.81
+     41.9,
+     8.5,
+     5.25
     ]
    ]
   },

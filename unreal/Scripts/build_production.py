@@ -282,6 +282,106 @@ def surface_master():
     return mat
 
 
+SCREEN_HLSL = r"""
+// a control screen. UV.x = screen number + 0..1 across, UV.y = 0..1 up: each screen shows its own page, half of them
+// channel meters that move, half lists and blocks, on a dark ground with a bezel.
+float id = floor(UV.x);
+float2 p = float2(frac(UV.x), UV.y);
+float kind = frac(sin(id * 12.9898 + 4.1) * 43758.5453);
+float2 g = p * (kind < 0.5 ? float2(24.0, 5.0) : float2(7.0, 13.0));
+float2 c = floor(g);
+float2 f = frac(g);
+float h = frac(sin(dot(c + id * 3.7, float2(127.1, 311.7))) * 43758.5453);
+float lvl = 0.2 + 0.7 * frac(h + 0.16 * sin(Time * (1.3 + 3.1 * h) + h * 40.0));
+float cell = step(0.14, f.x) * step(f.x, 0.86) * step(0.10, f.y) * step(f.y, 0.90);
+float on = kind < 0.5 ? step(f.y, lvl) : step(h, 0.6) * step(f.x, 0.3 + 0.55 * h);
+float3 col = lerp(Ice, float3(0.25, 1.0, 0.45), step(h, 0.34) * step(kind, 0.5));
+col = lerp(col, Red, step(0.94, h));
+float bezel = saturate(step(p.x, 0.012) + step(0.988, p.x) + step(p.y, 0.02) + step(0.98, p.y));
+return (float3(0.012, 0.022, 0.032) + col * (cell * on * 0.85)) * Bright * (1.0 - bezel);
+"""
+GLOWS = {"WorkLight": ((0.25, 0.45, 1.0), 1.5),     # blue work light under the FOH roof, rack status lights
+         "EdgeLight": ((1.0, 0.62, 0.30), 1.1)}     # the warm line under the deck edges, desk lamps
+PRINTS = {"BrandBanner": "T_Prod_BrandBanner", "BrandScrim": "T_Prod_BrandScrim"}
+
+
+def special_materials():
+    """The finishes that are not plain surfaces: control screens (their own moving picture), small lights (a plain
+    glow) and the printed StageVerse panels (a texture, faintly lit so the name reads in a dark house).
+    -> {slot: material}. The look step leaves these alone (they are not instances of M_Prod_Surface)."""
+    mel = unreal.MaterialEditingLibrary
+    eal = unreal.EditorAssetLibrary
+    out = {}
+
+    def instance(name, parent):
+        path = f"{MAT}/{name}"
+        if eal.does_asset_exist(path):
+            eal.delete_asset(path)
+        mi = tools().create_asset(name, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, parent)
+        return mi
+
+    # screens
+    mat = new_material("M_Prod_Screen")
+    setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    prm = light_params(mat, -900, 0, {"Bright": 0.9, "Ice": (0.45, 0.82, 1.0), "Red": (1.0, 0.12, 0.18)})
+    uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -900, -200)
+    t = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -900, -100)
+    scr = custom(mat, SCREEN_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                 {"UV": (uv, ""), "Time": (t, ""), "Bright": (prm["Bright"], ""), "Ice": (prm["Ice"], ""),
+                  "Red": (prm["Red"], "")}, -500, 0, "Control screen")
+    mel.connect_material_property(scr, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    out["Screen"] = mat
+    # small lights
+    mat = new_material("M_Prod_Glow")
+    setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    prm = light_params(mat, -700, 0, {"Color": (1.0, 1.0, 1.0), "Bright": 1.0})
+    mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 0)
+    mel.connect_material_expressions(prm["Color"], "", mul, "A")
+    mel.connect_material_expressions(prm["Bright"], "", mul, "B")
+    mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    for slot, (col, bright) in GLOWS.items():
+        mi = instance(f"MI_ProdGlow_{slot}", mat)
+        mel.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(*col, 1.0))
+        mel.set_material_instance_scalar_parameter_value(mi, "Bright", bright)
+        eal.save_loaded_asset(mi)
+        out[slot] = mi
+    # printed panels
+    base = os.path.join(REPO, "unreal/SourceArt/Production/Textures")
+    tex = {}
+    for slot, name in PRINTS.items():
+        png = os.path.join(base, name + ".png")
+        if os.path.exists(png):
+            tex[slot] = import_texture(png, name, "color")
+        else:
+            warn(f"{name}.png is missing (run pipeline/production/make_brand_textures.py): {slot} stays plain black")
+    if tex:
+        mat = new_material("M_Prod_Print")
+        ts = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
+        setp(ts, "parameter_name", "Print")
+        setp(ts, "texture", next(iter(tex.values())))
+        mel.connect_material_property(ts, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+        prm = light_params(mat, -700, 300, {"Lit": 0.22, "Roughness": 0.85})
+        mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 200)
+        mel.connect_material_expressions(ts, "RGB", mul, "A")
+        mel.connect_material_expressions(prm["Lit"], "", mul, "B")
+        mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        mel.connect_material_property(prm["Roughness"], "", unreal.MaterialProperty.MP_ROUGHNESS)
+        mel.recompile_material(mat)
+        eal.save_loaded_asset(mat)
+        for slot, t_ in tex.items():
+            mi = instance(f"MI_ProdPrint_{slot}", mat)
+            mel.set_material_instance_texture_parameter_value(mi, "Print", t_)
+            eal.save_loaded_asset(mi)
+            out[slot] = mi
+    log(f"special finishes: {', '.join(sorted(out))}")
+    return out
+
+
 def surface(master, slot):
     mel = unreal.MaterialEditingLibrary
     name = f"MI_Prod_{slot}"
@@ -850,7 +950,8 @@ class Outs:
     attributes input instead; if that is hidden too, the material is built without WPO."""
     PINS = {"base": ("MP_BASE_COLOR", "BaseColor"), "rough": ("MP_ROUGHNESS", "Roughness"),
             "metal": ("MP_METALLIC", "Metallic"), "emit": ("MP_EMISSIVE_COLOR", "EmissiveColor"),
-            "wpo": ("MP_WORLD_POSITION_OFFSET", "WorldPositionOffset"), "normal": ("MP_NORMAL", "Normal")}
+            "wpo": ("MP_WORLD_POSITION_OFFSET", "WorldPositionOffset"), "normal": ("MP_NORMAL", "Normal"),
+            "spec": ("MP_SPECULAR", "Specular"), "mask": ("MP_OPACITY_MASK", "OpacityMask")}
 
     def __init__(self, mat):
         self.mel = unreal.MaterialEditingLibrary
@@ -1369,12 +1470,16 @@ def main():
     venue_loc = seats.get_actor_location() if seats else unreal.Vector(0, 0, 0)
 
     eal = unreal.EditorAssetLibrary
-    if steps <= {"led"} and all(eal.does_asset_exist(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES):
-        # only the LED screens: keep the surface finishes as they are (and any detail the look step gave them)
+    if steps <= {"led", "crowd"} and all(eal.does_asset_exist(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES):
+        # only the LED screens or the crowd: keep the surface finishes as they are (and the look step's detail)
         mats = {slot: eal.load_asset(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES}
     else:
         master = surface_master()
         mats = {slot: surface(master, slot) for slot in SURFACES}
+    if steps & {"floor", "steel", "lights"}:
+        special = special_materials()
+        for slot in list(GLOWS) + list(PRINTS) + ["Screen"]:     # a missing one falls back to a plain finish
+            mats[slot] = special.get(slot) or mats["Drape" if slot in PRINTS else "Console"]
     folder = f"Show/Production/{kit['stageKit']}"
 
     if "floor" in steps:

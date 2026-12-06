@@ -16,6 +16,9 @@ Steps:
   merch        concourse stores                                          build_merch.py
   concourse    stands, bars, murals, lights, fans                        build_concourse.py
   circulation  stair towers, elevators, tunnels, signs, backstage        build_circulation.py
+  production   the show on the floor: front of house, barricade, chairs,  build_production.py
+               the steel, PA and deck dressing, the crowd, the screens     --steps floor,steel,crowd,led
+               (not in the default run: ask for it, then walkable and look after it)
   walkable     solid floors and seats, aisle stairs, the player          make_walkable.py
   led          the bowl's ribbon boards, sky board and stage screens      build_production.py --steps led
   look         surface detail on every finish, lens, a quality read-out  build_look.py
@@ -36,6 +39,7 @@ STEPS = [("suites", "build_suites.py", []),
          ("merch", "build_merch.py", ["--start", "keep"]),
          ("concourse", "build_concourse.py", []),
          ("circulation", "build_circulation.py", []),
+         ("production", "build_production.py", ["--kit", "{kit}", "--steps", "floor,steel,crowd,led"]),
          ("walkable", "make_walkable.py", ["--kit", "{kit}", "--start", "{start}"]),
          ("led", "build_production.py", ["--kit", "{kit}", "--steps", "led"]),
          ("look", "build_look.py", [])]
@@ -69,8 +73,8 @@ def main():
     if unknown:
         raise RuntimeError(f"no step called {', '.join(unknown)}: {', '.join(names)}")
     a.kit = os.path.abspath(a.kit)
-    if ("walkable" in want or "led" in want) and not os.path.exists(a.kit):
-        raise RuntimeError(f"the walkable and led steps need --kit: {a.kit} not found")
+    if {"walkable", "led", "production"} & set(want) and not os.path.exists(a.kit):
+        raise RuntimeError(f"the production, walkable and led steps need --kit: {a.kit} not found")
 
     warnings = []
     real_warn, real_err = unreal.log_warning, unreal.log_error
