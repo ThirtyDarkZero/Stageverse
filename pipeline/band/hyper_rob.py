@@ -35,7 +35,7 @@ MOVES = ("Idle", "IdleBreathe", "Walk", "WalkStart", "WalkStop", "WalkTurn180", 
          "HipHopFootwork", "HipHopCombo", "HipHopDance", "HipHopFull", "Shuffle", "SlideStep", "StepTouch")
 
 
-def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=120000):
+def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=200000):
     arm, mesh = hp.normalize(raw / "rob_rig.fbx", HEIGHT, faces)
     img = np.asarray(Image.open(raw / "rob_diffuse.png").convert("RGB")).astype(np.float32)
     p = dict(BACK_PRINT)
@@ -44,14 +44,11 @@ def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=120000):
     print(f"rob: back print on {n:,} texels")
     out.mkdir(parents=True, exist_ok=True)
     tex = out / "T_RobHayes.png"
-    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(tex)
-    m = bpy.data.materials.new("M_RobHayes")
-    m.use_nodes = True
-    t = m.node_tree.nodes.new("ShaderNodeTexImage")
-    t.image = bpy.data.images.load(str(tex))
-    bsdf = m.node_tree.nodes["Principled BSDF"]
-    m.node_tree.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.7
+    hp.save_texture(None, tex, img)
+    nrm = out / "T_RobHayes_N.png"
+    if (raw / "rob_normal.png").exists():
+        hp.save_texture(raw / "rob_normal.png", nrm)
+    m = hp.person_material("M_RobHayes", tex, nrm, roughness=0.7)
     mesh.data.materials.clear()
     mesh.data.materials.append(m)
     mesh.name = "SK_RobHayes"

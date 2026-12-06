@@ -227,6 +227,14 @@ def person_master(log):
         mel.connect_material_expressions(sk, "", n, "Alpha")
         return n
 
+    # fine detail (pores, beard, knit, lace) from the Hyper3D normal map; a flat normal when a slot has none
+    nm = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -900, -300)
+    _setp(nm, "parameter_name", "Normal", log)
+    flat = unreal.EditorAssetLibrary.load_asset("/Engine/EngineMaterials/FlatNormal")
+    if flat:
+        _setp(nm, "texture", flat, log)
+    _setp(nm, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, log)
+    mel.connect_material_property(nm, "RGB", unreal.MaterialProperty.MP_NORMAL)
     mel.connect_material_property(lerp(0.8, 0.42, 200), "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.connect_material_property(lerp(0.25, 0.38, 350), "", unreal.MaterialProperty.MP_SPECULAR)
     mel.connect_material_property(lerp(0.0, 0.6, 500), "", unreal.MaterialProperty.MP_OPACITY)  # scatter amount
@@ -263,23 +271,61 @@ def person_look_slots(comp, label, log, tex, slots):
         comp.set_material(i, mi)
 
 
+def _is_normal_map(t):
+    n = t.get_name().lower()
+    return n.endswith("_n") or "normal" in n
+
+
+def jewel_master(log):
+    """M_SV_Jewel: polished white metal and stones for the iced chains and pendants (FBX does not carry metalness)."""
+    mel = unreal.MaterialEditingLibrary
+    path = f"{DEST}/Materials/M_SV_Jewel"
+    _fresh(path)
+    mat = _tools().create_asset("M_SV_Jewel", f"{DEST}/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    _setp(mat, "used_with_skeletal_mesh", True, log)
+    for (prop, v, y) in ((unreal.MaterialProperty.MP_METALLIC, 1.0, 0), (unreal.MaterialProperty.MP_ROUGHNESS, 0.12, 120)):
+        k = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, y)
+        _setp(k, "r", v, log)
+        mel.connect_material_property(k, "", prop)
+    c = mel.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -300, -150)
+    _setp(c, "constant", unreal.LinearColor(0.92, 0.92, 0.95, 1), log)
+    mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    return mat
+
+
+_JEWEL = []
+
+
 def person_look(comp, label, log, tex=None, use_alpha=False):
     """Give a skeletal mesh component the M_SV_Person look, keeping each slot's own albedo texture (found from its
-    current material) unless tex is given. Overrides on the actor only; the imported assets stay as they are."""
+    current material) unless tex is given, and its normal map when it has one (Hyper3D people). A slot whose material
+    is M_Jewel (Rob's chains) gets M_SV_Jewel. Overrides on the actor only; the imported assets stay as they are."""
     if not _MASTER:
         _MASTER.append(person_master(log))
     mel = unreal.MaterialEditingLibrary
     n = 0
     for i, cur in enumerate(comp.get_materials()):
-        albedo = tex
-        if albedo is None and cur is not None:
+        if cur is not None and "jewel" in cur.get_name().lower():
+            if not _JEWEL:
+                _JEWEL.append(jewel_master(log))
+            comp.set_material(i, _JEWEL[0])
+            n += 1
+            continue
+        albedo, normal = tex, None
+        used = []
+        if cur is not None:
             try:
-                used = mel.get_used_textures(cur)
+                used = [u for u in mel.get_used_textures(cur) if isinstance(u, unreal.Texture2D)]
             except Exception:
                 used = []
-            used = [u for u in used if isinstance(u, unreal.Texture2D)]
-            if used:  # the biggest texture is the albedo atlas on the scans and on Arizona's Meshy texture
-                albedo = max(used, key=lambda u: u.blueprint_get_size_x() * u.blueprint_get_size_y())
+        normals = [u for u in used if _is_normal_map(u)]
+        normal = normals[0] if normals else None
+        if albedo is None:
+            colour = [u for u in used if not _is_normal_map(u)]
+            if colour:  # the biggest texture is the albedo atlas on the scans and on the Hyper3D people
+                albedo = max(colour, key=lambda u: u.blueprint_get_size_x() * u.blueprint_get_size_y())
         if albedo is None:
             continue
         name = f"MI_SV_Person_{label}_{i}"
@@ -288,11 +334,19 @@ def person_look(comp, label, log, tex=None, use_alpha=False):
                                    unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(mi, _MASTER[0])
         mel.set_material_instance_texture_parameter_value(mi, "Albedo", albedo)
+        if normal is not None:
+            try:
+                normal.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+                normal.set_editor_property("srgb", False)
+                unreal.EditorAssetLibrary.save_loaded_asset(normal)
+            except Exception as e:
+                log(f"realism: normal map settings ({e})")
+            mel.set_material_instance_texture_parameter_value(mi, "Normal", normal)
         mel.set_material_instance_scalar_parameter_value(mi, "UseAlpha", 1.0 if use_alpha else 0.0)
         unreal.EditorAssetLibrary.save_loaded_asset(mi)
         comp.set_material(i, mi)
         n += 1
-    log(f"realism: {label} {n} material(s) on the skin/fabric look")
+    log(f"realism: {label} {n} material(s) on the skin/fabric/jewel look")
     return n
 
 

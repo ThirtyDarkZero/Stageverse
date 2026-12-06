@@ -358,6 +358,40 @@ BAND = {  # role: (Rodin rigged FBX, its texture, height in metres)
 PEOPLE_SRC = Path(__file__).resolve().parents[2] / "unreal/SourceArt/Band/Source/People"
 
 
+MAX_TEX = 4096  # Gen-2.5-Max albedo comes at 6144; 4K stays sharp on stage and loads on Rob's Intel Mac
+
+
+def save_texture(src, dst, img=None):
+    """Write a texture (from a file, or an (H, W, 3) 0-255 array) no bigger than MAX_TEX."""
+    im = Image.open(src).convert("RGB") if img is None else Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    if max(im.size) > MAX_TEX:
+        im = im.resize((MAX_TEX, MAX_TEX), Image.LANCZOS)
+    im.save(dst)
+    return dst
+
+
+def person_material(name, albedo, normal=None, roughness=0.6):
+    """A Principled material with the albedo and (when given) Hyper3D's normal map through a Normal Map node, which
+    the FBX export embeds and Unreal's import wires to Normal (sv_band.person_look keeps it). Images are named after
+    their files, so name them T_<Who>.png and T_<Who>_N.png."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(str(albedo))
+    nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = roughness
+    if normal and Path(normal).exists():
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = bpy.data.images.load(str(normal))
+        tn.image.colorspace_settings.name = "Non-Color"
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
 def export_person(arm, mesh, path, embed=False):
     for o in bpy.context.view_layer.objects:
         o.select_set(o in (arm, mesh))
@@ -392,7 +426,7 @@ def prep_band(raw: Path, out: Path = PEOPLE_SRC, only=(), faces=60000):
 AZ_DIR = Path(__file__).resolve().parents[2] / "unreal/SourceArt/Characters/ArizonaRae"
 
 
-def prep_arizona(raw: Path, height=1.76, faces=120000, moves=True, anims_from: Path | None = None):
+def prep_arizona(raw: Path, height=1.76, faces=200000, moves=True, anims_from: Path | None = None):
     """Her Hyper3D model (black faux-fur off-shoulder top, sheer floral-lace catsuit over a black bodysuit, clear
     heels) -> SK_ArizonaRae_UE4.fbx with her texture embedded (place_performer imports it from the FBX), then every
     move in Anims/ carried onto her new skeleton (the old clips are on the same UE4 bone names: rotation retarget).
@@ -403,13 +437,11 @@ def prep_arizona(raw: Path, height=1.76, faces=120000, moves=True, anims_from: P
     arm, mesh = normalize(raw / "arizona_rig.fbx", height, faces)
     tuck_flaps(arm, mesh)
     reweight(arm, mesh)
-    m = bpy.data.materials.new("M_ArizonaRae")
-    m.use_nodes = True
-    t = m.node_tree.nodes.new("ShaderNodeTexImage")
-    t.image = bpy.data.images.load(str(raw / "arizona_diffuse.png"))
-    bsdf = m.node_tree.nodes["Principled BSDF"]
-    m.node_tree.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.6
+    tex, nrm = AZ_DIR / "T_ArizonaRae.png", AZ_DIR / "T_ArizonaRae_N.png"
+    save_texture(raw / "arizona_diffuse.png", tex)
+    if (raw / "arizona_normal.png").exists():
+        save_texture(raw / "arizona_normal.png", nrm)
+    m = person_material("M_ArizonaRae", tex, nrm)
     mesh.data.materials.clear()
     mesh.data.materials.append(m)
     mesh.name = "SK_ArizonaRae"
