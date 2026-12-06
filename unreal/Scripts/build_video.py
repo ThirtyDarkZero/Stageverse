@@ -97,6 +97,40 @@ def trace(world, a, b, ignore=()):
     return (pt.x, pt.y, pt.z), (act.get_actor_label() if act else "?")
 
 
+def import_fan_mesh(fbx, dest):
+    """The fan's own skeletal mesh (same import settings as place_performer.py: metres -> cm on the vertices)."""
+    name = os.path.splitext(os.path.basename(fbx))[0]
+    if not os.path.isfile(fbx):
+        raise RuntimeError(f"FBX not found: {fbx} (did git lfs pull run?)")
+    ui = unreal.FbxImportUI()
+    for k, v in (("import_mesh", True), ("import_as_skeletal", True), ("import_materials", False),
+                 ("import_textures", False), ("import_animations", False), ("create_physics_asset", False),
+                 ("automated_import_should_detect_type", False)):
+        ui.set_editor_property(k, v)
+    ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_SKELETAL_MESH)
+    sk = ui.skeletal_mesh_import_data
+    sk.set_editor_property("convert_scene", True)
+    sk.set_editor_property("convert_scene_unit", False)
+    sk.set_editor_property("import_uniform_scale", 100.0)
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", fbx), ("destination_path", dest), ("destination_name", name), ("automated", True),
+                 ("replace_existing", True), ("save", True), ("options", ui)):
+        task.set_editor_property(k, v)
+    path = f"{dest}/{name}"
+    if EAL.does_asset_exist(path):  # a re-import reuses the stored settings: fix the units in them first
+        stored = EAL.load_asset(path).get_editor_property("asset_import_data")
+        stored.set_editor_property("convert_scene_unit", False)
+        stored.set_editor_property("import_uniform_scale", 100.0)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    EAL.save_directory(dest, only_if_is_dirty=False, recursive=True)
+    for p in task.get_editor_property("imported_object_paths"):
+        a = EAL.load_asset(p)
+        if isinstance(a, unreal.SkeletalMesh):
+            log(f"video: imported the fan's model {p}")
+            return a
+    raise RuntimeError(f"no skeletal mesh came out of {fbx}")
+
+
 def main():
     a = args()
     cut = json.load(open(bs.repo_path(a.cut)))
@@ -197,9 +231,12 @@ def main():
     for x in acts:
         if x.get_actor_label() == "SV_Fan":
             sub.destroy_actor(x)
-    fmesh = EAL.load_asset(f"{bs.PEOPLE_DIR}/{f['person']}/{f['person']}")
-    if not fmesh:
-        raise RuntimeError(f"no scanned person {f['person']} in {bs.PEOPLE_DIR}")
+    if f.get("mesh"):  # his own model (pipeline/band/build_fan_model.py): mesh, skeleton and moves of his own
+        fmesh = import_fan_mesh(bs.repo_path(f["mesh"]), f"{dest}/Fan")
+    else:  # a scanned person in the merch texture
+        fmesh = EAL.load_asset(f"{bs.PEOPLE_DIR}/{f['person']}/{f['person']}")
+        if not fmesh:
+            raise RuntimeError(f"no scanned person {f['person']} in {bs.PEOPLE_DIR}")
     fskel = fmesh.get_editor_property("skeleton")
     fan = sub.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(*venue_pt(f["keys"][0][1:])))
     fan.set_actor_label("SV_Fan")
@@ -210,9 +247,10 @@ def main():
     except Exception:
         fc.set_skeletal_mesh(fmesh)
     tex = sv_band.import_texture(bs.repo_path(f["texture"]), f"{dest}/Fan", log)
-    sv_band.person_look(fc, "Fan", log, tex=tex, use_alpha=True)
-    # his feet on the floor: the clips carry the pelvis height of the person they were made on
-    base_skel = EAL.load_asset(f"{bs.PEOPLE_DIR}/{bs.DANCER_PEOPLE[0]}/{bs.DANCER_PEOPLE[0]}")
+    sv_band.person_look(fc, "Fan", log, tex=tex, use_alpha=not f.get("mesh"))
+    # his feet on the floor: the dancers' clips carry the pelvis height of the person they were made on (his own
+    # clips were retargeted onto him, feet on the floor already)
+    base_skel = None if f.get("mesh") else EAL.load_asset(f"{bs.PEOPLE_DIR}/{bs.DANCER_PEOPLE[0]}/{bs.DANCER_PEOPLE[0]}")
     zoff = 0.0
     if base_skel:
         b0 = bs.pelvis_cm(base_skel.get_editor_property("skeleton"))
@@ -244,9 +282,13 @@ def main():
     fb = seq.add_possessable(fan)
     bs.transform_track(fb, end_frame, snapped, yaws)
     need = sorted(set(c for _, _, c, _ in f["anim"]))
-    fclips = {c: bs.import_anim(os.path.join(DANCER_ANIMS, f"A_Dancer_{c}.fbx"), fskel, f"{dest}/FanAnims") for c in need}
+    if f.get("clips"):
+        src = os.path.join(bs.repo_path(f["clips"]), "A_Fan_{}.fbx")
+    else:
+        src = os.path.join(DANCER_ANIMS, "A_Dancer_{}.fbx")
+    fclips = {c: bs.import_anim(src.format(c), fskel, f"{dest}/FanAnims") for c in need}
     bs.anim_track(fb, [(t0, t1, fclips[c], r) for t0, t1, c, r in f["anim"]])
-    log(f"video: the fan ({f['person']}) in {os.path.basename(f['texture'])}, {len(snapped)} route keys, {len(need)} moves")
+    log(f"video: the fan ({os.path.basename(f.get('mesh') or f['person'])}) in {os.path.basename(f['texture'])}, {len(snapped)} route keys, {len(need)} moves")
 
     def fan_at(ms):
         prev = snapped[0]

@@ -17,7 +17,9 @@
   ],
   "fan": {
     "person": "rp_nathan_rigged_003_ue4",
-    "texture": "unreal/SourceArt/Fan/T_Fan_Golf.png",
+    "mesh": "unreal/SourceArt/Fan/SK_Fan_Golf.fbx",
+    "clips": "unreal/SourceArt/Fan",
+    "texture": "unreal/SourceArt/Fan/T_Fan_Golf_Model.png",
     "walk_mps": 1.35,
     "stride_m": 0.75,
     "walk_clip_s": 1.542,

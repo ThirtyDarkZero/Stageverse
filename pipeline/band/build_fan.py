@@ -7,7 +7,7 @@ Writes T_Fan_<Outfit>.png (the person's own 4K texture repainted in the outfit; 
 build_video.py imports it and gives the scanned person's mesh the M_SV_Person skin/fabric look with it, so no new
 mesh is needed: the fan is the same scanned person in different clothes.
 
-Outfits (kit_texture.py): golf = the TDZ Golf Club polo set (black polo, camel joggers); fc = the TDZ FC home kit.
+Outfits (kit_texture.py): golf = the TDZ Golf Club polo set (black polo, black joggers); fc = the TDZ FC home kit.
 --preview renders the dressed person front and back.
 """
 from __future__ import annotations

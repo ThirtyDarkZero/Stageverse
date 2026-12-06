@@ -43,7 +43,12 @@ NO_ALIGN = {"pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "head", "fo
 
 
 def source_map(names) -> dict:
-    """source bone name -> UE4 bone name, for Mixamo ("mixamorig:" prefix allowed) or Meshy rigs."""
+    """source bone name -> UE4 bone name, for Mixamo ("mixamorig:" prefix allowed), Meshy or UE4-mannequin rigs
+    (the scanned people's clips, A_Dancer_*.fbx: same names, so the map is the identity)."""
+    if "pelvis" in names and "thigh_l" in names:
+        ue = set(BODY_MIXAMO.values()) | {f"{v}_{s}" for v in LIMBS.values() for s in "lr"} | \
+            {f"{v}_0{i}_{s}" for v in FINGERS.values() for i in (1, 2, 3) for s in "lr"}
+        return {n: n for n in names if n in ue}
     plain = {re.sub(r"^mixamorig\d*:", "", n): n for n in names}
     body = BODY_MIXAMO if "Spine1" in plain else BODY_MESHY
     out = {}
@@ -169,12 +174,11 @@ def retarget(rig: Rig, src_path, trim=None, in_place=True) -> Clip:
     # hips height scale: leg length ratio (hip joint -> ankle)
     def leg(head_fn, a, b):
         return (head_fn(a) - head_fn(b)).length
-    sname = {re.sub(r"^mixamorig\d*:", "", n): n for n in smap}
-    Ls = leg(shead, sname["LeftUpLeg"], sname["LeftFoot"])
+    Ls = leg(shead, s_of["thigh_l"], s_of["foot_l"])
     Lt = leg(thead, "thigh_l", "foot_l")
     k = Lt / max(Ls, 1e-6)
-    s_hips = sname["Hips"]
-    s_foot0 = shead(sname["LeftFoot"]).z
+    s_hips = s_of["pelvis"]
+    s_foot0 = shead(s_of["foot_l"]).z
     t_foot0 = thead("foot_l").z
     t_hips0 = thead("pelvis")
     Rinv = rig.world3.inverted()
@@ -194,7 +198,7 @@ def retarget(rig: Rig, src_path, trim=None, in_place=True) -> Clip:
         for s, t in pairs:
             Sw = (SW3 @ spb[s].matrix.to_3x3()).normalized()
             want[tidx[t]] = Rinv @ (Sw @ srest[s].transposed() @ D[t] @ trest_w[tidx[t]])
-        s_ank = min((SW @ spb[sname[n]].head).z for n in ("LeftFoot", "RightFoot"))
+        s_ank = min((SW @ spb[s_of[n]].head).z for n in ("foot_l", "foot_r"))
         pose = [None] * B
         for i in order:
             p = rig.parent[i]
