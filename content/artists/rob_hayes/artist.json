@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "name": "Rob Hayes",
+  "slug": "rob_hayes",
+  "id": "RobHayes",
+  "band": "content/band/stadium_horizon.json",
+  "about": "Headliner. Setlist from Rob 2026-12-06 4:52 PM CT, in show order. dancers/laserShow are his own marks per song. Audio, song videos and LED visuals are in his desktop folder 'robhayes stageverse performance' (not uploaded yet): fill audio/video once they are in project files, then run pipeline/artist/onboard.py.",
+  "avatar": {
+    "fbx": "unreal/SourceArt/Characters/RobHayes/SK_RobHayes_UE4.fbx",
+    "notes": "Hyper3D Max model in his set outfit (hyper_rob.py), 5 ft 8 in, two iced chains, Richard Mille on the left wrist."
+  },
+  "stageKit": "stadium_horizon",
+  "set": {
+    "name": "Rob Hayes Live",
+    "gapMs": 3000,
+    "notes": "13 songs. Dancers on 8 songs; full laser shows on Cuban Thrones, Invincible 8th and LA Nites 2."
+  },
+  "songs": [
+    {
+      "key": "authority_intro",
+      "title": "Authority intro",
+      "audio": null,
+      "video": null,
+      "plan": "authority_intro.json",
+      "job": "intro",
+      "dancers": false,
+      "laserShow": false
+    },
+    {
+      "key": "man_x_choice",
+      "title": "Man x choice",
+      "audio": null,
+      "video": null,
+      "plan": "man_x_choice.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": false
+    },
+    {
+      "key": "cuban_thrones",
+      "title": "Cuban Thrones",
+      "audio": null,
+      "video": null,
+      "plan": "cuban_thrones.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": true
+    },
+    {
+      "key": "show_me_the_money",
+      "title": "Show me the money",
+      "audio": null,
+      "video": null,
+      "plan": "show_me_the_money.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": false
+    },
+    {
+      "key": "long_term_thing",
+      "title": "Long term thing",
+      "audio": null,
+      "video": null,
+      "plan": "long_term_thing.json",
+      "job": "set",
+      "dancers": false,
+      "laserShow": false
+    },
+    {
+      "key": "first_love_me",
+      "title": "First Love Me",
+      "audio": null,
+      "video": null,
+      "plan": "first_love_me.json",
+      "job": "set",
+      "dancers": false,
+      "laserShow": false
+    },
+    {
+      "key": "invincible_8th",
+      "title": "Invincible 8th",
+      "audio": null,
+      "video": null,
+      "plan": "invincible_8th.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": true
+    },
+    {
+      "key": "this_is_it",
+      "title": "This is it",
+      "audio": null,
+      "video": null,
+      "plan": "this_is_it.json",
+      "job": "set",
+      "dancers": false,
+      "laserShow": false
+    },
+    {
+      "key": "work_for_more",
+      "title": "Work For More",
+      "audio": null,
+      "video": null,
+      "plan": "work_for_more.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": false
+    },
+    {
+      "key": "control",
+      "title": "Control",
+      "audio": null,
+      "video": null,
+      "plan": "control.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": false
+    },
+    {
+      "key": "la_nites_2",
+      "title": "LA Nites 2",
+      "audio": null,
+      "video": null,
+      "plan": "la_nites_2.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": true
+    },
+    {
+      "key": "silk_balcony_confessions",
+      "title": "Silk Balcony Confessions",
+      "audio": null,
+      "video": null,
+      "plan": "silk_balcony_confessions.json",
+      "job": "set",
+      "dancers": true,
+      "laserShow": false
+    },
+    {
+      "key": "black_eden",
+      "title": "Black Eden",
+      "audio": null,
+      "video": null,
+      "plan": "black_eden.json",
+      "job": "closer",
+      "dancers": false,
+      "laserShow": false
+    }
+  ],
+  "dance_videos": [],
+  "signature": [],
+  "credits": []
+}
