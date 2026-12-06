@@ -18,7 +18,8 @@ What it does (safe to re-run; it rebuilds the Outliner folder Venue/CrowdSound a
     Sounds") for the roles they cover: house chatter, the crowd under the songs, screams, hits, roars and the ovation;
     lists what it found in content/inventory/crowd_recordings.json. The synthesised library fills the rest;
   - puts a stadium reverb (Audio Volume, RV_Stadium) over the bowl.
-Options: --volume 1.0 scales the synthesised crowd; --no-concourse; --no-reverb; --synth-only.
+Options: --recordings-dir (default ~/Documents/StageVerse_CrowdRecordings): plain WAV crowd recordings to import
+first, for recordings that are not an Unreal pack; --volume 1.0 scales the synthesised crowd; --no-concourse; --no-reverb; --synth-only.
 build_show.py keys the crowd automatically on every rebuild once this has run.
 """
 import argparse
@@ -50,6 +51,8 @@ def args():
     ap.add_argument("--no-concourse", action="store_true")
     ap.add_argument("--no-reverb", action="store_true", help="no stadium reverb volume over the bowl")
     ap.add_argument("--synth-only", action="store_true", help="ignore crowd recordings in the project")
+    ap.add_argument("--recordings-dir", default="~/Documents/StageVerse_CrowdRecordings",
+                    help="folder of crowd recording WAVs (free downloads) to import first; skipped if missing")
     return ap.parse_args(argv)
 
 
@@ -76,6 +79,8 @@ def main():
 
     sounds = cs.import_library(log, a.volume)
     # real crowd recordings in the project (a crowd sound pack) take over the roles they cover
+    if a.recordings_dir and not a.synth_only:
+        cs.import_recordings(a.recordings_dir, log)
     roles, waves = ({}, {}) if a.synth_only else cs.find_recordings(
         log, os.path.join(REPO, "content/inventory/crowd_recordings.json"))
     cs.prepare_recordings(waves, roles, log)

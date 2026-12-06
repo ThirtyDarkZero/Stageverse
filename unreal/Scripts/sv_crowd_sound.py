@@ -324,6 +324,38 @@ def import_library(log=print, volume=1.0):
     return sounds
 
 
+REC_DEST = "/Game/Audio/RealCrowd"   # not under DEST: find_recordings skips our own synthesised library
+
+
+def import_recordings(folder, log=print):
+    """Import every WAV under folder (sub-folders kept) into REC_DEST, so find_recordings picks them up.
+    For crowd recordings that are plain files (free downloads), not a Fab/Unreal pack."""
+    unreal = _u()
+    folder = os.path.expanduser(folder)
+    if not os.path.isdir(folder):
+        log(f"crowd sound: no recordings folder at {folder}")
+        return 0
+    tasks = []
+    for root, _, files in os.walk(folder):
+        for f in sorted(files):
+            if not f.lower().endswith(".wav"):
+                continue
+            rel = os.path.relpath(root, folder)
+            dest = REC_DEST if rel == "." else f"{REC_DEST}/" + "/".join(
+                "".join(c if c.isalnum() else "_" for c in part) for part in rel.split(os.sep))
+            name = "".join(c if c.isalnum() else "_" for c in os.path.splitext(f)[0])[:60]
+            t = unreal.AssetImportTask()
+            for k, v in [("filename", os.path.join(root, f)), ("destination_path", dest), ("destination_name", name),
+                         ("automated", True), ("replace_existing", True), ("save", True)]:
+                t.set_editor_property(k, v)
+            tasks.append(t)
+    if tasks:
+        unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
+    log(f"crowd sound: imported {len(tasks)} recordings from {folder} into {REC_DEST}"
+        + ("" if tasks else " (only .wav files are read)"))
+    return len(tasks)
+
+
 def find_recordings(log=print, out_json=None):
     """Every crowd recording in the project outside our own library -> {role: [entry]}, plus {path: SoundWave}."""
     unreal = _u()
@@ -341,7 +373,7 @@ def find_recordings(log=print, out_json=None):
         if path.startswith((DEST, "/Game/Shows", "/Game/Audio/ArizonaRae")):
             continue
         name = path.rsplit("/", 1)[-1]
-        if not re.search("|".join(REC_WORDS.values()), (path + name).lower()):
+        if not path.startswith(REC_DEST) and not re.search("|".join(REC_WORDS.values()), (path + name).lower()):
             continue
         sw = unreal.EditorAssetLibrary.load_asset(path)
         try:
