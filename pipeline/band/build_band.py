@@ -19,6 +19,7 @@ import argparse
 import json
 import math
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -33,6 +34,7 @@ sys.path.insert(0, str(REPO / "pipeline/motion"))
 sys.path.insert(0, str(REPO / "pipeline/obsidian"))
 import retarget_rot as rr  # noqa: E402
 from blender_util import to_object  # noqa: E402
+import hyper_gear  # noqa: E402
 import props  # noqa: E402
 import roles  # noqa: E402
 from geo import Soup  # noqa: E402
@@ -90,6 +92,59 @@ def load_person(name):
     meshes = [o for o in new if o.type == "MESH"]
     roots = [o for o in new if o.parent is None]
     return arm, meshes, roots, new
+
+
+def load_model(pl):
+    """A Hyper3D player (hyper_people.py prep): <Role>.fbx, one material M_Person_<Role>, texture T_<Role>.png
+    beside it already in the club kit (alpha = skin)."""
+    fbx = REPO / pl["model"]
+    new = rr.import_fbx(fbx)
+    arm = next(o for o in new if o.type == "ARMATURE")
+    meshes = [o for o in new if o.type == "MESH"]
+    roots = [o for o in new if o.parent is None]
+    return arm, meshes, roots, new, fbx.with_name(f"T_{pl['role']}.png")
+
+
+def textured(mats_of, png, alpha_is_skin=True):
+    """Put png on the person's material(s) for the preview, keeping the material name (the FBX slot name)."""
+    img = bpy.data.images.load(str(png), check_existing=True)
+    if alpha_is_skin:
+        img.alpha_mode = "CHANNEL_PACKED"
+    for o in mats_of:
+        for sl in o.material_slots:
+            m = sl.material
+            m.use_nodes = True
+            nt = m.node_tree
+            t = nt.nodes.new("ShaderNodeTexImage")
+            t.image = img
+            bsdf = nt.nodes.get("Principled BSDF") or nt.nodes.new("ShaderNodeBsdfPrincipled")
+            nt.links.new(t.outputs[0], bsdf.inputs["Base Color"])
+            bsdf.inputs["Roughness"].default_value = 0.65
+
+
+def hyper_pieces(gob, pieces):
+    """Place the Hyper3D gear pieces (player frame) and join them into the gear object."""
+    obs = [hyper_gear.place(name, at=at, **kw) for name, at, kw in pieces]
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in obs + [gob]:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = gob
+    bpy.ops.object.join()
+    return [name for name, _, _ in pieces]
+
+
+def hyper_instrument(role, name):
+    """The Hyper3D guitar or bass in the role's playing position: the model stands up z with its top facing -y;
+    its z goes along the neck (role.u), -y out of the top (role.v), x across (role.w), tail end below the body
+    centre C by about a quarter of its length. Sets role.nut so the fretting hand finds the neck."""
+    L = hyper_gear.GEAR[name][1]
+    tail, head = {"guitar_s": (0.27, 0.19), "guitar_lp": (0.25, 0.18), "bass": (0.30, 0.20)}[name]
+    u, v, w = role.u, role.v, role.w
+    M = Matrix((w, -v, u)).transposed().to_4x4()
+    M.translation = role.C - u * tail
+    ob = hyper_gear.place(name, M=M)
+    role.nut = L - tail - head
+    return ob
 
 
 def person_texture(name, meshes, kit_png=None):
@@ -152,35 +207,56 @@ def main():
     if not a.preview:
         export_static(rob, a.out / "SM_Band_Risers.fbx")
     beats = [a.beat]
+    gear_tex = []  # Hyper3D pieces whose textures go next to the FBX files
     for pl in band["players"]:
         if only and pl["role"] not in only:
             continue
         r = risers[pl["riser"]]
         z = band["deck_z"] + r["h"]
         M, heading = place_matrix(pl["x"], pl["y"], z, pl["turn_deg"], pl["y"])
-        gear, pts = props.gear(pl["rig"])
-        gob = soup_object(f"SM_Band_{pl['role']}Gear", gear)
-        arm, meshes, roots, new = load_person(pl["person"])
-        kit_png = None
-        if not a.no_kit:
-            import kit_texture
+        hyper = pl.get("gear") == "hyper3d"
+        if hyper:
+            gear, pts, pieces = props.hyper_rig(pl["rig"])
+            gob = soup_object(f"SM_Band_{pl['role']}Gear", gear)
+            gear_tex += hyper_pieces(gob, pieces)
+            gob.name = f"SM_Band_{pl['role']}Gear"
+        else:
+            gear, pts = props.gear(pl["rig"])
+            gob = soup_object(f"SM_Band_{pl['role']}Gear", gear)
+        if pl.get("model"):
+            arm, meshes, roots, new, png = load_model(pl)
             kit_png = a.out / f"T_Band_{pl['role']}.png"
-            if not kit_png.exists():
-                kit_texture.make(arm, meshes, PEOPLE / "Textures" / f"{pl['person'].replace('_ue4', '')}_dif.png",
-                                 kit_png, number=pl.get("number", "85"))
-        person_texture(pl["person"], meshes, kit_png)
+            if not a.preview:
+                shutil.copyfile(png, kit_png)
+            textured(meshes, png)
+        else:
+            arm, meshes, roots, new = load_person(pl["person"])
+            kit_png = None
+            if not a.no_kit:
+                import kit_texture
+                kit_png = a.out / f"T_Band_{pl['role']}.png"
+                if not kit_png.exists():
+                    kit_texture.make(arm, meshes, PEOPLE / "Textures" / f"{pl['person'].replace('_ue4', '')}_dif.png",
+                                     kit_png, number=pl.get("number", "85"))
+            person_texture(pl["person"], meshes, kit_png)
         p = Poser(arm)
         b = roles.Body(p)
         role = roles.ROLES[pl["role"]](p, b, pts)
         role.setup()
+        inst = hyper_instrument(role, pl["instrument"]) if pl.get("instrument") else None
         held = []
         for s, bone in role.held_parts():
-            ob = soup_object(f"Held_{pl['role']}_{bone}", s)
+            if inst is not None and s is getattr(role, "soup", None):
+                ob, inst = inst, None
+                gear_tex.append(pl["instrument"])
+            else:
+                ob = soup_object(f"Held_{pl['role']}_{bone}", s)
             skin_to(arm, ob, bone)
             held.append(ob)
         if pl["role"] == "Drums":  # sticks: made in the grip pose, then skinned to the hands at rest
             held += drum_sticks(p, role, arm)
-        entry = {"role": pl["role"], "person": pl["person"], "riser": pl["riser"], "at_m": [pl["x"], pl["y"], z],
+        entry = {"role": pl["role"], "person": pl.get("model") or pl["person"], "riser": pl["riser"],
+                 "at_m": [pl["x"], pl["y"], z],
                  "heading_deg": heading, "gear": f"SM_Band_{pl['role']}Gear.fbx", "mesh": f"SK_Band_{pl['role']}.fbx",
                  "clips": {}}
         if a.preview:
@@ -204,6 +280,7 @@ def main():
     if a.preview:
         render_preview(a, band)
         return
+    hyper_gear.textures(a.out, gear_tex)
     mf = a.out / "band_manifest.json"
     if only and mf.exists():  # rebuilt some players: keep the others' entries
         old = json.loads(mf.read_text())

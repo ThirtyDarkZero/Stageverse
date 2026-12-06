@@ -30,6 +30,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "pipeline/motion"))
 import retarget_rot as rr  # noqa: E402
+sys.path.insert(0, str(HERE))
+from hyper_people import normalize, texels  # noqa: E402,F401
 
 DANCER_ANIMS = REPO / "unreal/SourceArt/Characters/Dancers/Anims"
 KIT = REPO / "content/band/kit/golf"
@@ -40,102 +42,6 @@ PRINTS = {
     "front": {"photo": "polo_front.png", "cx": 250.0, "top": 90.0, "k": 0.0021, "box": (178, 168, 322, 412)},
     "back": {"photo": "polo_back.png", "cx": 250.0, "top": 90.0, "k": 0.0021, "box": (182, 140, 318, 292)},
 }
-
-
-def normalize(src):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.fbx(filepath=str(src))
-    arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
-    mesh = next(o for o in bpy.data.objects if o.type == "MESH")
-    zs = [(mesh.matrix_world @ v.co).z for v in mesh.data.vertices]
-    s = HEIGHT / (max(zs) - min(zs))
-    pel = arm.matrix_world @ arm.data.bones["pelvis"].head_local
-    arm.scale = [c * s for c in arm.scale]
-    arm.location = (arm.location - Vector((pel.x, pel.y, min(zs)))) * s
-    bpy.context.view_layer.update()
-    for o in (arm, mesh):
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = arm
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    bpy.ops.object.mode_set(mode="EDIT")
-    root = arm.data.edit_bones["root"]
-    root.head, root.tail = (0, 0, 0), (0, 0.25, 0)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    zs = [(mesh.matrix_world @ v.co).z for v in mesh.data.vertices]
-    print(f"fan: {max(zs) - min(zs):.3f} m tall, feet at {min(zs):.3f}")
-    reweight(arm, mesh)
-    return arm, mesh
-
-
-def reweight(arm, mesh):
-    """Rodin skins him to every bone, the root and the IK bones too (a whole patch of the polo front on ik_hand_r,
-    thighs up to the chest). Nothing animates those in Unreal, so that cloth stayed behind when he moved. Skin him
-    again with Blender's bone-heat weights on the body bones only."""
-    for b in arm.data.bones:
-        b.use_deform = not (b.name == "root" or b.name.startswith("ik_"))
-    mesh.vertex_groups.clear()
-    for m in list(mesh.modifiers):
-        if m.type == "ARMATURE":
-            mesh.modifiers.remove(m)
-    mw = mesh.matrix_world.copy()
-    mesh.parent = None
-    mesh.matrix_world = mw
-    bpy.ops.object.select_all(action="DESELECT")
-    mesh.select_set(True)
-    arm.select_set(True)
-    bpy.context.view_layer.objects.active = arm
-    bpy.ops.object.parent_set(type="ARMATURE_AUTO")
-    empty = sum(1 for v in mesh.data.vertices if not v.groups)
-    print(f"fan: re-skinned on {len(mesh.vertex_groups)} body bones, {empty} vertices left unweighted")
-
-
-def texels(mesh, W, H, keep):
-    """Rasterise the UV triangles kept by keep(centroid, normal): texel rows, cols, 3D positions and normals."""
-    me = mesh.data
-    me.calc_loop_triangles()
-    uv = np.zeros(len(me.loops) * 2)
-    me.uv_layers.active.data.foreach_get("uv", uv)
-    uv = uv.reshape(-1, 2)
-    co = np.zeros(len(me.vertices) * 3)
-    me.vertices.foreach_get("co", co)
-    M = np.array(mesh.matrix_world)
-    co = co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
-    lt = me.loop_triangles
-    tv = np.zeros(len(lt) * 3, dtype=np.int64)
-    tl = np.zeros(len(lt) * 3, dtype=np.int64)
-    lt.foreach_get("vertices", tv)
-    lt.foreach_get("loops", tl)
-    tv, tl = tv.reshape(-1, 3), tl.reshape(-1, 3)
-    P = co[tv]
-    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
-    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-    sel = np.nonzero(keep(P.mean(1), n))[0]
-    rows, cols, pos, nor = [], [], [], []
-    for t in sel:
-        q = uv[tl[t]] * (W, H)
-        q[:, 1] = H - q[:, 1]
-        c0, r0 = np.floor(q.min(0)).astype(int)
-        c1, r1 = np.ceil(q.max(0)).astype(int)
-        cc, rr_ = np.meshgrid(np.arange(c0, c1 + 1), np.arange(r0, r1 + 1))
-        pts = np.stack([cc.ravel() + 0.5, rr_.ravel() + 0.5], 1)
-        a, b, c = q
-        d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
-        if abs(d) < 1e-12:
-            continue
-        w0 = ((b[1] - c[1]) * (pts[:, 0] - c[0]) + (c[0] - b[0]) * (pts[:, 1] - c[1])) / d
-        w1 = ((c[1] - a[1]) * (pts[:, 0] - c[0]) + (a[0] - c[0]) * (pts[:, 1] - c[1])) / d
-        w2 = 1 - w0 - w1
-        ins = (w0 >= -0.02) & (w1 >= -0.02) & (w2 >= -0.02)
-        if not ins.any():
-            continue
-        w = np.stack([w0, w1, w2], 1)[ins]
-        rows.append(rr_.ravel()[ins])
-        cols.append(cc.ravel()[ins])
-        pos.append(w @ P[t])
-        nor.append(np.repeat(n[t][None], ins.sum(), 0))
-    rows, cols = np.concatenate(rows), np.concatenate(cols)
-    ok = (rows >= 0) & (rows < H) & (cols >= 0) & (cols < W)
-    return rows[ok], cols[ok], np.concatenate(pos)[ok], np.concatenate(nor)[ok]
 
 
 def paint(arm, mesh, tex_in, png_out):
@@ -263,7 +169,7 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
-    arm, mesh = normalize(a.src)
+    arm, mesh = normalize(a.src, HEIGHT)
     png = paint(arm, mesh, a.tex, a.out / "T_Fan_Golf_Model.png")
     sk = a.out / "SK_Fan_Golf.fbx"
     export_sk(arm, mesh, sk)

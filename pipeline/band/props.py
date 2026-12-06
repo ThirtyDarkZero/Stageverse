@@ -185,6 +185,66 @@ def dj_booth() -> tuple[Soup, dict]:
     return s, pts
 
 
+# ---------------------------------------------------------------- the Hyper3D touring gear (hyper_gear.py)
+# Per rig: the pieces to place, in the player frame: (name, bottom-centre point, {turn, tilt, size}). The procedural
+# soup keeps what Hyper3D does not make: throne, rug, stands, booth plinth, wedges, mic stand, road case.
+HYPER = {
+    "DJBooth": [("dj_deck", (0.43, -0.58, 1.0), {}), ("dj_deck", (-0.43, -0.58, 1.0), {}),
+                ("dj_mixer", (0.0, -0.55, 1.0), {}), ("laptop_stand", (-0.85, -0.62, 1.0), {"turn": -20})],
+    "KeysRig": [("stage_piano", (0.0, -0.55, 0.86), {}), ("synth", (0.0, -0.68, 1.13), {})],
+    "DrumKit": [("drum_kit", (-0.08, -0.64, 0.0), {"size": 1.75}),
+                ("sample_pad", (0.66, -0.2, 0.66), {"tilt": 50})],
+    "GuitarAmp": [("combo_amp", (-0.5, 1.0, 0.42), {}), ("modeller", (0.5, -0.25, 0.0), {})],
+    "BassAmp": [("bass_stack", (-0.45, 1.1, 0.0), {}), ("modeller", (0.5, -0.25, 0.0), {})],
+}
+# where hands and sticks go on the Hyper3D pieces (read off top and side renders of the placed models)
+HYPER_PTS = {
+    "DJBooth": {"deck_l": [0.43, -0.44, 1.12], "deck_r": [-0.43, -0.44, 1.12], "mixer": [0.0, -0.44, 1.12]},
+    "KeysRig": {"tier0": [0.0, -0.34, 0.95], "tier1": [0.0, -0.51, 1.20]},
+    "DrumKit": {"snare": [0.18, -0.38, 0.73], "hihat": [0.42, -0.48, 0.90], "crash": [0.64, -0.57, 1.02],
+                "ride": [-0.58, -0.54, 1.08], "floortom": [-0.49, -0.31, 0.72], "tom": [0.08, -0.74, 0.90]},
+}
+
+
+def hyper_rig(kind: str) -> tuple[Soup, dict, list]:
+    """The procedural parts that go with the Hyper3D pieces: (soup, named points, pieces to place)."""
+    s = Soup()
+    if kind == "DrumKit":
+        s.cyl((0, 0.06, 0), 0.03, 0.5, "Chrome")
+        for a in (90, 210, 330):
+            d = np.array([math.cos(math.radians(a)), math.sin(math.radians(a)), 0])
+            s.tube(np.array([0, 0.06, 0.18]), np.array([0, 0.06, 0.005]) + 0.3 * d, 0.012, "Chrome", seg=6)
+        s.cyl((0, 0.06, 0.5), 0.19, 0.08, "DrumThrone")
+        s.box((0, -0.45, 0.005), (2.0, 1.8, 0.01), "DrumRug")
+        s.tube((0.66, -0.12, 0.0), (0.66, -0.2, 0.66), 0.012, "Chrome", seg=6)  # the pad's stand
+        wedge(s, (0.95, -0.75, 0.0), yaw=-35)
+    elif kind == "KeysRig":
+        for sx in (-0.45, 0.45):  # X-stand under the 88, a second tier on posts behind
+            for a in (-1, 1):
+                s.tube((sx, -0.55 + a * 0.26, 0.0), (sx, -0.55 - a * 0.1, 0.86), 0.018, "BandBlack", seg=8)
+            s.tube((sx, -0.9, 0.0), (sx, -0.9, 1.13), 0.02, "BandBlack", seg=8)
+            s.tube((sx, -0.9, 1.12), (sx, -0.68, 1.12), 0.015, "BandBlack", seg=8)
+        s.box((0, -0.86, 0.45), (0.95, 0.02, 0.5), "BoothFacade")  # LED skirt with the crest, audience side
+        wedge(s, (0.0, -1.25, 0.0))
+    elif kind == "DJBooth":
+        top = 1.0
+        s.box((0, -0.62, top / 2), (2.2, 0.8, top), "BandBlack", mats={"-y": "BoothFacade", "+x": "BoothFacade",
+                                                                        "-x": "BoothFacade"})
+        s.box((0, -0.62, top + 0.01), (2.22, 0.82, 0.02), "BandTape")
+        wedge(s, (1.0, -0.2, 0.0), yaw=-80)
+    elif kind in ("GuitarAmp", "BassAmp"):
+        if kind == "GuitarAmp":
+            s.box((-0.5, 1.0, 0.21), (0.72, 0.46, 0.42), "BandBlack", mats={"+z": "Chrome"})  # road case
+        wedge(s, (0.0, -1.0, 0.0))
+        s.tube((0.0, -0.45, 0.0), (0.0, -0.45, 1.45), 0.01, "BandBlack")
+        s.cyl((0.0, -0.45, 0.0), 0.14, 0.02, "BandBlack")
+        s.tube((0.0, -0.45, 1.45), (0.0, -0.32, 1.52), 0.008, "BandBlack")
+        s.cyl((0.0, -0.32, 1.52), 0.022, 0.16, "Chrome", axis=(0, 0.6, 0.8))
+    else:
+        raise ValueError(kind)
+    return s, {k: list(v) for k, v in HYPER_PTS.get(kind, {}).items()}, HYPER[kind]
+
+
 def gear(kind: str) -> tuple[Soup, dict]:
     """The standing gear for one player (their frame). Returns (soup, named points)."""
     if kind == "DrumKit":

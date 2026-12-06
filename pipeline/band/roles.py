@@ -188,12 +188,15 @@ class Role:
 
 class Guitar(Role):
     bass = False
+    nut = None  # body centre to the nut along the neck (m); a Hyper3D instrument sets its own
 
     def setup(self):
         b = self.b
         self.C = Vector((-0.03, b.chest.y - 0.17, b.H + (0.0 if self.bass else 0.05)))
         u = Vector((math.cos(math.radians(24)), -0.18, math.sin(math.radians(24))))
         self.soup, self.R = guitar_soup(self.C, u, (0, -1, 0.15), bass=self.bass)
+        if self.nut is None:
+            self.nut = 0.98 if self.bass else 0.74
         self.u, self.w, self.v = (Vector(self.R[:, i]) for i in range(3))
         self.strap = strap_soup(self.p, self.C, self.R)
 
@@ -209,7 +212,7 @@ class Guitar(Role):
         C, u, v, w = self.C, self.u, self.v, self.w
         # fretting hand: moves between two positions each bar, small finger work
         bar = int(t // 4) % 2
-        fret = (0.47 if bar == 0 else 0.56) if not self.bass else (0.62 if bar == 0 else 0.74)
+        fret = self.nut * (0.635 if bar == 0 else 0.757)
         fret += 0.01 * math.sin(math.pi * t) if play else 0
         neck_pt = C + u * fret + v * 0.035
         wrist = neck_pt - w * 0.07 - v * 0.05 - u * 0.05

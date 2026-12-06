@@ -9,7 +9,7 @@
   "players": [
     {
       "role": "DJ",
-      "person": "rp_manuel_rigged_001_ue4",
+      "person": "unreal/SourceArt/Band/Source/People/DJ.fbx",
       "riser": "sr_tower",
       "at_m": [
         -68.5,
@@ -48,7 +48,7 @@
     },
     {
       "role": "Keys",
-      "person": "rp_carla_rigged_001_ue4",
+      "person": "unreal/SourceArt/Band/Source/People/Keys.fbx",
       "riser": "sr_mid",
       "at_m": [
         -68.2,
@@ -79,7 +79,7 @@
     },
     {
       "role": "Guitar",
-      "person": "rp_nathan_rigged_003_ue4",
+      "person": "unreal/SourceArt/Band/Source/People/Guitar.fbx",
       "riser": "sr_low",
       "at_m": [
         -67.4,
@@ -110,7 +110,7 @@
     },
     {
       "role": "Drums",
-      "person": "rp_eric_rigged_001_ue4",
+      "person": "unreal/SourceArt/Band/Source/People/Drums.fbx",
       "riser": "sl_tower",
       "at_m": [
         -68.6,
@@ -141,7 +141,7 @@
     },
     {
       "role": "Bass",
-      "person": "rp_sophia_rigged_003_ue4",
+      "person": "unreal/SourceArt/Band/Source/People/Bass.fbx",
       "riser": "sl_mid",
       "at_m": [
         -67.6,
@@ -172,7 +172,7 @@
     },
     {
       "role": "Lead",
-      "person": "rp_claudia_rigged_002_ue4",
+      "person": "unreal/SourceArt/Band/Source/People/Lead.fbx",
       "riser": "sl_low",
       "at_m": [
         -67.4,

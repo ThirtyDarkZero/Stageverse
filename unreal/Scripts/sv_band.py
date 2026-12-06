@@ -94,6 +94,88 @@ def surface_instance(master, slot, log):
     return mi
 
 
+def textured_master(log):
+    """M_Band_Textured: the Hyper3D gear and instruments keep their own textures (Albedo; Emissive x Glow where
+    screens and LEDs light up)."""
+    mel = unreal.MaterialEditingLibrary
+    path = f"{DEST}/Materials/M_Band_Textured"
+    _fresh(path)
+    mat = _tools().create_asset("M_Band_Textured", f"{DEST}/Materials", unreal.Material, unreal.MaterialFactoryNew())
+    _setp(mat, "used_with_skeletal_mesh", True, log)
+    t = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
+    _setp(t, "parameter_name", "Albedo", log)
+    mel.connect_material_property(t, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    for i, (n, prop) in enumerate((("Roughness", unreal.MaterialProperty.MP_ROUGHNESS),
+                                   ("Metallic", unreal.MaterialProperty.MP_METALLIC))):
+        sc = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -500, 250 + 120 * i)
+        _setp(sc, "parameter_name", n, log)
+        mel.connect_material_property(sc, "", prop)
+    e = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -700, 500)
+    _setp(e, "parameter_name", "Emissive", log)
+    black = unreal.EditorAssetLibrary.load_asset("/Engine/EngineResources/Black")
+    if black:
+        _setp(e, "texture", black, log)
+    g = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -700, 750)
+    _setp(g, "parameter_name", "Glow", log)
+    m = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 600)
+    mel.connect_material_expressions(e, "RGB", m, "A")
+    mel.connect_material_expressions(g, "", m, "B")
+    mel.connect_material_property(m, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    return mat
+
+
+_TEXTURED = []
+
+
+def textured_instance(slot, src, log):
+    """Tex_<name> slot -> MI_Band_Tex_<name> with T_Gear_<name>.png (and _E.png) from the band folder."""
+    if not _TEXTURED:
+        _TEXTURED.append(textured_master(log))
+    mel = unreal.MaterialEditingLibrary
+    name = slot[len("Tex_"):]
+    dest = f"{DEST}/Gear"
+    mi_name = f"MI_Band_Tex_{name}"
+    _fresh(f"{DEST}/Materials/{mi_name}")
+    mi = _tools().create_asset(mi_name, f"{DEST}/Materials", unreal.MaterialInstanceConstant,
+                               unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, _TEXTURED[0])
+    png = os.path.join(src, f"T_Gear_{name}.png")
+    if os.path.exists(png):
+        mel.set_material_instance_texture_parameter_value(mi, "Albedo", import_texture(png, dest, log))
+    else:
+        log(f"band: no {png}")
+    epng = os.path.join(src, f"T_Gear_{name}_E.png")
+    glow = 0.0
+    if os.path.exists(epng):
+        mel.set_material_instance_texture_parameter_value(mi, "Emissive", import_texture(epng, dest, log))
+        glow = 4.0  # screens and LEDs read under the show lights
+    mel.set_material_instance_scalar_parameter_value(mi, "Glow", glow)
+    metal = 0.8 if name in ("drum_kit",) else 0.0
+    mel.set_material_instance_scalar_parameter_value(mi, "Roughness", 0.4)
+    mel.set_material_instance_scalar_parameter_value(mi, "Metallic", metal)
+    unreal.EditorAssetLibrary.save_loaded_asset(mi)
+    return mi
+
+
+def _material_for(slot, master, cache, src, log):
+    """The band material for a slot name: Tex_<name> gets its Hyper3D textures, the rest a flat SURF colour."""
+    if slot.startswith("Tex_"):
+        key = slot.split(".")[0]
+        if key not in cache:
+            cache[key] = textured_instance(key, src, log)
+        return cache[key]
+    key = next((k for k in SURF if slot == k or slot.startswith(k + "_") or slot.startswith(k + ".")), None) or "BandBlack"
+    if key not in cache:  # not setdefault: surface_instance deletes and remakes the asset a cached one is
+        cache[key] = surface_instance(master, key, log)
+    return cache[key]
+
+
+def _is_person(slot):
+    return slot.startswith("M_rp") or slot.startswith("M_Person") or "rigged" in slot
+
+
 SKIN_HLSL = r"""
 float3 c = pow(saturate(C), 1.0 / 2.2);
 float mx = max(max(c.r, c.g), c.b);
@@ -301,13 +383,10 @@ def import_clip(fbx, skeleton, dest, log):
     return unreal.EditorAssetLibrary.load_asset(f"{dest}/{name}")
 
 
-def apply_surfaces(comp, mesh, master, cache, log):
+def apply_surfaces(comp, mesh, master, cache, log, src=""):
     for i, slot in enumerate(mesh.get_editor_property("static_materials")):
         n = str(slot.get_editor_property("material_slot_name"))
-        key = next((k for k in SURF if n == k or n.startswith(k + "_") or n.startswith(k + ".")), None) or "BandBlack"
-        if key not in cache:
-            cache[key] = surface_instance(master, key, log)
-        comp.set_material(i, cache[key])
+        comp.set_material(i, _material_for(n, master, cache, src, log))
 
 
 # ---------------------------------------------------------------- the show
@@ -355,7 +434,7 @@ def build(ctx):
         ga.set_actor_label(f"SV_Band_{role}_Gear")
         ga.set_folder_path(folder)
         ga.static_mesh_component.set_static_mesh(gear)
-        apply_surfaces(ga.static_mesh_component, gear, master, cache, log)
+        apply_surfaces(ga.static_mesh_component, gear, master, cache, log, src)
         dest = f"{DEST}/{role}"
         mesh = import_person(os.path.join(src, pl["mesh"]), dest, log)
         skel = mesh.get_editor_property("skeleton")
@@ -375,13 +454,11 @@ def build(ctx):
         mats = mesh.get_editor_property("materials")
         for i, m in enumerate(mats):
             slot = str(m.get_editor_property("material_slot_name")).split(".")[0]
-            if not (slot.startswith("M_rp") or "rigged" in slot):  # held instruments: guitar, sticks, headphones
-                if slot not in cache:  # not setdefault: surface_instance deletes and remakes the asset a cached one is
-                    cache[slot] = surface_instance(master, slot, log)
-                comp.set_material(i, cache[slot])
+            if not _is_person(slot):  # held instruments: guitar, sticks, headphones
+                comp.set_material(i, _material_for(slot, master, cache, src, log))
         if tex:  # the person: club-kit texture, skin from its alpha
             skin_slots = [i for i, m in enumerate(mats)
-                          if str(m.get_editor_property("material_slot_name")).startswith("M_rp")]
+                          if _is_person(str(m.get_editor_property("material_slot_name")))]
             person_look_slots(comp, role, log, tex, skin_slots)
         # the loops: Play for each song at song BPM / 120 from its first downbeat; Idle everywhere else
         spans, t = [], 0.0
