@@ -1,6 +1,7 @@
 """Crowd preview: a stadium section of baked fans, posed from the VAT files the way Unreal reads them (UV 1
 addresses, the EXR offsets, the same palette and temperament rules as M_CrowdVAT), lit like a show.
-Run with a Python that has bpy:  python pipeline/crowd/preview_crowd.py -- out.png <crowd energy 0..1>
+Run with a Python that has bpy:  python pipeline/crowd/preview_crowd.py -- out.png <crowd energy 0..1> [lineup]
+(lineup: one of each fan in two rows, women in front, in white light)
 """
 import json, math, os, random, sys
 import bpy
@@ -42,9 +43,14 @@ def pal(role, r):
     cols = C.PALETTE.get(role)
     return cols[min(int(r * len(cols)), len(cols) - 1)] if cols else (0.02, 0.02, 0.02)
 k = 0
-for row in range(7):
-    for seat in range(18):
-        vid = ids[rng.randrange(len(ids))]
+lineup = "lineup" in sys.argv        # one of each fan, women in front, in white light
+if lineup:
+    wm, mn = [i for i in ids if i.startswith("F")], [i for i in ids if not i.startswith("F")]
+    spots = [(i, j, vid) for j, group in enumerate((wm, mn)) for i, vid in enumerate(group)]
+else:
+    spots = [(seat, row, ids[rng.randrange(len(ids))]) for row in range(7) for seat in range(18)]
+for seat, row, vid in spots:
+    if True:
         o, co, addr, px, v = fans[vid]
         rnd = rng.random()
         r1, r2, r3 = (rnd * 13.17 + 0.37) % 1, (rnd * 71.31 + 0.11) % 1, (rnd * 37.93 + 0.53) % 1
@@ -60,18 +66,21 @@ for row in range(7):
         ob = bpy.data.objects.new(f"fan{k}", me); scn.collection.objects.link(ob)
         # the section rises away from the stage (stage at -Y in Blender: fans face -Y)
         ob.location = (seat * 0.52 - 4.4 + rng.uniform(-0.05, 0.05), row * 0.86, row * 0.42)
+        if lineup:
+            ob.location = ((seat - (len(wm if row == 0 else mn) - 1) / 2) * 0.78, row * 1.6, row * 0.85)
         ob.rotation_euler = (0, 0, math.radians(rng.uniform(-9, 9)))
         s = rng.uniform(0.95, 1.05); ob.scale = (s, s, s)
         for si, sl in enumerate(v["slots"]):
             role = sl["role"]
             m = bpy.data.materials.new(f"m{k}_{si}"); m.use_nodes = True
-            bs = m.node_tree.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = 0.75
+            bs = m.node_tree.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = C.ROUGH.get(role, 0.75)
             if role == "scan":
                 t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = photo(sl["name"].replace("_mat", ""))
                 u = m.node_tree.nodes.new("ShaderNodeUVMap"); u.uv_map = "UVMap"
                 m.node_tree.links.new(u.outputs[0], t.inputs[0]); m.node_tree.links.new(t.outputs[0], bs.inputs["Base Color"])
             elif role == "skin":
-                bs.inputs["Base Color"].default_value = tuple(v.get("skinRGB") or (0.45, 0.3, 0.22)) + (1,)
+                tone = v.get("skinRGB") or (0.45, 0.3, 0.22)
+                bs.inputs["Base Color"].default_value = tuple(tone if v.get("skinExact") else C.skin_tone(tone)) + (1,)
             else:
                 rr = (rnd * (17.0 + C.ROLES[role] * 7.31) + C.ROLES[role] * 0.173) % 1
                 bs.inputs["Base Color"].default_value = pal(role, rr) + (1,)
@@ -95,5 +104,10 @@ cam.data.lens = 32; cam.location = (2.2, -6.5, 1.9); cam.rotation_euler = (math.
 scn.render.engine = "CYCLES"; scn.cycles.device = "CPU"; scn.cycles.samples = 48; scn.cycles.use_denoising = True
 scn.render.resolution_x, scn.render.resolution_y = 1280, 720
 scn.view_settings.view_transform = "AgX" if "AgX" in [i.name for i in bpy.types.ColorManagedViewSettings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
+if lineup:
+    for o_ in [x for x in scn.objects if x.type == "LIGHT"]:
+        o_.data.color = (1, 0.97, 0.94); o_.data.energy *= 2.2; o_.data.spot_size = math.radians(110)
+    cam.data.lens = 50; cam.location = (0, -15.5, 2.3); cam.rotation_euler = (math.radians(87), 0, 0)
+    scn.render.resolution_x, scn.render.resolution_y = 1920, 900
 scn.render.filepath = out; bpy.ops.render.render(write_still=True)
 print("SHOT", out, k)

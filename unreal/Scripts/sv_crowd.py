@@ -1,15 +1,16 @@
 """The sold-out stadium crowd for build_production.py --steps crowd (UE 5.3, no Nanite).
 
-Reads the bake from pipeline/crowd/bake_crowd.py (unreal/SourceArt/Crowd/Baked/crowd_bake.json): 22 fans, each a
-static mesh with 3 LODs plus a pair of vertex animation textures (VAT) holding 10 crowd moves. One material,
+Reads the bake from pipeline/crowd/bake_crowd.py (unreal/SourceArt/Crowd/Baked/crowd_bake.json): 20 fans (8 men
+dressed for a night out, 12 women on the dancers' figures in concert outfits), each a static mesh with 3 LODs plus
+a pair of vertex animation textures (VAT) holding 8 crowd moves. One material,
 M_CrowdVAT, plays them on the GPU:
   - which move: MPC_ShowLights CrowdEnergy (keyed per section by the lighting script) picks the energy band
     (calm, groove, cheer, peak) with each fan's own temperament, and CrowdHit (the blinder hits) sends the keen half
     into the peak moves (jumps, arms up);
   - when: locked to the show's beat clock (Beat / BPM / FreeRun, like the LED and the lights), so claps and jumps
     land on the music, each fan offset by whole beats so the house doesn't move as one;
-  - colour: every fan's clothes take a colour from a concert-crowd palette per instance, skin matches the scanned
-    face, scanned people and faces use their photo texture;
+  - colour: every fan's clothes take a colour from a palette per instance and per role (the men's and the women's
+    garments have their own roles and palettes), skin matches the scanned face, faces use their photo texture;
   - depth: a packed crowd shades itself, so each fan is full colour at head and shoulders and falls away below the
     chest (the shadows are off for speed, this stands in for them), and whatever faces the stage picks up the light
     of the big screens (LedBright), fading with distance: from behind, the floor reads as dark figures with lit edges.
@@ -26,22 +27,38 @@ import random
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SRC = os.path.join(REPO, "unreal/SourceArt/Crowd")
 DEST = "/Game/Production/Crowd"
-ROLES = {"top": 0, "outer": 1, "bottom": 2, "shoes": 3, "socks": 4, "belt": 5, "skin": 6, "scan": 7, "hair": 8}
-# linear colours, picked per fan and per role. A concert crowd: lots of black and white tees, denim, sneakers.
+ROLES = {"top": 0, "outer": 1, "bottom": 2, "shoes": 3, "socks": 4, "belt": 5, "skin": 6, "scan": 7, "hair": 8,
+         "wtop": 9, "wbottom": 10, "wdenim": 11, "wouter": 12, "wshoes": 13}
+# linear colours, picked per fan and per role. Rob, 2026-12-06: the men are dressed for a night out (shirts, knits,
+# slacks, dark denim, dress shoes), the women in concert outfits (the w... roles: fitted tops, minis, shorts, leather,
+# boots). Black and white lead, with a few strong colours.
 PALETTE = {
     # no khaki, mustard, olive or brown: mixed over 100,000 people those are what turn a crowd to mud
-    "top": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.78, 0.78, 0.76), (0.70, 0.70, 0.70),
-            (0.05, 0.05, 0.055), (0.22, 0.22, 0.23), (0.45, 0.015, 0.025), (0.012, 0.03, 0.16), (0.72, 0.30, 0.45),
-            (0.75, 0.04, 0.22), (0.04, 0.22, 0.42), (0.02, 0.24, 0.22), (0.66, 0.62, 0.50)],
-    "outer": [(0.05, 0.09, 0.17), (0.012, 0.012, 0.012), (0.014, 0.014, 0.016), (0.10, 0.10, 0.105), (0.16, 0.02, 0.03),
-              (0.60, 0.60, 0.58)],
-    "bottom": [(0.03, 0.05, 0.11), (0.05, 0.08, 0.15), (0.012, 0.012, 0.014), (0.02, 0.03, 0.06), (0.014, 0.014, 0.016),
-               (0.10, 0.10, 0.11), (0.16, 0.22, 0.32)],
-    "shoes": [(0.72, 0.72, 0.70), (0.012, 0.012, 0.012), (0.70, 0.70, 0.70), (0.30, 0.30, 0.31), (0.40, 0.02, 0.03)],
-    "socks": [(0.70, 0.70, 0.70), (0.012, 0.012, 0.012)],
+    "top": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.78, 0.78, 0.76), (0.72, 0.72, 0.72),
+            (0.70, 0.66, 0.56), (0.05, 0.05, 0.055), (0.20, 0.004, 0.02), (0.008, 0.016, 0.085), (0.006, 0.07, 0.05),
+            (0.012, 0.012, 0.014), (0.30, 0.42, 0.62), (0.62, 0.36, 0.40)],
+    "outer": [(0.012, 0.012, 0.012), (0.014, 0.014, 0.016), (0.78, 0.78, 0.76), (0.70, 0.66, 0.56), (0.008, 0.016, 0.085),
+              (0.20, 0.004, 0.02), (0.05, 0.05, 0.055)],
+    "bottom": [(0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.02, 0.03, 0.06), (0.012, 0.012, 0.014), (0.03, 0.03, 0.034),
+               (0.012, 0.018, 0.04), (0.62, 0.58, 0.48)],
+    "shoes": [(0.012, 0.012, 0.012), (0.014, 0.012, 0.011), (0.05, 0.022, 0.012), (0.72, 0.72, 0.70), (0.012, 0.012, 0.012)],
+    "socks": [(0.012, 0.012, 0.012), (0.70, 0.70, 0.70)],
     "belt": [(0.014, 0.012, 0.010), (0.012, 0.012, 0.012)],
     "hair": [(0.012, 0.008, 0.005), (0.05, 0.03, 0.015), (0.20, 0.12, 0.05)],
+    "wtop": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.80, 0.80, 0.78), (0.76, 0.76, 0.76),
+             (0.80, 0.02, 0.22), (0.55, 0.008, 0.02), (0.60, 0.60, 0.63), (0.85, 0.42, 0.55), (0.02, 0.10, 0.60),
+             (0.012, 0.012, 0.014), (0.70, 0.52, 0.20), (0.01, 0.30, 0.16)],
+    "wbottom": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.80, 0.80, 0.78), (0.80, 0.02, 0.22),
+                (0.55, 0.008, 0.02), (0.60, 0.60, 0.63), (0.012, 0.012, 0.014)],
+    "wdenim": [(0.16, 0.26, 0.42), (0.08, 0.14, 0.27), (0.30, 0.42, 0.58), (0.78, 0.78, 0.76), (0.014, 0.014, 0.016),
+               (0.04, 0.07, 0.15)],
+    "wouter": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.80, 0.80, 0.78), (0.80, 0.02, 0.22), (0.45, 0.006, 0.02),
+               (0.60, 0.60, 0.63)],
+    "wshoes": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.80, 0.80, 0.78), (0.60, 0.60, 0.63), (0.42, 0.24, 0.12),
+               (0.80, 0.02, 0.22), (0.012, 0.012, 0.014)],
 }
+# how matt each role is (the rest use the material's 0.75): leather, satin, patent and sequins catch the light
+ROUGH = {"wtop": 0.5, "wbottom": 0.38, "wouter": 0.42, "wshoes": 0.35, "shoes": 0.45, "top": 0.62}
 SHADE = 0.72          # how far a fan's colour falls away from the shoulders down (0 = not at all)
 GLOW = 0.5            # screen light on what faces the stage, at the stage (nits per unit of colour, at LedBright 1)
 GLOW_REACH_M = 60.0   # ... and the distance at which it has halved
@@ -85,8 +102,8 @@ COLOR_HLSL = r"""
 // clothes: a palette colour per fan and role; skin: the face's tone; scans: their photo
 float r = frac(Rnd * (17.0 + Role * 7.31) + Role * 0.173);
 %(PAL)s
-if (Role > 6.5) col = Photo;
-else if (Role > 5.5) col = Skin;
+if (abs(Role - 7.0) < 0.5) col = Photo;
+else if (abs(Role - 6.0) < 0.5) col = Skin;
 // a packed crowd shades itself: full colour at head and shoulders, falling away below the chest
 return col * lerp(1.0 - Shade, 1.0, smoothstep(0.34, 0.80, H));
 """
@@ -535,7 +552,10 @@ def fan_materials(h, mat, v, pos, nrm, ax, photos):
                        ("Role", ROLES.get(s["role"], 0)), ("FanHeight", v["boundsUE_cm"][1][2])):
             mel.set_material_instance_scalar_parameter_value(m, k, float(val))
         if v.get("skinRGB"):
-            mel.set_material_instance_vector_parameter_value(m, "Skin", unreal.LinearColor(*skin_tone(v["skinRGB"]), 1.0))
+            tone = v["skinRGB"] if v.get("skinExact") else skin_tone(v["skinRGB"])
+            mel.set_material_instance_vector_parameter_value(m, "Skin", unreal.LinearColor(*tone, 1.0))
+        if s["role"] in ROUGH:
+            mel.set_material_instance_scalar_parameter_value(m, "Roughness", float(ROUGH[s["role"]]))
         if s["role"] == "scan":
             key = s["name"].replace("_mat", "")
             asset = photos.get(key)

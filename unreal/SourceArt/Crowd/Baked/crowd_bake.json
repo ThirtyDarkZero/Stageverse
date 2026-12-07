@@ -72,15 +72,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F01_LOD0.fbx",
-     "vertices": 3743
+     "vertices": 3534
     },
     {
      "file": "SM_Crowd_F01_LOD1.fbx",
-     "vertices": 1178
+     "vertices": 1113
     },
     {
      "file": "SM_Crowd_F01_LOD2.fbx",
-     "vertices": 373
+     "vertices": 375
     }
    ],
    "pos": "T_Crowd_F01_Pos.exr",
@@ -89,20 +89,20 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_scoopneck",
-     "role": "top"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_nrw_jeans",
-     "role": "bottom"
+     "name": "W_denim",
+     "role": "wdenim"
     },
     {
-     "name": "MI_f_dressFlats",
-     "role": "shoes"
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_carla_rigged_001_mat",
@@ -111,43 +111,45 @@
    ],
    "boundsUE_cm": [
     [
-     -48.0,
-     -14.3,
-     -2.1
+     -46.2,
+     -17.5,
+     0.0
     ],
     [
-     48.0,
-     23.4,
-     170.5
+     46.1,
+     17.6,
+     168.1
     ]
    ],
    "skinRGB": [
-    0.2232,
-    0.0704,
-    0.0382
+    0.4735,
+    0.1845,
+    0.0999
    ],
-   "maxOffset_cm": 114.7,
-   "body": "f_tal_nrw",
-   "top": "scoopneck",
-   "bottom": "jeans",
-   "shoes": "dressFlats",
-   "head": "rp_carla_rigged_001_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 122.6,
+   "figure": "d1",
+   "outfit": [
+    "tank",
+    "shorts",
+    "boots"
+   ],
+   "head": "rp_carla_rigged_001_ue4"
   },
   {
    "id": "F02",
    "lods": [
     {
      "file": "SM_Crowd_F02_LOD0.fbx",
-     "vertices": 3728
+     "vertices": 3549
     },
     {
      "file": "SM_Crowd_F02_LOD1.fbx",
-     "vertices": 1175
+     "vertices": 1133
     },
     {
      "file": "SM_Crowd_F02_LOD2.fbx",
-     "vertices": 367
+     "vertices": 364
     }
    ],
    "pos": "T_Crowd_F02_Pos.exr",
@@ -156,24 +158,16 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_scoopneck",
-     "role": "top"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_nrw_croppedJacket",
-     "role": "outer"
-    },
-    {
-     "name": "MI_f_nrw_skirt",
-     "role": "bottom"
-    },
-    {
-     "name": "MI_f_dressFlats",
-     "role": "shoes"
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_claudia_rigged_002_mat",
@@ -182,43 +176,45 @@
    ],
    "boundsUE_cm": [
     [
-     -48.0,
-     -13.2,
-     -2.1
+     -52.3,
+     -12.3,
+     -0.0
     ],
     [
-     48.0,
-     23.3,
-     169.9
+     52.2,
+     13.7,
+     172.8
     ]
    ],
    "skinRGB": [
-    0.5333,
-    0.2789,
-    0.1845
+    0.552,
+    0.2747,
+    0.2195
    ],
-   "maxOffset_cm": 114.7,
-   "body": "f_tal_nrw",
-   "top": "scoopneck_croppedJacket",
-   "bottom": "skirt",
-   "shoes": "dressFlats",
-   "head": "rp_claudia_rigged_002_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 120.9,
+   "figure": "d2",
+   "outfit": [
+    "tube",
+    "skirt",
+    "boots"
+   ],
+   "head": "rp_claudia_rigged_002_ue4"
   },
   {
    "id": "F03",
    "lods": [
     {
      "file": "SM_Crowd_F03_LOD0.fbx",
-     "vertices": 3772
+     "vertices": 3749
     },
     {
      "file": "SM_Crowd_F03_LOD1.fbx",
-     "vertices": 1134
+     "vertices": 1103
     },
     {
      "file": "SM_Crowd_F03_LOD2.fbx",
-     "vertices": 426
+     "vertices": 359
     }
    ],
    "pos": "T_Crowd_F03_Pos.exr",
@@ -227,24 +223,20 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_scoopneck",
-     "role": "top"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_ovw_jeans",
-     "role": "bottom"
+     "name": "W_bottom",
+     "role": "wbottom"
     },
     {
-     "name": "MI_f_leatherBelt",
-     "role": "belt"
-    },
-    {
-     "name": "MI_loafers",
-     "role": "shoes"
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_sophia_rigged_003_mat",
@@ -253,43 +245,45 @@
    ],
    "boundsUE_cm": [
     [
-     -48.2,
-     -15.0,
-     -1.9
+     -45.5,
+     -17.3,
+     0.0
     ],
     [
-     48.2,
-     23.9,
-     173.1
+     45.5,
+     17.3,
+     167.1
     ]
    ],
    "skinRGB": [
-    0.2462,
-    0.0742,
-    0.0369
+    0.5841,
+    0.2159,
+    0.117
    ],
-   "maxOffset_cm": 111.0,
-   "body": "f_tal_ovw",
-   "top": "scoopneck",
-   "bottom": "jeans_belt",
-   "shoes": "loafers",
-   "head": "rp_sophia_rigged_003_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 120.8,
+   "figure": "d1",
+   "outfit": [
+    "vneck",
+    "pants",
+    "boots"
+   ],
+   "head": "rp_sophia_rigged_003_ue4"
   },
   {
    "id": "F04",
    "lods": [
     {
      "file": "SM_Crowd_F04_LOD0.fbx",
-     "vertices": 3739
+     "vertices": 3529
     },
     {
      "file": "SM_Crowd_F04_LOD1.fbx",
-     "vertices": 1180
+     "vertices": 1115
     },
     {
      "file": "SM_Crowd_F04_LOD2.fbx",
-     "vertices": 377
+     "vertices": 367
     }
    ],
    "pos": "T_Crowd_F04_Pos.exr",
@@ -298,20 +292,20 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_turtleneck",
-     "role": "top"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_ovw_jeans",
-     "role": "bottom"
+     "name": "W_denim",
+     "role": "wdenim"
     },
     {
-     "name": "MI_f_dressFlats",
-     "role": "shoes"
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_carla_rigged_001_mat",
@@ -320,43 +314,45 @@
    ],
    "boundsUE_cm": [
     [
-     -48.2,
-     -14.9,
-     -2.0
+     -51.6,
+     -12.7,
+     -0.0
     ],
     [
-     48.2,
-     23.9,
-     169.0
+     51.5,
+     13.6,
+     170.0
     ]
    ],
    "skinRGB": [
-    0.2232,
-    0.0704,
-    0.0382
+    0.4735,
+    0.1845,
+    0.0999
    ],
-   "maxOffset_cm": 112.7,
-   "body": "f_tal_ovw",
-   "top": "turtleneck",
-   "bottom": "jeans",
-   "shoes": "dressFlats",
-   "head": "rp_carla_rigged_001_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 119.3,
+   "figure": "d2",
+   "outfit": [
+    "tube",
+    "pants",
+    "pumps"
+   ],
+   "head": "rp_carla_rigged_001_ue4"
   },
   {
    "id": "F05",
    "lods": [
     {
      "file": "SM_Crowd_F05_LOD0.fbx",
-     "vertices": 3719
+     "vertices": 3521
     },
     {
      "file": "SM_Crowd_F05_LOD1.fbx",
-     "vertices": 1172
+     "vertices": 1111
     },
     {
      "file": "SM_Crowd_F05_LOD2.fbx",
-     "vertices": 376
+     "vertices": 366
     }
    ],
    "pos": "T_Crowd_F05_Pos.exr",
@@ -365,20 +361,16 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_scoopneck",
-     "role": "top"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_nrw_skirt",
-     "role": "bottom"
-    },
-    {
-     "name": "MI_f_dressFlats",
-     "role": "shoes"
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_claudia_rigged_002_mat",
@@ -387,43 +379,45 @@
    ],
    "boundsUE_cm": [
     [
-     -47.6,
-     -13.0,
-     -2.1
+     -46.7,
+     -17.8,
+     0.0
     ],
     [
-     47.6,
-     23.7,
-     170.0
+     46.7,
+     17.8,
+     170.9
     ]
    ],
    "skinRGB": [
-    0.5333,
-    0.2789,
-    0.1845
+    0.552,
+    0.2747,
+    0.2195
    ],
-   "maxOffset_cm": 115.9,
-   "body": "f_tal_unw",
-   "top": "scoopneck",
-   "bottom": "skirt",
-   "shoes": "dressFlats",
-   "head": "rp_claudia_rigged_002_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 124.2,
+   "figure": "d1",
+   "outfit": [
+    "pants",
+    "vneck",
+    "pumps"
+   ],
+   "head": "rp_claudia_rigged_002_ue4"
   },
   {
    "id": "F06",
    "lods": [
     {
      "file": "SM_Crowd_F06_LOD0.fbx",
-     "vertices": 3576
+     "vertices": 3555
     },
     {
      "file": "SM_Crowd_F06_LOD1.fbx",
-     "vertices": 1128
+     "vertices": 1130
     },
     {
      "file": "SM_Crowd_F06_LOD2.fbx",
-     "vertices": 431
+     "vertices": 362
     }
    ],
    "pos": "T_Crowd_F06_Pos.exr",
@@ -432,20 +426,24 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_buttonOpen",
-     "role": "outer"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_nrw_jeans",
-     "role": "bottom"
+     "name": "W_bottom",
+     "role": "wbottom"
     },
     {
-     "name": "MI_loafers",
-     "role": "shoes"
+     "name": "W_denim",
+     "role": "wdenim"
+    },
+    {
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_sophia_rigged_003_mat",
@@ -454,43 +452,46 @@
    ],
    "boundsUE_cm": [
     [
-     -47.6,
-     -10.0,
-     -1.9
+     -50.9,
+     -13.7,
+     -0.0
     ],
     [
-     47.6,
-     23.7,
-     172.8
+     50.9,
+     14.5,
+     168.9
     ]
    ],
    "skinRGB": [
-    0.2403,
-    0.0704,
-    0.0356
+    0.5841,
+    0.2159,
+    0.117
    ],
-   "maxOffset_cm": 113.7,
-   "body": "f_tal_unw",
-   "top": "buttonOpen",
-   "bottom": "jeans",
-   "shoes": "loafers",
-   "head": "rp_sophia_rigged_003_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 117.8,
+   "figure": "d2",
+   "outfit": [
+    "tank",
+    "skirt",
+    "jacket",
+    "boots"
+   ],
+   "head": "rp_sophia_rigged_003_ue4"
   },
   {
    "id": "F07",
    "lods": [
     {
      "file": "SM_Crowd_F07_LOD0.fbx",
-     "vertices": 3591
+     "vertices": 3543
     },
     {
      "file": "SM_Crowd_F07_LOD1.fbx",
-     "vertices": 1157
+     "vertices": 1123
     },
     {
      "file": "SM_Crowd_F07_LOD2.fbx",
-     "vertices": 582
+     "vertices": 371
     }
    ],
    "pos": "T_Crowd_F07_Pos.exr",
@@ -499,20 +500,20 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_buttonDown",
-     "role": "top"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_nrw_slacks",
-     "role": "bottom"
+     "name": "W_bottom",
+     "role": "wbottom"
     },
     {
-     "name": "MI_oxfords",
-     "role": "shoes"
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_carla_rigged_001_mat",
@@ -521,43 +522,45 @@
    ],
    "boundsUE_cm": [
     [
-     -48.0,
-     -14.3,
-     -2.0
+     -46.2,
+     -19.2,
+     0.0
     ],
     [
-     48.0,
-     23.3,
-     170.5
+     46.1,
+     17.6,
+     168.1
     ]
    ],
    "skinRGB": [
-    0.2232,
-    0.0704,
-    0.0382
+    0.4735,
+    0.1845,
+    0.0999
    ],
-   "maxOffset_cm": 113.3,
-   "body": "f_tal_nrw",
-   "top": "buttonDown",
-   "bottom": "slacks",
-   "shoes": "oxfords",
-   "head": "rp_carla_rigged_001_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 122.6,
+   "figure": "d1",
+   "outfit": [
+    "tube",
+    "skirt",
+    "boots"
+   ],
+   "head": "rp_carla_rigged_001_ue4"
   },
   {
    "id": "F08",
    "lods": [
     {
      "file": "SM_Crowd_F08_LOD0.fbx",
-     "vertices": 3753
+     "vertices": 3529
     },
     {
      "file": "SM_Crowd_F08_LOD1.fbx",
-     "vertices": 1185
+     "vertices": 1110
     },
     {
      "file": "SM_Crowd_F08_LOD2.fbx",
-     "vertices": 378
+     "vertices": 368
     }
    ],
    "pos": "T_Crowd_F08_Pos.exr",
@@ -566,24 +569,20 @@
    "height": 588,
    "slots": [
     {
-     "name": "M_BodySynthesized",
+     "name": "Body",
      "role": "skin"
     },
     {
-     "name": "MI_f_nrw_scoopneck",
-     "role": "top"
+     "name": "W_top",
+     "role": "wtop"
     },
     {
-     "name": "MI_f_nrw_croppedJacket",
-     "role": "outer"
+     "name": "W_bottom",
+     "role": "wbottom"
     },
     {
-     "name": "MI_f_ovw_jeans",
-     "role": "bottom"
-    },
-    {
-     "name": "MI_f_dressFlats",
-     "role": "shoes"
+     "name": "W_shoes",
+     "role": "wshoes"
     },
     {
      "name": "rp_claudia_rigged_002_mat",
@@ -592,43 +591,323 @@
    ],
    "boundsUE_cm": [
     [
-     -48.2,
-     -15.9,
-     -2.0
+     -52.3,
+     -11.4,
+     -0.0
     ],
     [
-     48.2,
-     23.9,
-     170.3
+     52.2,
+     13.7,
+     172.8
     ]
    ],
    "skinRGB": [
-    0.5333,
+    0.552,
     0.2747,
-    0.1845
+    0.2195
    ],
-   "maxOffset_cm": 112.7,
-   "body": "f_tal_ovw",
-   "top": "scoopneck_croppedJacket",
-   "bottom": "jeans",
-   "shoes": "dressFlats",
-   "head": "rp_claudia_rigged_002_ue4",
-   "hair": null
+   "skinExact": true,
+   "maxOffset_cm": 120.9,
+   "figure": "d2",
+   "outfit": [
+    "crew",
+    "shorts",
+    "boots"
+   ],
+   "head": "rp_claudia_rigged_002_ue4"
+  },
+  {
+   "id": "F09",
+   "lods": [
+    {
+     "file": "SM_Crowd_F09_LOD0.fbx",
+     "vertices": 3534
+    },
+    {
+     "file": "SM_Crowd_F09_LOD1.fbx",
+     "vertices": 1107
+    },
+    {
+     "file": "SM_Crowd_F09_LOD2.fbx",
+     "vertices": 360
+    }
+   ],
+   "pos": "T_Crowd_F09_Pos.exr",
+   "nrm": "T_Crowd_F09_Nrm.png",
+   "rowsPerFrame": 2,
+   "height": 588,
+   "slots": [
+    {
+     "name": "Body",
+     "role": "skin"
+    },
+    {
+     "name": "W_top",
+     "role": "wtop"
+    },
+    {
+     "name": "W_shoes",
+     "role": "wshoes"
+    },
+    {
+     "name": "rp_sophia_rigged_003_mat",
+     "role": "scan"
+    }
+   ],
+   "boundsUE_cm": [
+    [
+     -45.6,
+     -18.3,
+     0.0
+    ],
+    [
+     45.5,
+     17.3,
+     167.1
+    ]
+   ],
+   "skinRGB": [
+    0.5841,
+    0.2159,
+    0.117
+   ],
+   "skinExact": true,
+   "maxOffset_cm": 121.0,
+   "figure": "d1",
+   "outfit": [
+    "tank",
+    "skirt",
+    "pumps"
+   ],
+   "head": "rp_sophia_rigged_003_ue4"
+  },
+  {
+   "id": "F10",
+   "lods": [
+    {
+     "file": "SM_Crowd_F10_LOD0.fbx",
+     "vertices": 3547
+    },
+    {
+     "file": "SM_Crowd_F10_LOD1.fbx",
+     "vertices": 1123
+    },
+    {
+     "file": "SM_Crowd_F10_LOD2.fbx",
+     "vertices": 365
+    }
+   ],
+   "pos": "T_Crowd_F10_Pos.exr",
+   "nrm": "T_Crowd_F10_Nrm.png",
+   "rowsPerFrame": 2,
+   "height": 588,
+   "slots": [
+    {
+     "name": "Body",
+     "role": "skin"
+    },
+    {
+     "name": "W_top",
+     "role": "wtop"
+    },
+    {
+     "name": "W_bottom",
+     "role": "wbottom"
+    },
+    {
+     "name": "W_outer",
+     "role": "wouter"
+    },
+    {
+     "name": "W_shoes",
+     "role": "wshoes"
+    },
+    {
+     "name": "rp_carla_rigged_001_mat",
+     "role": "scan"
+    }
+   ],
+   "boundsUE_cm": [
+    [
+     -51.6,
+     -12.7,
+     -0.0
+    ],
+    [
+     51.5,
+     14.7,
+     170.0
+    ]
+   ],
+   "skinRGB": [
+    0.4735,
+    0.1845,
+    0.0999
+   ],
+   "skinExact": true,
+   "maxOffset_cm": 119.3,
+   "figure": "d2",
+   "outfit": [
+    "tank",
+    "pants",
+    "jacket",
+    "pumps"
+   ],
+   "head": "rp_carla_rigged_001_ue4"
+  },
+  {
+   "id": "F11",
+   "lods": [
+    {
+     "file": "SM_Crowd_F11_LOD0.fbx",
+     "vertices": 3539
+    },
+    {
+     "file": "SM_Crowd_F11_LOD1.fbx",
+     "vertices": 1117
+    },
+    {
+     "file": "SM_Crowd_F11_LOD2.fbx",
+     "vertices": 367
+    }
+   ],
+   "pos": "T_Crowd_F11_Pos.exr",
+   "nrm": "T_Crowd_F11_Nrm.png",
+   "rowsPerFrame": 2,
+   "height": 588,
+   "slots": [
+    {
+     "name": "Body",
+     "role": "skin"
+    },
+    {
+     "name": "W_top",
+     "role": "wtop"
+    },
+    {
+     "name": "W_denim",
+     "role": "wdenim"
+    },
+    {
+     "name": "W_outer",
+     "role": "wouter"
+    },
+    {
+     "name": "W_shoes",
+     "role": "wshoes"
+    },
+    {
+     "name": "rp_claudia_rigged_002_mat",
+     "role": "scan"
+    }
+   ],
+   "boundsUE_cm": [
+    [
+     -46.8,
+     -17.9,
+     0.0
+    ],
+    [
+     46.8,
+     18.9,
+     170.9
+    ]
+   ],
+   "skinRGB": [
+    0.552,
+    0.2747,
+    0.2195
+   ],
+   "skinExact": true,
+   "maxOffset_cm": 124.2,
+   "figure": "d1",
+   "outfit": [
+    "tube",
+    "shorts",
+    "jacket",
+    "boots"
+   ],
+   "head": "rp_claudia_rigged_002_ue4"
+  },
+  {
+   "id": "F12",
+   "lods": [
+    {
+     "file": "SM_Crowd_F12_LOD0.fbx",
+     "vertices": 3527
+    },
+    {
+     "file": "SM_Crowd_F12_LOD1.fbx",
+     "vertices": 1109
+    },
+    {
+     "file": "SM_Crowd_F12_LOD2.fbx",
+     "vertices": 356
+    }
+   ],
+   "pos": "T_Crowd_F12_Pos.exr",
+   "nrm": "T_Crowd_F12_Nrm.png",
+   "rowsPerFrame": 2,
+   "height": 588,
+   "slots": [
+    {
+     "name": "Body",
+     "role": "skin"
+    },
+    {
+     "name": "W_top",
+     "role": "wtop"
+    },
+    {
+     "name": "W_shoes",
+     "role": "wshoes"
+    },
+    {
+     "name": "rp_sophia_rigged_003_mat",
+     "role": "scan"
+    }
+   ],
+   "boundsUE_cm": [
+    [
+     -50.9,
+     -11.5,
+     -0.0
+    ],
+    [
+     50.8,
+     13.4,
+     168.9
+    ]
+   ],
+   "skinRGB": [
+    0.5841,
+    0.2159,
+    0.117
+   ],
+   "skinExact": true,
+   "maxOffset_cm": 117.8,
+   "figure": "d2",
+   "outfit": [
+    "pants",
+    "tank",
+    "pumps"
+   ],
+   "head": "rp_sophia_rigged_003_ue4"
   },
   {
    "id": "M01",
    "lods": [
     {
      "file": "SM_Crowd_M01_LOD0.fbx",
-     "vertices": 3742
+     "vertices": 3730
     },
     {
      "file": "SM_Crowd_M01_LOD1.fbx",
-     "vertices": 1130
+     "vertices": 1139
     },
     {
      "file": "SM_Crowd_M01_LOD2.fbx",
-     "vertices": 378
+     "vertices": 406
     }
    ],
    "pos": "T_Crowd_M01_Pos.exr",
@@ -641,12 +920,16 @@
      "role": "skin"
     },
     {
-     "name": "MI_m_nrw_crewneck",
+     "name": "MI_m_nrw_buttonDown",
      "role": "top"
     },
     {
-     "name": "MI_m_nrw_jeans",
+     "name": "MI_m_nrw_slacks",
      "role": "bottom"
+    },
+    {
+     "name": "MI_m_leatherBelt",
+     "role": "belt"
     },
     {
      "name": "MI_m_nrw_socks",
@@ -664,13 +947,13 @@
    "boundsUE_cm": [
     [
      -55.4,
-     -14.5,
+     -13.4,
      -2.2
     ],
     [
      55.4,
      28.1,
-     184.5
+     184.6
     ]
    ],
    "skinRGB": [
@@ -678,10 +961,11 @@
     0.159,
     0.0953
    ],
+   "skinExact": false,
    "maxOffset_cm": 123.1,
    "body": "m_tal_nrw",
-   "top": "crewneck",
-   "bottom": "jeans",
+   "top": "buttonDown",
+   "bottom": "slacks_belt",
    "shoes": "loafers",
    "head": "rp_eric_rigged_001_ue4",
    "hair": null
@@ -749,6 +1033,7 @@
     0.2747,
     0.1845
    ],
+   "skinExact": false,
    "maxOffset_cm": 123.9,
    "body": "m_tal_nrw",
    "top": "buttonOpen",
@@ -762,15 +1047,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M03_LOD0.fbx",
-     "vertices": 3592
+     "vertices": 3610
     },
     {
      "file": "SM_Crowd_M03_LOD1.fbx",
-     "vertices": 1152
+     "vertices": 1173
     },
     {
      "file": "SM_Crowd_M03_LOD2.fbx",
-     "vertices": 519
+     "vertices": 579
     }
    ],
    "pos": "T_Crowd_M03_Pos.exr",
@@ -783,7 +1068,7 @@
      "role": "skin"
     },
     {
-     "name": "MI_m_ovw_crewneck",
+     "name": "MI_m_ovw_buttonDown",
      "role": "top"
     },
     {
@@ -810,7 +1095,7 @@
    "boundsUE_cm": [
     [
      -56.5,
-     -15.4,
+     -15.1,
      -2.2
     ],
     [
@@ -824,9 +1109,10 @@
     0.1413,
     0.0931
    ],
-   "maxOffset_cm": 122.8,
+   "skinExact": false,
+   "maxOffset_cm": 122.7,
    "body": "m_tal_ovw",
-   "top": "crewneck",
+   "top": "buttonDown",
    "bottom": "jeansLong_belt",
    "shoes": "loafers",
    "head": "rp_nathan_rigged_003_ue4",
@@ -837,15 +1123,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M04_LOD0.fbx",
-     "vertices": 3576
+     "vertices": 3768
     },
     {
      "file": "SM_Crowd_M04_LOD1.fbx",
-     "vertices": 1135
+     "vertices": 1140
     },
     {
      "file": "SM_Crowd_M04_LOD2.fbx",
-     "vertices": 498
+     "vertices": 450
     }
    ],
    "pos": "T_Crowd_M04_Pos.exr",
@@ -862,7 +1148,7 @@
      "role": "top"
     },
     {
-     "name": "MI_m_ovw_jeans",
+     "name": "MI_m_nrw_slacks",
      "role": "bottom"
     },
     {
@@ -886,7 +1172,7 @@
     ],
     [
      56.5,
-     27.8,
+     28.2,
      183.4
     ]
    ],
@@ -895,10 +1181,11 @@
     0.1683,
     0.0953
    ],
+   "skinExact": false,
    "maxOffset_cm": 123.6,
    "body": "m_tal_ovw",
    "top": "turtleneck",
-   "bottom": "jeans",
+   "bottom": "slacks",
    "shoes": "oxfords",
    "head": "rp_eric_rigged_001_ue4",
    "hair": null
@@ -908,15 +1195,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M05_LOD0.fbx",
-     "vertices": 3604
+     "vertices": 3717
     },
     {
      "file": "SM_Crowd_M05_LOD1.fbx",
-     "vertices": 1174
+     "vertices": 1135
     },
     {
      "file": "SM_Crowd_M05_LOD2.fbx",
-     "vertices": 647
+     "vertices": 379
     }
    ],
    "pos": "T_Crowd_M05_Pos.exr",
@@ -929,11 +1216,11 @@
      "role": "skin"
     },
     {
-     "name": "MI_m_nrw_crewneck",
+     "name": "MI_m_nrw_buttonDown",
      "role": "top"
     },
     {
-     "name": "MI_m_nrw_jeansLong",
+     "name": "MI_m_nrw_slacks",
      "role": "bottom"
     },
     {
@@ -941,7 +1228,7 @@
      "role": "socks"
     },
     {
-     "name": "MI_oxfords",
+     "name": "MI_loafers",
      "role": "shoes"
     },
     {
@@ -951,13 +1238,13 @@
    ],
    "boundsUE_cm": [
     [
-     -52.9,
-     -12.5,
+     -53.0,
+     -12.4,
      -2.2
     ],
     [
-     52.9,
-     28.6,
+     53.0,
+     28.7,
      185.5
     ]
    ],
@@ -966,11 +1253,12 @@
     0.2664,
     0.1812
    ],
-   "maxOffset_cm": 125.4,
+   "skinExact": false,
+   "maxOffset_cm": 124.5,
    "body": "m_tal_unw",
-   "top": "crewneck",
-   "bottom": "jeansLong",
-   "shoes": "oxfords",
+   "top": "buttonDown",
+   "bottom": "slacks",
+   "shoes": "loafers",
    "head": "rp_manuel_rigged_001_ue4",
    "hair": null
   },
@@ -979,15 +1267,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M06_LOD0.fbx",
-     "vertices": 3570
+     "vertices": 3611
     },
     {
      "file": "SM_Crowd_M06_LOD1.fbx",
-     "vertices": 1138
+     "vertices": 1164
     },
     {
      "file": "SM_Crowd_M06_LOD2.fbx",
-     "vertices": 421
+     "vertices": 569
     }
    ],
    "pos": "T_Crowd_M06_Pos.exr",
@@ -1004,7 +1292,7 @@
      "role": "outer"
     },
     {
-     "name": "MI_m_nrw_jeans",
+     "name": "MI_m_nrw_jeansLong",
      "role": "bottom"
     },
     {
@@ -1027,13 +1315,13 @@
    "boundsUE_cm": [
     [
      -52.9,
-     -12.5,
+     -12.7,
      -2.2
     ],
     [
      52.9,
-     28.8,
-     182.6
+     28.6,
+     182.8
     ]
    ],
    "skinRGB": [
@@ -1041,10 +1329,11 @@
     0.147,
     0.0953
    ],
-   "maxOffset_cm": 124.5,
+   "skinExact": false,
+   "maxOffset_cm": 124.6,
    "body": "m_tal_unw",
    "top": "buttonOpen",
-   "bottom": "jeans_belt",
+   "bottom": "jeansLong_belt",
    "shoes": "loafers",
    "head": "rp_nathan_rigged_003_ue4",
    "hair": null
@@ -1054,15 +1343,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M07_LOD0.fbx",
-     "vertices": 3748
+     "vertices": 3775
     },
     {
      "file": "SM_Crowd_M07_LOD1.fbx",
-     "vertices": 1147
+     "vertices": 1151
     },
     {
      "file": "SM_Crowd_M07_LOD2.fbx",
-     "vertices": 478
+     "vertices": 534
     }
    ],
    "pos": "T_Crowd_M07_Pos.exr",
@@ -1081,6 +1370,10 @@
     {
      "name": "MI_m_nrw_slacks",
      "role": "bottom"
+    },
+    {
+     "name": "MI_m_leatherBelt",
+     "role": "belt"
     },
     {
      "name": "MI_m_nrw_socks",
@@ -1112,10 +1405,11 @@
     0.159,
     0.0953
    ],
+   "skinExact": false,
    "maxOffset_cm": 123.9,
    "body": "m_tal_nrw",
    "top": "turtleneck",
-   "bottom": "slacks",
+   "bottom": "slacks_belt",
    "shoes": "oxfords",
    "head": "rp_eric_rigged_001_ue4",
    "hair": null
@@ -1125,15 +1419,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M08_LOD0.fbx",
-     "vertices": 3777
+     "vertices": 3704
     },
     {
      "file": "SM_Crowd_M08_LOD1.fbx",
-     "vertices": 1135
+     "vertices": 1179
     },
     {
      "file": "SM_Crowd_M08_LOD2.fbx",
-     "vertices": 405
+     "vertices": 369
     }
    ],
    "pos": "T_Crowd_M08_Pos.exr",
@@ -1146,11 +1440,11 @@
      "role": "skin"
     },
     {
-     "name": "MI_m_ovw_buttonOpen",
-     "role": "outer"
+     "name": "MI_m_ovw_crewneck",
+     "role": "top"
     },
     {
-     "name": "MI_m_ovw_jeans",
+     "name": "MI_m_nrw_slacks",
      "role": "bottom"
     },
     {
@@ -1169,7 +1463,7 @@
    "boundsUE_cm": [
     [
      -56.5,
-     -14.8,
+     -15.4,
      -2.2
     ],
     [
@@ -1183,265 +1477,14 @@
     0.2623,
     0.1779
    ],
+   "skinExact": false,
    "maxOffset_cm": 122.8,
    "body": "m_tal_ovw",
-   "top": "buttonOpen",
-   "bottom": "jeans",
+   "top": "crewneck",
+   "bottom": "slacks",
    "shoes": "loafers",
    "head": "rp_manuel_rigged_001_ue4",
    "hair": null
-  },
-  {
-   "id": "S01",
-   "lods": [
-    {
-     "file": "SM_Crowd_S01_LOD0.fbx",
-     "vertices": 3628
-    },
-    {
-     "file": "SM_Crowd_S01_LOD1.fbx",
-     "vertices": 1152
-    },
-    {
-     "file": "SM_Crowd_S01_LOD2.fbx",
-     "vertices": 362
-    }
-   ],
-   "pos": "T_Crowd_S01_Pos.exr",
-   "nrm": "T_Crowd_S01_Nrm.png",
-   "rowsPerFrame": 2,
-   "height": 588,
-   "slots": [
-    {
-     "name": "rp_carla_rigged_001_mat",
-     "role": "scan"
-    }
-   ],
-   "boundsUE_cm": [
-    [
-     -59.6,
-     -13.3,
-     -0.0
-    ],
-    [
-     60.1,
-     21.7,
-     173.0
-    ]
-   ],
-   "skinRGB": null,
-   "maxOffset_cm": 107.4,
-   "scan": "rp_carla_rigged_001_ue4"
-  },
-  {
-   "id": "S02",
-   "lods": [
-    {
-     "file": "SM_Crowd_S02_LOD0.fbx",
-     "vertices": 3587
-    },
-    {
-     "file": "SM_Crowd_S02_LOD1.fbx",
-     "vertices": 1135
-    },
-    {
-     "file": "SM_Crowd_S02_LOD2.fbx",
-     "vertices": 362
-    }
-   ],
-   "pos": "T_Crowd_S02_Pos.exr",
-   "nrm": "T_Crowd_S02_Nrm.png",
-   "rowsPerFrame": 2,
-   "height": 588,
-   "slots": [
-    {
-     "name": "rp_claudia_rigged_002_mat",
-     "role": "scan"
-    }
-   ],
-   "boundsUE_cm": [
-    [
-     -61.2,
-     -12.3,
-     -0.8
-    ],
-    [
-     60.8,
-     21.4,
-     183.2
-    ]
-   ],
-   "skinRGB": null,
-   "maxOffset_cm": 111.9,
-   "scan": "rp_claudia_rigged_002_ue4"
-  },
-  {
-   "id": "S03",
-   "lods": [
-    {
-     "file": "SM_Crowd_S03_LOD0.fbx",
-     "vertices": 3573
-    },
-    {
-     "file": "SM_Crowd_S03_LOD1.fbx",
-     "vertices": 1132
-    },
-    {
-     "file": "SM_Crowd_S03_LOD2.fbx",
-     "vertices": 358
-    }
-   ],
-   "pos": "T_Crowd_S03_Pos.exr",
-   "nrm": "T_Crowd_S03_Nrm.png",
-   "rowsPerFrame": 2,
-   "height": 588,
-   "slots": [
-    {
-     "name": "rp_eric_rigged_001_mat",
-     "role": "scan"
-    }
-   ],
-   "boundsUE_cm": [
-    [
-     -66.2,
-     -13.7,
-     -0.5
-    ],
-    [
-     64.8,
-     21.6,
-     185.9
-    ]
-   ],
-   "skinRGB": null,
-   "maxOffset_cm": 121.4,
-   "scan": "rp_eric_rigged_001_ue4"
-  },
-  {
-   "id": "S04",
-   "lods": [
-    {
-     "file": "SM_Crowd_S04_LOD0.fbx",
-     "vertices": 3577
-    },
-    {
-     "file": "SM_Crowd_S04_LOD1.fbx",
-     "vertices": 1137
-    },
-    {
-     "file": "SM_Crowd_S04_LOD2.fbx",
-     "vertices": 358
-    }
-   ],
-   "pos": "T_Crowd_S04_Pos.exr",
-   "nrm": "T_Crowd_S04_Nrm.png",
-   "rowsPerFrame": 2,
-   "height": 588,
-   "slots": [
-    {
-     "name": "rp_manuel_rigged_001_mat",
-     "role": "scan"
-    }
-   ],
-   "boundsUE_cm": [
-    [
-     -67.5,
-     -16.6,
-     -0.2
-    ],
-    [
-     66.7,
-     23.2,
-     188.5
-    ]
-   ],
-   "skinRGB": null,
-   "maxOffset_cm": 117.6,
-   "scan": "rp_manuel_rigged_001_ue4"
-  },
-  {
-   "id": "S05",
-   "lods": [
-    {
-     "file": "SM_Crowd_S05_LOD0.fbx",
-     "vertices": 3598
-    },
-    {
-     "file": "SM_Crowd_S05_LOD1.fbx",
-     "vertices": 1135
-    },
-    {
-     "file": "SM_Crowd_S05_LOD2.fbx",
-     "vertices": 355
-    }
-   ],
-   "pos": "T_Crowd_S05_Pos.exr",
-   "nrm": "T_Crowd_S05_Nrm.png",
-   "rowsPerFrame": 2,
-   "height": 588,
-   "slots": [
-    {
-     "name": "rp_nathan_rigged_003_mat",
-     "role": "scan"
-    }
-   ],
-   "boundsUE_cm": [
-    [
-     -66.5,
-     -13.3,
-     -0.4
-    ],
-    [
-     65.0,
-     21.4,
-     186.5
-    ]
-   ],
-   "skinRGB": null,
-   "maxOffset_cm": 122.2,
-   "scan": "rp_nathan_rigged_003_ue4"
-  },
-  {
-   "id": "S06",
-   "lods": [
-    {
-     "file": "SM_Crowd_S06_LOD0.fbx",
-     "vertices": 3558
-    },
-    {
-     "file": "SM_Crowd_S06_LOD1.fbx",
-     "vertices": 1121
-    },
-    {
-     "file": "SM_Crowd_S06_LOD2.fbx",
-     "vertices": 354
-    }
-   ],
-   "pos": "T_Crowd_S06_Pos.exr",
-   "nrm": "T_Crowd_S06_Nrm.png",
-   "rowsPerFrame": 2,
-   "height": 588,
-   "slots": [
-    {
-     "name": "rp_sophia_rigged_003_mat",
-     "role": "scan"
-    }
-   ],
-   "boundsUE_cm": [
-    [
-     -60.2,
-     -11.6,
-     -0.1
-    ],
-    [
-     61.8,
-     21.2,
-     178.3
-    ]
-   ],
-   "skinRGB": null,
-   "maxOffset_cm": 112.4,
-   "scan": "rp_sophia_rigged_003_ue4"
   }
  ]
 }
