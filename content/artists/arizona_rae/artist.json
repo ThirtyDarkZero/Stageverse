@@ -10,6 +10,7 @@
     "notes": "Meshy single-photo model, auto-rigged; rig_ue4.py puts it on the UE4 mannequin skeleton."
   },
   "stageKit": "stadium_horizon",
+  "ledVisuals": {"default": "Arizona_Rae_HOT_BED", "notes": "Her LED package (Rob 2026-12-06), from content/artists/rob_hayes/source/creative visuals/Arizona Rae HOT BED on branch rob-performance-assets. Reels: pipeline/show/make_led_reels.py."},
   "set": {
     "name": "Arizona Rae Live",
     "gapMs": 3000,

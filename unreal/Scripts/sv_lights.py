@@ -312,7 +312,7 @@ def group_vectors(g, cfg, lv):
 
 
 CROWD_WALKIN = 0.15   # the crowd before the show: standing, chatting, swaying
-CROWD_PARAMS = ("LedLook", "LedBright", "CrowdEnergy", "CrowdHit")  # scalar MPC tracks the show keys besides Beat
+CROWD_PARAMS = ("LedLook", "LedBright", "CrowdEnergy", "CrowdHit", "ReelOn")  # scalar MPC tracks the show keys besides Beat
 
 
 def crowd_level(c):
@@ -423,7 +423,7 @@ def walk_in_defaults(manifest):
         a, b = group_vectors(g, cfg, look.get(g, _lvl()))
         vec[f"{g}_A"], vec[f"{g}_B"], vec[f"{g}_C"] = a, b, tuple(cfg["color"]) + (1.0,)
     scal = {"Beat": 0.0, "BPM": 120.0, "FreeRun": 1.0, "LedLook": -1.0, "LedBright": 0.6,
-            "CrowdEnergy": CROWD_WALKIN, "CrowdHit": 0.0}
+            "CrowdEnergy": CROWD_WALKIN, "CrowdHit": 0.0, "ReelOn": 0.0}
     return scal, vec
 
 
@@ -555,6 +555,18 @@ def _dedupe(ks, fps):
     return sorted(out.items())
 
 
+def reel_keys(songs, fade_ms=400.0):
+    """ReelOn: 1 while a song with an LED reel plays (plan "ledReel", set by sv_media.py), 0 between songs and on songs
+    without one. Fades in and out over a beat or so; blackout cues still take the screens down via LedBright."""
+    ks = [(0.0, 0.0)]
+    for plan, off in songs:
+        if not plan.get("ledReel"):
+            continue
+        end = off + plan["sections"][-1]["endMs"]
+        ks += [(off, 0.0), (off + fade_ms, 1.0), (end - fade_ms, 1.0), (end, 0.0)]
+    return ks if len(ks) > 1 else []
+
+
 def bind(seq, manifest, songs, fps, real_actors, log=print, script_path=None, title="Show"):
     """Key the lighting into a show sequence. real_actors: {"follow"|"key"|"skyline"|"house": [(actor, full_cd)]}."""
     unreal = _unreal()
@@ -564,6 +576,9 @@ def bind(seq, manifest, songs, fps, real_actors, log=print, script_path=None, ti
         return 0
     cues, hits, beat_keys, end_ms = cue_list(manifest, songs)
     scal, vec, reals = keyframes(manifest, cues, hits, beat_keys, end_ms)
+    reel = reel_keys(songs)
+    if reel:
+        scal["ReelOn"] = reel
     if script_path:
         write_script(cues, hits, script_path, title)
     # extend the sequence a little so the house lights come up at the end

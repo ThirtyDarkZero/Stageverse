@@ -93,6 +93,8 @@ def args():
                     "risers, playing in time with every song")
     ap.add_argument("--walk-on", help="venue circulation.json with a 'backstage' block: the show opens with her in "
                     "the dressing room (artist_start) and she walks path_m to the stage before the first song")
+    ap.add_argument("--led-reels", help="LED_<Id>.json from pipeline/show/make_led_reels.py: each song's edit of the "
+                    "artist's visuals plays on the stage screens in time with the song (sv_media.py)")
     ap.add_argument("--walk-on-speed", type=float, default=1.25, help="her backstage walking pace, m/s")
     ap.add_argument("--dancer-anims", help="folder of A_Dancer_*.fbx (the moves on the scanned people's skeleton); with "
                     "it the dancers are the scanned people from the crowd pack, dressed as themselves")
@@ -614,6 +616,9 @@ def main():
         asec = at.add_section()
         asec.set_sound(sound)
         asec.set_range(fr(off).value, fr(off + p["sections"][-1]["endMs"]).value)
+    if a.led_reels:
+        import sv_media
+        sv_media.bind(seq, repo_path(a.led_reels), REPO, songs, offsets, fr, log)
 
     # ---- performer path (global ms) ----
     # Human walking: she turns to face where she is going, eases into and out of each walk, plays the walk

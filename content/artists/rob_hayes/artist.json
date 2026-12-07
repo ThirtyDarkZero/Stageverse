@@ -170,5 +170,16 @@
   ],
   "dance_videos": [],
   "signature": [],
-  "credits": []
+  "credits": [],
+  "ledVisuals": {
+    "default": "DTS_THE_LEADER_VIDEO",
+    "cuban_thrones": "DTS_MICRO_Videos",
+    "invincible_8th": "DTS_MICRO_Videos",
+    "control": "DTS_MICRO_Videos",
+    "la_nites_2": "DTS_MICRO_Videos",
+    "show_me_the_money": "Final_Videos",
+    "first_love_me": "Final_Videos",
+    "this_is_it": "Final_Videos",
+    "notes": "Packages are the sub-folders of 'creative visuals' (spaces as underscores). THE LEADER (red, dancers) on the dramatic and dancer songs, MICRO (abstract macro colour) under the laser shows and Control, PRESS RECORD (camcorder) on the lighter songs. Arizona Rae HOT BED is Arizona's own package. Reels: pipeline/show/make_led_reels.py."
+  }
 }
