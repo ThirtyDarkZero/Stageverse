@@ -58,6 +58,13 @@ FINISHES = {
 # lit: colour, strength
 GLOWS = {"CarHeadLED": ((0.85, 0.92, 1.0), 30.0), "CarTailLED": ((1.0, 0.03, 0.01), 25.0),
          "ObsLightWhite": ((1.0, 0.96, 0.90), 12.0)}
+# the V8 in real parts (pipeline/obsidian/build_obsidian_parts.py): its material slots and the finish each one wears
+V8_PARTS = {"V8_Paint": "CarPaintCoat", "V8_Carbon": "CarCarbon", "V8_Glass": "CarGlassCoat", "V8_LampWhite": "CarHeadLED",
+            "V8_LampRed": "CarTailLED", "V8_Badge": "CarBadge", "V8_Bronze": "CarBronze", "V8_Tyre": "CarTyre",
+            "V8_Rim": "CarRim", "V8_Caliper": "CarCaliper"}
+# clear-coated finishes: colour, roughness under the coat, metallic. Gloss black, not metal, under a mirror coat.
+COATED = {"CarPaintCoat": ((0.010, 0.010, 0.012), 0.30, 0.0), "CarGlassCoat": ((0.004, 0.005, 0.006), 0.05, 0.0)}
+V8_IN_PARTS = os.path.exists(os.path.join(SRC, "obsidian_v8_parts.json"))
 NO_COLLISION = ("ShowroomGlow", "Ribbons", "CentreRing", "Roof", "Banners")
 
 
@@ -376,12 +383,36 @@ def car_material():
     return mat
 
 
+def coat_master():
+    """Clear-coat car finish: Color, Roughness and Metallic for the layer under a mirror coat."""
+    mat = fresh(f"{MAT}/M_Obs_CarCoat", unreal.Material, unreal.MaterialFactoryNew())
+    c = expr(mat, unreal.MaterialExpressionVectorParameter, -400, 0, parameter_name="Color")
+    MEL.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    m = expr(mat, unreal.MaterialExpressionScalarParameter, -400, 350, parameter_name="Metallic", default_value=0.0)
+    MEL.connect_material_property(m, "", unreal.MaterialProperty.MP_METALLIC)
+    r = expr(mat, unreal.MaterialExpressionScalarParameter, -400, 200, parameter_name="Roughness", default_value=0.3)
+    pins = [getattr(unreal.MaterialProperty, n, None) for n in ("MP_CUSTOM_DATA0", "MP_CUSTOM_DATA1")]
+    if None not in pins:
+        setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_CLEAR_COAT)
+        MEL.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+        for val, pin, y in ((1.0, pins[0], 500), (0.05, pins[1], 600)):
+            k = expr(mat, unreal.MaterialExpressionConstant, -400, y, r=val)
+            MEL.connect_material_property(k, "", pin)
+    else:       # no clear-coat pins in this Unreal's Python: one glossy layer where the coat would be
+        warn("car: clear coat is not reachable from Python here; using a single gloss layer")
+        k = expr(mat, unreal.MaterialExpressionConstant, -400, 500, r=0.07)
+        MEL.connect_material_property(k, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    MEL.recompile_material(mat)
+    EAL.save_loaded_asset(mat)
+    return mat
+
+
 def materials():
     master, glow = surface_master(), glow_master()
     signs = import_texture("T_Obsidian_Signs")
     out = {"ObsGlass": glass("ObsGlass", (0.6, 0.65, 0.7), 0.12), "CarGlass": glass("CarGlass", (0.01, 0.012, 0.015), 0.6),
            "ObsLightGold": chase_material(), "ObsScreen": screen_material(signs, "M_Obs_Screen", 2.5)}
-    if os.path.exists(os.path.join(SRC, "T_ObsV8_Base.png")):      # the car built from Rob's 3D capture
+    if os.path.exists(os.path.join(SRC, "T_ObsV8_Base.png")) and not V8_IN_PARTS:      # the one-piece captured car
         out["CarCapture"] = car_material()
     if os.path.exists(os.path.join(SRC, "T_Obsidian_Ribbon.png")):
         out["ObsRibbon"] = screen_material(import_texture("T_Obsidian_Ribbon"), "M_Obs_Ribbon", 3.0, pan=0.035)
@@ -400,6 +431,18 @@ def materials():
         MEL.set_material_instance_scalar_parameter_value(mi, "Strength", strength)
         EAL.save_loaded_asset(mi)
         out[slot] = mi
+    if V8_IN_PARTS:
+        coat = coat_master()
+        for slot, (col, rough, metal) in COATED.items():
+            mi = fresh(f"{MAT}/MI_{slot}", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+            MEL.set_material_instance_parent(mi, coat)
+            MEL.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(*col, 1.0))
+            MEL.set_material_instance_scalar_parameter_value(mi, "Roughness", rough)
+            MEL.set_material_instance_scalar_parameter_value(mi, "Metallic", metal)
+            EAL.save_loaded_asset(mi)
+            out[slot] = mi
+        for slot, finish in V8_PARTS.items():
+            out[slot] = out[finish]
     return out
 
 
@@ -469,8 +512,20 @@ def spot(loc, target, label, cd, cone, shadows, folder):
 def showrooms(venue_loc, data, mats):
     meshes = {}
     skin = mats.get("CarCapture")       # the captured car wears one finish over all of it
-    car = import_mesh("SM_Obsidian_V8", normals=True, clean=skin is not None)
+    car = import_mesh("SM_Obsidian_V8", normals=True, clean=skin is not None or V8_IN_PARTS)
     slots = [str(sl.get_editor_property("material_slot_name")) for sl in car.get_editor_property("static_materials")]
+    if V8_IN_PARTS:                     # the car in parts: each slot wears its own finish, on the mesh itself too
+        for i, nm in enumerate(slots):
+            key = nm if nm in mats else max((k for k in V8_PARTS if nm.startswith(k)), key=len, default=None)
+            if key is None:
+                warn(f"car: no finish for slot {nm}")
+                continue
+            try:
+                car.set_material(i, mats[key])
+            except Exception as exc:
+                warn(f"car: finish not set on the mesh ({exc})")
+        EAL.save_loaded_asset(car)
+        log(f"car: in parts, {len(slots)} finishes {slots}")
     if skin is not None:
         for i in range(len(slots)):     # on the mesh itself too, so it is never left on the grey default
             try:
