@@ -279,7 +279,13 @@ GLOW = {"Screen": ((0.10, 0.32, 0.85), 2.5), "LedFace": ((0.10, 0.32, 0.85), 2.5
 LOOK = REPO / "unreal/SourceArt/Look"
 
 
-def dress(bpy, obs, table, tex_dir, px=512):
+# slab joints drawn into the colour map: finish -> joint width in metres (one joint around every tile)
+JOINTS = {"ShowFloor": 0.03, "Ground": 0.03, "Paving": 0.02, "BowlSealed": 0.02}
+# finishes whose flat colour is too pale to read under a bright sky: the colour they are dressed in instead
+SHOW_COLOR = {"ShowFloor": (0.20, 0.20, 0.195), "ChairPlastic": (0.03, 0.03, 0.032), "Ground": (0.10, 0.10, 0.10)}
+
+
+def dress(bpy, obs, table, tex_dir, px=512, bold=2.4):
     """Arrive dressed: every finish gets the game's own surface detail as real textures (a colour map with the
     finish's tone break-up, and its kind's bump as a normal map), and each surface's UVs are scaled so one tile is the
     kind's real size. The file then opens in Twinmotion looking like concrete, steel and fabric with nothing to drag."""
@@ -310,15 +316,24 @@ def dress(bpy, obs, table, tex_dir, px=512):
             d = Image.open(LOOK / f"{k['tex']}.png").convert("RGB").resize((px, px), Image.LANCZOS)
             detail[kind] = np.asarray(d, np.float32) / 255.0
             d = detail[kind]
-            nx, ny = -(d[..., 1] - 0.5) * 2.0 * k["bump"] * 1.6, -(d[..., 2] - 0.5) * 2.0 * k["bump"] * 1.6
+            nx, ny = -(d[..., 1] - 0.5) * 2.0 * k["bump"] * 3.0, -(d[..., 2] - 0.5) * 2.0 * k["bump"] * 3.0
             n = np.stack([nx, ny, np.ones_like(nx)], -1)
             n /= np.linalg.norm(n, axis=-1, keepdims=True)
             f = tex_dir / f"TM_{kind}_Normal.png"
             Image.fromarray(np.uint8(np.round((n * 0.5 + 0.5) * 255))).save(f)
             normal_img[kind] = bpy.data.images.load(str(f))
             normal_img[kind].colorspace_settings.name = "Non-Color"
-        col = np.array(bs.inputs["Base Color"].default_value[:3], np.float32)
-        tone = 1.0 + k["tone"] * 2.0 * (detail[kind][..., 0:1] - 0.5) * 2.0
+        col = np.array(SHOW_COLOR.get(m.name, bs.inputs["Base Color"].default_value[:3]), np.float32)
+        bs.inputs["Base Color"].default_value = (*col, 1.0)
+        m.diffuse_color = (*col, 1.0)
+        # bold: the break-up is pushed well past the game's, because here nothing else (no show light, no crowd)
+        # gives the surfaces life
+        tone = np.clip(1.0 + max(k["tone"], 0.06) * bold * 2.0 * (detail[kind][..., 0:1] - 0.5) * 2.0, 0.35, 1.9)
+        if m.name in JOINTS:
+            w = max(2, int(round(JOINTS[m.name] / k["tile_m"] * px)))
+            tone = tone.copy()
+            tone[:w] *= 0.45
+            tone[:, :w] *= 0.45
         f = tex_dir / f"TM_{m.name}_Color.png"
         Image.fromarray(np.uint8(np.round(srgb(col[None, None] * tone) * 255))).save(f)
         nt = m.node_tree

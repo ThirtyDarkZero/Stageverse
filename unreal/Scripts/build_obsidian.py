@@ -54,16 +54,19 @@ FINISHES = {
     "CarWell": ((0.008, 0.008, 0.008), 0.90, 0.0),
     "CarLeather": ((0.42, 0.25, 0.13), 0.55, 0.0),      # saddle tan
     "CarInterior": ((0.012, 0.012, 0.013), 0.60, 0.0),  # jet black
+    "CarSatin": ((0.014, 0.014, 0.016), 0.42, 0.0),     # satin carbon black: the body of the V8 in parts (a generated
+    "CarTrim": ((0.008, 0.008, 0.009), 0.55, 0.0),      # surface carries a satin sheen far better than a mirror coat)
 }
 # lit: colour, strength
-GLOWS = {"CarHeadLED": ((0.85, 0.92, 1.0), 30.0), "CarTailLED": ((1.0, 0.03, 0.01), 25.0),
+GLOWS = {"CarHeadLED": ((0.85, 0.92, 1.0), 30.0), "CarTailLED": ((1.0, 0.03, 0.01), 25.0), "CarScreen": ((0.25, 0.55, 1.0), 2.0),
          "ObsLightWhite": ((1.0, 0.96, 0.90), 12.0)}
 # the V8 in real parts (pipeline/obsidian/build_obsidian_parts.py): its material slots and the finish each one wears
-V8_PARTS = {"V8_Paint": "CarPaintCoat", "V8_Carbon": "CarCarbon", "V8_Glass": "CarGlassCoat", "V8_LampWhite": "CarHeadLED",
-            "V8_LampRed": "CarTailLED", "V8_Badge": "CarBadge", "V8_Bronze": "CarBronze", "V8_Tyre": "CarTyre",
-            "V8_Rim": "CarRim", "V8_Caliper": "CarCaliper"}
-# clear-coated finishes: colour, roughness under the coat, metallic. Gloss black, not metal, under a mirror coat.
-COATED = {"CarPaintCoat": ((0.010, 0.010, 0.012), 0.30, 0.0), "CarGlassCoat": ((0.004, 0.005, 0.006), 0.05, 0.0)}
+V8_PARTS = {"V8_Paint": "CarSatin", "V8_Carbon": "CarTrim", "V8_GlassDark": "CarGlassCoat", "V8_Glass": "CarGlass",
+            "V8_LampWhite": "CarHeadLED", "V8_LampRed": "CarTailLED", "V8_Badge": "CarBadge", "V8_Bronze": "CarBronze",
+            "V8_Tyre": "CarTyre", "V8_Rim": "CarRim", "V8_Caliper": "CarCaliper", "V8_Interior": "CarInterior",
+            "V8_Leather": "CarLeather", "V8_Screen": "CarScreen"}
+# clear-coated finish for the dark engine-cover glass: colour, roughness under the coat, metallic
+COATED = {"CarGlassCoat": ((0.004, 0.005, 0.006), 0.05, 0.0)}
 V8_IN_PARTS = os.path.exists(os.path.join(SRC, "obsidian_v8_parts.json"))
 NO_COLLISION = ("ShowroomGlow", "Ribbons", "CentreRing", "Roof", "Banners")
 

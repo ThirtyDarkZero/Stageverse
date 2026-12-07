@@ -31,14 +31,18 @@ from build_obsidian_reveal import axle, reproportion  # noqa: E402
 
 FINISH = {   # name: (base colour, roughness, metallic, alpha) - the starting look; the real finish is chosen later
     "Paint": ((0.014, 0.014, 0.016), 0.42, 0.0, 1.0), "Carbon": ((0.008, 0.008, 0.009), 0.55, 0.0, 1.0),
-    "Glass": ((0.01, 0.012, 0.015), 0.04, 0.0, 1.0), "LampWhite": ((0.95, 0.97, 1.0), 0.2, 0.0, 1.0),
+    "Glass": ((0.01, 0.012, 0.015), 0.04, 0.0, 0.5), "LampWhite": ((0.95, 0.97, 1.0), 0.2, 0.0, 1.0),
     "LampRed": ((0.9, 0.03, 0.02), 0.2, 0.0, 1.0), "Badge": ((0.78, 0.56, 0.28), 0.25, 1.0, 1.0),
     "Bronze": ((0.62, 0.42, 0.2), 0.3, 1.0, 1.0), "Tyre": ((0.015, 0.015, 0.015), 0.85, 0.0, 1.0),
     "Rim": ((0.03, 0.03, 0.032), 0.3, 0.8, 1.0), "Caliper": ((0.75, 0.52, 0.12), 0.35, 0.6, 1.0),
+    # the engine cover's glass stays dark (nothing is modelled under it); the cabin: jet black and saddle tan
+    "GlassDark": ((0.01, 0.012, 0.015), 0.04, 0.0, 1.0), "Interior": ((0.012, 0.012, 0.013), 0.6, 0.0, 1.0),
+    "Leather": ((0.42, 0.25, 0.13), 0.55, 0.0, 1.0), "Screen": ((0.02, 0.05, 0.09), 0.2, 0.0, 1.0),
 }
 ORDER = list(FINISH)
 RIM_SHARE = 0.75          # rim radius over tyre radius (20 and 21 in rims in low-profile tyres)
-BORDER_RINGS = 14         # how far the vote that smooths the borders between finishes reaches, in triangles
+CABIN_BACK_X = -0.40      # glass behind this is the engine cover's
+BORDER_RINGS = 60         # how far the vote that smooths the borders between finishes reaches, in triangles
 TYRE_W = (0.30, 0.37)     # tyre widths front, rear (275 and 345 section), with a little room, m
 
 
@@ -200,6 +204,7 @@ def parts(v, t, col, meta):
     for _ in range(BORDER_RINGS):
         score = 0.5 * score + 0.5 * (avg @ score)
     f[body] = np.array(big)[np.argmax(score[body], 1)]
+    f[(f == ORDER.index("Glass")) & (c[:, 0] < CABIN_BACK_X)] = ORDER.index("GlassDark")
     return f, inwheel
 
 
@@ -226,6 +231,32 @@ def fair(v, t, rounds=8):
     for _ in range(rounds):
         p += 0.5 * (avg @ p - p)
         p += -0.53 * (avg @ p - p)
+    return p[inv]
+
+
+def straighten(v, t, f, rounds=14):
+    """The line where two finishes meet follows triangle edges, so it runs as a saw edge. Each point on such a line
+    is drawn towards the middle of its two neighbours along the line, which pulls the teeth flat while the points
+    stay on the (locally smooth) surface."""
+    inv, _ = weld(v, t)
+    n = int(inv.max()) + 1
+    p = np.stack([np.bincount(inv, v[:, k], n) for k in range(3)], 1) / np.bincount(inv, minlength=n)[:, None]
+    w = inv[t]
+    e = np.concatenate([w[:, [0, 1]], w[:, [1, 2]], w[:, [2, 0]]])
+    lab = np.tile(f, 3)
+    key = np.sort(e, 1)
+    code = key[:, 0].astype(np.int64) * n + key[:, 1]
+    order = np.argsort(code, kind="stable")
+    sc, sl = code[order], lab[order]
+    pair = (sc[1:] == sc[:-1]) & (sl[1:] != sl[:-1])             # an edge with a different finish on each side
+    be = key[order[:-1][pair]]
+    deg = np.bincount(be.ravel(), minlength=n)
+    for _ in range(rounds):
+        acc = np.zeros_like(p)
+        np.add.at(acc, be[:, 0], p[be[:, 1]])
+        np.add.at(acc, be[:, 1], p[be[:, 0]])
+        on = deg == 2                                            # plain runs only; corners where three finishes meet stay
+        p[on] = 0.5 * p[on] + 0.25 * acc[on]
     return p[inv]
 
 
@@ -268,6 +299,7 @@ def to_object(name, v, t, f, flat_colour=None):
         bs.inputs["Base Color"].default_value = (*colr, 1.0)
         bs.inputs["Roughness"].default_value = rough
         bs.inputs["Metallic"].default_value = metal
+        bs.inputs["Alpha"].default_value = 1.0 if flat_colour else alpha
         m.diffuse_color = (*colr, alpha)
         me.materials.append(m)
     me.polygons.foreach_set("material_index", remap[f])
@@ -364,7 +396,10 @@ def review(out, shots=("front", "rear", "side"), percent=100):
         if not m:
             continue
         bs = m.node_tree.nodes["Principled BSDF"]
-        if nm == "Glass":
+        if nm == "Screen":
+            bs.inputs["Emission Color"].default_value = (0.25, 0.55, 1.0, 1.0)
+            bs.inputs["Emission Strength"].default_value = 1.5
+        if nm in ("Glass", "GlassDark"):
             bs.inputs["Coat Weight"].default_value = 1.0
             bs.inputs["Coat Roughness"].default_value = 0.04
         if nm == "Paint":           # satin exposed-carbon black: a soft sheen, which a generated surface carries far
@@ -407,7 +442,8 @@ def review(out, shots=("front", "rear", "side"), percent=100):
     scn.view_settings.view_transform = "AgX"
     scn.view_settings.look = "AgX - Medium High Contrast"
     scn.render.resolution_x, scn.render.resolution_y, scn.render.resolution_percentage = 1920, 1080, percent
-    where = {"front": (6.2, -4.6, 1.25), "rear": (-6.0, -4.9, 1.5), "side": (0.0, -8.6, 0.9), "top": (0.6, -0.01, 10.5)}
+    where = {"front": (6.2, -4.6, 1.25), "rear": (-6.0, -4.9, 1.5), "side": (0.0, -8.6, 0.9), "top": (0.6, -0.01, 10.5),
+             "cabin": (1.9, -2.6, 1.75), "door": (0.45, -2.4, 1.05)}
     files = []
     for nm in shots:
         cam.location = where[nm]
@@ -428,6 +464,7 @@ def main():
     ap.add_argument("--game", help="folder for the showroom copy: SM_Obsidian_V8.fbx + obsidian_v8_parts.json")
     ap.add_argument("--game-triangles", type=int, default=220000)
     ap.add_argument("--fair", type=int, default=8, help="rounds of surface fairing; more is smoother and softer")
+    ap.add_argument("--no-cabin", action="store_true", help="body only, glass left see-through over nothing")
     ap.add_argument("--shots", default="front,rear,side")
     ap.add_argument("--percent", type=int, default=100)
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
@@ -437,6 +474,19 @@ def main():
     v, meta = shape(v, t, col, a.nose)
     f, _ = parts(v, t, col, meta)
     v = fair(v, t, a.fair)
+    v = straighten(v, t, f)
+    if not a.no_cabin:                 # the hand-modelled cabin and the lining of the roof and pillars
+        import build_obsidian_cabin as CB
+        opaque = np.isin(f, [ORDER.index("Paint"), ORDER.index("Carbon")])
+        extra = [(*CB.liner(v, t, opaque), "Interior")] + CB.pieces()
+        vs, ts, fs, n = [v], [t], [f], len(v)
+        for pv, pt, name in extra:
+            vs.append(pv)
+            ts.append(pt + n)
+            fs.append(np.full(len(pt), ORDER.index(name)))
+            n += len(pv)
+        v, t, f = np.concatenate(vs), np.concatenate(ts).astype(np.int32), np.concatenate(fs)
+        say(f"cabin: {sum(len(x[1]) for x in extra):,} triangles in {len(extra)} pieces")
     area = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1) / 2
     meta["finish_share"] = {ORDER[k]: round(float(area[f == k].sum() / area.sum()), 4) for k in range(len(ORDER))}
     say("parts:", meta["finish_share"])
