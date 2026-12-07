@@ -41,7 +41,9 @@ SLOTS = ["ChairPlastic", "Steel", "Aluminium", "DeckBlack", "TentFabric", "Drape
          # lit and printed finishes (their own materials in Unreal): control screens, work and edge lights, branding
          "Screen", "WorkLight", "EdgeLight", "BrandBanner", "BrandScrim",
          # the VIP riser's finishes, its print, and the stencil on the road cases
-         "VipCarpet", "VipGold", "VipLeather", "BrandVIP", "BrandCase"]
+         "VipCarpet", "VipGold", "VipLeather", "BrandVIP", "BrandCase",
+         # outside the building (exterior_kit.py): the sign sheet and the floodlights' lamp faces
+         "BrandSigns", "FloodLight"]
 M = {n: i for i, n in enumerate(SLOTS)}
 
 
@@ -283,7 +285,8 @@ def to_blender(name, mesh):
     me.polygons.foreach_set("loop_total", np.full(len(F), 3, np.int32))
     me.polygons.foreach_set("material_index", Mi.astype(np.int32))
     me.update(calc_edges=True)
-    me.validate()
+    if me.validate():        # it dropped faces: every UV after them would land on the wrong corner
+        print(f"WARNING {name}: doubled or degenerate faces were dropped; printed panels after them may be misplaced")
     used = sorted(set(Mi.tolist()))
     for i in range(len(SLOTS)):
         mat = bpy.data.materials.get(SLOTS[i]) or bpy.data.materials.new(SLOTS[i])

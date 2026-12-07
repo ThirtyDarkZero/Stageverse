@@ -42,7 +42,6 @@ DEST = "/Game/Venues/Stadium_Main/Circulation"
 SUITE_MAT = "/Game/Venues/Stadium_Main/Suites/Materials"      # the finishes build_suites.py makes
 MERCH_MAT = "/Game/Venues/Stadium_Main/Merch/Materials/M_Merch_Garment"   # build_merch.py's, if the stores are built
 MERCH_SHEET = os.path.join(REPO, "unreal/SourceArt/Merch/T_Merch_Garments.png")
-CASE_PRINT = "/Game/Production/Materials/MI_ProdPrint_BrandCase"         # build_production.py's, if the show is built
 CASE_SHEET = os.path.join(REPO, "unreal/SourceArt/Production/Textures/T_Prod_BrandCase.png")
 FOLDER = "Venue/Circulation"
 EAL = unreal.EditorAssetLibrary
@@ -246,9 +245,7 @@ def special_materials(slots):
     if "GlassClear" in slots and EAL.does_asset_exist(glass):
         out["GlassClear"] = EAL.load_asset(glass)
     if "BrandCase" in slots:   # the tour's StageVerse stencil on the road cases
-        if EAL.does_asset_exist(CASE_PRINT):
-            out["BrandCase"] = EAL.load_asset(CASE_PRINT)
-        elif os.path.exists(CASE_SHEET):
+        if os.path.exists(CASE_SHEET):     # its own material: the production build renews its prints when it runs
             tex = import_texture(CASE_SHEET, "T_Circ_CaseStencil")
             if tex:
                 out["BrandCase"] = print_material("M_Circ_CaseStencil", tex)

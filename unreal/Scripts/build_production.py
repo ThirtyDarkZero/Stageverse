@@ -28,6 +28,10 @@ Step "steel" (pipeline/production/build_steel_assets.py):
     with main and flown sub hangs, delay / follow-spot towers, chain motors, lip fills, pleated deck skirts, edge
     tape, cable ramps; the kit's greybox LED and truss boxes are hidden; seats the steel stands on come out of the
     house (and are covered black).
+Step "exterior" (pipeline/production/build_exterior_assets.py; not in the default list, ask for it):
+  - show night on the plaza: entry gates A to F (truss portal and header, a walk-through detector, bag table and
+    ticket scanner per lane, queue rails, jacketed barricade, flags), merch stands and food trucks between the gates,
+    the tour's trailers and sleeper coaches fenced off behind the stage end, and a floodlight at every tower.
 Step "lights" (pipeline/production/build_light_assets.py):
   - the touring rig on the steel: profile spots, beams and washes (base, yoke and head instanced per group, heads aimed),
     strobes, blinders, lasers; a beam of light in haze from every fixture (instanced cones, M_Prod_Beam), moving lights
@@ -196,7 +200,7 @@ def args():
     ap.add_argument("--kit", required=True)
     ap.add_argument("--level", required=True)
     ap.add_argument("--nanite", action="store_true")
-    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights, crowd, led (only the LED screens of the bowl step)")
+    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights, exterior, crowd, led (only the LED screens of the bowl step)")
     ap.add_argument("--crowd-fill", type=float, default=0.97,
                     help="share of sold places with a fan in them (lower it if the Mac struggles)")
     ap.add_argument("--still", action="store_true", help="moving lights hold their positions (no pan sweep)")
@@ -332,51 +336,65 @@ float bezel = saturate(step(p.x, 0.012) + step(0.988, p.x) + step(p.y, 0.02) + s
 return (float3(0.012, 0.022, 0.032) + col * (cell * on * 0.85)) * Bright * (1.0 - bezel);
 """
 GLOWS = {"WorkLight": ((0.25, 0.45, 1.0), 1.5),     # blue work light under the FOH roof, rack status lights
-         "EdgeLight": ((1.0, 0.62, 0.30), 1.1)}     # the warm line under the deck edges, desk lamps
+         "EdgeLight": ((1.0, 0.62, 0.30), 1.1),     # the warm line under the deck edges, desk lamps
+         "FloodLight": ((1.0, 0.96, 0.90), 12.0)}   # the lamp faces of the plaza's floodlight towers
 PRINTS = {"BrandBanner": "T_Prod_BrandBanner", "BrandScrim": "T_Prod_BrandScrim",
           "BrandVIP": "T_Prod_BrandVIP",      # STAGEVERSE VIP: the riser's fronts, bar, entrance arch and screen header
-          "BrandCase": "T_Prod_BrandCase"}    # the white tour stencil on every road case
+          "BrandCase": "T_Prod_BrandCase",    # the white tour stencil on every road case
+          "BrandSigns": "T_Prod_BrandSigns"}  # the plaza: gate headers, bag check, tickets, merch, food, crew only
 
 
-def special_materials():
+def special_materials(keep=False):
     """The finishes that are not plain surfaces: control screens (their own moving picture), small lights (a plain
     glow) and the printed StageVerse panels (a texture, faintly lit so the name reads in a dark house).
-    -> {slot: material}. The look step leaves these alone (they are not instances of M_Prod_Surface)."""
+    -> {slot: material}. The look step leaves these alone (they are not instances of M_Prod_Surface).
+    keep: the ones already in the project stay where they are and new ones are added (parts of the show this run
+    does not rebuild still wear them, and deleting one would strip it from them)."""
     mel = unreal.MaterialEditingLibrary
     eal = unreal.EditorAssetLibrary
     out = {}
 
+    def master(name):
+        """-> (material, True if it is new and still needs its graph)."""
+        if keep and eal.does_asset_exist(f"{MAT}/{name}"):
+            return eal.load_asset(f"{MAT}/{name}"), False
+        return new_material(name), True
+
     def instance(name, parent):
         path = f"{MAT}/{name}"
         if eal.does_asset_exist(path):
+            if keep:
+                return eal.load_asset(path)
             eal.delete_asset(path)
         mi = tools().create_asset(name, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(mi, parent)
         return mi
 
     # screens
-    mat = new_material("M_Prod_Screen")
-    setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
-    prm = light_params(mat, -900, 0, {"Bright": 0.9, "Ice": (0.45, 0.82, 1.0), "Red": (1.0, 0.12, 0.18)})
-    uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -900, -200)
-    t = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -900, -100)
-    scr = custom(mat, SCREEN_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
-                 {"UV": (uv, ""), "Time": (t, ""), "Bright": (prm["Bright"], ""), "Ice": (prm["Ice"], ""),
-                  "Red": (prm["Red"], "")}, -500, 0, "Control screen")
-    mel.connect_material_property(scr, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-    mel.recompile_material(mat)
-    eal.save_loaded_asset(mat)
+    mat, fresh = master("M_Prod_Screen")
+    if fresh:
+        setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+        prm = light_params(mat, -900, 0, {"Bright": 0.9, "Ice": (0.45, 0.82, 1.0), "Red": (1.0, 0.12, 0.18)})
+        uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -900, -200)
+        t = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -900, -100)
+        scr = custom(mat, SCREEN_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                     {"UV": (uv, ""), "Time": (t, ""), "Bright": (prm["Bright"], ""), "Ice": (prm["Ice"], ""),
+                      "Red": (prm["Red"], "")}, -500, 0, "Control screen")
+        mel.connect_material_property(scr, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        mel.recompile_material(mat)
+        eal.save_loaded_asset(mat)
     out["Screen"] = mat
     # small lights
-    mat = new_material("M_Prod_Glow")
-    setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
-    prm = light_params(mat, -700, 0, {"Color": (1.0, 1.0, 1.0), "Bright": 1.0})
-    mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 0)
-    mel.connect_material_expressions(prm["Color"], "", mul, "A")
-    mel.connect_material_expressions(prm["Bright"], "", mul, "B")
-    mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-    mel.recompile_material(mat)
-    eal.save_loaded_asset(mat)
+    mat, fresh = master("M_Prod_Glow")
+    if fresh:
+        setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+        prm = light_params(mat, -700, 0, {"Color": (1.0, 1.0, 1.0), "Bright": 1.0})
+        mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 0)
+        mel.connect_material_expressions(prm["Color"], "", mul, "A")
+        mel.connect_material_expressions(prm["Bright"], "", mul, "B")
+        mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        mel.recompile_material(mat)
+        eal.save_loaded_asset(mat)
     for slot, (col, bright) in GLOWS.items():
         mi = instance(f"MI_ProdGlow_{slot}", mat)
         mel.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(*col, 1.0))
@@ -393,19 +411,20 @@ def special_materials():
         else:
             warn(f"{name}.png is missing (run pipeline/production/make_brand_textures.py): {slot} stays plain black")
     if tex:
-        mat = new_material("M_Prod_Print")
-        ts = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
-        setp(ts, "parameter_name", "Print")
-        setp(ts, "texture", next(iter(tex.values())))
-        mel.connect_material_property(ts, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
-        prm = light_params(mat, -700, 300, {"Lit": 0.22, "Roughness": 0.85})
-        mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 200)
-        mel.connect_material_expressions(ts, "RGB", mul, "A")
-        mel.connect_material_expressions(prm["Lit"], "", mul, "B")
-        mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-        mel.connect_material_property(prm["Roughness"], "", unreal.MaterialProperty.MP_ROUGHNESS)
-        mel.recompile_material(mat)
-        eal.save_loaded_asset(mat)
+        mat, fresh = master("M_Prod_Print")
+        if fresh:
+            ts = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
+            setp(ts, "parameter_name", "Print")
+            setp(ts, "texture", next(iter(tex.values())))
+            mel.connect_material_property(ts, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+            prm = light_params(mat, -700, 300, {"Lit": 0.22, "Roughness": 0.85})
+            mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 200)
+            mel.connect_material_expressions(ts, "RGB", mul, "A")
+            mel.connect_material_expressions(prm["Lit"], "", mul, "B")
+            mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+            mel.connect_material_property(prm["Roughness"], "", unreal.MaterialProperty.MP_ROUGHNESS)
+            mel.recompile_material(mat)
+            eal.save_loaded_asset(mat)
         for slot, t_ in tex.items():
             mi = instance(f"MI_ProdPrint_{slot}", mat)
             mel.set_material_instance_texture_parameter_value(mi, "Print", t_)
@@ -655,6 +674,7 @@ def render_target():
     return rt
 
 
+EXT_FLOOD_LUX = 170.0   # what a plaza floodlight puts on the ground under it: bright pools under a night sky
 LED_ZERO_CM = 0.0   # set by main(): the top of the stage deck, where the riser picture counts up from
 
 
@@ -942,6 +962,46 @@ def steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
             x.set_actor_hidden_in_game(True)
             n += 1
     log(f"hid {n} greybox LED / truss boxes; {sm['structureKills']['count']:,} seats are out where the steel stands")
+
+
+def exterior_step(a, kit, src, folder, venue_loc, mats):
+    """Show night outside the building (pipeline/production/build_exterior_assets.py): the entry gates, the merch
+    and food rows and the tour's truck compound on the plaza, and a floodlight where every tower stands."""
+    import math
+    f = os.path.join(src, "exterior_manifest.json")
+    if not os.path.exists(f):
+        warn("exterior: no exterior_manifest.json (run pipeline/production/build_exterior_assets.py); nothing placed")
+        return 0
+    em = json.load(open(f))
+    dest = f"{DEST}/{kit['stageKit']}"
+    loc = unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z)
+    for p in em["parts"]:
+        name = os.path.splitext(p["file"])[0]
+        mesh = import_mesh(os.path.join(src, p["file"]), name, dest, a.nanite)
+        place(mesh, name.replace("SM_Prod_", "Prod_"), f"{folder}/Exterior", loc, mats, p["bbox_m"])
+        log(f"{name}: {p['tris']:,} triangles placed")
+    n = 0
+    for i, h in enumerate(em.get("lamps", [])):
+        p, t = h["pos"], h["aim"]                      # metres, venue frame: Unreal's y runs the other way
+        at = unreal.Vector(venue_loc.x + p[0] * 100.0, venue_loc.y - p[1] * 100.0, venue_loc.z + p[2] * 100.0)
+        d = (t[0] - p[0], -(t[1] - p[1]), t[2] - p[2])
+        yaw = math.degrees(math.atan2(d[1], d[0]))
+        pitch = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
+        x = sub().spawn_actor_from_class(unreal.SpotLight, at, unreal.Rotator(0.0, pitch, yaw))
+        x.set_actor_label(f"Prod_ExtFlood_{i + 1:02d}")
+        x.set_folder_path(f"{folder}/Exterior")
+        c = x.get_editor_property("spot_light_component")
+        c.set_mobility(unreal.ComponentMobility.MOVABLE)
+        up = max(p[2] - t[2], 1.5)                     # a tall tower throws further than a stand's header light
+        for k, v in (("intensity_units", unreal.LightUnits.CANDELAS), ("intensity", round(EXT_FLOOD_LUX * up * up)),
+                     ("light_color", unreal.Color(255, 244, 228, 255)),
+                     ("outer_cone_angle", 58.0), ("inner_cone_angle", 30.0),
+                     ("attenuation_radius", max(1200.0, 450.0 * up)), ("volumetric_scattering_intensity", 0.0),
+                     ("cast_shadows", False)):           # unshadowed and short-ranged: the Mac can afford them
+            setp(c, k, v)
+        n += 1
+    log(f"exterior: {len(em['parts'])} parts on the plaza, {n} floodlights")
+    return n
 
 
 # ---------------- lights ----------------
@@ -1587,16 +1647,16 @@ def main():
     LED_ZERO_CM = floor_z_cm + deck_top_m(kit) * 100.0
 
     eal = unreal.EditorAssetLibrary
+    keep = not ({"floor", "bowl", "steel", "lights"} <= steps)
     if steps <= {"led", "crowd"} and all(eal.does_asset_exist(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES):
         # only the LED screens or the crowd: keep the surface finishes as they are (and the look step's detail)
         mats = {slot: eal.load_asset(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES}
     else:
         # a run that rebuilds only part of the show keeps the finishes the rest of it wears and adds the new ones
-        keep = not ({"floor", "bowl", "steel", "lights"} <= steps)
         master = surface_master(keep)
         mats = {slot: surface(master, slot, keep) for slot in SURFACES}
-    if steps & {"floor", "steel", "lights"}:
-        special = special_materials()
+    if steps & {"floor", "steel", "lights", "exterior"}:
+        special = special_materials(keep)
         for slot in list(GLOWS) + list(PRINTS) + ["Screen"]:     # a missing one falls back to a plain finish
             mats[slot] = special.get(slot) or mats["Drape" if slot in PRINTS else "Console"]
     folder = f"Show/Production/{kit['stageKit']}"
@@ -1636,6 +1696,12 @@ def main():
         steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats)
         les.save_current_level()
         log("steel built: LED backbones and rakers, IMAG towers, PA wings and hangs, delay towers, deck skirts.")
+
+    if "exterior" in steps:
+        clear_sub(f"{folder}/Exterior")
+        n = exterior_step(a, kit, src, folder, venue_loc, mats)
+        les.save_current_level()
+        log(f"exterior built: entry gates A to F, merch and food rows, the tour's truck compound, {n} floodlights.")
 
     if "lights" in steps:
         clear_sub(f"{folder}/Lights")

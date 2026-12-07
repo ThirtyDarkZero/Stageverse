@@ -1,0 +1,151 @@
+{
+ "units": "metres, venue frame (stage at -x); theta in degrees from +x",
+ "floor_z_m": 33.08,
+ "gates": [
+  {
+   "id": "A",
+   "theta_deg": 102.0,
+   "r_m": 204.0,
+   "lanes": 8,
+   "at_m": [
+    -42.41,
+    199.54
+   ]
+  },
+  {
+   "id": "B",
+   "theta_deg": 33.0,
+   "r_m": 206.0,
+   "lanes": 8,
+   "at_m": [
+    172.77,
+    112.2
+   ]
+  },
+  {
+   "id": "C",
+   "theta_deg": 12.0,
+   "r_m": 204.0,
+   "lanes": 4,
+   "at_m": [
+    199.54,
+    42.41
+   ]
+  },
+  {
+   "id": "D",
+   "theta_deg": 323.0,
+   "r_m": 214.0,
+   "lanes": 8,
+   "at_m": [
+    170.91,
+    -128.79
+   ]
+  },
+  {
+   "id": "E",
+   "theta_deg": 270.0,
+   "r_m": 216.0,
+   "lanes": 8,
+   "at_m": [
+    -0.0,
+    -216.0
+   ]
+  },
+  {
+   "id": "F",
+   "theta_deg": 147.0,
+   "r_m": 204.0,
+   "lanes": 8,
+   "at_m": [
+    -171.09,
+    111.11
+   ]
+  }
+ ],
+ "vendors": [
+  {
+   "theta_deg": 67.5,
+   "r_m": 200.0,
+   "at_m": [
+    76.54,
+    184.78
+   ],
+   "has": [
+    "merch booth",
+    "food truck",
+    "food truck",
+    "8 standing tables"
+   ]
+  },
+  {
+   "theta_deg": 19.5,
+   "r_m": 236.0,
+   "at_m": [
+    222.46,
+    78.78
+   ],
+   "has": [
+    "merch booth",
+    "food truck",
+    "food truck",
+    "8 standing tables"
+   ]
+  },
+  {
+   "theta_deg": 337.5,
+   "r_m": 230.0,
+   "at_m": [
+    212.49,
+    -88.02
+   ],
+   "has": [
+    "merch booth",
+    "food truck",
+    "food truck",
+    "8 standing tables"
+   ]
+  },
+  {
+   "theta_deg": 298.5,
+   "r_m": 228.0,
+   "at_m": [
+    108.79,
+    -200.37
+   ],
+   "has": [
+    "merch booth",
+    "food truck",
+    "food truck",
+    "8 standing tables"
+   ]
+  },
+  {
+   "theta_deg": 115.5,
+   "r_m": 224.0,
+   "at_m": [
+    -96.43,
+    202.18
+   ],
+   "has": [
+    "merch booth",
+    "food truck",
+    "food truck",
+    "8 standing tables"
+   ]
+  }
+ ],
+ "compound": {
+  "theta_deg": 180.0,
+  "r_m": 214.0,
+  "at_m": [
+   -214.0,
+   0.0
+  ],
+  "has": [
+   "6 tour trailers with tractors",
+   "2 sleeper coaches",
+   "crew-only fence"
+  ]
+ }
+}
