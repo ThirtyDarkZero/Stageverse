@@ -35,3 +35,6 @@ Thumbs.db
 
 # Local show packages and media under test
 /scratch/
+
+# generated packs (pipeline/venues/twinmotion_pack.py)
+build/
