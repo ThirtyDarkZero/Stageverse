@@ -50,11 +50,15 @@ def find_pack(reg):
     return max(roots, key=roots.get) if roots else None
 
 
-def shrink(path):
-    """Keep an exported colour map to MAX_PX on its long side (macOS sips; left as it is anywhere else)."""
+ATLAS = re.compile(r"/Shared/Textures/Atlases/(Face|Body)ColorAtlas$")   # every character's skin, as a sheet of tiles
+ATLAS_PX = 4096
+
+
+def shrink(path, px=MAX_PX):
+    """Keep an exported colour map to px on its long side (macOS sips; left as it is anywhere else)."""
     try:
         import subprocess
-        subprocess.run(["sips", "-Z", str(MAX_PX), path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["sips", "-Z", str(px), path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         pass
 
@@ -230,6 +234,23 @@ def main():
         man["textures"] = [{"file": f, "asset": a} for a, f in sorted(done.items()) if f]
     else:
         unreal.log_warning("[StageVerse] crowd sources: this pack has no head meshes, so the crowd keeps the scanned heads")
+    # City Sample keeps every character's skin in two shared sheets and picks a tile at run time (the head and body
+    # materials only hold placeholders), so the sheets themselves are what the bake needs
+    if not every:
+        for ad in assets:
+            pkg = str(ad.package_name)
+            if not ATLAS.search(pkg):
+                continue
+            obj = unreal.EditorAssetLibrary.load_asset(pkg)
+            rel = f"Textures/{pkg.rsplit('/', 1)[-1]}.png"
+            os.makedirs(os.path.join(OUT, "Textures"), exist_ok=True)
+            if isinstance(obj, unreal.Texture2D) and export(obj, os.path.join(OUT, rel), fbx=False):
+                size = [int(obj.blueprint_get_size_x()), int(obj.blueprint_get_size_y())]
+                shrink(os.path.join(OUT, rel), ATLAS_PX)
+                man.setdefault("atlases", []).append({"file": rel, "asset": pkg, "source_px": size})
+                log(f"crowd sources: skin sheet {rel} ({size[0]} x {size[1]} in the pack)")
+            else:
+                unreal.log_warning(f"[StageVerse] crowd sources: could not export the skin sheet {pkg} ({type(obj).__name__})")
     json.dump(man, open(os.path.join(OUT, "crowd_sources.json"), "w"), indent=1)
     log(f"crowd sources: {len(heads)} heads, {len(done)} head colour maps ({sum(1 for f in done.values() if f)} exported)")
     size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(OUT) for f in fs)
