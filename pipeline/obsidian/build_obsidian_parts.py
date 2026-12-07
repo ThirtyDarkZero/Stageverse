@@ -378,12 +378,15 @@ def lighter(v, t, f, triangles):
     return v2, t2[ok], used[mi[ok]]
 
 
-def export(ob, path):
+def export(ob, path, game=False):
+    """game: the axes every other mesh of the game is exported with (blender_util.export), so Unreal stands the car
+    the same way as the one it replaces."""
     import bpy  # type: ignore
     bpy.ops.object.select_all(action="DESELECT")
     ob.select_set(True)
+    axes = {"axis_forward": "-Y", "axis_up": "Z"} if game else {}
     bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, apply_unit_scale=True, mesh_smooth_type="OFF",
-                             add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False, object_types={"MESH"})
+                             add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False, object_types={"MESH"}, **axes)
 
 
 def review(out, shots=("front", "rear", "side"), percent=100):
@@ -506,7 +509,7 @@ def main():
         gd.mkdir(parents=True, exist_ok=True)
         gv, gt, gf = lighter(v, t, f, a.game_triangles)
         g = to_object("SM_Obsidian_V8", gv, gt, gf)
-        export(g, gd / "SM_Obsidian_V8.fbx")
+        export(g, gd / "SM_Obsidian_V8.fbx", game=True)
         bpy.data.objects.remove(g)
         meta["game"] = {"file": "SM_Obsidian_V8.fbx", "triangles": int(len(gt))}
         (gd / "obsidian_v8_parts.json").write_text(json.dumps(meta, indent=1) + "\n")
