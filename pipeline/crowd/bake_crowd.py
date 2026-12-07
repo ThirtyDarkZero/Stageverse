@@ -1,6 +1,11 @@
-"""Bake the stadium crowd: City Sample fans in casual outfits with photo-scanned heads (plus the scanned people
-themselves), moving with Rob's Mixamo crowd moves, baked to vertex animation textures (VAT) so Unreal 5.3 can draw
-100,000+ of them as instanced static meshes (no Nanite, no skeletal meshes).
+"""Bake the stadium crowd, moving with Rob's Mixamo crowd moves, to vertex animation textures (VAT) so Unreal 5.3 can
+draw 100,000+ of them as instanced static meshes (no Nanite, no skeletal meshes).
+
+Who is in it (Rob, 2026-12-06):
+  - the men: City Sample fans dressed for a night out (shirts, knits, slacks, dark denim, dress shoes), each with a
+    photo-scanned head;
+  - the women: every one on the figure of our dancers, with a photo-scanned head, in a concert outfit (women.py).
+    The dancers' rigged models are passed with --figures and stay out of the repo, like the Mixamo moves.
 
 For each fan variant it writes, into unreal/SourceArt/Crowd/Baked/:
   SM_Crowd_<id>_LOD0..2.fbx  the fan in the rest pose (Unreal: 1 unit = 1 cm, facing +Y). UV channel 1 holds each
@@ -9,14 +14,15 @@ For each fan variant it writes, into unreal/SourceArt/Crowd/Baked/:
   T_Crowd_<id>_Pos.exr       RGB = offset from the rest pose in Unreal cm (half float), one block of rows per frame.
   T_Crowd_<id>_Nrm.png       RGB = vertex normal * 0.5 + 0.5 in Unreal space, same layout.
 and crowd_bake.json: the clips (start frame, frames, seconds, energy band), every variant's files, material slots
-(the pack material each slot reuses, its role for tinting) and rest bounds (Unreal checks its axes against them).
+(each slot's name and its role for colouring) and rest bounds (Unreal checks its axes against them).
 
 Clips are laid out the same in every variant, so one material reads any of them: frame k of clip c sits at rows
 (start_c + k) * R .. (start_c + k) * R + R - 1, R = rows per frame. Bands: 0 calm (walk-in, ballads), 1 groove,
 2 cheer, 3 peak (drops, big hits); the crowd material picks a clip from the show's energy.
 
-Run with a Python that has bpy (Blender as a module); the Mixamo files stay out of the repo:
-    python pipeline/crowd/bake_crowd.py --moves <folder of Mixamo FBX> --work /tmp/crowd_work [--only M01] [--preview DIR]
+Run with a Python that has bpy (Blender as a module):
+    python pipeline/crowd/bake_crowd.py --moves <folder of Mixamo FBX> --figures <folder with the dancers' d1_rig.fbx,
+        d2_rig.fbx> --work /tmp/crowd_work [--only M01 F03] [--preview DIR]
 """
 from __future__ import annotations
 
@@ -33,6 +39,9 @@ import numpy as np
 from mathutils import Matrix, Vector, kdtree
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import women  # noqa: E402  (the crowd women: dancers' figures in concert outfits)
+
 REPO = HERE.parents[1]
 MOTION = REPO / "pipeline/motion"
 CS = REPO / "unreal/SourceArt/Crowd/CitySample"
@@ -52,35 +61,59 @@ CLIPS = {
 # Left out: "Standing Cheering 1/2" (the same file twice) and "Fist Pump" spend half their length crouched, which
 # reads as fans sitting on air in the stands.
 
-# City Sample fans: id, body, top, bottom, shoes. Concert wear: tees and scoop necks, open shirts, jeans.
+# The men (City Sample): id, body, top, bottom, shoes. A night out: button-downs, open shirts over a tee, roll
+# necks and knits, slacks and long dark jeans, loafers and oxfords.
 VARIANTS = [
-    ("M01", "m_tal_nrw", "crewneck", "jeans", "loafers"),
+    ("M01", "m_tal_nrw", "buttonDown", "slacks_belt", "loafers"),
     ("M02", "m_tal_nrw", "buttonOpen", "jeansLong", "oxfords"),
-    ("M03", "m_tal_ovw", "crewneck", "jeansLong_belt", "loafers"),
-    ("M04", "m_tal_ovw", "turtleneck", "jeans", "oxfords"),
-    ("M05", "m_tal_unw", "crewneck", "jeansLong", "oxfords"),
-    ("M06", "m_tal_unw", "buttonOpen", "jeans_belt", "loafers"),
-    ("M07", "m_tal_nrw", "turtleneck", "slacks", "oxfords"),
-    ("M08", "m_tal_ovw", "buttonOpen", "jeans", "loafers"),
-    ("F01", "f_tal_nrw", "scoopneck", "jeans", "dressFlats"),
-    ("F02", "f_tal_nrw", "scoopneck_croppedJacket", "skirt", "dressFlats"),
-    ("F03", "f_tal_ovw", "scoopneck", "jeans_belt", "loafers"),
-    ("F04", "f_tal_ovw", "turtleneck", "jeans", "dressFlats"),
-    ("F05", "f_tal_unw", "scoopneck", "skirt", "dressFlats"),
-    ("F06", "f_tal_unw", "buttonOpen", "jeans", "loafers"),
-    ("F07", "f_tal_nrw", "buttonDown", "slacks", "oxfords"),
-    ("F08", "f_tal_ovw", "scoopneck_croppedJacket", "jeans", "dressFlats"),
+    ("M03", "m_tal_ovw", "buttonDown", "jeansLong_belt", "loafers"),
+    ("M04", "m_tal_ovw", "turtleneck", "slacks", "oxfords"),
+    ("M05", "m_tal_unw", "buttonDown", "slacks", "loafers"),
+    ("M06", "m_tal_unw", "buttonOpen", "jeansLong_belt", "loafers"),
+    ("M07", "m_tal_nrw", "turtleneck", "slacks_belt", "oxfords"),
+    ("M08", "m_tal_ovw", "crewneck", "slacks", "loafers"),
 ]
-# scanned people (Scanned 3D People pack): first name -> sex
+# scanned people (Scanned 3D People pack), whose heads the fans wear: first name -> sex
 SCANNED = {"sophia": "f", "claudia": "f", "carla": "f", "manuel": "m", "nathan": "m", "eric": "m"}
 # hair shells, used only when no scanned heads are available (test bakes)
 HELMETS = {"m": ["Hair_S_CurlyFade_Helmet_LOD5", "Hair_S_AfroFade_Helmet_LOD5", "Hair_S_HairLoss_Helmet_LOD5",
                  "Hair_M_SideSweptFringe_Mesh_LOD5"],
            "f": ["Hair_S_LowPonytail_Helmet_LOD5", "Hair_M_BobCurly_Helmet_LOD5", "Hair_S_Updo_Helmet_LOD5",
                  "Hair_S_Coil_Helmet_LOD5", "Hair_S_Pixie_Mesh_LOD5", "Hair_S_PulledBack_Helmet_LOD5"]}
-ROLES = (("socks", "socks"), ("belt", "belt"), ("body", "skin"), ("hair", "hair"), ("beard", "hair"),
+ROLES = (("w_top", "wtop"), ("w_bottom", "wbottom"), ("w_denim", "wdenim"), ("w_outer", "wouter"), ("w_shoes", "wshoes"),
+         ("socks", "socks"), ("belt", "belt"), ("body", "skin"), ("hair", "hair"), ("beard", "hair"),
          ("mustache", "hair"), ("rp_", "scan"), ("loafers", "shoes"), ("oxfords", "shoes"), ("flats", "shoes"),
          ("jeans", "bottom"), ("slacks", "bottom"), ("skirt", "bottom"), ("jacket", "outer"), ("buttonopen", "outer"))
+
+
+# Where a head meets a bare neck (the women): a plane under the jaw, just under the chin and rising to the nape,
+# given from the tip of the chin. The scanned head is kept above it, the body's own neck below it.
+JAW_SLOPE = 0.35
+
+
+def jaw_plane(chin):
+    """(point, normal up) of the plane under the jaw of a head whose chin is at chin (front is -Y)."""
+    return Vector((chin.x, chin.y + 0.02, chin.z - 0.016)), Vector((0.0, -JAW_SLOPE, 1.0)).normalized()
+
+
+def chin_tip(points, x, neck):
+    """The chin, read off the front profile of the centre line from under the base of the neck up: where the
+    profile first runs 3 cm forward of the hollow of the throat is the underside of the chin. Returns the point
+    1.2 cm above that, as far forward as the chin gets."""
+    step, z0 = 0.006, neck.z - 0.03
+    front = {}
+    for p in points:
+        if z0 <= p.z < z0 + 0.20 and abs(p.x - x) < 0.02 and p.y < neck.y:
+            k = int((p.z - z0) / step)
+            front[k] = min(front.get(k, 1e9), p.y)
+    ks = sorted(front)
+    if len(ks) < 8:
+        raise RuntimeError("no chin found")
+    throat = max(front[k] for k in ks if k * step < 0.09)
+    under = next((k for k in ks if front[k] < throat - 0.03), None)
+    if under is None:
+        raise RuntimeError("no chin found")
+    return Vector((x, min(front[k] for k in ks if under <= k <= under + 5), z0 + under * step + 0.012))
 
 
 def run(cmd):
@@ -162,12 +195,39 @@ def bone_world(arm, name):
     return arm.matrix_world @ arm.data.bones[name].head_local
 
 
+def drop_stitching(o):
+    """Some shirts carry thousands of loose stitch cards (a few vertices each): at crowd detail they cannot be
+    thinned and starve the rest of the mesh, so they go."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    left, small = set(bm.verts), []
+    while left:
+        todo, part = [left.pop()], []
+        while todo:
+            v = todo.pop()
+            part.append(v)
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w in left:
+                    left.discard(w)
+                    todo.append(w)
+        if len(part) < 30:
+            small.append(part)
+    if len(small) > 100:
+        bmesh.ops.delete(bm, geom=[v for part in small for v in part], context="VERTS")
+        bm.to_mesh(o.data)
+        print(f"  {o.name}: {len(small)} loose stitch cards dropped")
+    bm.free()
+
+
 def add_piece(path: Path, arm):
     objs = import_fbx(path)
     meshes = [o for o in objs if o.type == "MESH"]
     for o in meshes:
         keep_world(o, None)
         bind(o, arm)
+        drop_stitching(o)
     drop([o for o in objs if o.type != "MESH"])
     return meshes
 
@@ -180,8 +240,11 @@ def rigid(o, arm, bone):
     bind(o, arm)
 
 
-def scanned_head(path: Path, arm):
-    """The head and neck of a scanned person, moved onto this fan's head bone, following head/neck_01."""
+def scanned_head(path: Path, arm, chin=None):
+    """The head and neck of a scanned person, moved onto this fan's head bone, following head/neck_01.
+    chin (bare shoulders: the women) = where the tip of the chin goes: then only the head is taken, cut under the
+    jaw and closed there with skin, and set chin to chin; the scan's neck and collar stay behind."""
+    collar = chin is None
     objs = import_fbx(path)
     src = main_armature(objs)
     meshes = [o for o in objs if o.type == "MESH"]
@@ -196,62 +259,113 @@ def scanned_head(path: Path, arm):
     # everything above a cut just over the neck bone (face, ears, hair; the shirt collar stays below). Cutting by
     # height, not by bone weights: the scans weight parts of the face to other bones.
     mw = m.matrix_world
-
-    def wanted(p):
-        if p.z >= neck.z + 0.05:                    # the head, face and jaw
-            return (p.xy - src_head.xy).length < 0.25
-        if p.z < neck.z - 0.05:
-            return False
-        t = (p.z - neck.z) / max(src_head.z - neck.z, 1e-6)
-        axis = neck.xy.lerp(src_head.xy, max(0.0, min(1.0, t)))
-        return (p.xy - axis).length < 0.075            # the neck, not the collar or the shoulders around it
-    keep = {v.index for v in m.data.vertices if wanted(mw @ v.co)}
     import bmesh
     bm = bmesh.new()
     bm.from_mesh(m.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in keep], context="VERTS")
+    if collar:
+        def wanted(p):
+            if p.z >= neck.z + 0.05:                    # the head, face and jaw
+                return (p.xy - src_head.xy).length < 0.25
+            if p.z < neck.z - 0.05:
+                return False
+            t = (p.z - neck.z) / max(src_head.z - neck.z, 1e-6)
+            axis = neck.xy.lerp(src_head.xy, max(0.0, min(1.0, t)))
+            return (p.xy - axis).length < 0.075            # the neck, not the collar or the shoulders around it
+        keep = {v.index for v in m.data.vertices if wanted(mw @ v.co)}
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in keep], context="VERTS")
+    else:
+        # bare shoulders: the head alone, cut cleanly along the jaw plane
+        bm.transform(mw)
+        m.matrix_world.identity()
+        tip = chin_tip([v.co for v in bm.verts], src_head.x, neck)
+        co, no = jaw_plane(tip)
+        bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces), dist=1e-5, plane_co=co,
+                               plane_no=no, clear_inner=True, clear_outer=False)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co.xy - src_head.xy).length >= 0.25], context="VERTS")
+        # what the cut left besides the head (tips of the collar and the shoulders) goes: pieces that end below the ears
+        left, low = set(bm.verts), []
+        while left:
+            todo, part = [left.pop()], []
+            while todo:
+                v = todo.pop()
+                part.append(v)
+                for e in v.link_edges:
+                    o = e.other_vert(v)
+                    if o in left:
+                        left.discard(o)
+                        todo.append(o)
+            if max((v.co - co).dot(no) for v in part) < 0.03:      # a sliver along the cut
+                low += part
+        bmesh.ops.delete(bm, geom=low, context="VERTS")
+        # close the cut under the jaw with a skin-coloured face (slot 1, added below)
+        mid = Vector((tip.x, tip.y + 0.085))
+        on = [v for v in bm.verts if abs((v.co - co).dot(no)) < 1e-4 and (v.co.xy - mid).length < 0.095]
+        bmesh.ops.remove_doubles(bm, verts=on, dist=2e-4)
+        rim = [e for e in bm.edges if e.is_boundary and all(abs((v.co - co).dot(no)) < 1e-4 and (v.co.xy - mid).length < 0.095
+                                                            for v in e.verts)]
+        cap = []
+        if rim:
+            hub = bm.verts.new(sum((v.co for e in rim for v in e.verts), Vector()) / (2 * len(rim)))
+            uvl = bm.loops.layers.uv.verify()
+            for e in rim:
+                f = bm.faces.new((e.verts[0], e.verts[1], hub))
+                f.normal_update()
+                if f.normal.z > 0:
+                    f.normal_flip()
+                f.material_index = 1
+                for lp in f.loops:      # a flat UV map of its own (Unreal warns on faces without one)
+                    lp[uvl].uv = (0.5 + (lp.vert.co.x - hub.co.x) * 2.0, 0.5 + (lp.vert.co.y - hub.co.y) * 2.0)
+                cap.append(f)
+        print(f"  head {path.stem}: cut under the jaw, {len(rim)} rim edges closed with {len(cap)} faces")
+        src_head = tip          # from here on the head is placed by its chin
+    if not collar:
+        m.data.materials.append(bpy.data.materials.get("Body") or bpy.data.materials.new("Body"))
     bm.to_mesh(m.data)
     bm.free()
     # scanned rig head bone -> this fan's head bone (the scans and City Sample are both real-scale people)
-    off = bone_world(arm, "head") - src_head
+    off = (bone_world(arm, "head") if collar else chin) - src_head
     m.data.transform(m.matrix_world)
     m.matrix_world.identity()
     m.data.transform(Matrix.Translation(off))
-    # stretch the neck so the scan's neck base lands on this fan's neck base (the City Sample necks are longer)
     hcs, ncs = bone_world(arm, "head"), bone_world(arm, "neck_01")
-    k = (hcs.z - ncs.z) / max(src_head.z - neck.z, 1e-6)
-    lower = 0.0
-    if k > 1.35:   # past that a neck looks drawn out: sit the head lower instead
-        lower = (hcs.z - ncs.z) - 1.35 * (src_head.z - neck.z)
-        k = 1.35
-    print(f"  head {path.stem}: neck stretch x{k:.2f}, head lowered {lower * 100:.1f} cm")
-    top = hcs.z - lower
-    for v in m.data.vertices:
-        v.co.z -= lower
-        if v.co.z < top:
-            t = (top - v.co.z) * k
-            f = min(1.0, (top - v.co.z) / max(src_head.z - neck.z, 1e-6))
-            v.co.z = top - t
-            v.co.x += (ncs.x - hcs.x) * f - (neck.x - src_head.x) * f
-            v.co.y += (ncs.y - hcs.y) * f - (neck.y - src_head.y) * f
     for g in list(m.vertex_groups):
         m.vertex_groups.remove(g)
-    hz = bone_world(arm, "head").z
     gh, gn = m.vertex_groups.new(name="head"), m.vertex_groups.new(name="neck_01")
-    for v in m.data.vertices:   # below the head bone the neck bends with neck_01, above it the head is rigid
-        t = min(1.0, max(0.0, (v.co.z - (hz - 0.06)) / 0.06))
-        gh.add([v.index], t, "REPLACE")
-        if t < 1.0:
-            gn.add([v.index], 1.0 - t, "REPLACE")
+    lower = 0.0
+    if collar:
+        # stretch the neck so the scan's neck base lands on this fan's neck base (the City Sample necks are longer)
+        k = (hcs.z - ncs.z) / max(src_head.z - neck.z, 1e-6)
+        if k > 1.35:   # past that a neck looks drawn out: sit the head lower instead
+            lower = (hcs.z - ncs.z) - 1.35 * (src_head.z - neck.z)
+            k = 1.35
+        print(f"  head {path.stem}: neck stretch x{k:.2f}, head lowered {lower * 100:.1f} cm")
+        top = hcs.z - lower
+        for v in m.data.vertices:
+            v.co.z -= lower
+            if v.co.z < top:
+                t = (top - v.co.z) * k
+                f = min(1.0, (top - v.co.z) / max(src_head.z - neck.z, 1e-6))
+                v.co.z = top - t
+                v.co.x += (ncs.x - hcs.x) * f - (neck.x - src_head.x) * f
+                v.co.y += (ncs.y - hcs.y) * f - (neck.y - src_head.y) * f
+        hz = hcs.z
+        for v in m.data.vertices:   # below the head bone the neck bends with neck_01, above it the head is rigid
+            t = min(1.0, max(0.0, (v.co.z - (hz - 0.06)) / 0.06))
+            gh.add([v.index], t, "REPLACE")
+            if t < 1.0:
+                gn.add([v.index], 1.0 - t, "REPLACE")
+    else:
+        gh.add(list(range(len(m.data.vertices))), 1.0, "REPLACE")    # the whole head moves as one with the jaw
     for mod in list(m.modifiers):
         m.modifiers.remove(mod)
     bind(m, arm)
-    m["skin_rgb"] = skin_tone(m, path, hcs.z - lower)
+    m["skin_rgb"] = skin_tone(m, path, hcs.z - lower) if collar else skin_tone(m, path, hcs.z, face=chin)
     return m
 
 
-def skin_tone(m, path: Path, below_z):
-    """Linear RGB of the scan's neck skin (median of its texture under the neck vertices), for the fan's hands."""
+def skin_tone(m, path: Path, below_z, face=None):
+    """Linear RGB of the scan's neck skin (median of its texture under the neck vertices), for the fan's hands.
+    face = the head joint: read the face instead (cheeks to brow), for a body that shows a lot of skin."""
     tex = SCANS / "Textures" / (path.stem.replace("_ue4", "") + "_dif.png")
     uv = m.data.uv_layers[0] if m.data.uv_layers else None
     if not tex.exists() or uv is None:
@@ -260,12 +374,19 @@ def skin_tone(m, path: Path, below_z):
     w, h = img.size
     px = np.array(img.pixels[:], np.float32).reshape(h, w, 4)
     bpy.data.images.remove(img)
-    neck = {v.index for v in m.data.vertices if v.co.z < below_z - 0.03}
+    if face is None:
+        neck = {v.index for v in m.data.vertices if v.co.z < below_z - 0.03}
+    else:   # face = the chin: the forehead above it (the cheeks and mouth sit over dense inner geometry: teeth, eyes)
+        neck = {v.index for v in m.data.vertices
+                if face.z + 0.125 < v.co.z < face.z + 0.165 and v.co.y < face.y + 0.03 and abs(v.co.x - face.x) < 0.04}
     samples = [px[min(h - 1, int(l.uv[1] * h)), min(w - 1, int(l.uv[0] * w)), :3]
                for lp, l in zip(m.data.loops, uv.data) if lp.vertex_index in neck]
     if len(samples) < 10:
+        print(f"  {path.stem}: only {len(samples)} skin samples, default tone")
         return [0.45, 0.3, 0.22]
     srgb = np.median(np.array(samples), 0)
+    if face is not None:
+        print(f"  {path.stem}: face tone from {len(samples)} samples, sRGB {[round(float(c), 2) for c in srgb]}")
     lin = np.where(srgb <= 0.04045, srgb / 12.92, ((srgb + 0.055) / 1.055) ** 2.4)
     return [round(float(c), 4) for c in lin]
 
@@ -312,7 +433,22 @@ def merge_slots(ob):
     me.update()
 
 
+def drop_loose(ob):
+    """Vertices and edges no face uses. Thinning a mesh of many small pieces (buttons, belt loops, collar tips)
+    collapses the smallest of them to bare points; left in, they count toward the target and the body's real faces
+    are thinned again and again to make up for them."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.data.update()
+
+
 def decimate(ob, target):
+    drop_loose(ob)
     n = len(ob.data.vertices)
     if n <= target:
         return
@@ -327,6 +463,7 @@ def decimate(ob, target):
         while ob.modifiers[0].name != mod.name:
             bpy.ops.object.modifier_move_up(modifier=mod.name)
         bpy.ops.object.modifier_apply(modifier=mod.name)
+        drop_loose(ob)
 
 
 def world_coords(ob, evaluated=True):
@@ -418,7 +555,7 @@ def export_mesh(ob, path: Path, uv_addr):
     ob.select_set(True)
     bpy.context.view_layer.objects.active = ob
     bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, apply_unit_scale=True, axis_forward="-Y", axis_up="Z",
-                             mesh_smooth_type="OFF", add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False,
+                             mesh_smooth_type="EDGE", add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False,
                              use_mesh_modifiers=False, bake_anim=False)
 
 
@@ -459,22 +596,6 @@ def build_variant(vid, body, top, bottom, shoes, head, hair, clips_by_rig, sex):
     ob.name = f"SM_Crowd_{vid}"
     if skin:
         ob["skin_rgb"] = skin
-    return arm, ob
-
-
-def build_scan(vid, path: Path):
-    """A whole scanned person (their own skeleton and photo texture)."""
-    reset()
-    objs = import_fbx(path)
-    arm = main_armature(objs)
-    meshes = [o for o in objs if o.type == "MESH"]
-    keep_world(arm, None)
-    for o in meshes:
-        keep_world(o, None)
-        bind(o, arm)
-    drop([o for o in objs if o.type != "MESH" and o is not arm])
-    ob = join(meshes, arm)
-    ob.name = f"SM_Crowd_{vid}"
     return arm, ob
 
 
@@ -551,7 +672,7 @@ def bake(vid, arm, ob, clip_files, out: Path, preview: Path | None):
     return {"id": vid, "lods": lods, "pos": f"T_Crowd_{vid}_Pos.exr", "nrm": f"T_Crowd_{vid}_Nrm.png", "rowsPerFrame": R,
             "height": H, "slots": [{"name": s, "role": role_of(s)} for s in slots],
             "boundsUE_cm": [[round(float(v), 1) for v in ue.min(0)], [round(float(v), 1) for v in ue.max(0)]],
-            "skinRGB": list(ob["skin_rgb"]) if "skin_rgb" in ob else None,
+            "skinRGB": list(ob["skin_rgb"]) if "skin_rgb" in ob else None, "skinExact": bool(ob.get("skin_exact", False)),
             "maxOffset_cm": round(float(max(np.abs(d).max() for d, _ in frames) * 100.0), 1), "clips": table}
 
 
@@ -585,7 +706,8 @@ def render_preview(vid, ob, frames, table, rest, folder: Path):
         m = bpy.data.materials.new(f"prev{i}")
         m.diffuse_color = {"skin": (0.62, 0.42, 0.32, 1), "scan": (0.6, 0.45, 0.38, 1), "hair": (0.05, 0.04, 0.03, 1),
                            "bottom": (0.1, 0.16, 0.3, 1), "shoes": (0.05, 0.05, 0.05, 1),
-                           "outer": (0.35, 0.33, 0.3, 1)}.get(role_of(s.material.name if s.material else ""), (0.5, 0.06, 0.06, 1))
+                           "outer": (0.35, 0.33, 0.3, 1), "wtop": (0.8, 0.02, 0.22, 1), "wbottom": (0.02, 0.02, 0.02, 1),
+                           "wdenim": (0.16, 0.26, 0.42, 1), "wouter": (0.8, 0.8, 0.78, 1), "wshoes": (0.02, 0.02, 0.02, 1)}.get(role_of(s.material.name if s.material else ""), (0.5, 0.06, 0.06, 1))
         m.use_nodes = True
         m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = m.diffuse_color
         s.material = m
@@ -607,37 +729,41 @@ def render_preview(vid, ob, frames, table, rest, folder: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--moves", required=True, type=Path, help="folder with Rob's Mixamo FBX (kept out of the repo)")
+    ap.add_argument("--figures", type=Path, help="folder with the dancers' rigged models (kept out of the repo)")
     ap.add_argument("--work", type=Path, default=Path("/tmp/crowd_work"))
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--preview", type=Path)
-    ap.add_argument("--no-scans", action="store_true", help="test bake: hair shells instead of scanned heads")
+    ap.add_argument("--no-scans", action="store_true", help="test bake of the men: hair shells instead of scanned heads")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else None)
     a.work.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     people = {} if a.no_scans else {re.match(r"rp_([a-z]+)_", p.name).group(1): p
                                      for p in sorted((SCANS / "People").glob("rp_*_rigged_*.fbx")) if "mobile" not in p.name.lower()}
     heads = {"m": [p for k, p in people.items() if SCANNED.get(k) == "m"], "f": [p for k, p in people.items() if SCANNED.get(k) == "f"]}
-    rig_files = {body: CS / ("Male" if body[0] == "m" else "Female") / f"{body}_body.fbx" for _v, body, *_ in VARIANTS}
-    rig_files.update({f"rp_{name}": p for name, p in people.items()})
+    rig_files = {body: CS / "Male" / f"{body}_body.fbx" for _v, body, *_ in VARIANTS}
     clips = {}
     man_path = OUT / "crowd_bake.json"
     man = json.loads(man_path.read_text()) if man_path.exists() and a.only else {"variants": []}
     done = {v["id"]: v for v in man["variants"]}
-    counters = {"m": 0, "f": 0}
     jobs = []
-    for vid, body, top, bottom, shoes in VARIANTS:
-        sex = body[0]
-        k = counters[sex]
-        counters[sex] += 1
-        head = heads[sex][k % len(heads[sex])] if heads[sex] else None
-        hair = None if head else HELMETS[sex][k % len(HELMETS[sex])]
-        jobs.append((vid, lambda vid=vid, body=body, top=top, bottom=bottom, shoes=shoes, head=head, hair=hair, sex=sex:
-                     build_variant(vid, body, top, bottom, shoes, head, hair, clips, sex), body,
+    for k, (vid, body, top, bottom, shoes) in enumerate(VARIANTS):
+        head = heads["m"][k % len(heads["m"])] if heads["m"] else None
+        hair = None if head else HELMETS["m"][k % len(HELMETS["m"])]
+        jobs.append((vid, lambda vid=vid, body=body, top=top, bottom=bottom, shoes=shoes, head=head, hair=hair:
+                     build_variant(vid, body, top, bottom, shoes, head, hair, clips, "m"), body,
                      {"body": body, "top": top, "bottom": bottom, "shoes": shoes,
                       "head": head.stem if head else None, "hair": hair}))
-    for i, (name, p) in enumerate(people.items(), 1):
-        vid = f"S{i:02d}"
-        jobs.append((vid, lambda vid=vid, p=p: build_scan(vid, p), f"rp_{name}", {"scan": p.stem}))
+    me = sys.modules[__name__]
+    for k, vid in enumerate(sorted(women.LOOKS)):
+        if a.only and vid not in a.only:
+            continue
+        if not a.figures or not heads["f"]:
+            raise SystemExit(f"{vid}: the women need --figures (the dancers' rigged models) and the scanned heads")
+        name, _hz, outfit = women.LOOKS[vid]
+        head = heads["f"][k % len(heads["f"])]
+        rig_files[f"w_{name}"] = a.figures / women.FIGURES[name]
+        jobs.append((vid, lambda vid=vid, head=head: women.build(me, vid, a.figures, head), f"w_{name}",
+                     {"figure": name, "outfit": [g[0] for g in outfit], "head": head.stem}))
     jobs = [j for j in jobs if not a.only or j[0] in a.only]
     clips = prepare_clips(a.moves, a.work, {j[2]: rig_files[j[2]] for j in jobs})
     for vid, make, rig, info in jobs:

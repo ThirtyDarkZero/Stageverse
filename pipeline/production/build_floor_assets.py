@@ -4,14 +4,19 @@ Builds, in the venue frame (kit metres: field centre at the origin, +x toward th
   floor-relative (Z = 0 is the top of the floor):
     SM_Prod_FloorChairs   every reserved floor chair: white plastic folding chair on a steel frame, ganged in rows
     SM_Prod_Barricade     aluminium crowd barrier sections (1 m) with the crowd-side base plate and pit-side step
-    SM_Prod_FOH           mix riser, black tent, sound / lighting / video desks and racks
+    SM_Prod_FOH           front of house (foh_kit.py): two-level mix riser under a truss roof, StageVerse branding,
+                          sound, lighting, video, show-call and effects positions, racks, cases, barricade ring
+    SM_Prod_VIP           the StageVerse VIP riser behind front of house (vip_kit.py): three carpeted decks with
+                          drink rails, a bar and a lounge, the way in under a truss arch, and the support of its screen
     SM_Prod_CamRiser      scaffold camera riser with handrails, stairs and two long-lens cameras
     SM_Prod_ADA           wheelchair platforms with rails and 1:12 ramps
   venue frame (absolute heights):
     SM_Prod_KillDrape     black masking drape laid over every killed seat (behind the stage line, IMAG/PA kills)
 
 Material slots (assigned to StageVerse master materials in Unreal by unreal/Scripts/build_production.py):
-  ChairPlastic, Steel, Aluminium, DeckBlack, TentFabric, Drape, Console, Glass
+  ChairPlastic, Steel, Aluminium, DeckBlack, TentFabric, Drape, Console, Glass; and with their own materials:
+  Screen (lit control screens), WorkLight, EdgeLight, BrandBanner, BrandScrim, BrandVIP (printed StageVerse
+  panels), BrandCase (the StageVerse stencil on road cases); VipCarpet, VipGold, VipLeather
 
 Exported like pipeline/venues/stadium_prep.py (apply_unit_scale, -Y forward, Z up) so the parts land in the same
 frame as the venue. Run with Blender's Python module (bpy 5.0.1):
@@ -26,10 +31,17 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 REPO = Path(__file__).resolve().parents[2]
 SLOTS = ["ChairPlastic", "Steel", "Aluminium", "DeckBlack", "TentFabric", "Drape", "Console", "Glass", "SeatPlastic", "SeatFrame",
          "SteelBlack", "Ballast", "Chain", "Motor", "PABox", "PAGrille", "Skirt", "Tape", "CableRamp",
-         "Fixture", "Lens", "Beam", "LowFog"]
+         "Fixture", "Lens", "Beam", "LowFog",
+         # lit and printed finishes (their own materials in Unreal): control screens, work and edge lights, branding
+         "Screen", "WorkLight", "EdgeLight", "BrandBanner", "BrandScrim",
+         # the VIP riser's finishes, its print, and the stencil on the road cases
+         "VipCarpet", "VipGold", "VipLeather", "BrandVIP", "BrandCase"]
 M = {n: i for i, n in enumerate(SLOTS)}
 
 
@@ -38,13 +50,42 @@ class Mesh:
 
     def __init__(self):
         self.v, self.f, self.m = [], [], []
+        self.t = {}     # explicit UVs for some vertex blocks: {index into self.v: (n, 2)}; the rest get box UVs
         self.n = 0
 
-    def add(self, verts, faces, mat):
+    def add(self, verts, faces, mat, uv=None):
+        if uv is not None:
+            self.t[len(self.v)] = np.asarray(uv, float)
         self.v.append(np.asarray(verts, float))
         self.f.append(np.asarray(faces, int) + self.n)
         self.m.append(np.full(len(faces), M[mat]))
         self.n += len(verts)
+
+    def quad(self, p, mat, uv=((0, 0), (1, 0), (1, 1), (0, 1)), both=False):
+        """A flat panel from four corners (bottom left, bottom right, top right, top left as seen from its face) with
+        its own UVs: a printed banner or a screen. both: readable from behind too (mirrored there)."""
+        self.add(p, [[0, 1, 2], [0, 2, 3]], mat, uv)
+        if both:
+            self.add([p[1], p[0], p[3], p[2]], [[0, 1, 2], [0, 2, 3]], mat, [uv[1], uv[0], uv[3], uv[2]])
+
+    def take(self, other):
+        """Everything in another Mesh, as it stands."""
+        for k, uv in other.t.items():
+            self.t[len(self.v) + k] = uv
+        self.v += other.v
+        self.f += [f + self.n for f in other.f]
+        self.m += other.m
+        self.n += other.n
+
+    def uvs(self):
+        """(n, 2) explicit UVs, NaN where the box UVs apply."""
+        out = np.full((self.n, 2), np.nan)
+        at = 0
+        for k, v in enumerate(self.v):
+            if k in self.t:
+                out[at:at + len(v)] = self.t[k]
+            at += len(v)
+        return out
 
     def box(self, c, s, mat, rot=None):
         """Axis box at centre c, size s; rot: optional 3x3 applied about c."""
@@ -86,9 +127,12 @@ class Mesh:
         V = np.concatenate(other.v)
         F = np.concatenate(other.f)
         Mm = np.concatenate(other.m)
+        T = other.uvs() if other.t else None
         for x, y, z, yaw in xforms:
             c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
             R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+            if T is not None:
+                self.t[len(self.v)] = T
             self.v.append(V @ R.T + [x, y, z])
             self.f.append(F + self.n)
             self.m.append(Mm)
@@ -130,30 +174,36 @@ def barricade_section():
 
 
 def foh(c):
-    """Mix riser 10 x 14 m at 0.6 m with a black tent, three desks and racks. c = (x, y)."""
-    m = Mesh()
-    x, y = c
-    W, D, H = 10.0, 14.0, 0.6
-    m.box((x, y, H / 2), (W, D, H), "DeckBlack")
-    for sx in (-1, 1):
-        for sy in (-1, 0, 1):
-            m.beam((x + sx * W / 2, y + sy * D / 2, H), (x + sx * W / 2, y + sy * D / 2, H + 3.0), 0.06, "Steel")
-    # pitched roof: two slopes along y
-    for s in (-1, 1):
-        a = math.atan2(1.2, W / 2)
-        R = np.array([[math.cos(a), 0, s * math.sin(a)], [0, 1, 0], [-s * math.sin(a), 0, math.cos(a)]])  # slopes down outward
-        m.box((x + s * W / 4, y, H + 3.0 + 0.6), (math.hypot(W / 2, 1.2), D + 0.4, 0.03), "TentFabric", R)
-    for s in (-1, 1):  # side walls on the back half of the short ends, back wall; open toward the stage
-        m.box((x + W / 4, y + s * D / 2, H + 1.5), (W / 2, 0.02, 3.0), "TentFabric")
-    m.box((x + W / 2, y, H + 1.5), (0.02, D, 3.0), "TentFabric")
-    for k, (dy, w) in enumerate(((-4.0, 2.4), (0.0, 3.2), (4.0, 2.4))):  # video, sound, lighting desks facing the stage
-        m.box((x - 1.5, y + dy, H + 0.45), (1.0, w, 0.9), "Console")
-        a = math.radians(-15)
-        R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-        m.box((x - 1.55, y + dy, H + 0.93), (1.05, w, 0.04), "Console", R)
-        m.box((x - 1.2, y + dy, H + 1.25), (0.08, w * 0.6, 0.45), "Glass")         # monitors
-    for k in range(6):
-        m.box((x + 3.8, y - 5 + k * 2.0, H + 0.9), (0.8, 0.6, 1.8), "Console")      # racks
+    """Front of house at c = (x, y): the two-level mix riser, its roof, branding and every position (foh_kit.py)."""
+    import sys
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import foh_kit
+    return foh_kit.build(Mesh, c)
+
+
+def vip(item, screen):
+    """The StageVerse VIP riser behind front of house and the support of its screen (vip_kit.py)."""
+    import sys
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import vip_kit
+    return vip_kit.build(Mesh, item, screen)
+
+
+def vip_screen_led(screen):
+    """The lit face of the screen at the VIP riser: its own LED mesh (four UV sets, like every screen in the
+    building), facing the riser (+X) and carrying the show's whole camera picture."""
+    import numpy as np
+    import build_bowl_assets as bba
+    m = bba.LedMesh()
+    x, y, w, h, z0 = screen["x"], screen["y"], screen["w"], screen["h"], screen["z"]
+    y0, y1 = y - w / 2, y + w / 2
+    q = np.array([(x, y0, z0), (x, y1, z0), (x, y1, z0 + h), (x, y0, z0 + h)], float)
+    feed = lambda s, z: (s / w, (z - z0) / h)
+    bba.led_face(m, q, np.array([1.0, 0, 0]), 0.03, 0.0, (z0, z0), ((y0 + 45.0) / 90.0, (y1 + 45.0) / 90.0), feed)
     return m
 
 
@@ -247,7 +297,12 @@ def to_blender(name, mesh):
     ax = np.repeat(np.argmax(np.abs(nrm), 1), 3)
     u = np.where(ax == 0, co[:, 1], co[:, 0])
     v = np.where(ax == 2, co[:, 1], co[:, 2])
-    uv.data.foreach_set("uv", np.c_[u, v].astype(np.float32).ravel())
+    box_uv = np.c_[u, v]
+    own = mesh.uvs()[F.ravel()] if getattr(mesh, "t", None) else None
+    if own is not None:                       # panels that bring their own UVs (branding, screens)
+        keep = ~np.isnan(own[:, 0])
+        box_uv[keep] = own[keep]
+    uv.data.foreach_set("uv", box_uv.astype(np.float32).ravel())
     # drop material slots that are not used so Unreal gets only real ones
     for i in reversed(range(len(SLOTS))):
         if i not in used:
@@ -302,14 +357,12 @@ def main() -> None:
     items = {i["kind"]: i for i in floor["items"]}
     parts["SM_Prod_FOH"] = (foh((items["foh_riser"]["x"], items["foh_riser"]["y"])), "floor")
     parts["SM_Prod_CamRiser"] = (cam_riser((items["camera_riser"]["x"], items["camera_riser"]["y"])), "floor")
+    if "vip_riser" in items:
+        parts["SM_Prod_VIP"] = (vip(items["vip_riser"], items["vip_screen"]), "floor")
     adam = Mesh()
     for p in floor["items"]:
         if p["kind"] == "ada_platform":
-            part = ada((p["x"], p["y"]))
-            adam.v += part.v
-            adam.f += [f + adam.n for f in part.f]
-            adam.m += part.m
-            adam.n += part.n
+            adam.take(ada((p["x"], p["y"])))
     parts["SM_Prod_ADA"] = (adam, "floor")
     parts["SM_Prod_KillDrape"] = (drape(seats, floor["productionKills"]["seats"]), "venue")
 
@@ -328,6 +381,18 @@ def main() -> None:
         manifest["parts"].append({"file": f.name, "frame": frame, "tris": int(tris), "slots": [m.name for m in ob.data.materials],
                                   "bbox_m": [[round(float(v), 2) for v in V.min(0)], [round(float(v), 2) for v in V.max(0)]]})
         print(f"{name}: {tris:,} tris -> {f}")
+    if "vip_screen" in items:   # an LED face like the building's screens: placed by the LED step, not the floor step
+        import numpy as np
+        import build_bowl_assets as bba
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o, do_unlink=True)
+        led = vip_screen_led(items["vip_screen"])
+        ob, tris = bba.led_to_blender("SM_Prod_VIPScreenLED", led, "LED")
+        bba.export(ob, out / "SM_Prod_VIPScreenLED.fbx")
+        V = np.array(led.v)
+        manifest["led"] = [{"file": "SM_Prod_VIPScreenLED.fbx", "frame": "floor", "tris": tris, "role": "VIPScreenLED",
+                            "bbox_m": [[round(float(v), 2) for v in V.min(0)], [round(float(v), 2) for v in V.max(0)]]}]
+        print(f"SM_Prod_VIPScreenLED: {tris} tris")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
 

@@ -760,7 +760,14 @@ def stage_export(work):
 # ---------------- preview ----------------
 SHOTS = {"front34": ((4.6, -3.6, 1.25), (0.1, 0, 0.5), 45), "rear34": ((-4.6, 3.6, 1.35), (-0.1, 0, 0.5), 45),
          "side": ((0.0, 7.5, 0.75), (0, 0, 0.52), 50), "front": ((7.0, 0.0, 0.75), (0, 0, 0.52), 60),
-         "rear": ((-7.0, 0.0, 0.8), (0, 0, 0.52), 60), "high": ((3.2, 2.6, 3.4), (0, 0, 0.4), 40)}
+         "rear": ((-7.0, 0.0, 0.8), (0, 0, 0.52), 60), "high": ((3.2, 2.6, 3.4), (0, 0, 0.4), 40),
+         "cabin": ((2.5, -2.3, 1.75), (0.25, 0, 0.62), 60), "door": ((0.45, -2.6, 1.15), (0.2, 0, 0.66), 50)}
+# the car with a cabin: what its other material slots wear in the preview (as unreal/Scripts/build_obsidian.py dresses them)
+PREVIEW_LOOKS = {"CarGlass": dict(color=(0.01, 0.012, 0.015), rough=0.03, alpha=0.6),
+                 "V8_Interior": dict(color=(0.012, 0.012, 0.013), rough=0.6),
+                 "V8_Leather": dict(color=(0.42, 0.25, 0.13), rough=0.55),
+                 "V8_Bronze": dict(color=(0.50, 0.36, 0.22), rough=0.35, metal=1.0),
+                 "V8_Screen": dict(color=(0.01, 0.01, 0.012), rough=0.2, emit=2.0, emit_color=(0.25, 0.55, 1.0))}
 
 
 def preview(path, shots, samples=64, clay=False):
@@ -769,10 +776,15 @@ def preview(path, shots, samples=64, clay=False):
     reset()
     bpy.ops.import_scene.fbx(filepath=str(OUT / "SM_Obsidian_V8.fbx"))
     ob = next(o for o in bpy.data.objects if o.type == "MESH")
-    mat = bpy.data.materials.new("CarCapturePreview")
+    mat = bpy.data.materials.new("PreviewCarCapture")
     mat.use_nodes = True
-    ob.data.materials.clear()
-    ob.data.materials.append(mat)
+    skins = [i for i, m in enumerate(ob.data.materials) if m and m.name.startswith("CarCapture")]
+    if len(ob.data.materials) > 1 and skins:        # the car with a cabin: the body's slot wears the textures,
+        for i in skins:                             # the glass and the cabin their own finishes (PREVIEW_LOOKS)
+            ob.data.materials[i] = mat
+    else:
+        ob.data.materials.clear()
+        ob.data.materials.append(mat)
     nt = mat.node_tree
     b = nt.nodes["Principled BSDF"]
     if clay:
@@ -795,7 +807,7 @@ def preview(path, shots, samples=64, clay=False):
         b.inputs["Emission Strength"].default_value = 6.0
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0))
     bpy.context.active_object.data.materials.append(bpy.data.materials.new("Floor"))
-    bu.look({"Floor": dict(color=(0.02, 0.02, 0.02), rough=0.32)})
+    bu.look(dict(PREVIEW_LOOKS, Floor=dict(color=(0.02, 0.02, 0.02), rough=0.32)))
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"

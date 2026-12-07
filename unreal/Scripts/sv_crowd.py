@@ -1,15 +1,20 @@
 """The sold-out stadium crowd for build_production.py --steps crowd (UE 5.3, no Nanite).
 
-Reads the bake from pipeline/crowd/bake_crowd.py (unreal/SourceArt/Crowd/Baked/crowd_bake.json): 22 fans, each a
-static mesh with 3 LODs plus a pair of vertex animation textures (VAT) holding 10 crowd moves. One material,
+Reads the bake from pipeline/crowd/bake_crowd.py (unreal/SourceArt/Crowd/Baked/crowd_bake.json): 20 fans (8 men
+dressed for a night out, 12 women on the dancers' figures in concert outfits), each a static mesh with 3 LODs plus
+a pair of vertex animation textures (VAT) holding 8 crowd moves. One material,
 M_CrowdVAT, plays them on the GPU:
   - which move: MPC_ShowLights CrowdEnergy (keyed per section by the lighting script) picks the energy band
     (calm, groove, cheer, peak) with each fan's own temperament, and CrowdHit (the blinder hits) sends the keen half
     into the peak moves (jumps, arms up);
   - when: locked to the show's beat clock (Beat / BPM / FreeRun, like the LED and the lights), so claps and jumps
     land on the music, each fan offset by whole beats so the house doesn't move as one;
-  - colour: every fan's clothes take a colour from a concert-crowd palette per instance, skin matches the scanned
-    face, scanned people and faces use their photo texture.
+  - colour: every fan's clothes take a colour from a palette per instance and per role (the men's and the women's
+    garments have their own roles and palettes), skin matches the scanned face, faces use their photo texture;
+  - depth: a packed crowd shades itself, so each fan is full colour at head and shoulders and falls away below the
+    chest (the shadows are off for speed, this stands in for them), and whatever faces the stage picks up the light
+    of the big screens (LedBright), fading with distance: from behind, the floor reads as dark figures with lit edges.
+Phone lights: a small light above a share of the fans (Prod_CrowdPhones), most of them out in the quiet songs.
 Places a fan at every sold bowl seat (standing at the seat, facing the way it faces; side-view seats sold, killed
 seats and production kills empty) and on the floor (every chair, the GA pits at 2.5 people per square metre),
 as Hierarchical Instanced Static Mesh components under Prod_CrowdBowl and Prod_CrowdFloor.
@@ -22,20 +27,52 @@ import random
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SRC = os.path.join(REPO, "unreal/SourceArt/Crowd")
 DEST = "/Game/Production/Crowd"
-ROLES = {"top": 0, "outer": 1, "bottom": 2, "shoes": 3, "socks": 4, "belt": 5, "skin": 6, "scan": 7, "hair": 8}
-# linear colours, picked per fan and per role. A concert crowd: lots of black and white tees, denim, sneakers.
+ROLES = {"top": 0, "outer": 1, "bottom": 2, "shoes": 3, "socks": 4, "belt": 5, "skin": 6, "scan": 7, "hair": 8,
+         "wtop": 9, "wbottom": 10, "wdenim": 11, "wouter": 12, "wshoes": 13}
+# linear colours, picked per fan and per role. Rob, 2026-12-06: the men are dressed for a night out (shirts, knits,
+# slacks, dark denim, dress shoes), the women in concert outfits (the w... roles: fitted tops, minis, shorts, leather,
+# boots). Black and white lead, with a few strong colours.
 PALETTE = {
-    "top": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.75, 0.75, 0.73), (0.20, 0.20, 0.21), (0.40, 0.02, 0.03),
-            (0.012, 0.02, 0.07), (0.06, 0.07, 0.03), (0.60, 0.30, 0.42), (0.55, 0.40, 0.08), (0.03, 0.03, 0.035),
-            (0.70, 0.05, 0.25), (0.05, 0.16, 0.30)],
-    "outer": [(0.05, 0.08, 0.14), (0.012, 0.012, 0.012), (0.22, 0.15, 0.08), (0.10, 0.10, 0.10), (0.16, 0.03, 0.03)],
-    "bottom": [(0.03, 0.05, 0.11), (0.05, 0.08, 0.15), (0.012, 0.012, 0.014), (0.02, 0.03, 0.06), (0.22, 0.18, 0.11),
-               (0.10, 0.10, 0.11), (0.08, 0.11, 0.18)],
-    "shoes": [(0.70, 0.70, 0.68), (0.012, 0.012, 0.012), (0.08, 0.04, 0.02), (0.55, 0.55, 0.55), (0.15, 0.02, 0.02)],
-    "socks": [(0.70, 0.70, 0.70), (0.012, 0.012, 0.012)],
-    "belt": [(0.03, 0.015, 0.008), (0.012, 0.012, 0.012)],
+    # no khaki, mustard, olive or brown: mixed over 100,000 people those are what turn a crowd to mud
+    "top": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.78, 0.78, 0.76), (0.72, 0.72, 0.72),
+            (0.70, 0.66, 0.56), (0.05, 0.05, 0.055), (0.20, 0.004, 0.02), (0.008, 0.016, 0.085), (0.006, 0.07, 0.05),
+            (0.012, 0.012, 0.014), (0.30, 0.42, 0.62), (0.62, 0.36, 0.40)],
+    "outer": [(0.012, 0.012, 0.012), (0.014, 0.014, 0.016), (0.78, 0.78, 0.76), (0.70, 0.66, 0.56), (0.008, 0.016, 0.085),
+              (0.20, 0.004, 0.02), (0.05, 0.05, 0.055)],
+    "bottom": [(0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.02, 0.03, 0.06), (0.012, 0.012, 0.014), (0.03, 0.03, 0.034),
+               (0.012, 0.018, 0.04), (0.62, 0.58, 0.48)],
+    "shoes": [(0.012, 0.012, 0.012), (0.014, 0.012, 0.011), (0.05, 0.022, 0.012), (0.72, 0.72, 0.70), (0.012, 0.012, 0.012)],
+    "socks": [(0.012, 0.012, 0.012), (0.70, 0.70, 0.70)],
+    "belt": [(0.014, 0.012, 0.010), (0.012, 0.012, 0.012)],
     "hair": [(0.012, 0.008, 0.005), (0.05, 0.03, 0.015), (0.20, 0.12, 0.05)],
+    "wtop": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.80, 0.80, 0.78), (0.76, 0.76, 0.76),
+             (0.80, 0.02, 0.22), (0.55, 0.008, 0.02), (0.60, 0.60, 0.63), (0.85, 0.42, 0.55), (0.02, 0.10, 0.60),
+             (0.012, 0.012, 0.014), (0.70, 0.52, 0.20), (0.01, 0.30, 0.16)],
+    "wbottom": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.014, 0.014, 0.016), (0.80, 0.80, 0.78), (0.80, 0.02, 0.22),
+                (0.55, 0.008, 0.02), (0.60, 0.60, 0.63), (0.012, 0.012, 0.014)],
+    "wdenim": [(0.16, 0.26, 0.42), (0.08, 0.14, 0.27), (0.30, 0.42, 0.58), (0.78, 0.78, 0.76), (0.014, 0.014, 0.016),
+               (0.04, 0.07, 0.15)],
+    "wouter": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.80, 0.80, 0.78), (0.80, 0.02, 0.22), (0.45, 0.006, 0.02),
+               (0.60, 0.60, 0.63)],
+    "wshoes": [(0.010, 0.010, 0.011), (0.012, 0.012, 0.014), (0.80, 0.80, 0.78), (0.60, 0.60, 0.63), (0.42, 0.24, 0.12),
+               (0.80, 0.02, 0.22), (0.012, 0.012, 0.014)],
 }
+# how matt each role is (the rest use the material's 0.75): leather, satin, patent and sequins catch the light
+ROUGH = {"wtop": 0.5, "wbottom": 0.38, "wouter": 0.42, "wshoes": 0.35, "shoes": 0.45, "top": 0.62}
+SHADE = 0.72          # how far a fan's colour falls away from the shoulders down (0 = not at all)
+GLOW = 0.5            # screen light on what faces the stage, at the stage (nits per unit of colour, at LedBright 1)
+GLOW_REACH_M = 60.0   # ... and the distance at which it has halved
+GLOW_TINT = (0.78, 0.88, 1.0)
+PHONE_SHARE = {"Floor": 0.16, "Bowl": 0.07}   # fans holding a phone light up
+PHONE_BRIGHT = 12.0
+
+
+def skin_tone(rgb):
+    """The tone the bake read off a scanned neck sits in shadow: far too red. Real skin keeps green above about 0.56
+    of red and blue above about 0.38, from the lightest to the darkest, so lift the two to there."""
+    r, g, b = (float(x) for x in rgb)
+    return (r, max(g, 0.56 * r), max(b, 0.38 * r))
+
 
 VAT_HLSL = r"""
 // which move, which frame: the show clock and the crowd's energy, per fan
@@ -65,9 +102,25 @@ COLOR_HLSL = r"""
 // clothes: a palette colour per fan and role; skin: the face's tone; scans: their photo
 float r = frac(Rnd * (17.0 + Role * 7.31) + Role * 0.173);
 %(PAL)s
-if (Role > 6.5) return Photo;
-if (Role > 5.5) return Skin;
-return col;
+if (abs(Role - 7.0) < 0.5) col = Photo;
+else if (abs(Role - 6.0) < 0.5) col = Skin;
+// a packed crowd shades itself: full colour at head and shoulders, falling away below the chest
+return col * lerp(1.0 - Shade, 1.0, smoothstep(0.34, 0.80, H));
+"""
+GLOW_HLSL = r"""
+// the big screens light the house: what faces the stage picks it up, fading with distance
+float3 toS = Stage - WP;
+float d = max(length(toS), 1.0);
+float wrap = saturate(dot(normalize(N), toS / d) * 0.7 + 0.3);
+float reach = d / (Reach * 100.0);
+return Base * Tint * (Glow * Led * wrap * wrap / (1.0 + reach * reach));
+"""
+PHONE_HLSL = r"""
+// a phone light: most of them out in the quiet songs, a few always filming; each flickers as the hand moves
+float share = max(0.15, 1.0 - abs(Energy - 0.42) / 0.35);
+float on = step(frac(Rnd * 7.13 + 0.29), share);
+float tw = 0.72 + 0.28 * sin(Time * (1.7 + 2.9 * frac(Rnd * 31.7)) + Rnd * 61.0);
+return float4(Tint * (Bright * tw * on), on);
 """
 
 
@@ -123,12 +176,35 @@ def import_texture(h, path, name, hdr):
     return tex
 
 
+def seed_new_fan(h, name):
+    """A fan the project has not held before starts as a copy of one it has, and the import then replaces the copy.
+    On Rob's Mac (2026-12-07) the eight fans that already existed re-imported cleanly and the first brand-new one
+    (F09) took the editor down inside the import; a copy puts every fan on the path that is known to work."""
+    eal = h.unreal.EditorAssetLibrary
+    path = f"{DEST}/Meshes/{name}"
+    if eal.does_asset_exist(path):
+        return
+    donors = sorted(str(p).split(".")[0] for p in eal.list_assets(f"{DEST}/Meshes", False, False)
+                    if str(p).split("/")[-1].startswith("SM_Crowd_"))
+    if not donors:
+        return                      # a first build: nothing to copy, a plain import (as on 2026-12-01)
+    try:
+        if eal.duplicate_asset(donors[0], path):
+            eal.save_asset(path, False)
+            h.log(f"crowd: {name} is new here: started from a copy of {donors[0].split('/')[-1]}")
+    except Exception as exc:
+        h.warn(f"crowd: could not start {name} from a copy ({exc}); importing it fresh")
+
+
 def import_fan(h, v):
     """LOD0 import, then the baked LOD1/2 in place of auto-reduced ones (they share LOD0's texture addresses)."""
     unreal = h.unreal
     base = os.path.join(SRC, "Baked")
     name = f"SM_Crowd_{v['id']}"
-    mesh = h.import_mesh(os.path.join(base, v["lods"][0]["file"]), name, f"{DEST}/Meshes", False)
+    # the crowd is lit with the baked normals, not tangents: import with plain tangents so slivers cannot raise a
+    # warning (see import_mesh)
+    seed_new_fan(h, name)
+    mesh = h.import_mesh(os.path.join(base, v["lods"][0]["file"]), name, f"{DEST}/Meshes", False, True)
     smt = h.static_mesh_tools()
     try:
         opts = unreal.EditorScriptingMeshReductionOptions()
@@ -236,8 +312,9 @@ def wpo_material(h, path):
         return None, None
 
 
-def master(h, bake, mpc, defaults):
-    """M_CrowdVAT: the moves from the VAT pair, colour by role, lit with the baked normals."""
+def master(h, bake, mpc, defaults, stage_cm=(-7000.0, 0.0, 1200.0)):
+    """M_CrowdVAT: the moves from the VAT pair, colour by role, lit with the baked normals, shaded down the body,
+    and catching the screens' light from stage_cm (world, the middle of the screens)."""
     unreal = h.unreal
     mel = unreal.MaterialEditingLibrary
     path = f"{DEST}/M_CrowdVAT"
@@ -304,6 +381,7 @@ def master(h, bake, mpc, defaults):
     else:
         h.warn("crowd: World Position Offset pin not connected: the crowd stands still (run check_crowd.py)")
     # lit with the baked normals (worked out per vertex, handed to the pixels)
+    world_n = None
     try:
         nrm = custom_tex(h, mat, VAT_HLSL % {"TABLES": tab, "PICK": pick, "OUT": NRM_OUT}, common,
                          tex_obj("Nrm", 1000), -1600, 500, "Crowd normal (VAT)")
@@ -315,9 +393,22 @@ def master(h, bake, mpc, defaults):
         mel.connect_material_expressions(vi, "", nw, "")
         if not out.connect(nw, "normal"):
             raise RuntimeError("no Normal pin")
+        world_n = nw
     except Exception as exc:
         h.setp(mat, "tangent_space_normal", True)
         h.warn(f"crowd: lit with rest-pose normals ({exc})")
+    # how far up the fan a pixel is (0 feet .. 1 head): the rest pose's height, read per vertex
+    try:
+        pre = ex(unreal.MaterialExpressionPreSkinnedPosition, -1900, 2100)
+        hv = h.custom(mat, "return saturate(P.z / max(FanH, 1.0));", unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                      {"P": (pre, ""), "FanH": (scalar("FanHeight", 178, 2200), "")}, -1700, 2100, "Height up the fan")
+        up = ex(unreal.MaterialExpressionVertexInterpolator, -1500, 2100)
+        if not mel.connect_material_expressions(hv, "", up, "VS"):
+            raise RuntimeError("the height did not connect")
+    except Exception as exc:
+        up = ex(unreal.MaterialExpressionConstant, -1500, 2100)
+        h.setp(up, "r", 1.0)
+        h.warn(f"crowd: no shading down the body ({exc})")
     # colour
     photo = ex(unreal.MaterialExpressionTextureSampleParameter2D, -1700, 1300)
     h.setp(photo, "parameter_name", "Photo")
@@ -330,12 +421,123 @@ def master(h, bake, mpc, defaults):
     h.setp(skin, "default_value", unreal.LinearColor(0.45, 0.3, 0.22, 1.0))
     col = h.custom(mat, COLOR_HLSL % {"PAL": palette_code()}, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
                    {"Rnd": (rnd, ""), "Role": (scalar("Role", 0, 1700), ""), "Photo": (photo, "RGB"),
-                    "Skin": (skin, "")}, -1300, 1300, "Crowd colour")
+                    "Skin": (skin, ""), "H": (up, ""), "Shade": (scalar("Shade", SHADE, 1800), "")},
+                   -1300, 1300, "Crowd colour")
     out.connect(col, "base")
     out.connect(scalar("Roughness", 0.75, 1900), "rough")
+    # 40 unshadowed floods on 100,000 rough fans add up to a grey sheen: halve the mirror-like part
+    if not out.connect(scalar("Specular", 0.22, 2000), "spec"):
+        h.log("crowd: Specular pin not reachable, left at the default")
+    # the screens' light on whatever faces the stage
+    try:
+        if world_n is None:
+            world_n = ex(unreal.MaterialExpressionVertexNormalWS, -1100, 2500)
+        wp = ex(unreal.MaterialExpressionWorldPosition, -1700, 2500)
+        st = ex(unreal.MaterialExpressionVectorParameter, -1700, 2650)
+        h.setp(st, "parameter_name", "StagePos")
+        h.setp(st, "default_value", unreal.LinearColor(float(stage_cm[0]), float(stage_cm[1]), float(stage_cm[2]), 1.0))
+        tint = ex(unreal.MaterialExpressionVectorParameter, -1700, 2850)
+        h.setp(tint, "parameter_name", "GlowTint")
+        h.setp(tint, "default_value", unreal.LinearColor(*GLOW_TINT, 1.0))
+        glow = h.custom(mat, GLOW_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                        {"Base": (col, ""), "N": (world_n, ""), "WP": (wp, ""), "Stage": (st, ""), "Tint": (tint, ""),
+                         "Glow": (scalar("Glow", GLOW, 3050), ""), "Reach": (scalar("GlowReach", GLOW_REACH_M, 3150), ""),
+                         "Led": (cp("LedBright", 3250), "")}, -1300, 2500, "Screen light on the crowd")
+        if not out.connect(glow, "emit"):
+            raise RuntimeError("no Emissive pin")
+    except Exception as exc:
+        h.warn(f"crowd: no screen light on the fans ({exc})")
     mel.recompile_material(mat)
     unreal.EditorAssetLibrary.save_loaded_asset(mat)
     return mat
+
+
+PHONE_MESH = "/Engine/BasicShapes/Cube"   # 1 m cube, 12 triangles: scaled to under 3 cm, the bloom makes the light
+
+
+def phone_material(h, mpc):
+    """M_CrowdPhone: an unlit point of light that the crowd's energy switches on and off."""
+    unreal = h.unreal
+    mel = unreal.MaterialEditingLibrary
+    path = f"{DEST}/M_CrowdPhone"
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        unreal.EditorAssetLibrary.delete_asset(path)
+    mat = h.tools().create_asset("M_CrowdPhone", DEST, unreal.Material, unreal.MaterialFactoryNew())
+    for k, val in (("used_with_instanced_static_meshes", True), ("shading_model", unreal.MaterialShadingModel.MSM_UNLIT),
+                   ("blend_mode", unreal.BlendMode.BLEND_MASKED)):
+        h.setp(mat, k, val)
+
+    def ex(cls, x, y):
+        return mel.create_material_expression(mat, cls, x, y)
+    rnd = ex(unreal.MaterialExpressionPerInstanceRandom, -900, 0)
+    t = ex(unreal.MaterialExpressionTime, -900, 100)
+    en = ex(unreal.MaterialExpressionCollectionParameter, -900, 200)
+    h.setp(en, "collection", mpc)
+    h.setp(en, "parameter_name", "CrowdEnergy")
+    br = ex(unreal.MaterialExpressionScalarParameter, -900, 300)
+    h.setp(br, "parameter_name", "Bright")
+    h.setp(br, "default_value", PHONE_BRIGHT)
+    tint = ex(unreal.MaterialExpressionVectorParameter, -900, 400)
+    h.setp(tint, "parameter_name", "Tint")
+    h.setp(tint, "default_value", unreal.LinearColor(0.92, 0.96, 1.0, 1.0))
+    c = h.custom(mat, PHONE_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT4,
+                 {"Rnd": (rnd, ""), "Time": (t, ""), "Energy": (en, ""), "Bright": (br, ""), "Tint": (tint, "")},
+                 -500, 100, "Phone light")
+    rgb = ex(unreal.MaterialExpressionComponentMask, -250, 50)
+    for k, val in (("r", True), ("g", True), ("b", True), ("a", False)):
+        h.setp(rgb, k, val)
+    al = ex(unreal.MaterialExpressionComponentMask, -250, 200)
+    for k, val in (("r", False), ("g", False), ("b", False), ("a", True)):
+        h.setp(al, k, val)
+    mel.connect_material_expressions(c, "", rgb, "")
+    mel.connect_material_expressions(c, "", al, "")
+    out = h.Outs(mat)
+    out.connect(rgb, "emit")
+    if not out.connect(al, "mask"):      # the unlit cube then stays as a 3 cm black dot when its light is off
+        h.setp(mat, "blend_mode", unreal.BlendMode.BLEND_OPAQUE)
+    mel.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    return mat
+
+
+def phones(h, mpc, folder, origin, spots, share, rng, tag):
+    """A light in a raised hand above a share of the fans at spots [(x, y, z, yaw)] -> how many."""
+    unreal = h.unreal
+    mesh = unreal.load_asset(PHONE_MESH)
+    if not mesh:
+        h.warn(f"crowd phones: {PHONE_MESH} not in this Unreal, no phone lights")
+        return 0
+    mat = PHONE_MATS.get("m")
+    if mat is None:
+        mat = PHONE_MATS["m"] = phone_material(h, mpc)
+    xf = []
+    for x, y, z, yaw in spots:
+        if rng.random() > share:
+            continue
+        a = math.radians(yaw)
+        fwd = rng.uniform(15.0, 32.0)                       # held up in front of the face
+        xf.append(unreal.Transform(
+            unreal.Vector(x + math.cos(a) * fwd + rng.uniform(-12, 12), y + math.sin(a) * fwd + rng.uniform(-12, 12),
+                          z + rng.uniform(168.0, 205.0)),
+            unreal.Rotator(0.0, 0.0, yaw + rng.uniform(-20, 20)), unreal.Vector(0.012, 0.028, 0.028)))
+    if not xf:
+        return 0
+    host = sub_actor(h, f"Prod_CrowdPhones{tag}", origin, folder)
+    comp = h.add_instanced_component(host, f"Phones_{tag}")
+    comp.set_static_mesh(mesh)
+    h.setp(comp, "mobility", unreal.ComponentMobility.STATIC)
+    h.setp(comp, "cast_shadow", False)
+    try:
+        comp.set_collision_profile_name("NoCollision")
+    except Exception:
+        pass
+    comp.set_material(0, mat)
+    for k in range(0, len(xf), 20000):
+        comp.add_instances(xf[k:k + 20000], False)
+    return len(xf)
+
+
+PHONE_MATS = {}
 
 
 def custom_tex(h, mat, code, inputs, tex, x, y, desc):
@@ -370,10 +572,13 @@ def fan_materials(h, mat, v, pos, nrm, ax, photos):
         mel.set_material_instance_texture_parameter_value(m, "Pos", pos)
         mel.set_material_instance_texture_parameter_value(m, "Nrm", nrm)
         for k, val in (("Rows", v["rowsPerFrame"]), ("Height", v["height"]), ("AxisX", ax[0]), ("AxisY", ax[1]),
-                       ("Role", ROLES.get(s["role"], 0))):
+                       ("Role", ROLES.get(s["role"], 0)), ("FanHeight", v["boundsUE_cm"][1][2])):
             mel.set_material_instance_scalar_parameter_value(m, k, float(val))
         if v.get("skinRGB"):
-            mel.set_material_instance_vector_parameter_value(m, "Skin", unreal.LinearColor(*v["skinRGB"], 1.0))
+            tone = v["skinRGB"] if v.get("skinExact") else skin_tone(v["skinRGB"])
+            mel.set_material_instance_vector_parameter_value(m, "Skin", unreal.LinearColor(*tone, 1.0))
+        if s["role"] in ROUGH:
+            mel.set_material_instance_scalar_parameter_value(m, "Roughness", float(ROUGH[s["role"]]))
         if s["role"] == "scan":
             key = s["name"].replace("_mat", "")
             asset = photos.get(key)
@@ -428,6 +633,10 @@ def floor_spots(plan, fill, rng):
                     n += 1
                 y += step
             x += step
+    # guests on the VIP riser's decks behind front of house, watching the stage over it and the screen in front
+    for x, y, z in plan.get("vipSpots", []):
+        if rng.random() <= fill:
+            out.append((x * 100.0, -y * 100.0, z * 100.0, 180.0 + rng.uniform(-12, 12)))
     return out
 
 
@@ -479,7 +688,8 @@ def build(h, a, kit, folder, venue_loc, floor_z_cm, mpc, tread_m, kills):
     first = vats[bake["variants"][0]["id"]]
     photo = next((unreal.EditorAssetLibrary.load_asset(p) for p in photos.values()), None) or \
         unreal.EditorAssetLibrary.load_asset("/Engine/EngineResources/WhiteSquareTexture")
-    mat = master(h, bake, mpc, {"Pos": first[0], "Nrm": first[1], "Photo": photo})
+    stage = stage_centre(kit, venue_loc, floor_z_cm)
+    mat = master(h, bake, mpc, {"Pos": first[0], "Nrm": first[1], "Photo": photo}, stage)
     fans = []
     for v in bake["variants"]:
         mesh = import_fan(h, v)
@@ -492,13 +702,30 @@ def build(h, a, kit, folder, venue_loc, floor_z_cm, mpc, tread_m, kills):
     plan = json.load(open(os.path.splitext(a.kit)[0] + ".floor.json"))
     pk = plan.get("productionKills", {}).get("seats", {})
     all_kills = {s: set(kills.get(s, [])) | set(pk.get(s, [])) for s in set(kills) | set(pk)}
-    bowl = sub_actor(h, "Prod_CrowdBowl", unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z), folder)
-    nb = place(h, bowl, bowl_spots(tread_m, all_kills, a.crowd_fill, rng), fans, rng, "Bowl")
-    flo = sub_actor(h, "Prod_CrowdFloor", unreal.Vector(0, 0, floor_z_cm), folder)
-    nf = place(h, flo, floor_spots(plan, a.crowd_fill, rng), fans, rng, "Floor")
+    b_at = unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z)
+    f_at = unreal.Vector(0, 0, floor_z_cm)
+    b_spots = bowl_spots(tread_m, all_kills, a.crowd_fill, rng)
+    f_spots = floor_spots(plan, a.crowd_fill, rng)
+    nb = place(h, sub_actor(h, "Prod_CrowdBowl", b_at, folder), b_spots, fans, rng, "Bowl")
+    nf = place(h, sub_actor(h, "Prod_CrowdFloor", f_at, folder), f_spots, fans, rng, "Floor")
+    PHONE_MATS.clear()
+    prng = random.Random(4117)
+    np_ = (phones(h, mpc, folder, b_at, b_spots, PHONE_SHARE["Bowl"], prng, "Bowl")
+           + phones(h, mpc, folder, f_at, f_spots, PHONE_SHARE["Floor"], prng, "Floor"))
     h.log(f"crowd: {nb:,} fans in the bowl, {nf:,} on the floor ({nb + nf:,}), {len(fans)} different fans, "
-          f"{len(bake['clips'])} moves driven by CrowdEnergy / CrowdHit on the show clock")
+          f"{len(bake['clips'])} moves driven by CrowdEnergy / CrowdHit on the show clock, {np_:,} phone lights")
     return nb + nf
+
+
+def stage_centre(kit, venue_loc, floor_z_cm):
+    """The middle of the stage's screens in the world (cm): where the crowd's screen light comes from."""
+    led = [e for e in kit.get("elements", []) if e.get("kind") == "led_surface"]
+    if not led:
+        return (-7000.0, 0.0, floor_z_cm + 1200.0)
+    x = sum(e["x"] for e in led) / len(led)
+    y = sum(e["y"] for e in led) / len(led)
+    z = sum(e.get("z", 0.0) + e.get("h", 0.0) / 2.0 for e in led) / len(led)
+    return (x * 100.0, -y * 100.0, floor_z_cm + z * 100.0)
 
 
 def sub_actor(h, label, loc, folder):

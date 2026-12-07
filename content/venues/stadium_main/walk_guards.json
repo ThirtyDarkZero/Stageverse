@@ -1,0 +1,10 @@
+{
+ "note": "Invisible, solid: guard walls along every edge a player could walk off into a place with no way back, and floor under the finishes that had none (pipeline/venues/walk_check.py --guards; unreal/Scripts/make_walkable.py places it). Venue metres.",
+ "file": "Walk/SM_Walk_Guards.fbx",
+ "tris": 7368,
+ "wall_m": 976,
+ "fill_m2": 102,
+ "cell_m": 0.3,
+ "dead_ends_closed": 104,
+ "dead_ends_left_open": []
+}

@@ -23,6 +23,7 @@ import unreal
 BLOCK = "/Game/Production/Walk/SM_SV_Block"
 CONCRETE = "/Game/Venues/Stadium_Main/Sofi_stadium_B_C_Gray"
 VENUE_SURFACES = ("Bowl", "BowlFrame", "InteriorStructure", "InteriorGlass", "Glass2", "Field", "FieldSurround", "Ground")
+BUILT_SURFACES = ("Bowl_", "SM_Circ_", "SM_Suite_Shell")   # what the build adds to the model that people stand on
 LABEL = "SV_Walk_"
 AISLE_RISE = 20.0       # cm, most an aisle step rises
 FLIGHT_RISE = 18.0      # cm, stair flights to the floors
@@ -96,8 +97,9 @@ def venue_triangles(sub, origin):
                 continue
             m = c.get_editor_property("static_mesh")
             n = m.get_name().replace("SM_Stadium_Main_", "") if m else ""
-            # Bowl_Suites: the bowl with the patio suites; SM_Circ_*, *_Circ: the stair towers and the parts cut for them
-            if n not in VENUE_SURFACES and not n.startswith(("Bowl_", "SM_Circ_")) and not n.endswith("_Circ"):
+            # Bowl_Suites: the bowl with the patio suites; SM_Suite_Shell_*: the suites' own floors and balconies;
+            # SM_Circ_*, *_Circ: the stair towers and the parts cut for them
+            if n not in VENUE_SURFACES and not n.startswith(BUILT_SURFACES) and not n.endswith("_Circ"):
                 continue
             xf = c.get_world_transform()
             for s in range(m.get_num_sections(0)):
@@ -201,12 +203,18 @@ def build(h, kit, venue_loc, seats_path, tread_cm, folder, add_instanced_compone
     done_aisles = set()
     portals = []
     if os.path.exists(PORTALS_PATH):
-        portals = [(q["at_m"][0] * 100.0, -q["at_m"][1] * 100.0, q["at_m"][2] * 100.0, q["radius_m"] * 100.0)
+        portals = [(q["at_m"][0] * 100.0, -q["at_m"][1] * 100.0, q["at_m"][2] * 100.0, q["radius_m"] * 100.0,
+                    q.get("clear_m", 0.0) * 100.0)
                    for q in json.load(open(PORTALS_PATH)).get("portals", [])]
 
     def portal(x, y, z):
         """Is this where a stair or tunnel of the building meets the seats? Nothing is built across it."""
         return any(math.hypot(x - q[0], y - q[1]) < q[3] and abs(z - q[2]) < 200.0 for q in portals)
+
+    def levelled(x, y, z):
+        """Is this the head of an aisle that a tunnel has levelled to its own floor? An aisle block there would
+        stand above that floor and leave less than a body's height under the soffit."""
+        return any(q[4] > 0.0 and math.hypot(x - q[0], y - q[1]) < q[4] and abs(z - q[2]) < 100.0 for q in portals)
 
     def flight(x0, y0, t0, dx, dy, yaw, width, lo, hi, start_off):
         """Stairs from a tread (top t0, edge at (x0, y0)) along (dx, dy) to the first walkway between t0+lo and
@@ -298,6 +306,9 @@ def build(h, kit, venue_loc, seats_path, tread_cm, folder, add_instanced_compone
                 half = min(max(half, 30.0), 160.0)
                 ax, ay = x + u[0] * (w_r / 2 + half / 2), y + u[1] * (w_r / 2 + half / 2)
                 top = z - tread_cm
+                if levelled(ax, ay, top):
+                    stats["aisle rows left to a tunnel's level floor"] += 1
+                    continue
                 if surf.floor(ax, ay, top - 300.0, top - 25.0, WALKABLE) is not None:
                     # the building has its own stair in this aisle, cut into the deck (the upper deck's entries from
                     # the landings below): a block here would wall it up

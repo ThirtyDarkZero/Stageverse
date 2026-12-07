@@ -15,13 +15,17 @@ overhangs long). This makes the game asset from it:
           neither legibly), mapped to two small swatches in a free corner of the textures.
   export  FBX + json.
 
-Outputs unreal/SourceArt/Obsidian/ (the same names the capture build wrote, so unreal/Scripts/build_obsidian.py is
-unchanged): SM_Obsidian_V8.fbx (one material slot, CarCapture; metres, nose +X, Z up, origin on the ground under the
-middle of the car), T_ObsV8_Base.png, T_ObsV8_MRC.png (metallic, roughness, clear coat), T_ObsV8_Glow.png,
-obsidian_v8_capture.json.
+  cabin   (--cabin) The glass becomes its own see-through material slot, CarGlass, over the hand-modelled cabin of
+          build_obsidian_cabin.py (slots V8_Interior, V8_Leather, V8_Screen, V8_Bronze) and a lining of the roof and
+          pillars. Without it the glass stays painted black in the textures and nothing is inside.
+
+Outputs unreal/SourceArt/Obsidian/ (the same names the capture build wrote): SM_Obsidian_V8.fbx (material slot
+CarCapture, plus the cabin's with --cabin; metres, nose +X, Z up, origin on the ground under the middle of the car),
+T_ObsV8_Base.png, T_ObsV8_MRC.png (metallic, roughness, clear coat), T_ObsV8_Glow.png, obsidian_v8_capture.json.
 
   /tmp/claude-0/bpyenv/bin/python3.11 -I pipeline/obsidian/build_obsidian_reveal.py --glb "<Obsidian_V8_reveal.glb>"
-      [--work /tmp/obsidian_reveal] [--only shape,finish,export] [--preview out.png --shots front34,rear34,side]
+      [--work /tmp/obsidian_reveal] [--only shape,finish,export] [--cabin] [--out <dir>]
+      [--preview out.png --shots front34,rear34,side,cabin,door]
 """
 import argparse
 import json
@@ -485,36 +489,96 @@ def lettering(v, t, marks, swatches):
     return V, np.arange(len(V)).reshape(-1, 3), np.concatenate(UV), np.concatenate(NR)
 
 
-def stage_export(work):
+CABIN_SLOTS = {"Interior": "V8_Interior", "Leather": "V8_Leather", "Screen": "V8_Screen", "Bronze": "V8_Bronze"}
+
+
+def box_uv(v, t):
+    """Per-corner UVs for flat-coloured parts, 1 unit = 1 m: each triangle takes the two axes it faces least."""
+    p = v[t]
+    ax = np.argmax(np.abs(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])), 1)
+    keep = np.array([[1, 2], [0, 2], [0, 1]])[ax]
+    return np.take_along_axis(p, keep[:, None, :].repeat(3, 1), 2)
+
+
+def vertex_normals(v, t):
+    """Each vertex's normal from the triangles round it, the larger counting for more (so the flat of a rounded box
+    stays flat)."""
+    fn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
+    n = np.zeros_like(v)
+    for k in range(3):
+        np.add.at(n, t[:, k], fn)
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-15)
+
+
+def cabin_parts(v, t, glass):
+    """The cabin for this body (build_obsidian_cabin.py, REVEAL_BODY): the hand-modelled tub, seats, dash and wheel,
+    and a lining of the roof and pillars. glass: the body's glass triangles, which become see-through.
+    -> vertices, triangles, per-corner UVs, normals, each triangle's material slot name"""
+    import build_obsidian_cabin as CB
+    parts = [(*CB.liner(v, t, ~glass, CB.REVEAL_BODY), "Interior")] + CB.pieces(CB.REVEAL_BODY, body=(v, t))
+    for i, finish, share, far, at in CB.pokes(parts[1:], v, t):
+        say(f"cabin: piece {i} ({finish}) comes through the body by {far * 1000:.0f} mm at {at}")
+    V, T, UV, NR, S, base = [], [], [], [], [], 0
+    for pv, pt, finish in parts:
+        pv, pt = np.asarray(pv, np.float64), np.asarray(pt, np.int64)
+        area = np.linalg.norm(np.cross(pv[pt[:, 1]] - pv[pt[:, 0]], pv[pt[:, 2]] - pv[pt[:, 0]]), axis=1)
+        pt = pt[area > 1e-9]                 # a sliver has no tangent, and Unreal's importer stops to warn about each
+        V.append(pv)
+        T.append(pt + base)
+        UV.append(box_uv(pv, pt))
+        NR.append(vertex_normals(pv, pt))
+        S += [CABIN_SLOTS[finish]] * len(pt)
+        base += len(pv)
+    say(f"cabin: {sum(len(q) for q in T):,} triangles in {len(parts)} pieces ({len(T[0]):,} of them the lining)")
+    return np.concatenate(V), np.concatenate(T), np.concatenate(UV), np.concatenate(NR), np.array(S)
+
+
+def stage_export(work, cabin=False):
     import bpy  # type: ignore
     d = np.load(work / "shape.npz")
     meta = json.load(open(work / "shape.json"))
     fin = json.load(open(work / "finish.json"))
     v, t, uv, n = whole(d["v"].astype(np.float64), d["t"], d["uv"])
     cap.reset()
+    slot = np.full(len(t), "CarCapture", dtype="U16")
+    inside = None
+    if cabin:       # the glass becomes its own see-through slot (whole() lays the right half after the left)
+        glass = np.tile(panels(d["v"].astype(np.float64), d["t"])["glass"], 2)
+        slot[glass] = "CarGlass"
+        inside = cabin_parts(v, t, glass)
     lv, lt, luv, ln = lettering(v, t, fin["marks"], fin["swatches"])
     say(f"badge: OBSIDIAN and V8, {len(lt):,} triangles")
     t = np.concatenate([t, lt + len(v)])
     v, uv, n = np.concatenate([v, lv]), np.concatenate([uv, luv]), np.concatenate([n, ln])
+    slot = np.concatenate([slot, np.full(len(lt), "CarCapture", dtype="U16")])
+    if inside is not None:
+        cv, ct, cuv, cn, cs = inside
+        t = np.concatenate([t, ct + len(v)])
+        v, uv, n, slot = np.concatenate([v, cv]), np.concatenate([uv, cuv]), np.concatenate([n, cn]), np.concatenate([slot, cs])
     ob = cap.make_mesh("SM_Obsidian_V8", v, t, uv)
     ob.data.normals_split_custom_set_from_vertices(n.tolist())
-    ob.data.materials.append(bpy.data.materials.new("CarCapture"))
+    names = ["CarCapture"] + sorted(set(slot.tolist()) - {"CarCapture"})
+    for name in names:
+        ob.data.materials.append(bpy.data.materials.new(name))
+    ob.data.polygons.foreach_set("material_index", np.array([names.index(q) for q in slot.tolist()], np.int32))
     OUT.mkdir(parents=True, exist_ok=True)
     cap.bu.export(ob, OUT / "SM_Obsidian_V8.fbx")
     size = np.ptp(v, 0)
     body_w = 2 * float(v[v[:, 2] < 0.6, 1].max())
     info = {"source": "3D model generated from the concept reveal sheet's front, side and rear pictures; sized to the "
-                      "sheet's numbers; finishes rebuilt; raised OBSIDIAN and V8 lettering added",
+                      "sheet's numbers; finishes rebuilt; raised OBSIDIAN and V8 lettering added"
+                      + ("; see-through glass over a hand-modelled cabin" if cabin else ""),
             "size_m": [round(float(q), 3) for q in size], "body_width_m": round(body_w, 3),
             "wheelbase_m": round(meta["front_axle_x"] - meta["rear_axle_x"], 3), "triangles": cap.bu.tris(ob),
             "front_overhang_m": round(float(v[:, 0].max()) - meta["front_axle_x"], 3),
             "rear_overhang_m": round(meta["rear_axle_x"] - float(v[:, 0].min()), 3),
             "wheel_radius_m": [round(meta["front_wheel_r"], 3), round(meta["rear_wheel_r"], 3)],
             "reproportioned": meta["stretch"], "generated_m": meta["generated"],
-            "textures": ["T_ObsV8_Base.png", "T_ObsV8_MRC.png", "T_ObsV8_Glow.png"], "finish_share": fin["share"]}
+            "textures": ["T_ObsV8_Base.png", "T_ObsV8_MRC.png", "T_ObsV8_Glow.png"], "finish_share": fin["share"],
+            "material_slots": {q: int((slot == q).sum()) for q in names}}
     json.dump(info, open(OUT / "obsidian_v8_capture.json", "w"), indent=1)
     say(f"SM_Obsidian_V8: {info['triangles']:,} triangles, {size[0]:.3f} x {size[1]:.3f} (body {body_w:.3f}) x "
-        f"{size[2]:.3f} m, wheelbase {info['wheelbase_m']:.3f} m")
+        f"{size[2]:.3f} m, wheelbase {info['wheelbase_m']:.3f} m; slots {', '.join(names)}")
 
 
 def main():
@@ -527,16 +591,22 @@ def main():
     ap.add_argument("--shots", default="front34,rear34,side")
     ap.add_argument("--samples", type=int, default=64)
     ap.add_argument("--clay", action="store_true", help="preview the shape alone, in plain grey")
+    ap.add_argument("--cabin", action="store_true", help="export: see-through glass over the hand-modelled cabin "
+                                                         "(build_obsidian_cabin.py); the car then has six material slots")
+    ap.add_argument("--out", default="", help="write the game files here instead of unreal/SourceArt/Obsidian (a trial)")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     work = Path(a.work)
     work.mkdir(parents=True, exist_ok=True)
+    if a.out:
+        global OUT
+        OUT = cap.OUT = Path(a.out)
     only = a.only.split(",")
     if "shape" in only:
         stage_shape(a.glb, work, a.nose)
     if "finish" in only:
         stage_finish(work)
     if "export" in only:
-        stage_export(work)
+        stage_export(work, a.cabin)
     if "preview" in only:
         cap.preview(a.preview or str(work / "preview.png"), a.shots.split(","), a.samples, a.clay)
 

@@ -14,6 +14,9 @@ What it does:
   - A player start on the floor, in the perimeter aisle behind the last row of floor chairs, facing the stage.
   - Real concrete in the bowl (sv_walk.py): a tread under every seat, aisle stairs between the sections, and stair
     flights from the front rows down to the floor and from the top rows back to the concourse behind each tier.
+  - No way to fall out of the building: an invisible, solid part (Walk/SM_Walk_Guards.fbx, written offline by
+    pipeline/venues/walk_check.py --guards) stands along every edge a player could walk off into a place with no
+    way back, and lies under the floor finishes that had nothing solid beneath them.
   - The player is one of the fans (sv_player.py): a scanned person from the crowd, third-person camera, walk/run/jump,
     when the Third Person template content is in the project (else the First Person template's walker).
 Engine assets (/Engine/...) are never edited; an earlier version set complex collision on the engine's Cube and
@@ -43,6 +46,10 @@ SOFT_MESH_WORDS = ("Beam", "Cone", "LowFog", "Fog", "Haze", "Laser", "Glow", "Cr
 OUT_OF_REACH = ("SM_Stadium_Main_Canopy", "SM_Stadium_Main_CenterBoard", "SM_Stadium_Main_FieldMarkings",
                 "SM_Stadium_Main_Seats")
 GAME_MODES = ("BP_FirstPersonGameMode", "BP_ThirdPersonGameMode")
+GUARD_LABEL = "Walk_Guards"
+GUARD_FBX = os.path.join(REPO, "unreal/SourceArt/Venues/Stadium_Main/Walk/SM_Walk_Guards.fbx")
+GUARD_DEST = "/Game/Venues/Stadium_Main/Walk"
+VENUE_PARTS = ("SM_Stadium_Main_Seats", "SM_Stadium_Main_Bowl", "SM_Stadium_Main_BowlFrame")
 ENGINE_SHAPES = ("/Engine/BasicShapes/Cube", "/Engine/BasicShapes/Cylinder")
 
 
@@ -141,6 +148,10 @@ def complex_as_simple(mesh, done):
         bs = mesh.get_editor_property("body_setup")
         if bs:
             bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+            try:  # a thin slab or a wall seen from behind stops the player too
+                bs.set_editor_property("double_sided_geometry", True)
+            except Exception:
+                pass
             mesh.set_editor_property("body_setup", bs)
             EAL.save_loaded_asset(mesh)
             ok = True
@@ -227,11 +238,75 @@ def soft(comp):
         pass
 
 
+def guards():
+    """Place the invisible guard walls and floor fills (walk_check.py --guards wrote them): solid, never drawn."""
+    for a in list(sub().get_all_level_actors()):
+        if a.get_actor_label() == GUARD_LABEL:
+            sub().destroy_actor(a)
+    if not os.path.exists(GUARD_FBX):
+        warn("no Walk/SM_Walk_Guards.fbx in the repo: open edges are not guarded")
+        return
+    anchor = None
+    for want in VENUE_PARTS:
+        for a in sub().get_all_level_actors():
+            c = a.get_component_by_class(unreal.StaticMeshComponent)
+            m = c.get_editor_property("static_mesh") if c else None
+            if m and m.get_name() == want:
+                anchor = a
+                break
+        if anchor:
+            break
+    if not anchor:
+        warn("no stadium part found to line the guards up with: open edges are not guarded")
+        return
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", GUARD_FBX), ("destination_path", GUARD_DEST), ("destination_name", "SM_Walk_Guards"),
+                 ("replace_existing", True), ("automated", True), ("save", True)):
+        setp(task, k, v)
+    ui = unreal.FbxImportUI()
+    for k, v in (("import_mesh", True), ("import_as_skeletal", False), ("import_materials", False),
+                 ("import_textures", False), ("import_animations", False), ("automated_import_should_detect_type", False)):
+        setp(ui, k, v)
+    setp(ui, "mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
+    sm = ui.get_editor_property("static_mesh_import_data")
+    for k, v in (("combine_meshes", True), ("generate_lightmap_u_vs", False), ("auto_generate_collision", False),
+                 ("remove_degenerates", False), ("build_nanite", False)):
+        setp(sm, k, v)
+    setp(task, "options", ui)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    mesh = EAL.load_asset(f"{GUARD_DEST}/SM_Walk_Guards")
+    if not mesh:
+        warn(f"import failed: {GUARD_FBX}: open edges are not guarded")
+        return
+    if not complex_as_simple(mesh, {}):
+        return
+    loc = anchor.get_actor_location()
+    a = sub().spawn_actor_from_class(unreal.StaticMeshActor, loc, unreal.Rotator(0, 0, 0))
+    a.set_actor_label(GUARD_LABEL)
+    a.set_folder_path("Venue/Walk")
+    c = a.static_mesh_component
+    c.set_static_mesh(mesh)
+    setp(c, "mobility", unreal.ComponentMobility.STATIC)
+    for k, v in (("visible", False), ("cast_shadow", False), ("affect_distance_field_lighting", False),
+                 ("visible_in_ray_tracing", False), ("affect_dynamic_indirect_lighting", False)):
+        setp(c, k, v)
+    solid(c)
+    info = {}
+    try:
+        info = json.load(open(os.path.join(REPO, "content/venues/stadium_main/walk_guards.json")))
+    except Exception:
+        pass
+    log(f"guards: {info.get('wall_m', 0):,.0f} m of invisible wall along open edges and {info.get('fill_m2', 0):,.0f} m2 "
+        f"of solid floor under finishes that had none")
+
+
 def collision():
     done, n_solid, n_soft, seats = {}, 0, 0, 0
     for a in sub().get_all_level_actors():
         lab = a.get_actor_label()
         if lab.startswith(sv_walk.LABEL):  # the bowl treads and stairs set their own collision
+            continue
+        if lab == GUARD_LABEL:             # not drawn, but solid: placed by guards()
             continue
         comps = a.get_components_by_class(unreal.StaticMeshComponent)
         if not comps:
@@ -301,6 +376,7 @@ def main():
         raise RuntimeError(f"could not load {a.level}")
     restore_engine_shapes()
     collision()
+    guards()
     bowl_stairs(a.kit)
     game_mode(sv_player.build(Helpers, a.fan))
     place_start(a.kit, a.start)

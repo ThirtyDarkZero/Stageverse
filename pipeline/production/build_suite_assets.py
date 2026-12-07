@@ -59,6 +59,7 @@ ROOM_D = 8.0           # room depth behind the glass
 CORR_D = 2.6           # back corridor
 CEIL = 3.2             # finished ceiling height
 RAIL_GAP = 1.3         # opening at one end of each balcony drink rail
+AISLE_W = 1.3          # the clear way through each suite, from the glass door to the suite door
 LEVELS = ((24.0, 27.5, 4), (28.5, 32.5, 5))   # (seat z lo, hi, real level number)
 
 
@@ -191,8 +192,8 @@ def glass_front(m, lv, s0, s1, z):
         a0, a1 = s0 + L * k / n, s0 + L * (k + 1) / n
         door = k == n // 2
         o = GLASS_OUT - (0.06 if door else 0.0)     # the sliding door rides just in front of the line
-        if door:  # slid open over the next panel: a ~1 m walk-through onto the balcony
-            slide = (a1 - a0) * 0.72
+        if door:  # slid open over the next panel: a 1.3 m walk-through onto the balcony, in line with the room's aisle
+            slide = (a1 - a0) * 0.94
             a0, a1 = a0 + slide, a1 + slide
         p0, _ = at(lv, a0, o)
         p1, _ = at(lv, a1, o)
@@ -253,8 +254,9 @@ def shell(lv, z_top, doors=()):
         p, nn = at(lv, dpos, back + 0.02)
         ang = math.atan2(nn[1], nn[0])
         R = np.array([[math.cos(ang), -math.sin(ang), 0], [math.sin(ang), math.cos(ang), 0], [0, 0, 1]])
-        # door leaf swung open into the room against its hinge side, so the doorway is clear to walk through
-        h, _ = at(lv, dpos - dw / 2 + 0.04, back - (dw - 0.04) / 2 - 0.08)
+        # door leaf swung open into the room on its bar side, in the nook between the bar's end and the back wall, so
+        # the doorway and the way to it from the aisle are clear
+        h, _ = at(lv, dpos + dw / 2 - 0.04, back - (dw - 0.04) / 2 - 0.08)
         Rh = np.array([[-math.sin(ang), -math.cos(ang), 0], [math.cos(ang), -math.sin(ang), 0], [0, 0, 1]])
         m.box((h[0], h[1], z + 1.12), (0.05, dw - 0.04, 2.22), "WoodVeneer", Rh)
         q, _ = at(lv, dpos + 0.88, back + 0.09)
@@ -411,7 +413,8 @@ def tv():
     """65-inch wall TV, screen facing -X (mounted on a wall at +X)."""
     m = Mesh()
     m.box((0.03, 0, 0), (0.05, 1.46, 0.85), "Fixture")
-    m.box((0.0, 0, 0), (0.01, 1.42, 0.80), "Screen")
+    # the picture: one panel with its own UVs (0 to 1), so Unreal can show the show's camera feed on it
+    m.quad([(-0.002, 0.71, -0.40), (-0.002, -0.71, -0.40), (-0.002, -0.71, 0.40), (-0.002, 0.71, 0.40)], "Screen")
     m.box((0.062, 0, 0), (0.012, 1.66, 1.05), "CoveLight")               # a halo of light on the wall behind it
     m.box((0.058, 0, 0), (0.012, 1.56, 0.95), "LuxGloss")
     return m
@@ -459,21 +462,28 @@ def suite_layout(lv, s0, s1):
         d = {"in": n, "out": -n, "+v": tvec, "-v": -tvec}[rot]
         out.append((mesh, float(p[0]), float(p[1]), float(z + dz), math.degrees(math.atan2(d[1], d[0]))))
 
+    # The room is laid out round one clear aisle, AISLE_W wide, straight from the sliding door in the glass back along
+    # the front of the bar to the suite door: a player is 0.6 m wide and everything here is solid, so nothing may
+    # stand in it (pipeline/venues/walk_check.py --suites walks every suite to make sure).
+    aisle1 = W / 2 - 1.59               # the bar's foot rail
+    aisle0 = aisle1 - AISLE_W
     # bar along the +v party wall (its +Y side to the wall): prop +X runs into the room, wall at +Y = +v
     put("SM_Suite_Bar", 4.3, W / 2 - 0.85, 0.0, "in")
     # buffet along the -v wall, near the glass half; TV above it
     put("SM_Suite_Buffet", 2.6, -W / 2 + 0.42, 0.0, "in")
     put("SM_Suite_TV", 2.6, -W / 2 + 0.16, 1.75, "-v")
-    # restroom pod in the back -v corner, door toward the room
-    put("SM_Suite_Restroom", ROOM_D - 1.15, -W / 2 + 1.02, 0.0, "out")
-    # lounge: sofa facing the field, coffee table, two chairs; TV on the back wall
-    put("SM_Suite_Sofa", 4.9, -0.35, 0.0, "in")
-    put("SM_Suite_CoffeeTable", 3.75, -0.35, 0.0, "in")
-    put("SM_Suite_LoungeChair", 3.6, -0.35 - 1.55, 0.0, "-v")
+    # restroom pod in the back -v corner, its door facing the room
+    put("SM_Suite_Restroom", ROOM_D - 1.15, -W / 2 + 1.02, 0.0, "in")
+    # lounge on the -v side of the aisle: sofa facing the field, coffee table, a chair facing the sofa; 0.8 m is
+    # left between the sofa's back and the restroom
+    lounge = min(aisle0 - 0.27 - 1.15, -0.35)           # the sofa's middle: its end stays 0.27 m off the aisle
+    put("SM_Suite_Sofa", 4.42, lounge, 0.0, "in")
+    put("SM_Suite_CoffeeTable", 3.35, lounge + 0.2, 0.0, "in")
+    put("SM_Suite_LoungeChair", 2.35, lounge + 0.2, 0.0, "out")
     put("SM_Suite_TV", ROOM_D - 0.17, 0.15, 1.6, "in")      # its +X to the wall behind it: the screen faces the room
-    # two high-tops by the glass
-    for dv in (-W / 4, W / 4):
-        put("SM_Suite_HighTop", 0.95, dv, 0.0, "in")
+    # two high-tops by the glass, one each side of the aisle
+    put("SM_Suite_HighTop", 0.95, min(-W / 4, aisle0 - 0.9), 0.0, "in")
+    put("SM_Suite_HighTop", 0.95, W / 2 - 0.95, 0.0, "in")
     # balcony: stools at the drink rail
     run = W - RAIL_GAP - 0.3
     n = max(2, int(run / 0.62))
@@ -484,6 +494,7 @@ def suite_layout(lv, s0, s1):
 
 # ---------------- the model's facade, cut out of the bowl ----------------
 CUT_EDGE = 0.6      # m: straddling faces are split down to this size along the zone edge
+END_PAST = 0.6      # m: the model is cleared this far past each end wall, so no cut edge shows through the wall
 
 
 def _spans(W, inside, n=6):
@@ -493,13 +504,14 @@ def _spans(W, inside, n=6):
     return bool(inside(np.array(pts)).any())
 
 
-def _split(V, W, uvs, inside, keep, depth=0):
+def _split(V, W, uvs, inside, keep, depth=0, edge=None):
     """Recursively halve a triangle (local V, world W, per-corner UVs) on its longest edge until each piece is wholly
     in or out of the zone or small; keep the pieces whose middle is outside."""
     c = W.mean(0, keepdims=True)
     ins = inside(np.vstack([W, c]))
     L = np.linalg.norm(W[[1, 2, 0]] - W, axis=1)
-    if depth > 22 or L.max() < CUT_EDGE or (ins.all() and L.max() < 4 * CUT_EDGE) or \
+    edge = edge or CUT_EDGE
+    if depth > 22 or L.max() < edge or (ins.all() and L.max() < 4 * edge) or \
             (not ins.any() and not _spans(W, inside, max(4, int(math.ceil(L.max() / 4.0))))):
         if not ins[-1]:
             keep.append((V, uvs))
@@ -509,23 +521,34 @@ def _split(V, W, uvs, inside, keep, depth=0):
     mV, mW = (V[a] + V[b]) / 2, (W[a] + W[b]) / 2
     mU = [(u[a] + u[b]) / 2 for u in uvs]
     _split(np.array([V[a], mV, V[o]]), np.array([W[a], mW, W[o]]), [np.array([u[a], m, u[o]]) for u, m in zip(uvs, mU)],
-           inside, keep, depth + 1)
+           inside, keep, depth + 1, edge)
     _split(np.array([mV, V[b], V[o]]), np.array([mW, W[b], W[o]]), [np.array([m, u[b], u[o]]) for u, m in zip(uvs, mU)],
-           inside, keep, depth + 1)
+           inside, keep, depth + 1, edge)
 
 
 def zone(lo):
-    """-> f(world points) = (how far out from the balcony line each is, whether it is between the ends of the level)"""
+    """-> f(world points) = (how far out from the balcony line each is, whether it is between the ends of the level).
+    The ends are the shell's own end walls: they run out from the line's two ends along the seats' facing there, which
+    is not square to the line, so a room at an end reaches past the square end of the line on one side."""
     from scipy.spatial import cKDTree
-    t = cKDTree(lo["line"])
+    line, nrm, arc = lo["line"], lo["out"], lo["arc"]
+    t = cKDTree(line)
+    ends = []
+    for e, nxt in ((0, 1), (len(line) - 1, len(line) - 2)):
+        n = nrm[e]
+        inward = np.array([-n[1], n[0]])
+        if (line[nxt] - line[e]) @ inward < 0:
+            inward = -inward
+        ends.append((line[e], inward))
 
     def place(W):
         d, i = t.query(W[:, :2])
-        P, N = lo["line"][i], lo["out"][i]
+        P, N = line[i], nrm[i]
         out = np.einsum("ij,ij->i", W[:, :2] - P, N)
-        lat = np.sqrt(np.maximum(d ** 2 - out ** 2, 0))
-        ends = (i == 0) | (i == len(lo["line"]) - 1)
-        return out, ~(ends & (lat > 1.0))
+        ok = np.ones(len(W), bool)
+        for (P0, inward), near in zip(ends, (arc[i] < 25.0, arc[i] > arc[-1] - 25.0)):
+            ok &= ~(near & ((W[:, :2] - P0) @ inward < -END_PAST))
+        return out, ok
     return place
 
 
@@ -556,9 +579,14 @@ def cut_bowl(levels, z_top, cuts=()):
         out, ok = place(W)
         return bool(((out > 0.7) & (out < 14.0) & ok).all())
 
+    def core(W):
+        """Per point: in the suites themselves, in plan and in height (short of the hall's columns behind them)."""
+        out, ok = place(W)
+        return (out > 0.7) & (out < 14.0) & ok & (W[:, 2] > z0) & (W[:, 2] < z1)
+
     uv_layers = list(bm.loops.layers.uv.values())
     kill, pieces = [], []
-    n_tall = 0
+    n_tall = n_through = 0
     for f in bm.faces:
         V = np.array([list(v.co) for v in f.verts])
         W = V @ mw[:3, :3].T + mw[:3, 3]
@@ -569,6 +597,26 @@ def cut_bowl(levels, z_top, cuts=()):
             # the model's own facade behind the glass line runs from the level below up through Level 4. Those are
             # cut level with the zone and the part in it goes.
             if not front(W):
+                # ... or passes through them from outside: raking walls and slabs of the model that start below or
+                # beside the suites and run on through a balcony or a room, where the player walks into them. The
+                # part inside the suites goes; what is outside stays.
+                o_, _ok = place(W)
+                reach = float(np.ptp(W[:, :2], 0).max())
+                if o_.min() - reach > 14.0 or o_.max() + reach < 0.7:      # nowhere near the suites
+                    continue
+                uvs = [np.array([list(l[ul].uv) for l in f.loops]) for ul in uv_layers]
+                keep, through = [], False
+                for k in range(1, len(V) - 1):
+                    idx = [0, k, k + 1]
+                    if _spans(W[idx], core, max(6, min(60, int(math.ceil(np.ptp(W[idx], 0).max() / 0.4))))):
+                        through = True
+                        _split(V[idx], W[idx], [u[idx] for u in uvs], core, keep, edge=0.3)
+                    else:
+                        keep.append((V[idx], [u[idx] for u in uvs]))
+                if through:
+                    kill.append(f)
+                    pieces.append((f.material_index, f.smooth, keep))
+                    n_through += 1
                 continue
             uvs = [np.array([list(l[ul].uv) for l in f.loops]) for ul in uv_layers]
             A = np.hstack([V] + uvs)
@@ -600,7 +648,8 @@ def cut_bowl(levels, z_top, cuts=()):
                 _split(V[idx], W[idx], [u[idx] for u in uvs], inside, keep)
             kill.append(f)
             pieces.append((f.material_index, f.smooth, keep))
-    print(f"cut_bowl: {n_tall} tall faces of the old facade cut level with the suite zone")
+    print(f"cut_bowl: {n_tall} tall faces of the old facade cut level with the suite zone, {n_through} more that passed "
+          f"through the suites cut out of them")
     n = len(kill)
     bmesh.ops.delete(bm, geom=kill, context="FACES")
     added = 0

@@ -6,7 +6,10 @@ Builds, in the floor frame (kit metres: field centre at the origin, +x toward th
                     delay / follow-spot towers with a platform, rails and two follow spots, chain motors and chains
   SM_Prod_PA        line arrays: main hangs of 16, flown subs of 12, side hangs of 12, delay hangs of 12, lip fills
   SM_Prod_Deck      deck dressing: pleated black skirts with vent panels, white edge tape, cable ramps to FOH,
-                    black cabinet backs behind every LED face
+                    black cabinet backs behind every LED face, deck panel seams, a warm light line under every deck
+                    edge, the pit camera on its dolly track, amp racks under the PA wings, road cases in rows,
+                    a jacketed barricade ring and a skirt round each delay tower
+                    (SM_Prod_Steel also carries crew stairs with handrails, tower outriggers and ladders)
   SM_Prod_StructureDrape  black ground cover laid on the treads where seats come out for the steel (venue frame)
 and steel_manifest.json with the seats the steel stands on ("structureKills", seat indexes per section of seats.json):
 seats inside the deck, the LED columns, the IMAG and PA towers and under raker feet are taken out of the house.
@@ -162,13 +165,15 @@ def line_array(m, grid, yaw_deg, n, kind="line", tilt_deg=-1.0, splays=None, hea
 
 # ---------------- deck dressing ----------------
 def pleated(m, pts, z0, z1, pleat=0.16, depth=0.025, closed=False):
-    """Pleated black skirt along a polyline (points in order, skirt faces the outward side = right of travel)."""
+    """Pleated black skirt along a polyline. Give the points clockwise as seen from above: the skirt then faces
+    outward (the left of travel). It used to face the other way: seen from the house the skirt was not drawn at all,
+    only the bare side of the deck behind it."""
     pts = [np.asarray(p, float) for p in pts] + ([np.asarray(pts[0], float)] if closed else [])
     for p, q in zip(pts, pts[1:]):
         d = q - p
         L = float(np.linalg.norm(d))
         t = d / L
-        nrm = np.array([t[1], -t[0]])  # right of travel
+        nrm = np.array([-t[1], t[0]])  # left of travel
         k = max(1, int(L / pleat))
         for i in range(k):
             a = p + t * L * i / k
@@ -176,11 +181,11 @@ def pleated(m, pts, z0, z1, pleat=0.16, depth=0.025, closed=False):
             mid = (a + b) / 2 + nrm * depth
             for u, w in ((a, mid), (mid, b)):
                 v = [[u[0], u[1], z0], [w[0], w[1], z0], [w[0], w[1], z1], [u[0], u[1], z1]]
-                m.add(v, [[0, 1, 2], [0, 2, 3]], "Skirt")
+                m.add(v, [[0, 2, 1], [0, 3, 2]], "Skirt")
 
 
 def rect_outline(x0, x1, y0, y1, off):
-    """Counter-clockwise seen from above, so 'right of travel' is outward."""
+    """Clockwise seen from above, the order pleated() wants."""
     return [(x0 - off, y1 + off), (x0 - off, y0 - off), (x1 + off, y0 - off), (x1 + off, y1 + off)][::-1]
 
 
@@ -357,7 +362,173 @@ def build(kit, seats):
         deck.box((x + 0.45, 4.5, 0.04), (0.9, 0.55, 0.08), "CableRamp")
         deck.box((x + 0.45, 4.5, 0.085), (0.9, 0.18, 0.01), "SteelBlack")  # lid hinge stripe
         x += 0.92
+    dressing(kit, G, steel, deck)
     return steel, pa, deck, kills, G
+
+
+def stairs(m, top, run_dir, width, z_top, z_bot=0.0, rise=0.18, going=0.28):
+    """Crew stairs with handrails: a landing at `top` (x, y: the middle of its outer edge) level with z_top, treads
+    stepping down along run_dir (a unit x/y vector). Black treads with a white nosing, aluminium stringers and rails."""
+    top = np.asarray(top, float)
+    d = np.asarray(run_dir, float)
+    side = np.array([-d[1], d[0]])
+    n = max(1, int(round((z_top - z_bot) / rise)) - 1)
+    r = (z_top - z_bot) / (n + 1)
+    land = 1.2
+    c = top + d * land / 2
+    size = lambda along, across, h: (abs(d[0]) * along + abs(side[0]) * across, abs(d[1]) * along + abs(side[1]) * across, h)
+    m.box((c[0], c[1], z_top - 0.03), size(land, width, 0.06), "DeckBlack")
+    for a in (-1, 1):
+        for b in (-1, 1):
+            p = c + d * a * (land / 2 - 0.06) + side * b * (width / 2 - 0.06)
+            m.beam((p[0], p[1], z_bot), (p[0], p[1], z_top - 0.06), 0.048, "Aluminium")
+    start = top + d * land
+    for k in range(n):
+        p = start + d * going * (k + 0.5)
+        z = z_top - r * (k + 1)
+        m.box((p[0], p[1], z - 0.02), size(going, width, 0.04), "DeckBlack")
+        e = p - d * (going / 2 - 0.02)
+        m.box((e[0], e[1], z + 0.002), size(0.04, width, 0.004), "Tape")
+    end = start + d * going * n
+    for b in (-1, 1):
+        o = side * b * (width / 2 + 0.03)
+        m.beam((start[0] + o[0], start[1] + o[1], z_top - 0.12), (end[0] + o[0], end[1] + o[1], z_bot + 0.05), 0.09, "Aluminium")   # stringer
+        pts = [(top[0] + o[0], top[1] + o[1], z_top), (start[0] + o[0], start[1] + o[1], z_top), (end[0] + o[0], end[1] + o[1], z_bot + r)]
+        for p, q in zip(pts, pts[1:]):
+            for h in (1.0, 0.5):
+                m.beam((p[0], p[1], p[2] + h), (q[0], q[1], q[2] + h), 0.042, "Aluminium")
+        for p in pts + [((pts[1][0] + pts[2][0]) / 2, (pts[1][1] + pts[2][1]) / 2, (pts[1][2] + pts[2][2]) / 2)]:
+            m.beam(p, (p[0], p[1], p[2] + 1.0), 0.042, "Aluminium")
+
+
+def outrigger(m, leg, out, z_at=3.2, reach=1.7, gz=0.0, mat="SteelBlack"):
+    """A tower outrigger: a strut from the leg at z_at down to a screw-jack foot `reach` out along `out`, tied back
+    to the base of the leg."""
+    leg = np.asarray(leg, float)
+    o = np.asarray(out, float) / np.linalg.norm(out)
+    foot = leg + o * reach
+    m.beam((leg[0], leg[1], gz + z_at), (foot[0], foot[1], gz + 0.22), 0.09, mat)
+    m.beam((leg[0], leg[1], gz + 0.22), (foot[0], foot[1], gz + 0.22), 0.07, mat)
+    m.cyl((foot[0], foot[1], gz + 0.03), 0.035, 0.22, "Steel", 8)                       # jack screw
+    m.box((foot[0], foot[1], gz + 0.015), (0.38, 0.38, 0.03), "Steel")                  # foot plate
+    m.box((foot[0], foot[1], gz - 0.0 + 0.045), (0.5, 0.5, 0.03), "Ballast")            # timber pad under it
+
+
+def dressing(kit, G, steel, deck):
+    """The detail a load-in leaves behind: outriggers and braces on the towers, crew stairs with rails at the wings
+    and off the runway, deck panel seams, a warm light line under every deck edge, the pit camera's track, amp racks
+    under the PA wings, road cases in rows, and a jacketed barricade ring with a ladder at each delay tower."""
+    import foh_kit
+    from build_floor_assets import Mesh
+    els = {e["id"]: e for e in kit["elements"]}
+    dm, rw, bs = els["deck_main"], els["runway"], els["bstage"]
+    front, back = dm["x"] + dm["w"] / 2, dm["x"] - dm["w"] / 2
+    half = dm["d"] / 2
+
+    # deck panel seams: 4 x 8 ft panels, the long side across the stage
+    for e in (dm, rw):
+        x0, x1 = e["x"] - e["w"] / 2, e["x"] + e["w"] / 2
+        y0, y1 = e["y"] - e["d"] / 2, e["y"] + e["d"] / 2
+        x = x0 + 1.22
+        while x < x1 - 0.05:
+            deck.box((x, e["y"], e["z"] + 0.0015), (0.012, e["d"] - 0.1, 0.003), "PAGrille")
+            x += 1.22
+        y = y0 + (2.44 if e is dm else 2.0)
+        while y < y1 - 0.05:
+            deck.box((e["x"], y, e["z"] + 0.0015), (e["w"] - 0.1, 0.012, 0.003), "PAGrille")
+            y += 2.44
+    # a warm light line under the lip of every edge the house sees
+    lip = lambda e: e["z"] - 0.13
+    for sgn in (-1, 1):
+        deck.box((front + 0.075, sgn * (half + rw["d"] / 2) / 2, lip(dm)), (0.02, half - rw["d"] / 2, 0.025), "EdgeLight")
+        deck.box((rw["x"] + 0.3, sgn * (rw["d"] / 2 + 0.075), lip(rw)), (rw["w"] - 1.2, 0.02, 0.025), "EdgeLight")
+    n = 72
+    r = bs["r"] + 0.075
+    for k in range(n):
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        am = (a0 + a1) / 2
+        px, py = bs["x"] + r * math.cos(am), bs["y"] + r * math.sin(am)
+        if px < bs["x"] and abs(py) < rw["d"] / 2 + 0.2:                                  # where the runway joins
+            continue
+        deck.box((px, py, lip(bs)), (0.02, 2 * math.pi * r / n + 0.01, 0.025), "EdgeLight", Rz(am))
+
+    # crew stairs: up to the main deck at both ends of the pit (the bowl's first rows stand where wing stairs would
+    # go), and off the runway into the pit lane
+    for sgn in (-1, 1):
+        stairs(steel, (front + 0.52, sgn * (half - 0.9)), (0, -sgn), 0.9, dm["z"])
+        stairs(steel, (front + 5.0, sgn * (rw["d"] / 2 + 0.5)), (1, 0), 0.9, rw["z"])
+    # outriggers: the PA wing towers (outboard and downstage), braces on the delay towers
+    for sgn in (1, -1):
+        ly = [sgn * (half + 0.6), sgn * (half + 6.6)]
+        lx = [front - 4.5, front - 7.0]
+        for x_ in lx:
+            gz = max(0.0, G.z(x_, ly[1], 1.0))
+            outrigger(steel, (x_, ly[1]), (0, sgn), gz=gz, mat="Aluminium")
+        for y_ in ly:
+            gz = max(0.0, G.z(lx[0], y_, 1.0))
+            outrigger(steel, (lx[0], y_), (1, 0), reach=1.3, gz=gz, mat="Aluminium")
+        # amp world beside the wing, on the floor between the deck and the bowl's first row: amp racks in a row with
+        # their faces outboard, the feeder distribution at the end, road cases stacked under the wing
+        amp = Mesh()
+        k = foh_kit.Kit(amp, (0.0, 0.0))
+        for i in range(5):
+            k.rack(0.0, -1.52 + 0.76 * i, 0.0, h=1.5, w=0.6, face=1)
+        k.edged(0.0, 2.55, 0.0, (0.7, 0.9, 1.0))
+        deck.merge(amp, [(front - 2.1, sgn * (half + 1.75), 0.0, 90.0 * sgn)])
+        cases = Mesh()
+        k = foh_kit.Kit(cases, (0.0, 0.0))
+        for i, (u, v) in enumerate(((0, 0), (0, 0.72), (1.35, 0), (1.35, 0.72))):
+            k.case(u, v, 0.0, (1.2, 0.6, 0.78))
+            if i in (0, 3):
+                k.case(u, v, 0.78, (1.2, 0.6, 0.6))
+        deck.merge(cases, [(front - 6.45, sgn * (half + 1.9) - 0.36, 0.0, 0.0)])
+    # the pit camera: a dolly track along the front of the stage on stage left, the camera on its pedestal
+    px = (front + 1.8 / 2) + 0.05
+    y0, y1 = rw["d"] / 2 + 2.6, half - 7.5
+    for o in (-0.31, 0.31):
+        deck.beam((px + o, y0, 0.06), (px + o, y1, 0.06), 0.04, "Aluminium")
+    y = y0 + 0.4
+    while y < y1:
+        deck.box((px, y, 0.02), (0.8, 0.09, 0.03), "SteelBlack")
+        y += 1.2
+    cy = (y0 + y1) / 2 - 3.0
+    deck.box((px, cy, 0.16), (0.85, 1.1, 0.07), "SteelBlack")                            # the dolly
+    for o in (-0.31, 0.31):
+        for q in (-0.4, 0.4):
+            deck.cyl((px + o, cy + q, 0.07), 0.05, 0.06, "Skirt", 8)
+    deck.cyl((px, cy, 0.19), 0.07, 1.15, "SteelBlack", 10)                               # pedestal
+    deck.box((px - 0.05, cy, 1.48), (0.55, 0.26, 0.3), "Console")                        # camera, lens to the stage
+    deck.beam((px - 0.3, cy, 1.48), (px - 0.75, cy, 1.52), 0.16, "Console")
+    deck.box((px + 0.32, cy, 1.62), (0.05, 0.2, 0.14), "Screen")                         # viewfinder
+    deck.cyl((px + 0.2, cy - 0.35, 0.19), 0.17, 0.5, "Skirt", 10)                        # the operator's seat
+
+    # delay towers: brace struts to jacked feet, a crew ladder, a jacketed barricade ring with a gate
+    for e in kit["elements"]:
+        if e["kind"] != "truss":
+            continue
+        cx, cy, w, d, h = e["x"], e["y"], e["w"], e["d"], e["h"]
+        for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            leg = (cx + ox * (w / 2 - T20 / 2), cy + oy * (d / 2 - T20 / 2))
+            outrigger(steel, leg, (ox, oy), z_at=7.5, reach=1.55)
+        lx_, ly_ = cx + w / 2 + 0.06, cy - d / 2 + T20 + 0.25                             # ladder up the house side
+        for o in (-0.2, 0.2):
+            steel.beam((lx_, ly_ + o, 0.1), (lx_, ly_ + o, h + 1.1), 0.04, "Aluminium")
+        z = 0.4
+        while z < h:
+            steel.beam((lx_, ly_ - 0.2, z), (lx_, ly_ + 0.2, z), 0.028, "Aluminium")
+            z += 0.3
+        k = foh_kit.Kit(deck, (cx, cy))
+        R = w / 2 + 1.9
+        corners = [(-R, R), (R, R), (R, -R), (-R, -R)]                                    # clockwise from above
+        j = 0
+        for a, b in zip(corners, corners[1:] + corners[:1]):
+            a, b = np.array(a), np.array(b)
+            for i in range(3):
+                if not (j == 4):                                                          # the gate, on the house side
+                    k.bike_rack(a + (b - a) * i / 3, a + (b - a) * (i + 1) / 3, "BrandScrim" if j % 2 == 0 else "Skirt")
+                j += 1
+        q = w / 2 + 0.35                                                                  # a black skirt round the tower's foot
+        pleated(deck, [(cx - q, cy + q), (cx + q, cy + q), (cx + q, cy - q), (cx - q, cy - q)], 0.0, 1.2, pleat=0.2, closed=True)
 
 
 def structure_kills(kills, G, deck_els):
@@ -416,10 +587,14 @@ def main() -> None:
     for name, mesh in (("SM_Prod_Steel", steel), ("SM_Prod_PA", pa), ("SM_Prod_Deck", deck), ("SM_Prod_StructureDrape", cover_mesh)):
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o, do_unlink=True)
+        f = out / f"{name}.fbx"
+        if not mesh.v:   # every seat under the steel is draped by the floor plan already (a 180-degree sell)
+            f.unlink(missing_ok=True)
+            print(f"{name}: nothing to cover")
+            continue
         ob, tris = to_blender(name, mesh)
         for o in bpy.data.objects:
             o.select_set(o == ob)
-        f = out / f"{name}.fbx"
         bpy.ops.export_scene.fbx(filepath=str(f), use_selection=True, apply_unit_scale=True, axis_forward="-Y", axis_up="Z",
                                  mesh_smooth_type="FACE", add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False)
         V = mesh.arrays()[0]

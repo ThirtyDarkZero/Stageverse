@@ -11,13 +11,36 @@
   "Console",
   "Glass",
   "SeatPlastic",
-  "SeatFrame"
+  "SeatFrame",
+  "SteelBlack",
+  "Ballast",
+  "Chain",
+  "Motor",
+  "PABox",
+  "PAGrille",
+  "Skirt",
+  "Tape",
+  "CableRamp",
+  "Fixture",
+  "Lens",
+  "Beam",
+  "LowFog",
+  "Screen",
+  "WorkLight",
+  "EdgeLight",
+  "BrandBanner",
+  "BrandScrim",
+  "VipCarpet",
+  "VipGold",
+  "VipLeather",
+  "BrandVIP",
+  "BrandCase"
  ],
  "parts": [
   {
    "file": "SM_Prod_FloorChairs.fbx",
    "frame": "floor",
-   "tris": 1101120,
+   "tris": 868200,
    "slots": [
     "ChairPlastic",
     "Steel"
@@ -29,7 +52,7 @@
      -0.01
     ],
     [
-     73.53,
+     73.49,
      44.73,
      0.94
     ]
@@ -59,24 +82,36 @@
   {
    "file": "SM_Prod_FOH.fbx",
    "frame": "floor",
-   "tris": 324,
+   "tris": 25810,
    "slots": [
     "Steel",
+    "Aluminium",
     "DeckBlack",
     "TentFabric",
     "Console",
-    "Glass"
+    "SteelBlack",
+    "PABox",
+    "PAGrille",
+    "Skirt",
+    "Tape",
+    "CableRamp",
+    "Screen",
+    "WorkLight",
+    "EdgeLight",
+    "BrandBanner",
+    "BrandScrim",
+    "BrandCase"
    ],
    "bbox_m": [
     [
-     29.97,
-     -7.2,
+     29.75,
+     -8.5,
      0.0
     ],
     [
-     40.03,
-     7.2,
-     4.81
+     41.9,
+     8.5,
+     5.25
     ]
    ]
   },
@@ -99,6 +134,40 @@
      30.02,
      4.19,
      3.4
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_VIP.fbx",
+   "frame": "floor",
+   "tris": 22510,
+   "slots": [
+    "Steel",
+    "DeckBlack",
+    "Console",
+    "Glass",
+    "SteelBlack",
+    "Ballast",
+    "PABox",
+    "PAGrille",
+    "Skirt",
+    "EdgeLight",
+    "BrandScrim",
+    "VipCarpet",
+    "VipGold",
+    "VipLeather",
+    "BrandVIP"
+   ],
+   "bbox_m": [
+    [
+     41.07,
+     -10.9,
+     0.0
+    ],
+    [
+     66.58,
+     10.9,
+     6.42
     ]
    ]
   },
@@ -126,20 +195,40 @@
   {
    "file": "SM_Prod_KillDrape.fbx",
    "frame": "venue",
-   "tris": 67578,
+   "tris": 80815,
    "slots": [
     "Drape"
    ],
    "bbox_m": [
     [
      -164.23,
-     -141.98,
+     -146.42,
      2.58
     ],
     [
-     -37.55,
-     146.15,
+     89.05,
+     150.6,
      68.62
+    ]
+   ]
+  }
+ ],
+ "led": [
+  {
+   "file": "SM_Prod_VIPScreenLED.fbx",
+   "frame": "floor",
+   "tris": 8,
+   "role": "VIPScreenLED",
+   "bbox_m": [
+    [
+     43.33,
+     -4.0,
+     1.4
+    ],
+    [
+     43.33,
+     4.0,
+     5.9
     ]
    ]
   }

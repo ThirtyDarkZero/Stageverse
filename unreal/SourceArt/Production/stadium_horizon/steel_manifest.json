@@ -5,12 +5,15 @@
   {
    "file": "SM_Prod_Steel.fbx",
    "frame": "floor",
-   "tris": 234336,
+   "tris": 239288,
    "slots": [
+    "Steel",
     "Aluminium",
+    "DeckBlack",
     "SteelBlack",
     "Ballast",
-    "Motor"
+    "Motor",
+    "Tape"
    ],
    "bbox_m": [
     [
@@ -52,44 +55,32 @@
   {
    "file": "SM_Prod_Deck.fbx",
    "frame": "floor",
-   "tris": 9924,
+   "tris": 23300,
    "slots": [
+    "Steel",
+    "Aluminium",
+    "Console",
     "SteelBlack",
     "PAGrille",
     "Skirt",
     "Tape",
-    "CableRamp"
+    "CableRamp",
+    "Screen",
+    "WorkLight",
+    "EdgeLight",
+    "BrandScrim",
+    "BrandCase"
    ],
    "bbox_m": [
     [
-     -72.03,
+     -72.06,
      -50.0,
-     0.0
+     -0.01
     ],
     [
-     30.38,
+     33.7,
      50.0,
      34.5
-    ]
-   ]
-  },
-  {
-   "file": "SM_Prod_StructureDrape.fbx",
-   "frame": "venue",
-   "tris": 506,
-   "slots": [
-    "Drape"
-   ],
-   "bbox_m": [
-    [
-     -71.97,
-     -50.92,
-     1.76
-    ],
-    [
-     -57.08,
-     50.74,
-     6.24
     ]
    ]
   }

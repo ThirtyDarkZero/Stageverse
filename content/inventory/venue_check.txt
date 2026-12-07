@@ -1,0 +1,172 @@
+== git rev-parse HEAD
+ccf45626862c81fdf29e003d5f95140f115dd3af
+
+== [StageVerse] lines in crowd_build_log.txt
+[StageVerse] MPC_ShowLights: 7 scalars, 45 vectors
+[StageVerse] crowd: moves wired to World Position Offset (through the engine template's WPO link)
+[StageVerse] crowd fan F01: 3,534 / 1,113 / 375 vertices, 5 materials
+[StageVerse] crowd fan F02: 3,549 / 1,133 / 364 vertices, 4 materials
+[StageVerse] crowd fan F03: 3,749 / 1,103 / 359 vertices, 5 materials
+[StageVerse] crowd fan F04: 3,529 / 1,115 / 367 vertices, 5 materials
+[StageVerse] crowd fan F05: 3,521 / 1,111 / 366 vertices, 4 materials
+[StageVerse] crowd fan F06: 3,555 / 1,130 / 362 vertices, 6 materials
+[StageVerse] crowd fan F07: 3,543 / 1,123 / 371 vertices, 5 materials
+[StageVerse] crowd fan F08: 3,529 / 1,110 / 368 vertices, 5 materials
+
+== [StageVerse] lines in venue_build_log.txt
+[StageVerse] car: clear coat is not reachable from Python here; using a single gloss layer
+[StageVerse] towers: no finish for GlassClear: run build_suites.py first, then this again
+[StageVerse] ===== suites: build_suites.py =====
+[StageVerse] screens: the TVs show the show's camera feed (the show playing on stage)
+[StageVerse] bowl: facade cut, lined up with the original within 0 cm
+[StageVerse] SM_Suite_Shell_L4: 94,566 triangles, 211 x 234 m
+[StageVerse] SM_Suite_Shell_L5: 94,566 triangles, 211 x 234 m
+[StageVerse] furniture: 3,008 pieces in 188 suites
+[StageVerse] lights: 188 warm ceiling lights, one per suite
+[StageVerse] player start: suite P4E-35 (Prime, view 91.8), at the glass, facing the stage
+[StageVerse] suites built: 188 Patio suites on Levels 4 and 5 (48 Sideline, 64 Prime, 76 Corner), 4,028 guests. Press Play: you start in a suite.
+[StageVerse] ===== obsidian: build_obsidian.py =====
+[StageVerse] rebuilding: 53 old Obsidian actors removed
+[StageVerse] car: captured V8 finish (paint, glass, rims, lamps) from 3 textures
+[StageVerse] car: body, glass and cabin, 6 finishes ['CarCapture', 'CarGlass', 'V8_Bronze', 'V8_Interior', 'V8_Leather', 'V8_Screen']
+[StageVerse] showroom: Obsidian Showroom, Level 6 East
+[StageVerse] showroom: Obsidian Showroom, Level 6 West
+[StageVerse] showroom: Obsidian Showroom, 400 Level West
+[StageVerse] showrooms: 3, the car turning on 3 of them when you press Play
+[StageVerse] branding: 5 parts: 2,977 m of ribbon boards, the centre-board ring, the roof, 6 plaza monuments, 33 concourse banners
+[StageVerse] player start: on the concourse, facing the Obsidian Showroom, Level 6 East
+[StageVerse] Obsidian built: press Play
+[StageVerse] ===== concourse: build_concourse.py =====
+[StageVerse] rebuilding: 606 old concourse actors removed
+[StageVerse] materials: 55 (8 textures)
+[StageVerse] fit-out: 36 meshes, 313 placed: 14 concession stands, 4 bars, 4 restrooms, 29 carts, 28 wayfinding signs, 33 poster totems
+[StageVerse] lights: 286 point lights, no shadows
+[StageVerse] people: 652 fans on the concourses, from 22 of the crowd's people (they move with the crowd)
+[StageVerse] concourse built: press Play
+[StageVerse] ===== circulation: build_circulation.py =====
+[StageVerse] SM_Circ_Towers: 17,460 triangles, 148 x 255 m, solid
+[StageVerse] SM_Circ_Backstage: 107,230 triangles, 32 x 57 m, solid
+[StageVerse] SM_Stadium_Main_Glass2: cut copy in place (8 faces opened), original hidden
+[StageVerse] SM_Stadium_Main_BowlFrame: cut copy in place (8 faces opened), original hidden
+[StageVerse] SM_Stadium_Main_InteriorGlass: cut copy in place (38 faces opened), original hidden
+[StageVerse] lights: 108 lamps on the landings, in the passages and along the tunnels
+[StageVerse] signs: 214 lit signs (stairs, elevators, lower bowl and floor, level names)
+[StageVerse] backstage: 5 rooms under the stand behind the stage; the artist starts in the dressing room (SV_Artist_Start) and walks 45 m to the stage's center mark
+[StageVerse] elevators: 2 (W2-EL, E2-EL), each calling at 6 levels (Lower Bowl & Floor, 200 Level, Suite Level 4, Suite Level 5, Main Concourse, 300 Level); a round trip takes 83 s, doors stand open 4 s at each level
+[StageVerse] circulation built: 6 stair towers (200 concourse, suite levels 4 and 5, main concourse, 300 level), 2 of them down to the lower bowl by tunnel; 2 elevators; 214 signs; backstage and the way to the stage; 3 venue parts opened for their doors. Now run make_walkable.py.
+[StageVerse] ===== walkable: make_walkable.py =====
+[StageVerse] seat SM_Prod_StadiumSeat: box left as it is (not the shape of our seat)
+[StageVerse] collision: 483 solid parts (167 meshes), 127,171 seats with a box each, 160 non-solid (beams, fog, crowd, roof)
+[StageVerse] guards: 976 m of invisible wall along open edges and 102 m2 of solid floor under finishes that had none
+[StageVerse] bowl: 128,316 seat treads, 9,784 aisle rows with 8,020 extra steps (17,804 solid blocks), 1,626 flight blocks
+[StageVerse] bowl exits: aisle breaks over 1.5 m 17, front entries built 9, front entries level 10, front entries none 212, front rail blocks 3084, top exits built 61, top exits level 147, top exits none 99
+[StageVerse] player: UE4_Mannequin_Skeleton now accepts animations made for SK_Mannequin_Skeleton
+[StageVerse] player: SK_Mannequin_Skeleton now accepts animations made for UE4_Mannequin_Skeleton
+[StageVerse] player: body 60 cm across, 1.92 m tall
+[StageVerse] player camera: above the head and over the right shoulder, 3.2 m back, 2.2 m off the floor, looking 12 degrees down
+[StageVerse] mouse look: 0.35 x the template speed on 1 mapping(s)
+[StageVerse] steering: camera stays behind the fan; 4 turn key(s) at 115 degrees a second, 2 back key(s) at a slow step, running at 4.0 m/s
+[StageVerse] player: BP_SV_Fan wears rp_nathan_rigged_003_ue4 (scanned fan, about 1.74 m tall) with the UE4 mannequin walk/run/jump; third-person camera
+[StageVerse] player: BP_SV_FanGameMode: walk with WASD and the mouse, jump with Space, as one of the fans
+[StageVerse] player start: floor, 76 m from the field centre, behind the last floor row, facing the stage
+[StageVerse] walkable: press Play to walk the building (the editor camera itself always flies through walls)
+[StageVerse] ===== look: build_look.py =====
+[StageVerse] M_Prod_Surface: detail with bump
+[StageVerse] surface detail: 80 finishes (10 brushed, 1 carpet, 4 concrete, 8 fabric, 2 leather, 4 marble, 8 plaster, 29 plastic, 8 polished, 3 tile, 3 wood)
+[StageVerse] left plain: 25 (MI_CCHedge, MI_CCSoil, MI_CarBadge, MI_CarBrakeDisc, MI_CarBronze, MI_CarCaliper, MI_CarCarbon, MI_CarGold, MI_CarIntake, MI_CarInterior, MI_CarLeather, MI_CarPaint, ...)
+[StageVerse] shell: 33 surfaces of the stadium itself given 14 finishes
+[StageVerse] lens: 9 of 9 settings on SV_LookPost (contact shading, reflections, grain, fringe, contrast)
+[StageVerse] look read-out (what this editor renders with):
+[StageVerse]   r.DynamicGlobalIlluminationMethod = 1
+[StageVerse]   r.ReflectionMethod = 1
+[StageVerse]   r.Shadow.Virtual.Enable = 1
+[StageVerse]   r.AntiAliasingMethod = 4
+[StageVerse]   r.ScreenPercentage = 0
+[StageVerse]   r.Mobile.ShadingPath = 0
+[StageVerse]   quality levels: not saved yet (the editor is on its defaults)
+[StageVerse] look pass done: press Play
+[StageVerse] ===== venue build report =====
+[StageVerse] done    suites (85 s)
+[StageVerse]   suites: screens: the TVs show the show's camera feed (the show playing on stage)
+[StageVerse]   suites: bowl: facade cut, lined up with the original within 0 cm
+[StageVerse]   suites: SM_Suite_Shell_L4: 94,566 triangles, 211 x 234 m
+[StageVerse]   suites: SM_Suite_Shell_L5: 94,566 triangles, 211 x 234 m
+[StageVerse]   suites: furniture: 3,008 pieces in 188 suites
+[StageVerse]   suites: lights: 188 warm ceiling lights, one per suite
+[StageVerse]   suites: player start: suite P4E-35 (Prime, view 91.8), at the glass, facing the stage
+[StageVerse]   suites: suites built: 188 Patio suites on Levels 4 and 5 (48 Sideline, 64 Prime, 76 Corner), 4,028 guests. Press Play: you start in a suite.
+[StageVerse] done    obsidian (53 s)
+[StageVerse]   obsidian: rebuilding: 53 old Obsidian actors removed
+[StageVerse]   obsidian: car: captured V8 finish (paint, glass, rims, lamps) from 3 textures
+[StageVerse]   obsidian: car: body, glass and cabin, 6 finishes ['CarCapture', 'CarGlass', 'V8_Bronze', 'V8_Interior', 'V8_Leather', 'V8_Screen']
+[StageVerse]   obsidian: showroom: Obsidian Showroom, Level 6 East
+[StageVerse]   obsidian: showroom: Obsidian Showroom, Level 6 West
+[StageVerse]   obsidian: showroom: Obsidian Showroom, 400 Level West
+[StageVerse]   obsidian: showrooms: 3, the car turning on 3 of them when you press Play
+[StageVerse]   obsidian: branding: 5 parts: 2,977 m of ribbon boards, the centre-board ring, the roof, 6 plaza monuments, 33 concourse banners
+[StageVerse]   obsidian: player start: on the concourse, facing the Obsidian Showroom, Level 6 East
+[StageVerse]   obsidian: Obsidian built: press Play
+[StageVerse] done    concourse (50 s)
+[StageVerse]   concourse: rebuilding: 606 old concourse actors removed
+[StageVerse]   concourse: materials: 55 (8 textures)
+[StageVerse]   concourse: fit-out: 36 meshes, 313 placed: 14 concession stands, 4 bars, 4 restrooms, 29 carts, 28 wayfinding signs, 33 poster totems
+[StageVerse]   concourse: lights: 286 point lights, no shadows
+[StageVerse]   concourse: people: 652 fans on the concourses, from 22 of the crowd's people (they move with the crowd)
+[StageVerse]   concourse: concourse built: press Play
+[StageVerse] done    circulation (28 s)
+[StageVerse]   circulation: SM_Circ_Towers: 17,460 triangles, 148 x 255 m, solid
+[StageVerse]   circulation: SM_Circ_Backstage: 107,230 triangles, 32 x 57 m, solid
+[StageVerse]   circulation: SM_Stadium_Main_Glass2: cut copy in place (8 faces opened), original hidden
+[StageVerse]   circulation: SM_Stadium_Main_BowlFrame: cut copy in place (8 faces opened), original hidden
+[StageVerse]   circulation: SM_Stadium_Main_InteriorGlass: cut copy in place (38 faces opened), original hidden
+[StageVerse]   circulation: lights: 108 lamps on the landings, in the passages and along the tunnels
+[StageVerse]   circulation: signs: 214 lit signs (stairs, elevators, lower bowl and floor, level names)
+[StageVerse]   circulation: backstage: 5 rooms under the stand behind the stage; the artist starts in the dressing room (SV_Artist_Start) and walks 45 m to the stage's center mark
+[StageVerse]   circulation: elevators: 2 (W2-EL, E2-EL), each calling at 6 levels (Lower Bowl & Floor, 200 Level, Suite Level 4, Suite Level 5, Main Concourse, 300 Level); a round trip takes 83 s, doors stand open 4 s at each level
+[StageVerse]   circulation: circulation built: 6 stair towers (200 concourse, suite levels 4 and 5, main concourse, 300 level), 2 of them down to the lower bowl by tunnel; 2 elevators; 214 signs; backstage and the way to the stage; 3 venue parts opened for their doors. Now run make_walkable.py.
+[StageVerse] done    walkable (59 s)
+[StageVerse]   walkable: seat SM_Prod_StadiumSeat: box left as it is (not the shape of our seat)
+[StageVerse]   walkable: collision: 483 solid parts (167 meshes), 127,171 seats with a box each, 160 non-solid (beams, fog, crowd, roof)
+[StageVerse]   walkable: guards: 976 m of invisible wall along open edges and 102 m2 of solid floor under finishes that had none
+[StageVerse]   walkable: bowl: 128,316 seat treads, 9,784 aisle rows with 8,020 extra steps (17,804 solid blocks), 1,626 flight blocks
+[StageVerse]   walkable: bowl exits: aisle breaks over 1.5 m 17, front entries built 9, front entries level 10, front entries none 212, front rail blocks 3084, top exits built 61, top exits level 147, top exits none 99
+[StageVerse]   walkable: player: UE4_Mannequin_Skeleton now accepts animations made for SK_Mannequin_Skeleton
+[StageVerse]   walkable: player: SK_Mannequin_Skeleton now accepts animations made for UE4_Mannequin_Skeleton
+[StageVerse]   walkable: player: body 60 cm across, 1.92 m tall
+[StageVerse]   walkable: player camera: above the head and over the right shoulder, 3.2 m back, 2.2 m off the floor, looking 12 degrees down
+[StageVerse]   walkable: mouse look: 0.35 x the template speed on 1 mapping(s)
+[StageVerse]   walkable: steering: camera stays behind the fan; 4 turn key(s) at 115 degrees a second, 2 back key(s) at a slow step, running at 4.0 m/s
+[StageVerse]   walkable: player: BP_SV_Fan wears rp_nathan_rigged_003_ue4 (scanned fan, about 1.74 m tall) with the UE4 mannequin walk/run/jump; third-person camera
+[StageVerse]   walkable: player: BP_SV_FanGameMode: walk with WASD and the mouse, jump with Space, as one of the fans
+[StageVerse]   walkable: player start: floor, 76 m from the field centre, behind the last floor row, facing the stage
+[StageVerse]   walkable: walkable: press Play to walk the building (the editor camera itself always flies through walls)
+[StageVerse] done    look (4 s)
+[StageVerse]   look: M_Prod_Surface: detail with bump
+[StageVerse]   look: surface detail: 80 finishes (10 brushed, 1 carpet, 4 concrete, 8 fabric, 2 leather, 4 marble, 8 plaster, 29 plastic, 8 polished, 3 tile, 3 wood)
+[StageVerse]   look: left plain: 25 (MI_CCHedge, MI_CCSoil, MI_CarBadge, MI_CarBrakeDisc, MI_CarBronze, MI_CarCaliper, MI_CarCarbon, MI_CarGold, MI_CarIntake, MI_CarInterior, MI_CarLeather, MI_CarPaint, ...)
+[StageVerse]   look: shell: 33 surfaces of the stadium itself given 14 finishes
+[StageVerse]   look: lens: 9 of 9 settings on SV_LookPost (contact shading, reflections, grain, fringe, contrast)
+[StageVerse]   look: look read-out (what this editor renders with):
+[StageVerse]   look:   r.DynamicGlobalIlluminationMethod = 1
+[StageVerse]   look:   r.ReflectionMethod = 1
+[StageVerse]   look:   r.Shadow.Virtual.Enable = 1
+[StageVerse]   look:   r.AntiAliasingMethod = 4
+[StageVerse]   look:   r.ScreenPercentage = 0
+[StageVerse]   look:   r.Mobile.ShadingPath = 0
+[StageVerse]   look:   quality levels: not saved yet (the editor is on its defaults)
+[StageVerse]   look: look pass done: press Play
+[StageVerse] warning in obsidian: car: clear coat is not reachable from Python here; using a single gloss layer
+[StageVerse] warning in circulation: towers: no finish for GlassClear: run build_suites.py first, then this again
+[StageVerse] venue built: 6 step(s), 2 warning(s). Press Play.
+
+== python3 unreal/Scripts/edit_mode.py --mode status
+[StageVerse] edit mode: full  (/Users/thirtydarkzero/Documents/Unreal Projects/MyProject2/Config/DefaultEngine.ini)
+(exit 0)
+
+== DefaultEngine.ini maps
+GameDefaultMap=/Game/VProdProject/Maps/Ndisplay.Ndisplay
+EditorStartupMap=/Game/VProdProject/Maps/Main.Main
+
+== .umap files under MyProject2/Content changed in the last 3 days
+Content/Venues/Stadium_Main/Stadium_Main_Blockout.umap  59.7 MB  2026-12-07 14:34:17
+Content/CitySampleCrowd/Maps/CitySampleCrowd_LVL.umap  11.8 MB  2026-12-06 17:48:59
