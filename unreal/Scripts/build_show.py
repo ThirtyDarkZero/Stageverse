@@ -41,6 +41,7 @@ import unreal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sv_imag  # noqa: E402
 import sv_lights  # noqa: E402
+import sv_crowd_sound  # noqa: E402
 
 FPS = 30
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -743,6 +744,15 @@ def main():
         log(f"lighting script: {script}")
     else:
         log("no show lighting rig in this level yet (build_production.py --steps lights): the show runs without cues")
+
+    # ---- crowd sound: the house reacts on the same clock (build_crowd_sound.py placed the emitters) ----
+    emitters = sv_crowd_sound.show_emitters(sub.get_all_level_actors())
+    if emitters:
+        script = os.path.join(os.path.dirname(os.path.abspath(a.setlist or a.plan)), "crowd_sound_script.md")
+        sv_crowd_sound.bind(seq, [(p, off) for (p, _), off in zip(songs, offsets)], FPS, emitters, None, log, script,
+                            show_name)
+    else:
+        log("no crowd sound in this level yet (build_crowd_sound.py): the show runs without the crowd")
 
     unreal.EditorAssetLibrary.save_loaded_asset(seq)
     lsa = sub.spawn_actor_from_class(unreal.LevelSequenceActor, unreal.Vector(0, 0, 0))
