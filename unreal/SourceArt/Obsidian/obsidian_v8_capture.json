@@ -1,5 +1,5 @@
 {
- "source": "3D model generated from the concept reveal sheet's front, side and rear pictures; sized to the sheet's numbers; finishes rebuilt; raised OBSIDIAN and V8 lettering added",
+ "source": "3D model generated from the concept reveal sheet's front, side and rear pictures; sized to the sheet's numbers; finishes rebuilt; raised OBSIDIAN and V8 lettering added; see-through glass over a hand-modelled cabin",
  "size_m": [
   4.166,
   1.959,
@@ -7,7 +7,7 @@
  ],
  "body_width_m": 1.886,
  "wheelbase_m": 2.667,
- "triangles": 305628,
+ "triangles": 342486,
  "front_overhang_m": 0.8,
  "rear_overhang_m": 0.699,
  "wheel_radius_m": [
@@ -52,5 +52,13 @@
   "red": 0.0027,
   "white": 0.0012,
   "plate": 0.0017
+ },
+ "material_slots": {
+  "CarCapture": 298754,
+  "CarGlass": 6874,
+  "V8_Bronze": 752,
+  "V8_Interior": 30626,
+  "V8_Leather": 5104,
+  "V8_Screen": 376
  }
 }

@@ -444,7 +444,8 @@ def materials():
             MEL.set_material_instance_scalar_parameter_value(mi, "Metallic", metal)
             EAL.save_loaded_asset(mi)
             out[slot] = mi
-        for slot, finish in V8_PARTS.items():
+    for slot, finish in V8_PARTS.items():      # the V8's own slot names: the car in parts, or the cabin in the captured car
+        if finish in out:
             out[slot] = out[finish]
     return out
 
@@ -514,22 +515,28 @@ def spot(loc, target, label, cd, cone, shadows, folder):
 
 def showrooms(venue_loc, data, mats):
     meshes = {}
-    skin = mats.get("CarCapture")       # the captured car wears one finish over all of it
+    skin = mats.get("CarCapture")       # the captured car's body wears one finish, made from its three textures
     car = import_mesh("SM_Obsidian_V8", normals=True, clean=skin is not None or V8_IN_PARTS)
     slots = [str(sl.get_editor_property("material_slot_name")) for sl in car.get_editor_property("static_materials")]
-    if V8_IN_PARTS:                     # the car in parts: each slot wears its own finish, on the mesh itself too
+    # the captured car with a cabin (build_obsidian_reveal.py --cabin): its body slot, a see-through glass slot and the
+    # cabin's own slots; each wears its finish by name, as the car in parts does
+    cabin = skin is not None and len(slots) > 1
+    if V8_IN_PARTS or cabin:            # on the mesh itself too, so it is never left on the grey default
+        known = list(V8_PARTS) + ["CarCapture", "CarGlass"]
         for i, nm in enumerate(slots):
-            key = nm if nm in mats else max((k for k in V8_PARTS if nm.startswith(k)), key=len, default=None)
-            if key is None:
+            key = max((k for k in known if nm.startswith(k) and k in mats), key=len, default=None)
+            if key is None and skin is None:
                 warn(f"car: no finish for slot {nm}")
                 continue
+            if key is None:
+                warn(f"car: no finish for slot {nm}; it wears the body's")
             try:
-                car.set_material(i, mats[key])
+                car.set_material(i, mats[key] if key else skin)
             except Exception as exc:
                 warn(f"car: finish not set on the mesh ({exc})")
         EAL.save_loaded_asset(car)
-        log(f"car: in parts, {len(slots)} finishes {slots}")
-    if skin is not None:
+        log(f"car: {'body, glass and cabin' if cabin else 'in parts'}, {len(slots)} finishes {slots}")
+    elif skin is not None:
         for i in range(len(slots)):     # on the mesh itself too, so it is never left on the grey default
             try:
                 car.set_material(i, skin)
@@ -553,7 +560,7 @@ def showrooms(venue_loc, data, mats):
         tt = place(table, f"{s['id']}_Turntable", ue_loc(venue_loc, s["turntable_m"]), s["yaw_deg"], mats, True,
                    f"{FOLDER}/Showrooms", movable=True)
         c = place(car, f"{s['id']}_ObsidianV8", ue_loc(venue_loc, s["car_m"]), s["yaw_deg"] - 35.0, mats, True,
-                  f"{FOLDER}/Showrooms", movable=True, only=skin)
+                  f"{FOLDER}/Showrooms", movable=True, only=None if cabin else skin)
         c.attach_to_actor(tt, "", unreal.AttachmentRule.KEEP_WORLD, unreal.AttachmentRule.KEEP_WORLD,
                           unreal.AttachmentRule.KEEP_WORLD, False)
         turning += add_rotation(tt, s.get("rpm", 0.75) * 6.0)
