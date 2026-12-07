@@ -30,7 +30,7 @@ from build_obsidian_capture import L, W, H, WB, say  # noqa: E402
 from build_obsidian_reveal import axle, reproportion  # noqa: E402
 
 FINISH = {   # name: (base colour, roughness, metallic, alpha) - the starting look; the real finish is chosen later
-    "Paint": ((0.012, 0.012, 0.014), 0.22, 0.0, 1.0), "Carbon": ((0.02, 0.02, 0.022), 0.35, 0.0, 1.0),
+    "Paint": ((0.014, 0.014, 0.016), 0.42, 0.0, 1.0), "Carbon": ((0.008, 0.008, 0.009), 0.55, 0.0, 1.0),
     "Glass": ((0.01, 0.012, 0.015), 0.04, 0.0, 1.0), "LampWhite": ((0.95, 0.97, 1.0), 0.2, 0.0, 1.0),
     "LampRed": ((0.9, 0.03, 0.02), 0.2, 0.0, 1.0), "Badge": ((0.78, 0.56, 0.28), 0.25, 1.0, 1.0),
     "Bronze": ((0.62, 0.42, 0.2), 0.3, 1.0, 1.0), "Tyre": ((0.015, 0.015, 0.015), 0.85, 0.0, 1.0),
@@ -38,6 +38,7 @@ FINISH = {   # name: (base colour, roughness, metallic, alpha) - the starting lo
 }
 ORDER = list(FINISH)
 RIM_SHARE = 0.75          # rim radius over tyre radius (20 and 21 in rims in low-profile tyres)
+BORDER_RINGS = 14         # how far the vote that smooths the borders between finishes reaches, in triangles
 TYRE_W = (0.30, 0.37)     # tyre widths front, rear (275 and 345 section), with a little room, m
 
 
@@ -185,6 +186,20 @@ def parts(v, t, col, meta):
         for _ in range(rounds + 1):
             core |= np.where(nb >= 0, core[np.maximum(nb, 0)], False).any(1) & m
         f[m & ~core] = ORDER.index("Paint")
+    # clean borders: each of the three big finishes is spread over a few rings of neighbours and every body triangle
+    # takes the strongest, so paint, trim and glass meet along a smooth line, not a saw edge
+    from scipy import sparse
+    n = len(t)
+    rows = np.repeat(np.arange(n), 3)
+    ok = nb.ravel() >= 0
+    adj = sparse.coo_matrix((np.ones(ok.sum()), (rows[ok], nb.ravel()[ok])), (n, n)).tocsr()
+    avg = sparse.diags(1.0 / np.maximum(adj.sum(1).A1, 1)) @ adj
+    big = [ORDER.index(x) for x in ("Paint", "Carbon", "Glass")]
+    body = np.isin(f, big) & ~inwheel
+    score = np.stack([(f == k).astype(np.float64) for k in big], 1)
+    for _ in range(BORDER_RINGS):
+        score = 0.5 * score + 0.5 * (avg @ score)
+    f[body] = np.array(big)[np.argmax(score[body], 1)]
     return f, inwheel
 
 
@@ -349,9 +364,12 @@ def review(out, shots=("front", "rear", "side"), percent=100):
         if not m:
             continue
         bs = m.node_tree.nodes["Principled BSDF"]
-        if nm in ("Paint", "Glass", "Carbon"):
+        if nm == "Glass":
             bs.inputs["Coat Weight"].default_value = 1.0
             bs.inputs["Coat Roughness"].default_value = 0.04
+        if nm == "Paint":           # satin exposed-carbon black: a soft sheen, which a generated surface carries far
+            bs.inputs["Coat Weight"].default_value = 0.35          # better than a mirror coat does
+            bs.inputs["Coat Roughness"].default_value = 0.3
         if nm in ("LampWhite", "LampRed"):
             bs.inputs["Emission Color"].default_value = (*colr, 1.0)
             bs.inputs["Emission Strength"].default_value = 6.0
