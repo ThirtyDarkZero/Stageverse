@@ -17,9 +17,10 @@ Steps:
   concourse    stands, bars, murals, lights, fans                        build_concourse.py
   circulation  stair towers, elevators, tunnels, signs, backstage        build_circulation.py
   production   the show on the floor: front of house, barricade, chairs,  build_production.py
-               the steel, PA and deck dressing, the crowd, the screens     --steps floor,steel,crowd,led
+               the steel, PA and deck dressing, the plaza outside (gates,   --steps floor,steel,exterior,crowd,led
+               vendors, tour trucks), the crowd, the screens
                (not in the default run: ask for it, then walkable and look after it;
-               --production floor,steel,led picks its parts, e.g. to leave the crowd for a run of its own)
+               --production floor,steel,exterior,led picks its parts, e.g. to leave the crowd for a run of its own)
   walkable     solid floors and seats, aisle stairs, the player          make_walkable.py
   led          the bowl's ribbon boards, sky board and stage screens      build_production.py --steps led
   look         surface detail on every finish, lens, a quality read-out  build_look.py
@@ -59,7 +60,7 @@ def args():
     ap.add_argument("--from", dest="start", default="", help="start at this step and run every later one")
     ap.add_argument("--start", dest="play_start", choices=("floor", "backstage"), default="floor",
                     help="where Play begins: on the floor, or in the artist's dressing room backstage")
-    ap.add_argument("--production", default="floor,steel,crowd,led",
+    ap.add_argument("--production", default="floor,steel,exterior,crowd,led",
                     help="which parts of the show the production step builds (build_production.py --steps)")
     ap.add_argument("--keep-startup-map", action="store_true",
                     help="leave the map the editor opens on as it is (default: the editor opens on this level)")

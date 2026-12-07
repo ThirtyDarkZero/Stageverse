@@ -23,11 +23,18 @@ Step "bowl" (pipeline/production/build_bowl_assets.py):
   - the IMAG camera (Prod_IMAG_Camera -> RT_IMAG) keyed into the built show to follow the performer all night.
 Step "led" renews every screen without touching the seats, adds the screen at the VIP riser (the whole camera
   picture) and puts the wall's picture on the band's riser fronts and the DJ booth (M_Prod_LEDWorld).
+  Once build_show.py --led-reels has made the show's reel texture (/Game/Show/Media/MT_ShowLED), run this step again:
+  the screens then play each song's own video while its reel runs (MPC_ShowLights ReelOn), one picture across the
+  stage wall, under the camera windows and the pixel grid, and still taken down by a blackout.
 Step "steel" (pipeline/production/build_steel_assets.py):
   - truss backbones with rakers and ballast behind every LED column, IMAG towers carrying the side PA, main PA wings
     with main and flown sub hangs, delay / follow-spot towers, chain motors, lip fills, pleated deck skirts, edge
     tape, cable ramps; the kit's greybox LED and truss boxes are hidden; seats the steel stands on come out of the
     house (and are covered black).
+Step "exterior" (pipeline/production/build_exterior_assets.py; not in the default list, ask for it):
+  - show night on the plaza: entry gates A to F (truss portal and header, a walk-through detector, bag table and
+    ticket scanner per lane, queue rails, jacketed barricade, flags), merch stands and food trucks between the gates,
+    the tour's trailers and sleeper coaches fenced off behind the stage end, and a floodlight at every tower.
 Step "lights" (pipeline/production/build_light_assets.py):
   - the touring rig on the steel: profile spots, beams and washes (base, yoke and head instanced per group, heads aimed),
     strobes, blinders, lasers; a beam of light in haze from every fixture (instanced cones, M_Prod_Beam), moving lights
@@ -92,16 +99,41 @@ float3 m = WP / 100.0;
 float s = (abs(N.y) > 0.7) ? m.x + 100.0 : 45.0 - m.y;
 return float4(s, m.z - Zero / 100.0, (45.0 - m.y) / 90.0, PictureH);
 """
+# Reel*: how the song's own video (the show's LED reel, see REEL_TEX) sits on the screen while it plays. ReelGain
+# how far it takes over from the generated look; ReelBand the share of the picture's height the screen shows (a low
+# wide screen shows a band through its middle); ReelStretch how many times wider than 16:9 one repeat is drawn.
 LEDS = {
-    "Ribbon":   {"Pitch": 62.5, "Bright": 0.9, "FeedGain": 0.45},   # 16 mm ribbon boards
-    "SkyBoard": {"Pitch": 40.0, "Bright": 1.0, "FeedGain": 0.45},   # 25 mm centre-hung board, read from 60 m+
-    "Stage":    {"Pitch": 100.0, "Bright": 1.0, "FeedGain": 0.45},  # 10 mm touring panels
-    "Vip":      {"Pitch": 256.0, "Bright": 1.0, "FeedGain": 0.45},  # 3.9 mm screen at the VIP riser, read from 5 m
-    # the band and DJ riser faces (M_Prod_LEDWorld: the same picture, laid out from where the face stands)
-    "Riser":    {"Pitch": 100.0, "Bright": 0.85, "FeedOn": 0.0, "PictureH": 2.4},   # the tallest riser = one whole picture
+    # 16 mm ribbon boards: a 1.5 m strip, so the reel is a wide band of its colour and motion, not a row of tiny TVs
+    "Ribbon":   {"Pitch": 62.5, "Bright": 0.9, "FeedGain": 0.45, "ReelGain": 0.7, "ReelBand": 0.3, "ReelStretch": 6.0},
+    # 25 mm centre-hung board, read from 60 m+: the reel fills the board's height between the camera windows
+    "SkyBoard": {"Pitch": 40.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},
+    # 10 mm touring panels: the reel is one picture across all the columns (reel_canvas adds the size of that canvas)
+    "Stage":    {"Pitch": 100.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},
+    "Vip":      {"Pitch": 256.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},  # 3.9 mm, all camera picture
+    # the band and DJ riser faces (M_Prod_LEDWorld: the same picture, laid out from where the face stands); the reel
+    # runs across them in line with the wall behind, a band through its middle
+    "Riser":    {"Pitch": 100.0, "Bright": 0.85, "FeedOn": 0.0, "PictureH": 2.4,    # the tallest riser = one whole picture
+                 "ReelGain": 1.0, "ReelBand": 0.3},
     # FeedGain: the camera picture is already a finished (tone-mapped) image; at full gain the night exposure
     # clipped it to white on Rob's Mac (2026-11-30), so it runs at 0.45
 }
+REEL_TEX = "/Game/Show/Media/MT_ShowLED"   # sv_media.py (build_show.py --led-reels): the Media Texture the reels play on
+REEL_LEVEL = 0.6       # a reel is a finished picture like the camera feed: full level clips white under the night exposure
+REEL_CANVAS = {}       # set by main(): the stage wall as one picture {"ReelAcross", "ReelTall", "ReelMid", "ReelBand"}
+# where a screen point sits in the reel's picture. UV1.x round the building is, on the stage, 0..1 across 90 m of it.
+# Across > 0: one picture Across metres wide centred Mid metres off the centre line (the stage wall, the risers);
+# else the picture repeats along the screen, each repeat mirrored so there is never a seam.
+REEL_UV_HLSL = r"""
+float2 p = UV3 * 4.0 + UV0;
+float tall = (Tall > 0.0) ? Tall : max(UV1.y, 0.2);
+float u = (Across > 0.0) ? 0.5 + (UV1.x * 90.0 - 45.0 - Mid) / Across : p.x / (tall * 1.7778 * max(Stretch, 0.01));
+float v = 0.5 + (p.y / tall - 0.5) * Band;
+u = 1.0 - abs(frac(u * 0.5) * 2.0 - 1.0);
+return float2(u, 1.0 - saturate(v));
+"""
+REEL_MIX_HLSL = """// the song's own visuals take the screen over while its reel plays (ReelOn: the lighting script)
+col = lerp(col, Reel * ReelLevel, saturate(ReelOn * ReelGain));
+"""
 LED_HLSL = r"""
 // UV0 metres inside a 4 m panel, UV3 which panel (along, up), UV1.x 0..1 round the building, UV1.y picture
 // height (m), UV2 camera picture coords. Metres along / up the whole screen = UV3 * 4 + UV0: the mesh keeps the big
@@ -145,6 +177,7 @@ float prv = (Look >= 0.0) ? cur : fmod(blk + 3.0, 4.0);
 float3 A = (prv < 0.5) ? L0 : ((prv < 1.5) ? L1 : ((prv < 2.5) ? L2 : L3));
 float3 B = (cur < 0.5) ? L0 : ((cur < 1.5) ? L1 : ((cur < 2.5) ? L2 : L3));
 float3 col = lerp(A, B, saturate(frac(beat / 32.0) * 32.0));
+//REEL//
 // live camera picture inside a camera window
 if (FeedOn > 0.5 && UV2.x >= 0.0 && UV2.x <= 1.0 && UV2.y >= 0.0 && UV2.y <= 1.0) {
     col = Feed * FeedGain;
@@ -196,7 +229,7 @@ def args():
     ap.add_argument("--kit", required=True)
     ap.add_argument("--level", required=True)
     ap.add_argument("--nanite", action="store_true")
-    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights, crowd, led (only the LED screens of the bowl step)")
+    ap.add_argument("--steps", default="floor,bowl,steel,lights", help="comma list: floor, bowl, steel, lights, exterior, crowd, led (only the LED screens of the bowl step)")
     ap.add_argument("--crowd-fill", type=float, default=0.97,
                     help="share of sold places with a fan in them (lower it if the Mac struggles)")
     ap.add_argument("--still", action="store_true", help="moving lights hold their positions (no pan sweep)")
@@ -332,51 +365,65 @@ float bezel = saturate(step(p.x, 0.012) + step(0.988, p.x) + step(p.y, 0.02) + s
 return (float3(0.012, 0.022, 0.032) + col * (cell * on * 0.85)) * Bright * (1.0 - bezel);
 """
 GLOWS = {"WorkLight": ((0.25, 0.45, 1.0), 1.5),     # blue work light under the FOH roof, rack status lights
-         "EdgeLight": ((1.0, 0.62, 0.30), 1.1)}     # the warm line under the deck edges, desk lamps
+         "EdgeLight": ((1.0, 0.62, 0.30), 1.1),     # the warm line under the deck edges, desk lamps
+         "FloodLight": ((1.0, 0.96, 0.90), 12.0)}   # the lamp faces of the plaza's floodlight towers
 PRINTS = {"BrandBanner": "T_Prod_BrandBanner", "BrandScrim": "T_Prod_BrandScrim",
           "BrandVIP": "T_Prod_BrandVIP",      # STAGEVERSE VIP: the riser's fronts, bar, entrance arch and screen header
-          "BrandCase": "T_Prod_BrandCase"}    # the white tour stencil on every road case
+          "BrandCase": "T_Prod_BrandCase",    # the white tour stencil on every road case
+          "BrandSigns": "T_Prod_BrandSigns"}  # the plaza: gate headers, bag check, tickets, merch, food, crew only
 
 
-def special_materials():
+def special_materials(keep=False):
     """The finishes that are not plain surfaces: control screens (their own moving picture), small lights (a plain
     glow) and the printed StageVerse panels (a texture, faintly lit so the name reads in a dark house).
-    -> {slot: material}. The look step leaves these alone (they are not instances of M_Prod_Surface)."""
+    -> {slot: material}. The look step leaves these alone (they are not instances of M_Prod_Surface).
+    keep: the ones already in the project stay where they are and new ones are added (parts of the show this run
+    does not rebuild still wear them, and deleting one would strip it from them)."""
     mel = unreal.MaterialEditingLibrary
     eal = unreal.EditorAssetLibrary
     out = {}
 
+    def master(name):
+        """-> (material, True if it is new and still needs its graph)."""
+        if keep and eal.does_asset_exist(f"{MAT}/{name}"):
+            return eal.load_asset(f"{MAT}/{name}"), False
+        return new_material(name), True
+
     def instance(name, parent):
         path = f"{MAT}/{name}"
         if eal.does_asset_exist(path):
+            if keep:
+                return eal.load_asset(path)
             eal.delete_asset(path)
         mi = tools().create_asset(name, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(mi, parent)
         return mi
 
     # screens
-    mat = new_material("M_Prod_Screen")
-    setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
-    prm = light_params(mat, -900, 0, {"Bright": 0.9, "Ice": (0.45, 0.82, 1.0), "Red": (1.0, 0.12, 0.18)})
-    uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -900, -200)
-    t = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -900, -100)
-    scr = custom(mat, SCREEN_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
-                 {"UV": (uv, ""), "Time": (t, ""), "Bright": (prm["Bright"], ""), "Ice": (prm["Ice"], ""),
-                  "Red": (prm["Red"], "")}, -500, 0, "Control screen")
-    mel.connect_material_property(scr, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-    mel.recompile_material(mat)
-    eal.save_loaded_asset(mat)
+    mat, fresh = master("M_Prod_Screen")
+    if fresh:
+        setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+        prm = light_params(mat, -900, 0, {"Bright": 0.9, "Ice": (0.45, 0.82, 1.0), "Red": (1.0, 0.12, 0.18)})
+        uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -900, -200)
+        t = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -900, -100)
+        scr = custom(mat, SCREEN_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                     {"UV": (uv, ""), "Time": (t, ""), "Bright": (prm["Bright"], ""), "Ice": (prm["Ice"], ""),
+                      "Red": (prm["Red"], "")}, -500, 0, "Control screen")
+        mel.connect_material_property(scr, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        mel.recompile_material(mat)
+        eal.save_loaded_asset(mat)
     out["Screen"] = mat
     # small lights
-    mat = new_material("M_Prod_Glow")
-    setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
-    prm = light_params(mat, -700, 0, {"Color": (1.0, 1.0, 1.0), "Bright": 1.0})
-    mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 0)
-    mel.connect_material_expressions(prm["Color"], "", mul, "A")
-    mel.connect_material_expressions(prm["Bright"], "", mul, "B")
-    mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-    mel.recompile_material(mat)
-    eal.save_loaded_asset(mat)
+    mat, fresh = master("M_Prod_Glow")
+    if fresh:
+        setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+        prm = light_params(mat, -700, 0, {"Color": (1.0, 1.0, 1.0), "Bright": 1.0})
+        mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 0)
+        mel.connect_material_expressions(prm["Color"], "", mul, "A")
+        mel.connect_material_expressions(prm["Bright"], "", mul, "B")
+        mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        mel.recompile_material(mat)
+        eal.save_loaded_asset(mat)
     for slot, (col, bright) in GLOWS.items():
         mi = instance(f"MI_ProdGlow_{slot}", mat)
         mel.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(*col, 1.0))
@@ -393,19 +440,20 @@ def special_materials():
         else:
             warn(f"{name}.png is missing (run pipeline/production/make_brand_textures.py): {slot} stays plain black")
     if tex:
-        mat = new_material("M_Prod_Print")
-        ts = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
-        setp(ts, "parameter_name", "Print")
-        setp(ts, "texture", next(iter(tex.values())))
-        mel.connect_material_property(ts, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
-        prm = light_params(mat, -700, 300, {"Lit": 0.22, "Roughness": 0.85})
-        mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 200)
-        mel.connect_material_expressions(ts, "RGB", mul, "A")
-        mel.connect_material_expressions(prm["Lit"], "", mul, "B")
-        mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-        mel.connect_material_property(prm["Roughness"], "", unreal.MaterialProperty.MP_ROUGHNESS)
-        mel.recompile_material(mat)
-        eal.save_loaded_asset(mat)
+        mat, fresh = master("M_Prod_Print")
+        if fresh:
+            ts = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0)
+            setp(ts, "parameter_name", "Print")
+            setp(ts, "texture", next(iter(tex.values())))
+            mel.connect_material_property(ts, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+            prm = light_params(mat, -700, 300, {"Lit": 0.22, "Roughness": 0.85})
+            mul = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, 200)
+            mel.connect_material_expressions(ts, "RGB", mul, "A")
+            mel.connect_material_expressions(prm["Lit"], "", mul, "B")
+            mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+            mel.connect_material_property(prm["Roughness"], "", unreal.MaterialProperty.MP_ROUGHNESS)
+            mel.recompile_material(mat)
+            eal.save_loaded_asset(mat)
         for slot, t_ in tex.items():
             mi = instance(f"MI_ProdPrint_{slot}", mat)
             mel.set_material_instance_texture_parameter_value(mi, "Print", t_)
@@ -655,6 +703,7 @@ def render_target():
     return rt
 
 
+EXT_FLOOD_LUX = 170.0   # what a plaza floodlight puts on the ground under it: bright pools under a night sky
 LED_ZERO_CM = 0.0   # set by main(): the top of the stage deck, where the riser picture counts up from
 
 
@@ -664,15 +713,23 @@ def led_master(rt, mpc=None):
     M_Prod_LEDWorld is the same wall for faces that carry no LED UVs (the band and DJ risers): it lays the picture
     out from where the face stands. -> {role: material instance}"""
     mel = unreal.MaterialEditingLibrary
-    masters = {False: led_material("M_Prod_LED", rt, mpc, False)}
+    reel = show_reel(mpc)
+    masters = {False: led_material("M_Prod_LED", rt, mpc, False, reel)}
     try:
-        masters[True] = led_material("M_Prod_LEDWorld", rt, mpc, True)
+        masters[True] = led_material("M_Prod_LEDWorld", rt, mpc, True, reel)
     except Exception as exc:   # the building's screens must not wait on the risers
         warn(f"riser LED material not built ({exc}): the band risers keep their plain glow")
     out = {}
     for role, params in LEDS.items():
         if (role in WORLD_LEDS) not in masters:
             continue
+        params = dict(params)
+        if role == "Stage":                  # one picture across the whole wall
+            params.update(REEL_CANVAS)
+        elif role == "Riser":                # in line with the wall behind, across; a band of it over their own height
+            params.update({k: v for k, v in REEL_CANVAS.items() if k in ("ReelAcross", "ReelMid")})
+        if reel is None:
+            params = {k: v for k, v in params.items() if not k.startswith("Reel")}
         name = f"MI_Prod_LED_{role}"
         path = f"{MAT}/{name}"
         if unreal.EditorAssetLibrary.does_asset_exist(path):
@@ -688,7 +745,47 @@ def led_master(rt, mpc=None):
     return out
 
 
-def led_material(name, rt, mpc, world):
+def show_reel(mpc):
+    """The show's LED reel texture, if build_show.py --led-reels has made it and the show's MPC_ShowLights can tell
+    the screens when a reel plays (its scalar ReelOn: added here if the lighting build has not yet). -> texture or
+    None (the screens are then built as before: generated looks and the camera picture)."""
+    eal = unreal.EditorAssetLibrary
+    if mpc is None or not eal.does_asset_exist(REEL_TEX):
+        return None
+    try:
+        ps = list(mpc.get_editor_property("scalar_parameters") or [])
+        if not any(str(q.get_editor_property("parameter_name")) == "ReelOn" for q in ps):
+            q = unreal.CollectionScalarParameter()
+            q.set_editor_property("parameter_name", "ReelOn")
+            q.set_editor_property("default_value", 0.0)
+            mpc.set_editor_property("scalar_parameters", ps + [q])
+            eal.save_loaded_asset(mpc)
+            log("MPC_ShowLights: added ReelOn (0 until a song's reel plays)")
+        tex = eal.load_asset(REEL_TEX)
+    except Exception as exc:
+        warn(f"LED reels not wired ({exc}): the screens keep their generated looks")
+        return None
+    if tex is not None:
+        log("LED screens: the show's reel (MT_ShowLED) takes over from the generated looks while a song's reel plays")
+    return tex
+
+
+def reel_canvas(kit):
+    """The stage wall as one 16:9 picture that fills it edge to edge (the part that does not fit is cropped off the
+    top and bottom, or off the sides of a tall wall)."""
+    cols = [e for e in kit.get("elements", []) if e.get("kind") == "led_surface" and e.get("shape", "rect") == "rect"
+            and not str(e.get("id", "")).startswith("imag")]
+    if not cols:
+        return {}
+    y0 = min(e["y"] - e["d"] / 2 for e in cols)
+    y1 = max(e["y"] + e["d"] / 2 for e in cols)
+    tall = max(e["h"] for e in cols)
+    across = max(y1 - y0, tall * 16.0 / 9.0)
+    return {"ReelAcross": round(across, 2), "ReelTall": float(tall), "ReelMid": round((y0 + y1) / 2, 2),
+            "ReelBand": round(min(1.0, tall / (across * 9.0 / 16.0)), 4)}
+
+
+def led_material(name, rt, mpc, world, reel=None):
     mel = unreal.MaterialEditingLibrary
     mat = new_material(name)
 
@@ -762,8 +859,29 @@ def led_material(name, rt, mpc, world):
            "FeedOn": (scalar("FeedOn", 1.0, 900), ""), "FeedGain": (scalar("FeedGain", 1.0, 1000), ""),
            "Ice": (vector("Ice", (0.66, 0.91, 1.0), 1100), ""), "Red": (vector("Red", (1.0, 0.12, 0.18), 1200), ""),
            "Paste": (vector("Paste", (0.95, 0.93, 0.91), 1300), "")}
+    if reel is not None and mpc is not None:
+        ruv = custom(mat, REEL_UV_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT2,
+                     {"UV0": (uvs[0], ""), "UV1": (uvs[1], ""), "UV3": (uvs[3], ""),
+                      "Across": (scalar("ReelAcross", 0.0, 1800), ""), "Tall": (scalar("ReelTall", 0.0, 1880), ""),
+                      "Mid": (scalar("ReelMid", 0.0, 1960), ""), "Band": (scalar("ReelBand", 1.0, 2040), ""),
+                      "Stretch": (scalar("ReelStretch", 1.0, 2120), "")}, -1200, 1900, "Where this point sits in the reel")
+        rs = expr(unreal.MaterialExpressionTextureSample, -900, 1900)
+        setp(rs, "texture", reel)
+        # a Media Texture is sampled as "External" (as "Linear Color" if it was made with its new-style output)
+        kind = "SAMPLERTYPE_EXTERNAL"
+        try:
+            if reel.get_editor_property("new_style_output"):
+                kind = "SAMPLERTYPE_LINEAR_COLOR"
+        except Exception:
+            pass
+        kind = getattr(unreal.MaterialSamplerType, kind, None)
+        if kind is not None:
+            setp(rs, "sampler_type", kind)
+        mel.connect_material_expressions(ruv, "", rs, "UVs")
+        ins.update({"Reel": (rs, "RGB"), "ReelOn": (cp("ReelOn", 2300), ""), "ReelGain": (scalar("ReelGain", 1.0, 2200), ""),
+                    "ReelLevel": (scalar("ReelLevel", REEL_LEVEL, 2400), "")})
     led = expr(unreal.MaterialExpressionCustom, -500, 300)
-    setp(led, "code", LED_HLSL)
+    setp(led, "code", LED_HLSL.replace("//REEL//\n", REEL_MIX_HLSL if "Reel" in ins else ""))
     setp(led, "output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     setp(led, "description", "LED wall")
     cins = []
@@ -942,6 +1060,46 @@ def steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
             x.set_actor_hidden_in_game(True)
             n += 1
     log(f"hid {n} greybox LED / truss boxes; {sm['structureKills']['count']:,} seats are out where the steel stands")
+
+
+def exterior_step(a, kit, src, folder, venue_loc, mats):
+    """Show night outside the building (pipeline/production/build_exterior_assets.py): the entry gates, the merch
+    and food rows and the tour's truck compound on the plaza, and a floodlight where every tower stands."""
+    import math
+    f = os.path.join(src, "exterior_manifest.json")
+    if not os.path.exists(f):
+        warn("exterior: no exterior_manifest.json (run pipeline/production/build_exterior_assets.py); nothing placed")
+        return 0
+    em = json.load(open(f))
+    dest = f"{DEST}/{kit['stageKit']}"
+    loc = unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z)
+    for p in em["parts"]:
+        name = os.path.splitext(p["file"])[0]
+        mesh = import_mesh(os.path.join(src, p["file"]), name, dest, a.nanite)
+        place(mesh, name.replace("SM_Prod_", "Prod_"), f"{folder}/Exterior", loc, mats, p["bbox_m"])
+        log(f"{name}: {p['tris']:,} triangles placed")
+    n = 0
+    for i, h in enumerate(em.get("lamps", [])):
+        p, t = h["pos"], h["aim"]                      # metres, venue frame: Unreal's y runs the other way
+        at = unreal.Vector(venue_loc.x + p[0] * 100.0, venue_loc.y - p[1] * 100.0, venue_loc.z + p[2] * 100.0)
+        d = (t[0] - p[0], -(t[1] - p[1]), t[2] - p[2])
+        yaw = math.degrees(math.atan2(d[1], d[0]))
+        pitch = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
+        x = sub().spawn_actor_from_class(unreal.SpotLight, at, unreal.Rotator(0.0, pitch, yaw))
+        x.set_actor_label(f"Prod_ExtFlood_{i + 1:02d}")
+        x.set_folder_path(f"{folder}/Exterior")
+        c = x.get_editor_property("spot_light_component")
+        c.set_mobility(unreal.ComponentMobility.MOVABLE)
+        up = max(p[2] - t[2], 1.5)                     # a tall tower throws further than a stand's header light
+        for k, v in (("intensity_units", unreal.LightUnits.CANDELAS), ("intensity", round(EXT_FLOOD_LUX * up * up)),
+                     ("light_color", unreal.Color(255, 244, 228, 255)),
+                     ("outer_cone_angle", 58.0), ("inner_cone_angle", 30.0),
+                     ("attenuation_radius", max(1200.0, 450.0 * up)), ("volumetric_scattering_intensity", 0.0),
+                     ("cast_shadows", False)):           # unshadowed and short-ranged: the Mac can afford them
+            setp(c, k, v)
+        n += 1
+    log(f"exterior: {len(em['parts'])} parts on the plaza, {n} floodlights")
+    return n
 
 
 # ---------------- lights ----------------
@@ -1585,18 +1743,19 @@ def main():
     seats = mesh_actor_of("SM_Stadium_Main_Seats")
     venue_loc = seats.get_actor_location() if seats else unreal.Vector(0, 0, 0)
     LED_ZERO_CM = floor_z_cm + deck_top_m(kit) * 100.0
+    REEL_CANVAS.update(reel_canvas(kit))
 
     eal = unreal.EditorAssetLibrary
+    keep = not ({"floor", "bowl", "steel", "lights"} <= steps)
     if steps <= {"led", "crowd"} and all(eal.does_asset_exist(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES):
         # only the LED screens or the crowd: keep the surface finishes as they are (and the look step's detail)
         mats = {slot: eal.load_asset(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES}
     else:
         # a run that rebuilds only part of the show keeps the finishes the rest of it wears and adds the new ones
-        keep = not ({"floor", "bowl", "steel", "lights"} <= steps)
         master = surface_master(keep)
         mats = {slot: surface(master, slot, keep) for slot in SURFACES}
-    if steps & {"floor", "steel", "lights"}:
-        special = special_materials()
+    if steps & {"floor", "steel", "lights", "exterior"}:
+        special = special_materials(keep)
         for slot in list(GLOWS) + list(PRINTS) + ["Screen"]:     # a missing one falls back to a plain finish
             mats[slot] = special.get(slot) or mats["Drape" if slot in PRINTS else "Console"]
     folder = f"Show/Production/{kit['stageKit']}"
@@ -1636,6 +1795,12 @@ def main():
         steel_step(a, kit, src, folder, venue_loc, floor_z_cm, mats)
         les.save_current_level()
         log("steel built: LED backbones and rakers, IMAG towers, PA wings and hangs, delay towers, deck skirts.")
+
+    if "exterior" in steps:
+        clear_sub(f"{folder}/Exterior")
+        n = exterior_step(a, kit, src, folder, venue_loc, mats)
+        les.save_current_level()
+        log(f"exterior built: entry gates A to F, merch and food rows, the tour's truck compound, {n} floodlights.")
 
     if "lights" in steps:
         clear_sub(f"{folder}/Lights")

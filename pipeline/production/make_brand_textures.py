@@ -172,8 +172,68 @@ def case_labels():
     return im.convert("RGB").resize((cw * 2 // S, chh * 4 // S), Image.LANCZOS)
 
 
+SIGNS = (("GATE A", "ENTRY  /  ALL TICKETS", "gate"), ("GATE B", "ENTRY  /  ALL TICKETS", "gate"),
+         ("GATE C", "ENTRY  /  ALL TICKETS", "gate"), ("GATE D", "ENTRY  /  ALL TICKETS", "gate"),
+         ("GATE E", "ENTRY  /  ALL TICKETS", "gate"), ("GATE F", "ENTRY  /  ALL TICKETS", "gate"),
+         ("BAG CHECK", "CLEAR BAGS ONLY  /  ALL BAGS ARE SEARCHED", "plain"),
+         ("TICKETS", "HAVE YOUR TICKET READY TO SCAN", "plain"),
+         ("BOX OFFICE", "WILL CALL  /  TICKET HELP", "plain"),
+         ("OFFICIAL MERCHANDISE", "TOUR EXCLUSIVES  /  CARDS ONLY", "red"),
+         ("FOOD + DRINK", "HOT FOOD  /  COLD DRINKS  /  OPEN ALL NIGHT", "plain"),
+         ("TOURING", "LIVE PRODUCTION  /  SV-TOUR", "mark"),
+         ("ARIZONA RAE", "LIVE TONIGHT  /  A STAGEVERSE PRODUCTION", "red"),
+         ("ARTIST + CREW ONLY", "NO PUBLIC ACCESS  /  PASSES MUST BE SHOWN", "plain"),
+         ("EXIT", "NO RE-ENTRY  /  THANK YOU FOR COMING", "plain"),
+         ("ACCESSIBLE ENTRY", "STEP-FREE  /  ASK ANY STEWARD", "plain"))
+
+
+def signs():
+    """The signs outside the building, one sheet: 2 columns x 8 rows of 8:1 strips (sign k at column k % 2, row
+    k // 2 from the top). Gate headers A to F, bag check, tickets, box office, merchandise, food, the trucks'
+    livery strip, tonight's bill, crew only, exit, accessible entry."""
+    cw, chh = 2048 * S, 256 * S
+    im = Image.new("RGBA", (cw * 2, chh * 8), BLACK + (255,))
+    for k, (big, small, kind) in enumerate(SIGNS):
+        cell = Image.new("RGBA", (cw, chh), BLACK + (255,))
+        d = ImageDraw.Draw(cell)
+        x = int(chh * 0.30)
+        if kind in ("gate", "mark"):                       # the mark and the wordmark lead the strip
+            mk = mark(int(chh * 0.74))
+            cell.alpha_composite(mk, (x - int(chh * 0.12), int(chh * 0.08)))
+            x += mk.width
+            wm = wordmark(int(chh * 0.30))
+            cell.alpha_composite(wm, (x, int(chh * 0.24)))
+            x += wm.width + int(chh * 0.35)
+        col = BLACK if kind == "red" else PAPER
+        f = ImageFont.truetype(FONT, int(chh * (0.60 if kind == "gate" else 0.46)))
+        room = cw - x - int(chh * 0.35)
+        while f.getlength(big) > room:
+            f = ImageFont.truetype(FONT, int(f.size * 0.94))
+        box = d.textbbox((0, 0), big, font=f)
+        y = int(chh * (0.40 if kind != "gate" else 0.44)) - (box[1] + box[3]) // 2
+        if kind == "red":
+            d.rectangle((x - int(chh * 0.12), y + box[1] - int(chh * 0.07), x + box[2] + int(chh * 0.12),
+                         y + box[3] + int(chh * 0.07)), fill=RED + (255,))
+        if kind == "gate":                                 # the gate letter in red
+            head = big[:-1]
+            d.text((x, y), head, font=f, fill=PAPER + (255,))
+            d.text((x + f.getlength(head), y), big[-1], font=f, fill=RED + (255,))
+        else:
+            d.text((x, y), big, font=f, fill=col + (255,))
+        fm = ImageFont.truetype(MONO, int(chh * 0.105))
+        if kind != "gate":
+            d.text((x, int(chh * 0.74)), small, font=fm, fill=(168, 166, 160, 255))
+        else:
+            d.text((int(chh * 0.30) + int(chh * 0.74), int(chh * 0.66)), small, font=fm, fill=(168, 166, 160, 255))
+        d.rectangle((0, chh - int(chh * 0.05), cw, chh), fill=RED + (255,))
+        d.rectangle((0, 0, cw, int(chh * 0.02)), fill=ICE + (255,))
+        im.alpha_composite(cell, ((k % 2) * cw, (k // 2) * chh))
+    return im.convert("RGB").resize((cw * 2 // S, chh * 8 // S), Image.LANCZOS)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    signs().save(OUT / "T_Prod_BrandSigns.png", optimize=True)
     banner().save(OUT / "T_Prod_BrandBanner.png", optimize=True)
     scrim().save(OUT / "T_Prod_BrandScrim.png", optimize=True)
     vip().save(OUT / "T_Prod_BrandVIP.png", optimize=True)
