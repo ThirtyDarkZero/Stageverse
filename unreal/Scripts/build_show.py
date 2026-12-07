@@ -93,6 +93,8 @@ def args():
                     "risers, playing in time with every song")
     ap.add_argument("--walk-on", help="venue circulation.json with a 'backstage' block: the show opens with her in "
                     "the dressing room (artist_start) and she walks path_m to the stage before the first song")
+    ap.add_argument("--sfx", help="content/choreo/<slug>/sfx_cues.json from pipeline/show/sfx.py: the pyro and CO2 "
+                    "package on the stage, keyed to the songs (sv_sfx.py)")
     ap.add_argument("--led-reels", help="LED_<Id>.json from pipeline/show/make_led_reels.py: each song's edit of the "
                     "artist's visuals plays on the stage screens in time with the song (sv_media.py)")
     ap.add_argument("--walk-on-speed", type=float, default=1.25, help="her backstage walking pace, m/s")
@@ -901,12 +903,21 @@ def main():
                        "plan_paths": plan_paths, "offsets": offsets, "end_ms": end_ms, "world_pt": world_pt,
                        "to_yaw": to_yaw, "anim_track": anim_track, "import_anim": import_anim, "log": log})
 
+    # ---- pyro and CO2 (pipeline/show/sfx.py): units on the stage, keyed on the lighting clock below ----
+    fx_keys = {}
+    if a.sfx:
+        import sv_sfx
+        fx_keys = sv_sfx.build({"a": argparse.Namespace(sfx=repo_path(a.sfx)), "seq": seq, "sub": sub, "songs": songs,
+                                "offsets": offsets, "world_pt": world_pt, "fr": fr, "fps": FPS, "kit": kit,
+                                "import_sound": import_sound, "log": log, "repo": REPO, "dest": dest})
+
     # ---- lighting: the rig from build_production.py runs the lighting script, locked to these songs ----
     lm = sv_lights.manifest_for(REPO, kit["stageKit"])
     if lm and unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH):
         script = os.path.join(os.path.dirname(os.path.abspath(a.setlist or a.plan)), "lighting_script.md")
         sv_lights.bind(seq, lm, [(p, off) for (p, _), off in zip(songs, offsets)], FPS,
-                       sv_lights.find_real_lights(sub.get_all_level_actors()), log, script, show_name)
+                       sv_lights.find_real_lights(sub.get_all_level_actors()), log, script, show_name,
+                       extra_scalars=fx_keys)
         log(f"lighting script: {script}")
     else:
         log("no show lighting rig in this level yet (build_production.py --steps lights): the show runs without cues")

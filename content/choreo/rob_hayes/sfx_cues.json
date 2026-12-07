@@ -1,0 +1,1349 @@
+{
+ "artist": "Rob Hayes",
+ "stageKit": "stadium_horizon",
+ "package": {
+  "flame_front_a": {
+   "kind": "flame",
+   "height": 7.0,
+   "units": [
+    [
+     -54.6,
+     -24,
+     2.5
+    ],
+    [
+     -54.6,
+     -12,
+     2.5
+    ],
+    [
+     -54.6,
+     6,
+     2.5
+    ],
+    [
+     -54.6,
+     18,
+     2.5
+    ]
+   ]
+  },
+  "flame_front_b": {
+   "kind": "flame",
+   "height": 7.0,
+   "units": [
+    [
+     -54.6,
+     -18,
+     2.5
+    ],
+    [
+     -54.6,
+     -6,
+     2.5
+    ],
+    [
+     -54.6,
+     12,
+     2.5
+    ],
+    [
+     -54.6,
+     24,
+     2.5
+    ]
+   ]
+  },
+  "flame_runway": {
+   "kind": "flame",
+   "height": 6.0,
+   "units": [
+    [
+     -27.0,
+     3.0,
+     2.0
+    ],
+    [
+     -27.0,
+     -3.0,
+     2.0
+    ]
+   ]
+  },
+  "co2_front": {
+   "kind": "co2",
+   "height": 8.0,
+   "units": [
+    [
+     -54.6,
+     -27,
+     2.5
+    ],
+    [
+     -54.6,
+     -15,
+     2.5
+    ],
+    [
+     -54.6,
+     -4,
+     2.5
+    ],
+    [
+     -54.6,
+     4,
+     2.5
+    ],
+    [
+     -54.6,
+     15,
+     2.5
+    ],
+    [
+     -54.6,
+     27,
+     2.5
+    ]
+   ]
+  },
+  "co2_runway": {
+   "kind": "co2",
+   "height": 7.0,
+   "units": [
+    [
+     -42.0,
+     2.6,
+     2.0
+    ],
+    [
+     -42.0,
+     -2.6,
+     2.0
+    ],
+    [
+     -14.0,
+     2.6,
+     2.0
+    ],
+    [
+     -14.0,
+     -2.6,
+     2.0
+    ]
+   ]
+  },
+  "co2_bstage": {
+   "kind": "co2",
+   "height": 7.0,
+   "units": [
+    [
+     11.88908729652601,
+     3.889087296526011,
+     2.0
+    ],
+    [
+     4.110912703473989,
+     3.8890872965260117,
+     2.0
+    ],
+    [
+     4.110912703473987,
+     -3.889087296526011,
+     2.0
+    ],
+    [
+     11.88908729652601,
+     -3.889087296526012,
+     2.0
+    ]
+   ]
+  },
+  "gerb_front": {
+   "kind": "gerb",
+   "height": 4.0,
+   "units": [
+    [
+     -54.4,
+     -27,
+     2.5
+    ],
+    [
+     -54.4,
+     -21,
+     2.5
+    ],
+    [
+     -54.4,
+     -15,
+     2.5
+    ],
+    [
+     -54.4,
+     -9,
+     2.5
+    ],
+    [
+     -54.4,
+     -3,
+     2.5
+    ],
+    [
+     -54.4,
+     3,
+     2.5
+    ],
+    [
+     -54.4,
+     9,
+     2.5
+    ],
+    [
+     -54.4,
+     15,
+     2.5
+    ],
+    [
+     -54.4,
+     21,
+     2.5
+    ],
+    [
+     -54.4,
+     27,
+     2.5
+    ]
+   ]
+  },
+  "waterfall": {
+   "kind": "waterfall",
+   "height": 12.0,
+   "units": [
+    [
+     -70.0,
+     -36,
+     16.5
+    ],
+    [
+     -70.0,
+     -27,
+     22.5
+    ],
+    [
+     -70.0,
+     -18,
+     28.5
+    ],
+    [
+     -70.0,
+     -9,
+     20.5
+    ],
+    [
+     -70.0,
+     0,
+     34.5
+    ],
+    [
+     -70.0,
+     9,
+     20.5
+    ],
+    [
+     -70.0,
+     18,
+     28.5
+    ],
+    [
+     -70.0,
+     27,
+     22.5
+    ],
+    [
+     -70.0,
+     36,
+     16.5
+    ]
+   ]
+  },
+  "confetti": {
+   "kind": "confetti",
+   "height": 18.0,
+   "units": [
+    [
+     -54.6,
+     -20,
+     2.5
+    ],
+    [
+     -54.6,
+     -7,
+     2.5
+    ],
+    [
+     -54.6,
+     7,
+     2.5
+    ],
+    [
+     -54.6,
+     20,
+     2.5
+    ],
+    [
+     8.0,
+     3.5,
+     2.0
+    ],
+    [
+     8.0,
+     -3.5,
+     2.0
+    ]
+   ]
+  }
+ },
+ "envelope": {
+  "flame": [
+   0.12,
+   0.7,
+   0.45
+  ],
+  "co2": [
+   0.1,
+   1.8,
+   1.2
+  ],
+  "gerb": [
+   0.3,
+   4.0,
+   0.8
+  ],
+  "waterfall": [
+   0.5,
+   6.0,
+   1.5
+  ],
+  "confetti": [
+   0.0,
+   14.0,
+   0.0
+  ]
+ },
+ "sounds": {
+  "flame": "SFX_FlameWhoomp",
+  "co2": "SFX_CO2Blast",
+  "gerb": "SFX_GerbCrackle",
+  "waterfall": "SFX_GerbCrackle",
+  "confetti": "SFX_ConfettiCannon"
+ },
+ "songs": [
+  {
+   "title": "Authority intro",
+   "key": "authority_intro",
+   "cues": [
+    {
+     "ms": 32531,
+     "group": "waterfall",
+     "hold": 11.238585811285413,
+     "why": "opener: the skyline pours sparks"
+    },
+    {
+     "ms": 32531,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "opener: flame line"
+    },
+    {
+     "ms": 32531,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "opener: flame line"
+    },
+    {
+     "ms": 100286,
+     "group": "co2_front",
+     "hold": null,
+     "why": "one CO2 hit at the song's peak"
+    },
+    {
+     "ms": 189939,
+     "group": "gerb_front",
+     "hold": 11.238585811285413,
+     "why": "gerbs on the last hook"
+    }
+   ]
+  },
+  {
+   "title": "Man x choice",
+   "key": "man_x_choice",
+   "cues": [
+    {
+     "ms": 7267,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 11400,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 56749,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 56749,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 56749,
+     "group": "co2_front",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 60882,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 64992,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 69125,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 122717,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 122717,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 126850,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 126850,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 130983,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 130983,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 135093,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 135093,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "Cuban Thrones",
+   "key": "cuban_thrones",
+   "cues": [
+    {
+     "ms": 19551,
+     "group": "co2_front",
+     "hold": null,
+     "why": "hook lands: CO2 through the laser haze"
+    },
+    {
+     "ms": 22569,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 22569,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 25565,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 25565,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 43560,
+     "group": "co2_front",
+     "hold": null,
+     "why": "hook lands: CO2 through the laser haze"
+    },
+    {
+     "ms": 46579,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 46579,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 139551,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 139551,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 163189,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 163189,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 166185,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 166185,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 169180,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 169180,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 172175,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 172175,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "Show me the money",
+   "key": "show_me_the_money",
+   "cues": [
+    {
+     "ms": 27353,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 27353,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 27353,
+     "group": "co2_front",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 32229,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 65758,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 70542,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 75348,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 80155,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 84961,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 89768,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 94551,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 99358,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 123367,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 123367,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 128150,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 128150,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 132957,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 132957,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 137740,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 137740,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "KingMaker",
+   "key": "kingmaker",
+   "cues": [
+    {
+     "ms": 112965,
+     "group": "co2_front",
+     "hold": null,
+     "why": "one CO2 hit at the song's peak"
+    },
+    {
+     "ms": 133607,
+     "group": "gerb_front",
+     "hold": 10.32258064516129,
+     "why": "gerbs on the last hook"
+    }
+   ]
+  },
+  {
+   "title": "First Love Me",
+   "key": "first_love_me",
+   "cues": [
+    {
+     "ms": 21408,
+     "group": "co2_front",
+     "hold": null,
+     "why": "one CO2 hit at the song's peak"
+    },
+    {
+     "ms": 64063,
+     "group": "gerb_front",
+     "hold": 10.654827968923419,
+     "why": "gerbs on the last hook"
+    }
+   ]
+  },
+  {
+   "title": "Invincible 8th",
+   "key": "invincible_8th",
+   "cues": [
+    {
+     "ms": 23080,
+     "group": "co2_front",
+     "hold": null,
+     "why": "hook lands: CO2 through the laser haze"
+    },
+    {
+     "ms": 23080,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 23080,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 26935,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 26935,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 30789,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 30789,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 53847,
+     "group": "co2_front",
+     "hold": null,
+     "why": "hook lands: CO2 through the laser haze"
+    },
+    {
+     "ms": 57678,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 57678,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 145983,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 145983,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 149791,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 149791,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 153669,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 153669,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 157524,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 157524,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "This is it",
+   "key": "this_is_it",
+   "cues": [
+    {
+     "ms": 143197,
+     "group": "gerb_front",
+     "hold": 9.622130901072467,
+     "why": "gerbs on the last hook"
+    },
+    {
+     "ms": 143197,
+     "group": "co2_front",
+     "hold": null,
+     "why": "one CO2 hit at the song's peak"
+    }
+   ]
+  },
+  {
+   "title": "Work For More",
+   "key": "work_for_more",
+   "cues": [
+    {
+     "ms": 10147,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 15209,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 90999,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 90999,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 90999,
+     "group": "co2_front",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 96060,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 101099,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 106161,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 111200,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 111200,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 116262,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 116262,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 121254,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 121254,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 126339,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 126339,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "Control",
+   "key": "control",
+   "cues": [
+    {
+     "ms": 38034,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 41865,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 53405,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 57260,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 61045,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 64876,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 115031,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 115031,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 115031,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 115031,
+     "group": "co2_front",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 118816,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 118816,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 122554,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 122554,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 126479,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 126479,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "LA Nites 2",
+   "key": "la_nites_2",
+   "cues": [
+    {
+     "ms": 9543,
+     "group": "co2_front",
+     "hold": null,
+     "why": "hook lands: CO2 through the laser haze"
+    },
+    {
+     "ms": 9543,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 9543,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 14303,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 14303,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 19063,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 19063,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 28560,
+     "group": "co2_front",
+     "hold": null,
+     "why": "hook lands: CO2 through the laser haze"
+    },
+    {
+     "ms": 33320,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "CO2 chases down the runway"
+    },
+    {
+     "ms": 33320,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "and answers from the B-stage"
+    },
+    {
+     "ms": 104582,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 104582,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 109365,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 109365,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 114102,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 114102,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 118862,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 118862,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "Silk Balcony Confessions",
+   "key": "silk_balcony_confessions",
+   "cues": [
+    {
+     "ms": 101889,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 105790,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 117609,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 117609,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 117609,
+     "group": "co2_front",
+     "hold": null,
+     "why": "money shot: the loudest moment of the song"
+    },
+    {
+     "ms": 121533,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 125457,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 129404,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 133352,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 133352,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    },
+    {
+     "ms": 137276,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "flame chase on the hook"
+    },
+    {
+     "ms": 137276,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "runway flames join the last hook"
+    }
+   ]
+  },
+  {
+   "title": "Black Eden",
+   "key": "black_eden",
+   "cues": [
+    {
+     "ms": 97338,
+     "group": "co2_front",
+     "hold": null,
+     "why": "one CO2 hit at the song's peak"
+    },
+    {
+     "ms": 156966,
+     "group": "gerb_front",
+     "hold": 9.982322969741082,
+     "why": "gerbs on the last hook"
+    },
+    {
+     "ms": 156966,
+     "group": "waterfall",
+     "hold": 19.946,
+     "why": "closer: waterfalls through the last hook"
+    },
+    {
+     "ms": 216618,
+     "group": "flame_front_a",
+     "hold": null,
+     "why": "finale: everything, and confetti"
+    },
+    {
+     "ms": 216618,
+     "group": "flame_front_b",
+     "hold": null,
+     "why": "finale: everything, and confetti"
+    },
+    {
+     "ms": 216618,
+     "group": "flame_runway",
+     "hold": null,
+     "why": "finale: everything, and confetti"
+    },
+    {
+     "ms": 216618,
+     "group": "co2_front",
+     "hold": null,
+     "why": "finale: everything, and confetti"
+    },
+    {
+     "ms": 216618,
+     "group": "co2_runway",
+     "hold": null,
+     "why": "finale: everything, and confetti"
+    },
+    {
+     "ms": 216618,
+     "group": "co2_bstage",
+     "hold": null,
+     "why": "finale: everything, and confetti"
+    },
+    {
+     "ms": 216618,
+     "group": "confetti",
+     "hold": null,
+     "why": "finale: everything, and confetti"
+    }
+   ]
+  }
+ ]
+}

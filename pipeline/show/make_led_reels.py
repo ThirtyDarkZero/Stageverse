@@ -4,7 +4,10 @@
         [--only key ...] [--size 1280x720] [--work /tmp/led_work]
 
 artist.json "ledVisuals" names the package (a sub-folder of --visuals) for each song key, plus a default:
-    "ledVisuals": {"default": "DTS_THE_LEADER_VIDEO", "cuban_thrones": "DTS_MICRO_Videos", ...}
+    "ledVisuals": {"default": "DTS_THE_LEADER_VIDEO", "cuban_thrones": "DTS_MICRO_Videos", ...,
+                   "brand": "AUTHORITY_GFX", "brandEvery": {"authority_intro": 2}}
+"brand" is a package of the artist's own graphics (pipeline/show/make_brand_clips.py): it opens every song and every
+hook; "brandEvery" puts it on every Nth shot of a song as well.
 
 Each song gets unreal/SourceArt/Media/<Id>/LED_<Song>.mp4 (H.264, no sound, exactly the song's length), plus
 LED_<Id>.json with every shot (ms from the song start), which build_show.py plays on the LED wall in time with the song.
@@ -66,6 +69,18 @@ def bars_per_shot(sec) -> int:
     return 4
 
 
+def brand_shots(plan, shots, every=0):
+    """Which shots carry the brand: the song's first shot and the first shot of every hook (chorus/drop); with every=N
+    also every Nth shot in between."""
+    starts = [s["startMs"] for s in plan["sections"] if s.get("label") in ("chorus", "hook", "drop")]
+    at = {0}
+    for t in starts:
+        at |= {i for i, (a, _) in enumerate(shots) if a == t or (a <= t < shots[i][1])}
+    if every:
+        at |= set(range(0, len(shots), every))
+    return at
+
+
 def shot_list(plan, beats, end_ms):
     """Cut points on downbeats: [(startMs, endMs)], the section's pace deciding how many bars each shot holds."""
     downs = [d for d in beats["downbeats"] if d < end_ms]
@@ -78,11 +93,18 @@ def shot_list(plan, beats, end_ms):
     return [(a, b) for a, b in zip(cuts, cuts[1:]) if b - a >= 200]
 
 
-def make_reel(name, shots, clips, work: Path, out: Path):
-    """Concatenate the shots (stream copy from all-keyframe intermediates), then one final encode."""
+def make_reel(name, shots, clips, work: Path, out: Path, brand=(), brand_at=frozenset()):
+    """Concatenate the shots (stream copy from all-keyframe intermediates), then one final encode. Shots whose index
+    is in brand_at show the artist's brand graphics (cycled) instead of the package."""
     lines, used, log = [], {}, []
+    ci = bi = 0
     for i, (a, b) in enumerate(shots):
-        c = clips[i % len(clips)]
+        if brand and i in brand_at:
+            c = brand[bi % len(brand)]
+            bi += 1
+        else:
+            c = clips[ci % len(clips)]
+            ci += 1
         dur = (b - a) / 1000.0
         k = used.get(c["path"], 0)
         used[c["path"]] = k + 1
@@ -102,6 +124,15 @@ def make_reel(name, shots, clips, work: Path, out: Path):
                     "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "26",
                     "-g", "60", "-movflags", "+faststart", "-an", str(out)], check=True)
     return log
+
+
+def load_pack(folder: Path, work: Path, W: int, H: int):
+    clips = []
+    for p in sorted(p for p in folder.iterdir() if p.suffix.lower() in VIDEO):
+        mid = work / "clips" / folder.name / f"{p.stem}_{W}x{H}.mp4"
+        intermediate(p, mid, W, H)
+        clips.append({"src": str(p), "path": str(mid), "seconds": probe(mid)[2]})
+    return clips
 
 
 def main():
@@ -128,14 +159,8 @@ def main():
             print(f"{s['title']}: no ledVisuals package, skipped")
             continue
         if pack not in packs:
-            srcs = sorted(p for p in (a.visuals / pack).iterdir() if p.suffix.lower() in VIDEO)
-            clips = []
-            for p in srcs:
-                mid = a.work / "clips" / pack / f"{p.stem}_{W}x{H}.mp4"
-                intermediate(p, mid, W, H)
-                clips.append({"src": str(p), "path": str(mid), "seconds": probe(mid)[2]})
-            packs[pack] = clips
-            print(f"{pack}: {len(clips)} clips")
+            packs[pack] = load_pack(a.visuals / pack, a.work, W, H)
+            print(f"{pack}: {len(packs[pack])} clips")
         plan = json.loads((REPO / "content/choreo" / slug / (s.get("plan") or f"{s['key']}.json")).read_text())
         beats = json.loads((REPO / "content/analysis" / slug / f"{s['key']}.beats.json").read_text())
         end_ms = plan["sections"][-1]["endMs"]
@@ -144,7 +169,14 @@ def main():
         k = sum(map(ord, s["key"])) % len(packs[pack])
         clips = packs[pack][k:] + packs[pack][:k]
         out = media / f"LED_{camel(s['title'])}.mp4"
-        log = make_reel(s["key"], shots, clips, a.work, out)
+        brand, at = [], set()
+        if vis.get("brand"):
+            if vis["brand"] not in packs:
+                packs[vis["brand"]] = load_pack(a.visuals / vis["brand"], a.work, W, H)
+                print(f"{vis['brand']} (brand): {len(packs[vis['brand']])} clips")
+            brand = packs[vis["brand"]]
+            at = brand_shots(plan, shots, (vis.get("brandEvery") or {}).get(s["key"], 0))
+        log = make_reel(s["key"], shots, clips, a.work, out, brand, at)
         index["songs"][s["key"]] = {"title": s["title"], "video": str(out.relative_to(REPO)), "package": pack,
                                     "lengthMs": end_ms, "shots": log}
         print(f"{s['title']}: {len(shots)} shots from {pack} -> {out.relative_to(REPO)} "

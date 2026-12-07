@@ -570,7 +570,7 @@ def reel_keys(songs, fade_ms=400.0):
     return ks if len(ks) > 1 else []
 
 
-def bind(seq, manifest, songs, fps, real_actors, log=print, script_path=None, title="Show"):
+def bind(seq, manifest, songs, fps, real_actors, log=print, script_path=None, title="Show", extra_scalars=None):
     """Key the lighting into a show sequence. real_actors: {"follow"|"key"|"skyline"|"house": [(actor, full_cd)]}."""
     unreal = _unreal()
     mpc = unreal.EditorAssetLibrary.load_asset(MPC_PATH)
@@ -582,6 +582,8 @@ def bind(seq, manifest, songs, fps, real_actors, log=print, script_path=None, ti
     reel = reel_keys(songs)
     if reel:
         scal["ReelOn"] = reel
+    for k, ks in (extra_scalars or {}).items():  # other show systems on the same clock (sv_sfx: Fx_<group>)
+        scal[k] = ks
     if script_path:
         write_script(cues, hits, script_path, title)
     # extend the sequence a little so the house lights come up at the end

@@ -181,6 +181,9 @@ class Onboard:
         reels = REPO / "unreal/SourceArt/Media" / self.id / f"LED_{self.id}.json"  # pipeline/show/make_led_reels.py
         if reels.exists():
             walk += f" --led-reels {rel(reels)}"
+        sfx = self.plans / "sfx_cues.json"  # pipeline/show/sfx.py: the pyro and CO2 cues
+        if sfx.exists():
+            walk += f" --sfx {rel(sfx)}"
         print("\nIn Unreal (editor closed), from the project folder:")
         print(f'  UnrealEditor-Cmd <Project>.uproject -run=pythonscript -script="{repo}/unreal/Scripts/place_performer.py '
               f'--kit {rel(kit)} --level {level} --fbx {rel(self.rig)} --name {self.id} --reimport"')

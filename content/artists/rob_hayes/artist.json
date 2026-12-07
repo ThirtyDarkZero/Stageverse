@@ -180,6 +180,10 @@
     "show_me_the_money": "Final_Videos",
     "first_love_me": "Final_Videos",
     "this_is_it": "Final_Videos",
-    "notes": "Packages are the sub-folders of 'creative visuals' (spaces as underscores). THE LEADER (red, dancers) on the dramatic and dancer songs, MICRO (abstract macro colour) under the laser shows and Control, PRESS RECORD (camcorder) on the lighter songs. Arizona Rae HOT BED is Arizona's own package. Reels: pipeline/show/make_led_reels.py."
+    "notes": "Packages are the sub-folders of 'creative visuals' (spaces as underscores). THE LEADER (red, dancers) on the dramatic and dancer songs, MICRO (abstract macro colour) under the laser shows and Control, PRESS RECORD (camcorder) on the lighter songs. Arizona Rae HOT BED is Arizona's own package. Reels: pipeline/show/make_led_reels.py. AUTHORITY_GFX = Rob's own Authority / 85 / card-suit graphics (Rob 2026-12-07, content/artists/rob_hayes/brand/, animated by make_brand_clips.py): they open every song and every hook, and every other shot of Authority intro.",
+    "brand": "AUTHORITY_GFX",
+    "brandEvery": {
+      "authority_intro": 2
+    }
   }
 }
