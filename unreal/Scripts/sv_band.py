@@ -159,6 +159,10 @@ def textured_instance(slot, src, log):
     return mi
 
 
+RISER_LED_MI = "/Game/Production/Materials/MI_Prod_LED_Riser"  # built by build_production.py's LED step
+RISER_LED_KEYS = ("BandLED", "BoothFacade")  # without it these keep their flat glow
+
+
 def _material_for(slot, master, cache, src, log):
     """The band material for a slot name: Tex_<name> gets its Hyper3D textures, the rest a flat SURF colour."""
     if slot.startswith("Tex_"):
@@ -167,6 +171,12 @@ def _material_for(slot, master, cache, src, log):
             cache[key] = textured_instance(key, src, log)
         return cache[key]
     key = next((k for k in SURF if slot == k or slot.startswith(k + "_") or slot.startswith(k + ".")), None) or "BandBlack"
+    if key in RISER_LED_KEYS:  # the risers' LED faces play the show's visual production (build_production.py)
+        if key not in cache and unreal.EditorAssetLibrary.does_asset_exist(RISER_LED_MI):
+            cache[key] = unreal.EditorAssetLibrary.load_asset(RISER_LED_MI)
+            log(f"band: {key} -> {RISER_LED_MI}")
+        if key in cache:
+            return cache[key]
     if key not in cache:  # not setdefault: surface_instance deletes and remakes the asset a cached one is
         cache[key] = surface_instance(master, key, log)
     return cache[key]
