@@ -181,7 +181,9 @@ def import_fan(h, v):
     unreal = h.unreal
     base = os.path.join(SRC, "Baked")
     name = f"SM_Crowd_{v['id']}"
-    mesh = h.import_mesh(os.path.join(base, v["lods"][0]["file"]), name, f"{DEST}/Meshes", False)
+    # the crowd is lit with the baked normals, not tangents: import with plain tangents so slivers cannot raise a
+    # warning (see import_mesh)
+    mesh = h.import_mesh(os.path.join(base, v["lods"][0]["file"]), name, f"{DEST}/Meshes", False, True)
     smt = h.static_mesh_tools()
     try:
         opts = unreal.EditorScriptingMeshReductionOptions()

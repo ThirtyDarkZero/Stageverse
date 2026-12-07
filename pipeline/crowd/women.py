@@ -364,13 +364,15 @@ def add_skirt(fig: Figure, bm, dl, slot_index, hem_t, flare, seg=28):
             w[dl][g] = x
         lip.append(w)
     made = []
-    for a, b in zip(rings + [lip], rings[1:] + [lip, None]):
-        if b is None:
-            break
+    uvl = bm.loops.layers.uv.verify()     # a real UV map (round the skirt, down it): Unreal warns on faces without one
+    rows = rings + [lip]
+    for r, (a, b) in enumerate(zip(rows, rows[1:])):
         for j in range(seg):
             f = bm.faces.new((a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]))
             f.material_index = slot_index
             f.smooth = True
+            for lp, (u, w) in zip(f.loops, ((j, r), (j + 1, r), (j + 1, r + 1), (j, r + 1))):
+                lp[uvl].uv = (u / seg, 1.0 - w / len(rows))
             made.append(f)
     bm.normal_update()
     # outward: the first quad's normal must point away from the body's axis

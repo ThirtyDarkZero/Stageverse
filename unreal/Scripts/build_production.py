@@ -201,7 +201,11 @@ def actors():
 
 
 # ---------------- import ----------------
-def import_mesh(fbx, name, dest, nanite):
+def import_mesh(fbx, name, dest, nanite, plain_tangents=False):
+    """plain_tangents: keep the file's normals and use Unreal's own tangents, each triangle counting equally (for
+    meshes whose material does not use tangents). MikkTSpace gives slivers and faces with a pinched UV map zero
+    tangents; the import then warns, and on a Mac a warning from a headless import opens the Message Log window and
+    crashes the editor."""
     task = unreal.AssetImportTask()
     for k, v in (("filename", fbx), ("destination_path", dest), ("destination_name", name), ("replace_existing", True),
                  ("automated", True), ("save", True)):
@@ -215,6 +219,10 @@ def import_mesh(fbx, name, dest, nanite):
     for k, v in (("combine_meshes", True), ("generate_lightmap_u_vs", False), ("auto_generate_collision", False),
                  ("remove_degenerates", False), ("build_nanite", bool(nanite))):
         setp(sm, k, v)
+    if plain_tangents:
+        setp(sm, "normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+        setp(sm, "normal_generation_method", unreal.FBXNormalGenerationMethod.BUILT_IN)
+        setp(sm, "compute_weighted_normals", False)
     setp(task, "options", ui)
     tools().import_asset_tasks([task])
     mesh = unreal.EditorAssetLibrary.load_asset(f"{dest}/{name}")

@@ -306,12 +306,15 @@ def scanned_head(path: Path, arm, chin=None):
         cap = []
         if rim:
             hub = bm.verts.new(sum((v.co for e in rim for v in e.verts), Vector()) / (2 * len(rim)))
+            uvl = bm.loops.layers.uv.verify()
             for e in rim:
                 f = bm.faces.new((e.verts[0], e.verts[1], hub))
                 f.normal_update()
                 if f.normal.z > 0:
                     f.normal_flip()
                 f.material_index = 1
+                for lp in f.loops:      # a flat UV map of its own (Unreal warns on faces without one)
+                    lp[uvl].uv = (0.5 + (lp.vert.co.x - hub.co.x) * 2.0, 0.5 + (lp.vert.co.y - hub.co.y) * 2.0)
                 cap.append(f)
         print(f"  head {path.stem}: cut under the jaw, {len(rim)} rim edges closed with {len(cap)} faces")
         src_head = tip          # from here on the head is placed by its chin
