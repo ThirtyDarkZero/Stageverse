@@ -67,20 +67,23 @@ TOWERS = [dict(id="W1", s=13.1, z200=22.485, edge=4.2, wall=(19.25, 22.50), deck
           dict(id="E2", s=432.6, z200=22.915, edge=8.5, wall=(24.10, 24.85), deck=38.71),
           dict(id="E3", s=513.2, z200=22.597, edge=7.7, wall=(23.40, 25.05), deck=38.46)]
 Z_CONCOURSE = 33.085            # top of the main concourse slab
-LANE = 1.60                     # clear width of a flight
+LANE = 2.20                     # clear width of a flight (the well's outer wall then stands 5 cm inside the main
+                                # concourse wall at the two towers where the hall is shallowest, W1 and W3)
 SPINE = 0.10                    # the wall between the two lanes
 UA0 = 14.55                     # inner lane starts here (the suite corridor's back wall is at u 14.1-14.3)
 UA1 = UA0 + LANE
 UB0 = UA1 + SPINE
 UB1 = UB0 + LANE
 WALL = 0.15
-VE = 4.12                       # half the well's clear length
-LAND = 1.60                     # depth of a landing
-VF = VE - LAND                  # the flights run between -VF and +VF
+VF = 2.52                       # the flights run between -VF and +VF
+LAND = 1.90                     # depth of a landing (the elevator beside the well and its lobby door have to end
+VE = VF + LAND                  # short of the hall's columns, 6.5 m from the tower's middle); VE: half the well's length
 RISE, GOING = 0.178, 0.28       # most a step rises; its depth
 SLAB = 0.25
-DOOR_W, DOOR_H = 1.40, 2.20     # suite corridor doors
-PASS_H = 2.40                   # clear height of the passages
+DOOR_W, DOOR_H = 1.70, 2.60     # suite corridor doors
+PASS_H = 2.60                   # clear height of the door from the tunnel into a well
+PASS2_MAX = 3.00                # the 200 concourse passages: as high as the suite level 4 slab over them allows
+PASS6_H = 4.60                  # the main concourse passages: 15 ft
 
 # ---------------- lower links ----------------
 # The lower bowl's covered back rows (under the 200 level's front) are a ramp of their own behind a kerb, cut off
@@ -93,26 +96,29 @@ PASS_H = 2.40                   # clear height of the passages
 #   ramp_end how far behind the last row the ramp ends; walls: the back wall's two sheets behind the last row
 LINKS = {"W2": dict(aisle=(-4.30, -72.601), half=0.36, level=1.02, rear=9.30, kerb=4.2, ramp_end=0.6, walls=(1.8, 3.8)),
          "E2": dict(aisle=(4.10, 73.587), half=0.55, level=0.80, rear=9.38, kerb=4.4, ramp_end=1.0, walls=(1.16, 3.16))}
+LINK_DOOR = 1.40                # the opening through the lower bowl's back wall
 Z_CROSS = 8.58                  # the lower bowl's cross aisle
 Z_LINK = 9.95                   # the tunnel's floor (2.0 m under the soffit at the back row)
 Z_SOFFIT = 11.95                # just under the 200 level's soffit
-TUN_W, TUN_H = 2.40, 2.60
+TUN_W, TUN_H = 3.20, 4.60
 UX0, UX1 = 15.75, 15.75 + TUN_W  # the cross tunnel to the door in the well's end wall (clear of the hall's columns,
-END_DOOR = (15.85, 17.75)       # which come down through here at u 14.7-15.7)
+END_DOOR = (15.85, 18.65)       # which come down through here at u 14.7-15.7)
 
 
 # ---------------- elevators ----------------
 # One beside each lower-link tower, against the well's end wall on the side away from the tunnel: a shaft from the
 # tunnel level to a head house on the 300 deck, with a door at every level. Its floor plan is clear of the hall's
 # columns (they stand at u 14-16 from 6.5 m either side of the tower's middle).
-LIFT_U = (15.75, 17.85)         # the shaft's clear width (its outer wall carries on the line of the well's)
-LIFT_V0 = 4.12 + 0.15           # the shaft starts behind the well's end wall
-LIFT_DEPTH = 2.10
-LIFT_DOOR_W, LIFT_DOOR_H = 1.20, 2.10
-LIFT_HEAD = 2.75                # head house over the 300 deck
-LIFT_END_DOOR = (16.20, 17.40)  # the door into the well at the tunnel level
-CAB_W, CAB_D, CAB_H = 2.00, 2.00, 2.30
-LEAF_W, LEAF_T = 0.60, 0.04
+LIFT_U = (15.85, UB1)           # the shaft's clear width (its outer wall carries on the line of the well's)
+LIFT_V0 = VE + WALL             # the shaft starts behind the well's end wall
+LIFT_DEPTH = 2.40
+LIFT_PASS = 1.60                # clear width of the lobbies and passages to its doors: they hug the well, because
+                                # the hall's columns stand 6.5 m from the tower's middle on the suites' side
+LIFT_DOOR_W, LIFT_DOOR_H = 1.60, 2.40
+LIFT_HEAD = 3.35                # head house over the 300 deck
+LIFT_END_DOOR = (16.65, 18.25)  # the door into the well at the tunnel level
+CAB_W, CAB_D, CAB_H = 3.00, 2.20, 2.90
+LEAF_W, LEAF_T = 0.80, 0.04
 LEVEL_NAMES = {"lower bowl": "LOWER BOWL & FLOOR", "200 concourse": "200 LEVEL", "suite level 4": "SUITE LEVEL 4",
                "suite level 5": "SUITE LEVEL 5", "main concourse": "MAIN CONCOURSE", "300 level": "300 LEVEL"}
 
@@ -179,6 +185,29 @@ def board(signs, art, at, facing, w, h):
                   "w_m": w, "h_m": h})
 
 
+BRANDS = {"brand_obsidian": (2.4, 0.8), "brand_stageverse": (2.4, 0.8), "brand_tour": (1.0, 1.5),
+          "brand_obsidian_v8": (1.0, 1.5), "brand_stageverse_poster": (1.0, 1.5), "brand_crest": (0.9, 1.8)}
+
+
+def brand(fr, m, signs, art, u, v, z, facing, scale=1.0, fit=None):
+    """A lit brand board in a black box with a gold surround on a wall. (u, v, z): its middle on the wall's face;
+    facing: 'u+', 'u-', 'v+' or 'v-', the way the wall looks; fit: the most room along the wall (the board is
+    scaled down to it)."""
+    w, h = BRANDS[art]
+    if fit is not None and w * scale > fit:
+        scale = fit / w
+    w, h = round(w * scale, 3), round(h * scale, 3)
+    sg = 1.0 if facing[1] == "+" else -1.0
+    for depth, grow, mat in ((0.035, 0.14, "Gold"), (0.055, 0.06, "Fascia")):
+        if facing[0] == "u":
+            fr.box(m, (u, u + sg * depth), (v - (w + grow) / 2, v + (w + grow) / 2), (z - (h + grow) / 2, z + (h + grow) / 2), mat)
+        else:
+            fr.box(m, (u - (w + grow) / 2, u + (w + grow) / 2), (v, v + sg * depth), (z - (h + grow) / 2, z + (h + grow) / 2), mat)
+    d = (fr.n if facing[0] == "u" else fr.t) * sg
+    at = fr.p(u + (sg * 0.06 if facing[0] == "u" else 0.0), v + (sg * 0.06 if facing[0] == "v" else 0.0), z)
+    board(signs, art, at, d, w, h)
+
+
 def blade_sign(fr, m, signs, u_wall, v, zc, front_art, back_art, front_dir):
     """A two-faced sign standing out from a wall on a bracket, across the way people walk; front_dir: the way its
     front face looks (along the wall)."""
@@ -198,6 +227,7 @@ def lower_link(fr, m, link, zt, lights, signs):
     ua, va = float(a @ fr.n), float(a @ fr.t)
     sg = 1.0 if va > 0 else -1.0
     hw = link["half"]
+    hd = max(hw, LINK_DOOR / 2)             # the opening through the back wall is wider than the aisle between the seats
     w1, w2 = link["walls"]
     u_bowl = ua + w2
     v_in, v_out, v_end = va - sg * TUN_W / 2, va + sg * TUN_W / 2, sg * (VE + WALL)
@@ -215,7 +245,7 @@ def lower_link(fr, m, link, zt, lights, signs):
         fr.box(m, u, v, (zt - SLAB, top + 0.2), "Plaster")
     for v in (v_out - sg * 0.02, v_in):                                      # a band along the main tunnel
         fr.box(m, (u_bowl + 0.2, (UX1 if v != v_in else UX0) - 0.2), span(v, v + sg * 0.02), (zt + 1.0, zt + 1.18), "Fascia")
-    wall(fr, m, (u_bowl, u_bowl + 0.12), span(v_in, v_out), (zt, top), [(va - hw, va + hw, zt, Z_SOFFIT)], "Plaster")
+    wall(fr, m, (u_bowl, u_bowl + 0.12), span(v_in, v_out), (zt, top), [(va - hd, va + hd, zt, Z_SOFFIT)], "Plaster")
     k = max(int(round((UX1 - u_bowl) / 6.0)), 1)
     for i in range(k):
         lamp(fr, m, u_bowl + (i + 0.5) * (UX1 - u_bowl) / k, va, top, lights)
@@ -223,13 +253,18 @@ def lower_link(fr, m, link, zt, lights, signs):
     for i in range(k):
         lamp(fr, m, (UX0 + UX1) / 2, v_end + (i + 0.5) * (v_in - v_end) / k, top, lights)
     # through the back wall's two sheets: floor, cheeks and a lintel under the soffit
-    fr.box(m, (ua - link["level"], u_bowl), (va - hw, va + hw), (zt - SLAB, zt), "Concrete")
-    for v in ((va - hw - 0.1, va - hw), (va + hw, va + hw + 0.1)):
-        fr.box(m, (ua + w1 - 0.05, u_bowl), v, (zt - SLAB, Z_SOFFIT + 0.15), "Concrete")
-        fr.box(m, (ua - link["level"], ua + link["ramp_end"]), v, (zt - SLAB, zt + 0.37), "Concrete")   # kerb by the seats
+    fr.box(m, (ua - link["level"], ua + link["ramp_end"]), (va - hw, va + hw), (zt - SLAB, zt), "Concrete")
+    fr.box(m, (ua + link["ramp_end"], u_bowl), (va - hd, va + hd), (zt - SLAB, zt), "Concrete")
+    for sd in (-1.0, 1.0):
+        cheek = lambda h: (va + sd * h, va + sd * (h + 0.1)) if sd > 0 else (va - h - 0.1, va - h)  # noqa: E731
+        fr.box(m, (ua + w1 - 0.05, u_bowl), cheek(hd), (zt - SLAB, Z_SOFFIT + 0.15), "Concrete")
+        fr.box(m, (ua - link["level"], ua + link["ramp_end"]), cheek(hw), (zt - SLAB, zt + 0.37), "Concrete")   # kerb by the seats
         if w1 - 0.05 - link["ramp_end"] > 0.2:                                                       # over the gap behind them
-            fr.box(m, (ua + link["ramp_end"], ua + w1 - 0.05), v, (zt - SLAB, zt + 1.1), "Concrete")
-    fr.box(m, (ua + w1 - 0.05, u_bowl), (va - hw - 0.1, va + hw + 0.1), (Z_SOFFIT, Z_SOFFIT + 0.15), "Concrete")
+            fr.box(m, (ua + link["ramp_end"], ua + w1 - 0.05), cheek(hd), (zt - SLAB, zt + 1.1), "Concrete")
+        if hd - hw > 0.02:                                                                            # the step out to the wider opening
+            fr.box(m, (ua + link["ramp_end"] - 0.1, ua + link["ramp_end"]), span(va + sd * hw, va + sd * (hd + 0.1)),
+                   (zt - SLAB, zt + 0.37), "Concrete")
+    fr.box(m, (ua + w1 - 0.05, u_bowl), (va - hd - 0.1, va + hd + 0.1), (Z_SOFFIT, Z_SOFFIT + 0.15), "Concrete")
     # the foot of the aisle: the kerb opened, steps down to the cross aisle
     uk = ua - link["kerb"]
     sw = hw + 0.02
@@ -247,8 +282,23 @@ def lower_link(fr, m, link, zt, lights, signs):
     vt = va + sw + 0.45
     fr.box(m, (uk + 0.05, uk + 0.17), (vt - 0.31, vt + 0.31), (link["rear"] - 0.05, link["rear"] + 2.55), "Fascia")
     board(signs, "totem_up", fr.p(uk + 0.045, vt, link["rear"] + 1.90), -fr.n, 0.6, 1.2)
-    cuts = [fr.cut((ua - link["level"] - 0.3, u_bowl + 0.3), (va - hw, va + hw), (zt + 0.005, Z_SOFFIT),
-                   "from the lower bowl's back row through its back wall"),
+    # the sponsor's, StageVerse's and the tour's boards along the tunnels' walls
+    arts = ("brand_obsidian", "brand_stageverse", "brand_tour", "brand_obsidian", "brand_stageverse_poster", "brand_stageverse")
+    run = UX0 - 0.8 - (u_bowl + 1.6)
+    k = max(int(run // 4.2), 1)
+    for i in range(k):
+        u = u_bowl + 1.6 + (i + 0.5) * run / k
+        brand(fr, m, signs, arts[i % len(arts)], u, v_out, zt + 2.75, "v-" if sg > 0 else "v+")
+        brand(fr, m, signs, arts[(i + 3) % len(arts)], u, v_in, zt + 2.75, "v+" if sg > 0 else "v-")
+    run = abs(v_in - v_end) - 1.2
+    if run > 2.0:
+        vm_ = (v_in + v_end) / 2
+        brand(fr, m, signs, "brand_obsidian", UX1, vm_, zt + 2.75, "u-", fit=run - 0.3)
+        brand(fr, m, signs, "brand_stageverse", UX0, vm_, zt + 2.75, "u+", fit=run - 0.3)
+    cuts = [fr.cut((ua - link["level"] - 0.3, ua + link["ramp_end"]), (va - hw, va + hw), (zt + 0.005, Z_SOFFIT),
+                   "the levelled head of the lower bowl's aisle, between its last seats"),
+            fr.cut((ua + link["ramp_end"], u_bowl + 0.3), (va - hd, va + hd), (zt + 0.005, Z_SOFFIT),
+                   "from behind the lower bowl's back row through its back wall"),
             fr.cut((u_bowl + 0.12, u_bowl + 1.5), span(v_in, v_out), (Z_SOFFIT - 0.1, Z_SOFFIT + 0.2),
                    "the soffit's edge that runs on over the tunnel's first metre"),
             fr.cut((uk - 0.35, uk + 0.25), (va - sw, va + sw), (link["rear"] + 0.02, link["rear"] + 1.3),
@@ -257,18 +307,26 @@ def lower_link(fr, m, link, zt, lights, signs):
             "volumes": [fr.cut((u[0] + 0.3, u[1]), v, (zt, top), "tunnel") for u, v in volumes],
             # the aisle at its front row (3.58 m in front of the last) and at its last row
             "portals": [{"at_m": [round(q, 3) for q in fr.p(ua - 3.58, va, link["rear"])], "radius_m": 0.4},
-                        {"at_m": [round(q, 3) for q in fr.p(ua, va, zt)], "radius_m": 0.4}]}
+                        # at the last row: no back wall across the opening, no aisle block above the levelled floor
+                        {"at_m": [round(q, 3) for q in fr.p(ua, va, zt)], "radius_m": round(hd + 0.1, 2), "clear_m": 0.5}]}
+
+
+def pass2(z2, z4):
+    """Clear height of a passage from the 200 concourse: up to the underside of the suite level 4 slab."""
+    return round(min(PASS2_MAX, z4 - 0.36 - z2), 2)
 
 
 def lift(fr, m, spec, side, z, lv4, lv5, lights, signs):
     """An elevator on the `side` (-1 or +1 along v) of a tower's well. z: the levels' heights (zt, z2, z4, z5, z6,
     zd). -> its stops and doors for the Unreal step, and the cuts, corridor doors and wall gap it needs."""
     zt, z2, z4, z5, z6, zd = z
+    p2 = pass2(z2, z4)
     u0, u1 = LIFT_U
     v0, v1 = LIFT_V0, LIFT_V0 + LIFT_DEPTH
     top = zd + LIFT_HEAD
     sv = lambda a, b: (min(side * a, side * b), max(side * a, side * b))  # noqa: E731
-    vc = v0 + LIFT_DEPTH / 2
+    vcab = v0 + LIFT_DEPTH / 2            # the cab's middle
+    vc = v0 + 0.15 + LIFT_PASS / 2        # the doors' middle: the passages' and lobbies' middle
     dv = sv(vc - LIFT_DOOR_W / 2, vc + LIFT_DOOR_W / 2)
     stops = [("lower bowl", zt, "end"), ("200 concourse", z2, "in"), ("suite level 4", z4, "in"),
              ("suite level 5", z5, "in"), ("main concourse", z6, "out"), ("300 level", zd, "out")]
@@ -299,15 +357,16 @@ def lift(fr, m, spec, side, z, lv4, lv5, lights, signs):
     cuts = [fr.cut((u0 - WALL - 0.02, u1 + WALL + 0.02), sv(VE + WALL - 0.02, v1 + WALL + 0.02), (z2 - 0.35, zd + 0.3),
                    "elevator shaft through the concourse slab and the 300 view deck")]
     # 200 concourse: a lined passage under the lower suites, beside the stair's
-    pv, pw = sv(v0 + 0.15, v0 + 1.95), (sv(v0, v0 + 0.15), sv(v0 + 1.95, v0 + 2.10))
+    pe = 0.30 + LIFT_PASS                 # the passage with its two walls
+    pv, pw = sv(v0 + 0.15, v0 + 0.15 + LIFT_PASS), (sv(v0, v0 + 0.15), sv(v0 + 0.15 + LIFT_PASS, v0 + pe))
     ue = spec["edge"]
     fr.box(m, (ue - 0.6, u0 - WALL), pv, (z2 - SLAB, z2), "Concrete")
     for v in pw:
-        fr.box(m, (ue + 0.15, u0 - WALL), v, (z2 - SLAB, z2 + PASS_H + 0.2), "Plaster")
-    fr.box(m, (ue + 0.15, u0 - WALL), sv(v0, v0 + 2.10), (z2 + PASS_H, z2 + PASS_H + 0.2), "Plaster")
+        fr.box(m, (ue + 0.15, u0 - WALL), v, (z2 - SLAB, z2 + p2 + 0.05), "Plaster")
+    fr.box(m, (ue + 0.15, u0 - WALL), sv(v0, v0 + pe), (z2 + p2, z2 + p2 + 0.05), "Plaster")
     for k in range(2):
-        lamp(fr, m, ue + 0.15 + (k + 0.5) * (u0 - WALL - ue - 0.15) / 2, side * vc, z2 + PASS_H, lights)
-    cuts.append(fr.cut((ue - 0.3, u0 - WALL), sv(v0 + 0.13, v0 + 1.97), (z2 + 0.04, z2 + PASS_H + 0.02),
+        lamp(fr, m, ue + 0.15 + (k + 0.5) * (u0 - WALL - ue - 0.15) / 2, side * vc, z2 + p2, lights)
+    cuts.append(fr.cut((ue - 0.3, u0 - WALL), sv(v0 + 0.13, v0 + 0.17 + LIFT_PASS), (z2 + 0.04, z2 + p2 + 0.02),
                        "elevator passage from the back of the 200 concourse"))
     # suite levels: a short lobby between the shaft and a door in the corridor's back wall
     dw = sv(vc - DOOR_W / 2, vc + DOOR_W / 2)
@@ -326,26 +385,27 @@ def lift(fr, m, spec, side, z, lv4, lv5, lights, signs):
     uv = (u1 + WALL, u_out + 0.25)
     fr.box(m, uv, pv, (z6 - 0.2, z6), "Tile")
     for v in pw:
-        fr.box(m, uv, v, (z6 - 0.2, z6 + PASS_H + 0.2), "Plaster")
-    fr.box(m, uv, sv(v0, v0 + 2.10), (z6 + PASS_H, z6 + PASS_H + 0.2), "Plaster")
-    lamp(fr, m, (uv[0] + uv[1]) / 2, side * vc, z6 + PASS_H, lights)
-    for k, v in enumerate((sv(v0 - 0.25, v0), sv(v0 + 2.10, v0 + 2.35))):
+        fr.box(m, uv, v, (z6 - 0.2, z6 + PASS6_H + 0.2), "Plaster")
+    fr.box(m, uv, sv(v0, v0 + pe), (z6 + PASS6_H, z6 + PASS6_H + 0.2), "Plaster")
+    lamp(fr, m, (uv[0] + uv[1]) / 2, side * vc, z6 + PASS6_H, lights)
+    for k, v in enumerate((sv(v0 - 0.25, v0), sv(v0 + pe, v0 + pe + 0.25))):
         if k == 0 and side < 0:
             continue                # the stair's own doorway is on this side: its jamb serves both
-        fr.box(m, (u_out + 0.02, u_out + 0.32), v, (z6 - 0.03, z6 + PASS_H + 0.9), "Fascia")
-    fr.box(m, (u_out + 0.02, u_out + 0.32), sv(v0, v0 + 2.10), (z6 + PASS_H + 0.2, z6 + PASS_H + 0.9), "Fascia")
-    cuts.append(fr.cut((u1 + WALL - 0.05, u_out + 0.6), sv(v0 + 0.13, v0 + 1.97), (z6 + 0.02, z6 + PASS_H + 0.02),
+        fr.box(m, (u_out + 0.02, u_out + 0.32), v, (z6 - 0.03, z6 + PASS6_H + 0.9), "Fascia")
+    fr.box(m, (u_out + 0.02, u_out + 0.32), sv(v0, v0 + pe), (z6 + PASS6_H + 0.2, z6 + PASS6_H + 0.9), "Fascia")
+    cuts.append(fr.cut((u1 + WALL - 0.05, u_out + 0.6), sv(v0 + 0.13, v0 + 0.17 + LIFT_PASS), (z6 + 0.02, z6 + PASS6_H + 0.02),
                        "elevator door through the main concourse wall"))
-    gap = {"from_m": [round(q, 3) for q in fr.p(u_out, min(sv(v0 - 0.25, v0 + 2.35)))],
-           "to_m": [round(q, 3) for q in fr.p(u_out, max(sv(v0 - 0.25, v0 + 2.35)))], "height_m": round(PASS_H + 0.9, 2)}
+    gap = {"from_m": [round(q, 3) for q in fr.p(u_out, min(sv(v0 - 0.25, v0 + pe + 0.25)))],
+           "to_m": [round(q, 3) for q in fr.p(u_out, max(sv(v0 - 0.25, v0 + pe + 0.25)))], "height_m": round(PASS6_H + 0.9, 2)}
     mid = fr.p(u_out, side * vc)
     # signs: over the concourse door and a blade out from the wall beside it, a level plate by every door, a list of
     # the levels in the lobbies
     along = fr.t * side
-    board(signs, "door_lift", fr.p(u_out + 0.34, side * vc, z6 + PASS_H + 0.55), fr.n, 2.0, 0.5)
-    blade_sign(fr, m, signs, u_out, side * (v0 + 2.75), z6 + 3.0, "blade_lift", "blade_lift", along)
-    fr.box(m, (ue - 0.22, ue + 0.15), sv(v0, v0 + 2.10), (z2 + PASS_H + 0.2, z2 + PASS_H + 0.8), "Fascia")   # 200 concourse
-    board(signs, "door_lift", fr.p(ue - 0.245, side * vc, z2 + PASS_H + 0.5), -fr.n, 2.0, 0.5)
+    board(signs, "door_lift", fr.p(u_out + 0.34, side * vc, z6 + PASS6_H + 0.55), fr.n, 2.0, 0.5)
+    blade_sign(fr, m, signs, u_out, side * (v0 + pe + 0.65), z6 + 3.0, "blade_lift", "blade_lift", along)
+    # 200 concourse: the header hangs under the suite slab (it used to stand up through the suite floor above)
+    fr.box(m, (ue - 0.22, ue + 0.15), sv(v0, v0 + pe), (z2 + p2 - 0.45, z2 + p2 + 0.2), "Fascia")
+    board(signs, "door_lift", fr.p(ue - 0.245, side * vc, z2 + p2 - 0.22), -fr.n, 1.6, 0.4)
     board(signs, "door_lift", fr.p(u1 + WALL + 0.025, side * vc, zd + LIFT_DOOR_H + 0.36), fr.n, 2.0, 0.5)         # head house
     plate = {"in": (u0 - WALL - 0.025, -fr.n), "out": (u1 + WALL + 0.025, fr.n)}
     for name, q, face in stops:
@@ -370,7 +430,7 @@ def lift(fr, m, spec, side, z, lv4, lv5, lights, signs):
     front = fr.n * side             # the cab's own +x: its back wall is on the side away from the well
     return {"id": spec["id"] + "-EL", "tower": spec["id"], "side": int(side),
             "theta_deg": round(math.degrees(math.atan2(mid[1], mid[0])), 2),
-            "cab": {"at_m": [round(q, 3) for q in fr.p(sum(LIFT_U) / 2, side * vc)],
+            "cab": {"at_m": [round(q, 3) for q in fr.p(sum(LIFT_U) / 2, side * vcab)],
                     "yaw_deg": round(math.degrees(math.atan2(front[1], front[0])), 3),
                     "lamp_up_m": CAB_H - 0.25},
             "stops": stops_out, "doors": door_list, "cuts": cuts, "suite_doors": doors, "wall_gap": gap,
@@ -407,6 +467,7 @@ def tower(m, lv4, lv5, spec, signs=None, lifts=None):
     z45, z6d = (z4 + z5) / 2, (z6 + zd) / 2
     u_in, u_out = spec["wall"]
     lane_a, lane_b = (UA0, UA1), (UB0, UB1)
+    p2 = pass2(z2, z4)
     lights, steps = [], []
     link = LINKS.get(spec["id"])
     zt = Z_LINK
@@ -431,11 +492,11 @@ def tower(m, lv4, lv5, spec, signs=None, lifts=None):
     # the wall between the lanes, the well's walls with their doors
     fr.box(m, (UA1, UB0), (-VF, VF), (z0, zd + 1.1), "Plaster")
     dv = (VF + 0.10, VF + 0.10 + DOOR_W)
-    holes = [(-VE, -VF, z2, z2 + PASS_H), (dv[0], dv[1], z4, z4 + DOOR_H), (dv[0], dv[1], z5, z5 + DOOR_H)]
+    holes = [(-VE, -VF, z2, z2 + p2), (dv[0], dv[1], z4, z4 + DOOR_H), (dv[0], dv[1], z5, z5 + DOOR_H)]
     signs = signs if signs is not None else []
     lower = lower_link(fr, m, link, zt, lights, signs) if link else None
     wall(fr, m, (UA0 - WALL, UA0), (-VE - WALL, VE + WALL), (z0 - 0.3, zd), holes, "Plaster")
-    wall(fr, m, (UB1, UB1 + WALL), (-VE - WALL, VE + WALL), (z0 - 0.3, zd), [(-VE, -VF, z6, z6 + PASS_H)], "Plaster")
+    wall(fr, m, (UB1, UB1 + WALL), (-VE - WALL, VE + WALL), (z0 - 0.3, zd), [(-VE, -VF, z6, z6 + PASS6_H)], "Plaster")
     for end in (-1, 1):
         door = [(*END_DOOR, zt, zt + PASS_H)] if lower and lower["end"] == end else []
         if lower and lower["end"] == -end:                      # the elevator's door at the tunnel level
@@ -451,9 +512,9 @@ def tower(m, lv4, lv5, spec, signs=None, lifts=None):
     ub = (spec["edge"] - 0.6, UA0 - WALL)
     fr.box(m, ub, (-VE, -VF), (z2 - SLAB, z2), "Concrete")
     for v in ((-VE - WALL, -VE), (-VF, -VF + WALL)):
-        fr.box(m, (spec["edge"] + 0.15, ub[1]), v, (z2 - SLAB, z2 + PASS_H + 0.2), "Plaster")
-    fr.box(m, (spec["edge"] + 0.15, ub[1]), (-VE - WALL, -VF + WALL), (z2 + PASS_H, z2 + PASS_H + 0.2), "Plaster")
-    lamp(fr, m, (ub[0] + ub[1]) / 2 + 0.5, -VE + LAND / 2, z2 + PASS_H, lights)
+        fr.box(m, (spec["edge"] + 0.15, ub[1]), v, (z2 - SLAB, z2 + p2 + 0.05), "Plaster")
+    fr.box(m, (spec["edge"] + 0.15, ub[1]), (-VE - WALL, -VF + WALL), (z2 + p2, z2 + p2 + 0.05), "Plaster")
+    lamp(fr, m, (ub[0] + ub[1]) / 2 + 0.5, -VE + LAND / 2, z2 + p2, lights)
     # suite levels: a threshold, jambs and a lintel between the well and the corridor's back wall
     doors = []
     for z, lv in ((z4, lv4), (z5, lv5)):
@@ -466,43 +527,61 @@ def tower(m, lv4, lv5, spec, signs=None, lifts=None):
     uv = (UB1 + WALL, u_out + 0.25)
     fr.box(m, uv, (-VE, -VF), (z6 - 0.03, z6), "Tile")
     for v in ((-VE - WALL, -VE), (-VF, -VF + WALL)):
-        fr.box(m, uv, v, (z6 - 0.03, z6 + PASS_H + 0.2), "Plaster")
-    fr.box(m, uv, (-VE - WALL, -VF + WALL), (z6 + PASS_H, z6 + PASS_H + 0.2), "Plaster")
-    lamp(fr, m, (uv[0] + uv[1]) / 2, -VE + LAND / 2, z6 + PASS_H, lights)
+        fr.box(m, uv, v, (z6 - 0.03, z6 + PASS6_H + 0.2), "Plaster")
+    fr.box(m, uv, (-VE - WALL, -VF + WALL), (z6 + PASS6_H, z6 + PASS6_H + 0.2), "Plaster")
+    lamp(fr, m, (uv[0] + uv[1]) / 2, -VE + LAND / 2, z6 + PASS6_H, lights)
     for v in ((-VE - WALL - 0.25, -VE - WALL), (-VF + WALL, -VF + WALL + 0.25)):      # portal on the concourse side
-        fr.box(m, (u_out + 0.02, u_out + 0.32), v, (z6 - 0.03, z6 + PASS_H + 0.9), "Fascia")
-    fr.box(m, (u_out + 0.02, u_out + 0.32), (-VE - WALL, -VF + WALL), (z6 + PASS_H + 0.2, z6 + PASS_H + 0.9), "Fascia")
-    fr.box(m, (u_out + 0.32, u_out + 0.34), (-VE - WALL + 0.05, -VF + WALL - 0.05), (z6 + PASS_H + 0.3, z6 + PASS_H + 0.8), "CeilingLight")
+        fr.box(m, (u_out + 0.02, u_out + 0.32), v, (z6 - 0.03, z6 + PASS6_H + 0.9), "Fascia")
+    fr.box(m, (u_out + 0.02, u_out + 0.32), (-VE - WALL, -VF + WALL), (z6 + PASS6_H + 0.2, z6 + PASS6_H + 0.9), "Fascia")
+    fr.box(m, (u_out + 0.32, u_out + 0.34), (-VE - WALL + 0.05, -VF + WALL - 0.05), (z6 + PASS6_H + 0.3, z6 + PASS6_H + 0.8), "CeilingLight")
     mid = fr.p(u_out, -VE + LAND / 2)
     # signs. On the concourse: over the door and on a blade across the flow (the towers that do not reach the lower
     # bowl point along the concourse to the one that does: toward = which way along v it is)
     vm, toward = -VE + LAND / 2, spec.get("toward", 0)
     way = "R" if toward > 0 else "L"                 # facing the wall, +v is on your right
-    board(signs, "door_stairs_link" if link else f"door_stairs_{way}", fr.p(u_out + 0.345, vm, z6 + PASS_H + 0.55), fr.n, 1.8, 0.5)
+    board(signs, "door_stairs_link" if link else f"door_stairs_{way}", fr.p(u_out + 0.345, vm, z6 + PASS6_H + 0.55), fr.n, 1.8, 0.5)
     if link:
         blade_sign(fr, m, signs, u_out, -VF + WALL + 0.40, z6 + 3.0, "blade_stairs_link", "blade_stairs_link", fr.t)
     else:
         blade_sign(fr, m, signs, u_out, -VF + WALL + 0.40, z6 + 3.0, "blade_ahead", "blade_stairs", -toward * fr.t)
     # on the 200 concourse: a header block over the passage
-    fr.box(m, (spec["edge"] - 0.22, spec["edge"] + 0.15), (-VE - WALL, -VF + WALL), (z2 + PASS_H + 0.2, z2 + PASS_H + 0.8), "Fascia")
-    board(signs, "door_stairs_link" if link else "door_stairs", fr.p(spec["edge"] - 0.245, vm, z2 + PASS_H + 0.5), -fr.n, 1.8, 0.5)
+    fr.box(m, (spec["edge"] - 0.22, spec["edge"] + 0.15), (-VE - WALL, -VF + WALL), (z2 + p2 - 0.45, z2 + p2 + 0.2), "Fascia")
+    board(signs, "door_stairs_link" if link else "door_stairs", fr.p(spec["edge"] - 0.245, vm, z2 + p2 - 0.22), -fr.n, 1.44, 0.4)
     # in the well: the level's name by each door, and at the concourse landing where the stair leads
-    board(signs, "level_200_concourse", fr.p(UA0 + 0.02, vm, z2 + PASS_H + 0.22), fr.n, 1.2, 0.3)
+    board(signs, "level_200_concourse", fr.p(UA0 + 0.02, vm, z2 + p2 + 0.22), fr.n, 1.2, 0.3)
     for q, key in ((z4, "level_suite_level_4"), (z5, "level_suite_level_5")):
         board(signs, key, fr.p(UA0 + 0.02, sum(dv) / 2, q + DOOR_H + 0.22), fr.n, 1.2, 0.3)
-    board(signs, "level_main_concourse", fr.p(UB1 - 0.02, vm, z6 + PASS_H + 0.22), -fr.n, 1.2, 0.3)
+    board(signs, "level_main_concourse", fr.p(UB1 - 0.02, vm, z6 + PASS6_H + 0.22), -fr.n, 1.2, 0.3)
     board(signs, "well_dir_link" if link else "well_dir", fr.p((UA0 + UB1) / 2, -VE + 0.02, z6 + 1.70), fr.t, 1.4, 0.9)
     if lower:
         board(signs, "well_down", fr.p((UA0 + UB1) / 2, -VE + 0.02, z2 + 1.90), fr.t, 1.4, 0.45)
         e = lower["end"]
         board(signs, "to_bowl", fr.p(sum(END_DOOR) / 2, e * (VE - 0.02), zt + PASS_H + 0.25), -e * fr.t, 1.6, 0.4)
+    # the sponsor's, StageVerse's and the tour's boards on the well's bare end walls (one over every landing) and
+    # in the concourse passage
+    uc = (UA0 + UB1) / 2
+    ends = [(z, end) for z, end in landings if z < zd - 1.0]
+    for i, (z, end) in enumerate(sorted(ends)):
+        if lower and abs(z - zt) < 0.5:
+            continue
+        art = ("brand_obsidian", "brand_stageverse", "brand_tour", "brand_stageverse", "brand_obsidian", "brand_obsidian_v8")[i % 6]
+        zb = z + (3.15 if (end < 0 and (abs(z - z6) < 0.1 or abs(z - z2) < 0.1)) else 2.35)     # over the lists of levels there
+        if art in ("brand_tour", "brand_obsidian_v8"):
+            brand(fr, m, signs, art, uc - 0.9, end * VE, zb, "v-" if end > 0 else "v+", scale=0.85)
+            brand(fr, m, signs, "brand_stageverse_poster", uc + 0.9, end * VE, zb, "v-" if end > 0 else "v+", scale=0.85)
+        else:
+            brand(fr, m, signs, art, uc, end * VE, zb, "v-" if end > 0 else "v+", scale=1.25)
+    run = uv[1] - uv[0] - 0.5
+    um = (uv[0] + uv[1]) / 2 - 0.1
+    brand(fr, m, signs, "brand_obsidian", um, -VE, z6 + 2.7, "v+", fit=run - 0.3)
+    brand(fr, m, signs, "brand_stageverse", um, -VF, z6 + 2.7, "v-", fit=run - 0.3)
     gap = {"from_m": [round(q, 3) for q in fr.p(u_out, -VE - WALL - 0.25)], "to_m": [round(q, 3) for q in fr.p(u_out, -VF + WALL + 0.25)],
-           "height_m": round(PASS_H + 0.9, 2)}
+           "height_m": round(PASS6_H + 0.9, 2)}
     cuts = [fr.cut((UA0 - WALL - 0.02, UB1 + WALL + 0.02), (-VE - WALL - 0.02, VE + WALL + 0.02), (z2 - 0.35, zd + 0.3),
                    "stair well through the concourse slab and the 300 view deck"),
-            fr.cut((UB1 + WALL - 0.05, u_out + 0.6), (-VE - 0.02, -VF + 0.02), (z6 + 0.02, z6 + PASS_H + 0.02),
+            fr.cut((UB1 + WALL - 0.05, u_out + 0.6), (-VE - 0.02, -VF + 0.02), (z6 + 0.02, z6 + PASS6_H + 0.02),
                    "door through the main concourse wall"),
-            fr.cut((spec["edge"] - 0.3, UA0 - WALL), (-VE - 0.02, -VF + 0.02), (z2 + 0.04, z2 + PASS_H + 0.02),
+            fr.cut((spec["edge"] - 0.3, UA0 - WALL), (-VE - 0.02, -VF + 0.02), (z2 + 0.04, z2 + p2 + 0.02),
                    "passage from the back of the 200 concourse")]
     levels = {}
     el = None
@@ -638,6 +717,7 @@ def main() -> None:
     parts.append({"file": "SM_Circ_Backstage.fbx", "tris": int(bs_tris), "slots": [q.name for q in ob.data.materials]})
     atlas, regions = circ_signs.build()
     atlas.save(OUT / "T_Circ_Signs.png", optimize=True)
+    circ_signs.lace().save(OUT / "T_Circ_Lace.png", optimize=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ob = bu.to_object("SM_Circ_Signs", sign_soup(signs, regions), merge=0.0)
     bu.export(ob, OUT / "SM_Circ_Signs.fbx")

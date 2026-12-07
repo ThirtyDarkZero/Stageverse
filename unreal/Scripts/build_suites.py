@@ -62,11 +62,17 @@ FINISHES = {
     "LuxCeiling":   ((0.020, 0.020, 0.022), 0.80, 0.0),   # dark ceiling behind the cream tray
     "Gold":         ((0.80, 0.58, 0.27), 0.30, 0.55),     # Obsidian gold trim (part metal: it reads without mirrors)
     "Velvet":       ((0.52, 0.47, 0.40), 0.92, 0.0),      # cream boucle: sofa, rug
+    # backstage: the show's wardrobe (all black) and the merch cartons (pipeline/circulation/wardrobe.py)
+    "WardrobeVelvet": ((0.010, 0.010, 0.012), 1.00, 0.0),
+    "WardrobeSatin":  ((0.016, 0.016, 0.020), 0.20, 0.0),
+    "WardrobeFur":    ((0.022, 0.021, 0.022), 1.00, 0.0),
+    "Carton":         ((0.36, 0.25, 0.14), 0.90, 0.0),
 }
 # glowing: colour, strength (ceiling light panels, TV screens)
 GLOWS = {"CeilingLight": ((1.0, 0.93, 0.82), 6.0), "Screen": ((0.10, 0.22, 0.45), 0.6),
          "CoveLight": ((1.0, 0.78, 0.50), 8.0)}
 PROP_COLLISION = {"SM_Suite_TV": False}   # everything else you can bump into
+SHOW_FEED = "/Game/Production/LED/RT_IMAG"   # the show's camera feed (build_production.py makes it and films into it)
 
 
 def log(m):
@@ -268,6 +274,35 @@ def glass_material():
     return mat
 
 
+def feed_material():
+    """The show playing on stage, on a screen: the show camera's picture, glowing. None until build_production.py
+    has made the feed (the screens then keep their plain glow; run this again after it)."""
+    if not EAL.does_asset_exist(SHOW_FEED):
+        log("screens: no show feed yet (build_production.py makes it): the TVs keep their plain glow")
+        return None
+    mat = fresh(f"{MAT}/M_Suite_ShowFeed", unreal.Material, unreal.MaterialFactoryNew())
+    setp(mat, "used_with_instanced_static_meshes", True)
+    t = MEL.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -600, 0)
+    setp(t, "texture", EAL.load_asset(SHOW_FEED))
+    setp(t, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+    k = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -600, 250)
+    setp(k, "r", 1.6)
+    mul = MEL.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 100)
+    MEL.connect_material_expressions(t, "RGB", mul, "A")
+    MEL.connect_material_expressions(k, "", mul, "B")
+    MEL.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    b = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 300)
+    setp(b, "r", 0.01)
+    MEL.connect_material_property(b, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    r = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 450)
+    setp(r, "r", 0.15)
+    MEL.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    MEL.recompile_material(mat)
+    EAL.save_loaded_asset(mat)
+    log("screens: the TVs show the show's camera feed (the show playing on stage)")
+    return mat
+
+
 def materials():
     master, glow = surface_master(), glow_master()
     out = {"GlassClear": glass_material()}
@@ -286,6 +321,9 @@ def materials():
         MEL.set_material_instance_scalar_parameter_value(mi, "Strength", strength)
         EAL.save_loaded_asset(mi)
         out[slot] = mi
+    feed = feed_material()
+    if feed:
+        out["Screen"] = feed
     return out
 
 

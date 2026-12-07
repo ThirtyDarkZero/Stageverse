@@ -1045,9 +1045,23 @@ def main():
     mats = materials()
     man = {"parts": [], "placements": place, "lights": lights, "people": people, "materials": mats,
            "regions": art.REGIONS}
+    # the stair wells and elevator shafts come up through the concourse and the 300 decks: no finish over them (a
+    # floor finish there would show a floor where the stairs are)
+    wells = [c for c in (json.load(open(CIRCULATION)).get("cuts", []) if CIRCULATION.exists() else [])
+             if c["z"][1] - c["z"][0] > 5.0]
     for name, so in {**parts, **venue}.items():
         bpy.ops.wm.read_factory_settings(use_empty=True)
         ob = bu.to_object(name, so, merge=0.0)
+        if wells and name in ("SM_CC_L6_Floor", "SM_CC_L6_Ceiling", "SM_CC_L300_Decks"):
+            import bmesh  # type: ignore
+            sys.path.insert(0, str(REPO / "pipeline/production"))
+            import mesh_cut
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            n_cut = mesh_cut.cut_bmesh(bm, np.eye(4), wells)
+            bm.to_mesh(ob.data)
+            bm.free()
+            print(f"{name}: opened over {len(wells)} stair wells and elevator shafts ({n_cut} faces cut)")
         bu.export(ob, OUT / f"{name}.fbx")
         man["parts"].append({"file": f"{name}.fbx", "frame": "venue" if name in venue else "local", "tris": bu.tris(ob),
                              "slots": [m.name for m in ob.data.materials]})

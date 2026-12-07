@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 SANS = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 SANS_FALLBACK = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-SIZE = 2048         # the atlas is this wide
+SIZE = 4096         # the atlas is this wide
 HEIGHT = 4096       # and this tall
 PANEL = (16, 18, 22)
 WHITE = (244, 244, 240)
@@ -166,6 +166,82 @@ def totem(w_m, h_m):
 
 
 LOWER = "LOWER BOWL\n& FLOOR SEATS"
+LIME = (170, 255, 60)           # StageVerse
+
+
+def stageverse(w_px, h_px):
+    """The StageVerse wordmark: lime on near-black, with its line under it."""
+    img = Image.new("RGB", (w_px, h_px), (14, 14, 16))
+    d = ImageDraw.Draw(img)
+    for k in range(9):                                        # a fan of light from the lower left, as on its posters
+        x = -h_px * 0.6 + k * w_px * 0.13
+        c = tuple(int(a * t + b * (1 - t)) for a, b, t in zip(LIME, (14, 14, 16), [0.05 + 0.012 * (k % 3)] * 3))
+        d.polygon([(x, h_px), (x + w_px * 0.035, h_px), (x + w_px * 0.035 + h_px * 0.9, 0), (x + h_px * 0.9, 0)], fill=c)
+    f = fit(d, "STAGEVERSE", w_px * 0.80, int(h_px * 0.42))
+    wd_ = d.textlength("STAGE", font=f)
+    x0 = (w_px - d.textlength("STAGEVERSE", font=f)) / 2
+    d.text((x0, h_px * 0.42), "STAGE", font=f, fill=WHITE, anchor="lm")
+    d.text((x0 + wd_, h_px * 0.42), "VERSE", font=f, fill=LIME, anchor="lm")
+    d.rectangle([x0, h_px * 0.66, x0 + w_px * 0.09, h_px * 0.66 + max(h_px * 0.02, 3)], fill=LIME)
+    f2 = fit(d, "EVERY SHOW, FRONT ROW", w_px * 0.5, int(h_px * 0.11))
+    d.text((x0, h_px * 0.80), "EVERY SHOW, FRONT ROW", font=f2, fill=GREY, anchor="lm")
+    d.rectangle([0, 0, w_px - 1, h_px - 1], outline=(60, 64, 60), width=3)
+    return img
+
+
+def daysheet(w_px, h_px):
+    """The production office's day sheet: the running order of a show day."""
+    img = Image.new("RGB", (w_px, h_px), (236, 232, 222))
+    d = ImageDraw.Draw(img)
+    ink, soft = (18, 18, 20), (110, 106, 100)
+    pad = int(w_px * 0.07)
+    d.rectangle([0, 0, w_px, int(h_px * 0.15)], fill=ink)
+    d.text((pad, h_px * 0.055), "DAY SHEET", font=fit(d, "DAY SHEET", w_px * 0.6, int(h_px * 0.07)), fill=WHITE, anchor="lm")
+    d.text((pad, h_px * 0.115), "ARIZONA RAE  ·  HEAVEN IN HIGH HEELS TOUR", font=fit(d, "ARIZONA RAE  ·  HEAVEN IN HIGH HEELS TOUR", w_px - 2 * pad, int(h_px * 0.03)), fill=GOLD, anchor="lm")
+    rows = [("08:00", "LOAD IN  ·  RIGGING"), ("11:00", "LIGHTS, VIDEO, AUDIO"), ("13:00", "CREW LUNCH  ·  CATERING"),
+            ("15:00", "SOUND CHECK"), ("16:30", "DANCERS  ·  STAGE BLOCKING"), ("17:30", "WARDROBE  ·  HAIR + MAKE-UP"),
+            ("18:30", "DOORS"), ("19:45", "DJ SET"), ("21:00", "ARIZONA RAE"), ("22:45", "CURFEW  ·  LOAD OUT")]
+    y0, rh = h_px * 0.20, h_px * 0.071
+    fs = min(fit(d, t, w_px * 0.60, int(rh * 0.42)).size for _, t in rows)
+    for i, (t, what) in enumerate(rows):
+        y = y0 + rh * (i + 0.5)
+        hot = what in ("DOORS", "ARIZONA RAE")
+        if hot:
+            d.rectangle([pad * 0.5, y - rh * 0.42, w_px - pad * 0.5, y + rh * 0.42], fill=ink)
+        d.text((pad, y), t, font=font(fs), fill=GOLD if hot else soft, anchor="lm")
+        d.text((pad + w_px * 0.22, y), what, font=font(fs), fill=WHITE if hot else ink, anchor="lm")
+        d.line([(pad, y + rh * 0.5), (w_px - pad, y + rh * 0.5)], fill=(200, 196, 186), width=1)
+    d.text((pad, h_px * 0.955), "STAGEVERSE PRODUCTION  ·  ALL TIMES LOCAL", font=fit(d, "STAGEVERSE PRODUCTION  ·  ALL TIMES LOCAL", w_px - 2 * pad, int(h_px * 0.022)), fill=soft, anchor="lm")
+    return img
+
+
+def brand_arts():
+    """The naming sponsor's, StageVerse's and the tour's boards for the bare walls of the stairs, tunnels and
+    backstage: the same art the concourse and the showrooms carry (obsidian_art, concourse_art)."""
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    for sub in ("obsidian", "concourse"):
+        if str(root / sub) not in sys.path:
+            sys.path.insert(0, str(root / sub))
+    import concourse_art
+    import obsidian_art
+    big = lambda im, k=2: im.resize((im.width * k, im.height * k), Image.LANCZOS)  # noqa: E731
+
+    def obsidian(w_px, h_px):
+        img = Image.new("RGB", (w_px, h_px), obsidian_art.INK)
+        img.paste(obsidian_art.wordmark(w_px, int(h_px * 0.44)).convert("RGB"), (0, int(h_px * 0.14)))
+        obsidian_art.gold_text(img, (w_px / 2, h_px * 0.78), "3.8 L TWIN-TURBO V8  ·  LAUNCHING 2028",
+                               obsidian_art.font(obsidian_art.SANS, int(h_px * 0.07)), tracking=0.3, anchor="mm")
+        ImageDraw.Draw(img).rectangle([0, 0, w_px - 1, h_px - 1], outline=obsidian_art.BRONZE, width=3)
+        return img
+    return {"brand_obsidian": obsidian(960, 320),
+            "brand_crest": obsidian_art.banner("crest").convert("RGB"),
+            "brand_obsidian_v8": big(concourse_art.poster("obsidian")).convert("RGB"),
+            "brand_stageverse": stageverse(960, 320),
+            "brand_stageverse_poster": big(concourse_art.poster("stageverse")).convert("RGB"),
+            "brand_tour": big(concourse_art.poster("tour")).convert("RGB"),
+            "bs_daysheet": daysheet(600, 800)}
 
 
 def arts():
@@ -195,6 +271,7 @@ def arts():
         # backstage (pipeline/circulation/backstage.py)
         "bs_stage_ahead": blade(1.6, 0.4, None, "STAGE", "THIS WAY", GREEN, "U"),
         "bs_stage_L": blade(1.6, 0.45, None, "STAGE", "THIS WAY", GREEN, "L"),
+        "bs_stage_R": blade(1.6, 0.45, None, "STAGE", "THIS WAY", GREEN, "R"),
         "bs_backstage": blade(1.6, 0.4, None, "BACKSTAGE", "ARTISTS AND CREW ONLY"),
         "bs_artist": plate(1.6, 0.4, "ARIZONA RAE"),
         "bs_dancers": plate(1.2, 0.3, "DANCERS"),
@@ -205,6 +282,7 @@ def arts():
     img, d, w, h = panel(0.5, 0.5)
     icon_lift(d, (w * 0.28, h * 0.2, w * 0.76, h * 0.8), WHITE)
     a["plate_lift"] = img
+    a.update(brand_arts())
     for key, text, col in (("level_lower_bowl", "LOWER BOWL & FLOOR", GREEN), ("level_200_concourse", "200 LEVEL", GOLD),
                            ("level_suite_level_4", "SUITE LEVEL 4", GOLD), ("level_suite_level_5", "SUITE LEVEL 5", GOLD),
                            ("level_main_concourse", "MAIN CONCOURSE", GOLD), ("level_300_level", "300 LEVEL", GOLD)):
@@ -228,6 +306,49 @@ def build():
         x += img.width + gap
         row = max(row, img.height)
     return A, regions
+
+
+def lace(n=512):
+    """One tile of black floral lace as a cut-out: white is thread, black is open. It repeats in both directions
+    (the wardrobe's sheer pieces, slot WardrobeLace)."""
+    import math
+    img = Image.new("L", (n, n), 0)
+    d = ImageDraw.Draw(img)
+    step = n // 16
+    for k in range(-n, 2 * n, step):                                 # the net
+        d.line([(k, 0), (k + n, n)], fill=255, width=3)
+        d.line([(k, n), (k + n, 0)], fill=255, width=3)
+
+    def petal(cx, cy, ang, r0, r1, wide, fill):
+        pts = []
+        for t in range(0, 361, 20):
+            a = math.radians(t)
+            x, y = (r0 + r1) / 2 + (r1 - r0) / 2 * math.cos(a), wide * math.sin(a)
+            pts.append((cx + x * math.cos(ang) - y * math.sin(ang), cy + x * math.sin(ang) + y * math.cos(ang)))
+        d.polygon(pts, fill=fill)
+
+    def flower(cx, cy, r, turn, petals=6):
+        for i in range(petals):
+            a = turn + i * 2 * math.pi / petals
+            petal(cx, cy, a, r * 0.18, r, r * 0.30, 255)
+            petal(cx, cy, a, r * 0.42, r * 0.80, r * 0.12, 0)        # each petal is worked open
+        d.ellipse([cx - r * 0.2, cy - r * 0.2, cx + r * 0.2, cy + r * 0.2], fill=255)
+        d.ellipse([cx - r * 0.08, cy - r * 0.08, cx + r * 0.08, cy + r * 0.08], fill=0)
+
+    def leaf(x0, y0, x1, y1):
+        a = math.atan2(y1 - y0, x1 - x0)
+        L = math.hypot(x1 - x0, y1 - y0)
+        petal(x0, y0, a, 0, L, L * 0.22, 255)
+        d.line([(x0, y0), (x1, y1)], fill=0, width=2)
+
+    for ox in (-n, 0, n):
+        for oy in (-n, 0, n):
+            for fx, fy, r, turn in ((0.25, 0.25, 0.20, 0.2), (0.75, 0.75, 0.20, 0.7), (0.75, 0.22, 0.11, 0.0), (0.25, 0.78, 0.11, 0.4)):
+                flower(ox + fx * n, oy + fy * n, r * n, turn)
+            for x0, y0, x1, y1 in ((0.47, 0.30, 0.60, 0.44), (0.53, 0.70, 0.40, 0.56), (0.02, 0.50, 0.14, 0.60), (0.98, 0.50, 0.86, 0.40),
+                                   (0.50, 0.02, 0.60, 0.12), (0.50, 0.98, 0.40, 0.88)):
+                leaf(ox + x0 * n, oy + y0 * n, ox + x1 * n, oy + y1 * n)
+    return img.convert("RGB")
 
 
 def uv_rect(region):

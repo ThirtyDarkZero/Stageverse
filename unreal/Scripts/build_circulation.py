@@ -40,6 +40,8 @@ SRC = os.path.join(REPO, "unreal/SourceArt/Venues/Stadium_Main/Circulation")
 DATA = os.path.join(REPO, "content/venues/stadium_main/circulation.json")
 DEST = "/Game/Venues/Stadium_Main/Circulation"
 SUITE_MAT = "/Game/Venues/Stadium_Main/Suites/Materials"      # the finishes build_suites.py makes
+MERCH_MAT = "/Game/Venues/Stadium_Main/Merch/Materials/M_Merch_Garment"   # build_merch.py's, if the stores are built
+MERCH_SHEET = os.path.join(REPO, "unreal/SourceArt/Merch/T_Merch_Garments.png")
 FOLDER = "Venue/Circulation"
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
@@ -172,10 +174,83 @@ def slot_names(mesh):
     return [str(s.get_editor_property("material_slot_name")) for s in mesh.get_editor_property("static_materials")]
 
 
+def import_texture(png, name):
+    task = unreal.AssetImportTask()
+    for k, v in (("filename", png), ("destination_path", f"{DEST}/Textures"), ("destination_name", name),
+                 ("replace_existing", True), ("automated", True), ("save", True)):
+        setp(task, k, v)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    return EAL.load_asset(f"{DEST}/Textures/{name}")
+
+
+def cutout_material(name, tex, tiling=1.0, colour=None, rough=0.85):
+    """Cloth cut out by a texture (masked, so it sorts and shadows like solid cloth), seen from both sides.
+    colour None: the texture's own picture, cut out by its alpha (a merch photo). colour given: that colour, cut
+    out by the texture's red (lace: white is thread)."""
+    path = f"{DEST}/Materials/{name}"
+    if EAL.does_asset_exist(path):
+        EAL.delete_asset(path)
+    mat = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, f"{DEST}/Materials", unreal.Material,
+                                                                  unreal.MaterialFactoryNew())
+    setp(mat, "blend_mode", unreal.BlendMode.BLEND_MASKED)
+    setp(mat, "two_sided", True)
+    setp(mat, "opacity_mask_clip_value", 0.4)
+    t = MEL.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -500, 0)
+    setp(t, "texture", tex)
+    if tiling != 1.0:
+        uv = MEL.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -800, 0)
+        setp(uv, "u_tiling", tiling)
+        setp(uv, "v_tiling", tiling)
+        MEL.connect_material_expressions(uv, "", t, "UVs")
+    if colour is None:
+        MEL.connect_material_property(t, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+        MEL.connect_material_property(t, "A", unreal.MaterialProperty.MP_OPACITY_MASK)
+    else:
+        c = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -500, 300)
+        setp(c, "constant", unreal.LinearColor(colour[0], colour[1], colour[2], 1.0))
+        MEL.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+        MEL.connect_material_property(t, "R", unreal.MaterialProperty.MP_OPACITY_MASK)
+    r = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 450)
+    setp(r, "r", rough)
+    MEL.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    MEL.recompile_material(mat)
+    EAL.save_loaded_asset(mat)
+    return mat
+
+
+def special_materials(slots):
+    """The finishes that are not plain colours, for the slots a mesh has: the wardrobe's lace, the label's merch
+    photos, and the show's camera feed on the screens. -> {slot: material}"""
+    out = {}
+    if "WardrobeLace" in slots:
+        tex = import_texture(os.path.join(SRC, "T_Circ_Lace.png"), "T_Circ_Lace")
+        if tex:
+            out["WardrobeLace"] = cutout_material("M_Circ_Lace", tex, tiling=4.0, colour=(0.012, 0.012, 0.014), rough=0.7)
+        else:
+            warn("wardrobe: T_Circ_Lace.png did not import: the lace pieces are left plain")
+    if "MerchGarments" in slots:
+        if EAL.does_asset_exist(MERCH_MAT):
+            out["MerchGarments"] = EAL.load_asset(MERCH_MAT)
+        elif os.path.exists(MERCH_SHEET):
+            tex = import_texture(MERCH_SHEET, "T_Circ_Merch")
+            if tex:
+                out["MerchGarments"] = cutout_material("M_Circ_Merch", tex)
+        if "MerchGarments" not in out:
+            warn("backstage merch: no garment sheet (unreal/SourceArt/Merch/T_Merch_Garments.png): the merch is left plain")
+    feed = f"{SUITE_MAT}/M_Suite_ShowFeed"
+    if "Screen" in slots and EAL.does_asset_exist(feed):
+        out["Screen"] = EAL.load_asset(feed)
+    return out
+
+
 def finish(comp, mesh, slots, what):
-    """The suites' finishes on a mesh, by slot name."""
+    """The suites' finishes on a mesh, by slot name; lace, merch photos and the show feed where it has them."""
     missing = []
+    special = special_materials(slot_names(mesh))
     for i, nm in enumerate(slot_names(mesh)):
+        if nm in special:
+            comp.set_material(i, special[nm])
+            continue
         path = f"{SUITE_MAT}/MI_Suite_{nm}"
         if not EAL.does_asset_exist(path):
             hits = [s for s in slots if nm.startswith(s)]

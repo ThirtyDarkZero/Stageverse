@@ -4,7 +4,7 @@
   {
    "file": "SM_Suite_Shell_L4.fbx",
    "frame": "venue",
-   "tris": 94570,
+   "tris": 94566,
    "slots": [
     "Carpet",
     "Plaster",
@@ -26,7 +26,7 @@
   {
    "file": "SM_Suite_Shell_L5.fbx",
    "frame": "venue",
-   "tris": 94570,
+   "tris": 94566,
    "slots": [
     "Carpet",
     "Plaster",
@@ -123,7 +123,7 @@
   {
    "file": "SM_Suite_TV.fbx",
    "frame": "own",
-   "tris": 48,
+   "tris": 38,
    "slots": [
     "Fixture",
     "Screen",
@@ -162,7 +162,7 @@
  "bowl": {
   "file": "SM_Stadium_Main_Bowl_Suites.fbx",
   "replaces": "SM_Stadium_Main_Bowl",
-  "faces_cut": 786
+  "faces_cut": 844
  },
  "suites": 188
 }
