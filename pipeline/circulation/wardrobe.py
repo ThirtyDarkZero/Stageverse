@@ -331,6 +331,30 @@ def cartons(n=3):
 
 
 # ---------------- road cases ----------------
+_STENCILS = [0]
+
+
+def stencil(m, c, n, face_w, face_h):
+    """The tour's white StageVerse stencil on a case face centred at c, facing n (level): one of the eight labels of
+    T_Prod_BrandCase (2 columns x 4 rows, the sheet the front-of-house and wing cases use), the next one each time."""
+    w = min(0.62, face_w - 0.10)
+    h = w / 2
+    if h > face_h - 0.08:
+        h = face_h - 0.08
+        w = h * 2
+    if w < 0.24:
+        return
+    k = _STENCILS[0] % 8
+    _STENCILS[0] += 1
+    u0, v1 = (k % 2) / 2, 1.0 - (k // 2) / 4
+    n = np.asarray(n, float)
+    up = np.array((0.0, 0.0, 1.0))
+    r = np.cross(-n, up)
+    c = np.asarray(c, float)
+    p = [c - r * w / 2 - up * h / 2, c + r * w / 2 - up * h / 2, c + r * w / 2 + up * h / 2, c - r * w / 2 + up * h / 2]
+    m.quad([tuple(q) for q in p], "BrandCase", ((u0, v1 - 0.25), (u0 + 0.5, v1 - 0.25), (u0 + 0.5, v1), (u0, v1)))
+
+
 def road_case(w=1.2, d=0.6, h=0.75, lid=0.25, wheels=True):
     """A touring road case: black laminate panels in aluminium edging, ball corners, butterfly latches on the lid
     line, recessed handles on the ends, four casters. w along y, d along x; the floor at z 0."""
@@ -363,6 +387,8 @@ def road_case(w=1.2, d=0.6, h=0.75, lid=0.25, wheels=True):
         m.box((0, sy * (hy + 0.004), zc), (0.22, 0.012, 0.14), "BrushedSteel")
         m.box((0, sy * (hy + 0.008), zc), (0.17, 0.012, 0.09), "Fixture")
         m.box((0, sy * (hy + 0.016), zc - 0.01), (0.12, 0.014, 0.018), "BrushedSteel")
+    for sx in (-1, 1):                                                      # StageVerse on both long sides
+        stencil(m, (sx * (hx + 0.004), 0, z0 + (h - lid) / 2 - 0.02), (sx, 0, 0), w, h - lid - 0.10)
     if wheels:
         for sx in (-1, 1):
             for sy in (-1, 1):
@@ -378,7 +404,7 @@ def wardrobe_case(looks):
     """A wardrobe trunk stood open: two halves on casters, a rail of costumes in one, drawers in the other. Its open
     face to -x, 1.3 wide."""
     m = Mesh()
-    z0, h, d, w = 0.13, 1.85, 0.62, 0.64
+    z0, h, d, w = 0.13, 1.85, 0.76, 0.64   # deep enough that the widest costume hangs inside it
     for s in (-1, 1):
         yc = s * (w / 2 + 0.01)
         m.box((d / 2 - 0.01, yc, z0 + h / 2), (0.02, w, h), "Fascia")                  # back
@@ -396,14 +422,16 @@ def wardrobe_case(looks):
         for sx in (-1, 1):
             m.box((sx * (d / 2 - 0.09), yc, 0.118), (0.09, 0.11, 0.012), "BrushedSteel")
             m.box((sx * (d / 2 - 0.09), yc, 0.055), (0.05, 0.04, 0.11), "Fixture")
+        stencil(m, (d / 2 + 0.004, yc, z0 + h * 0.62), (1, 0, 0), w, 0.5)             # StageVerse on the back
+        stencil(m, (0, yc + s * (w / 2 + 0.004), z0 + h * 0.62), (0, s, 0), d, 0.5)   # and the outer side
     # the hanging half
     yc = -(w / 2 + 0.01)
-    m.beam((0.05, yc - w / 2 + 0.03, z0 + h - 0.12), (0.05, yc + w / 2 - 0.03, z0 + h - 0.12), 0.025, "BrushedSteel")
+    m.beam((-0.02, yc - w / 2 + 0.03, z0 + h - 0.12), (-0.02, yc + w / 2 - 0.03, z0 + h - 0.12), 0.025, "BrushedSteel")
     made = {}
     for i, look in enumerate(looks):
         y = yc - w / 2 + 0.12 + i * (w - 0.24) / max(len(looks) - 1, 1)
         g = made.setdefault(look, hung(look) if look in LOOKS else short(look))
-        m.merge(g, [(0.05, float(y), z0 + h - 0.135, 0.0)])
+        m.merge(g, [(-0.02, float(y), z0 + h - 0.135, 0.0)])
     # the drawer half
     yc = w / 2 + 0.01
     for k in range(5):

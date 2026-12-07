@@ -176,6 +176,26 @@ def import_texture(h, path, name, hdr):
     return tex
 
 
+def seed_new_fan(h, name):
+    """A fan the project has not held before starts as a copy of one it has, and the import then replaces the copy.
+    On Rob's Mac (2026-12-07) the eight fans that already existed re-imported cleanly and the first brand-new one
+    (F09) took the editor down inside the import; a copy puts every fan on the path that is known to work."""
+    eal = h.unreal.EditorAssetLibrary
+    path = f"{DEST}/Meshes/{name}"
+    if eal.does_asset_exist(path):
+        return
+    donors = sorted(str(p).split(".")[0] for p in eal.list_assets(f"{DEST}/Meshes", False, False)
+                    if str(p).split("/")[-1].startswith("SM_Crowd_"))
+    if not donors:
+        return                      # a first build: nothing to copy, a plain import (as on 2026-12-01)
+    try:
+        if eal.duplicate_asset(donors[0], path):
+            eal.save_asset(path, False)
+            h.log(f"crowd: {name} is new here: started from a copy of {donors[0].split('/')[-1]}")
+    except Exception as exc:
+        h.warn(f"crowd: could not start {name} from a copy ({exc}); importing it fresh")
+
+
 def import_fan(h, v):
     """LOD0 import, then the baked LOD1/2 in place of auto-reduced ones (they share LOD0's texture addresses)."""
     unreal = h.unreal
@@ -183,6 +203,7 @@ def import_fan(h, v):
     name = f"SM_Crowd_{v['id']}"
     # the crowd is lit with the baked normals, not tangents: import with plain tangents so slivers cannot raise a
     # warning (see import_mesh)
+    seed_new_fan(h, name)
     mesh = h.import_mesh(os.path.join(base, v["lods"][0]["file"]), name, f"{DEST}/Meshes", False, True)
     smt = h.static_mesh_tools()
     try:
@@ -612,6 +633,10 @@ def floor_spots(plan, fill, rng):
                     n += 1
                 y += step
             x += step
+    # guests on the VIP riser's decks behind front of house, watching the stage over it and the screen in front
+    for x, y, z in plan.get("vipSpots", []):
+        if rng.random() <= fill:
+            out.append((x * 100.0, -y * 100.0, z * 100.0, 180.0 + rng.uniform(-12, 12)))
     return out
 
 

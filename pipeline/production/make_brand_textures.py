@@ -2,6 +2,9 @@
 
   T_Prod_BrandBanner.png   4:1, the wordmark between two laser marks: repeats along the banner round the FOH roof
   T_Prod_BrandScrim.png    2:1, the mark over the wordmark: barricade jackets and the FOH walls
+  T_Prod_BrandVIP.png      4:1, the wordmark with VIP in red: the VIP riser's fascia, bar and entrance header
+  T_Prod_BrandCase.png     road case stencils, 2 columns x 4 rows of 2:1 labels: the wordmark sprayed in white over
+                           a department line (AUDIO, LIGHTING, VIDEO, RIGGING, WARDROBE, BACKLINE, PRODUCTION, FX)
 The brand as approved 2026-11-24: Blackout ground, Wheatpaste type, Riot Red, Laser Ice; the mark is the V as a fan of
 laser beams from a red emitter on the floor. Run with any Python that has Pillow:
     python3 pipeline/production/make_brand_textures.py
@@ -103,11 +106,79 @@ def scrim():
     return weave(im.convert("RGB")).resize((W // S, H // S), Image.LANCZOS)
 
 
+def vip():
+    """The VIP riser's print: the mark, the wordmark, and VIP in a red block."""
+    W, H = 2048 * S, 512 * S
+    im = Image.new("RGBA", (W, H), BLACK + (255,))
+    mk = mark(int(H * 0.60))
+    wm = wordmark(int(H * 0.34))
+    f = ImageFont.truetype(FONT, int(H * 0.40))
+    vw = int(f.getlength("VIP"))
+    pad = int(H * 0.10)
+    room = int(W * 0.92) - mk.width - vw - pad * 5
+    if wm.width > room:
+        wm = wm.resize((room, int(wm.height * room / wm.width)), Image.LANCZOS)
+    total = mk.width + pad + wm.width + pad * 2 + vw + pad * 2
+    x = (W - total) // 2
+    im.alpha_composite(mk, (x, int(H * 0.18)))
+    x += mk.width + pad
+    im.alpha_composite(wm, (x, int(H * 0.47) - wm.height // 2))
+    x += wm.width + pad * 2
+    d = ImageDraw.Draw(im)
+    d.rectangle((x, int(H * 0.24), x + vw + pad * 2, int(H * 0.70)), fill=RED + (255,))
+    box = d.textbbox((0, 0), "VIP", font=f)
+    d.text((x + pad - box[0], int(H * 0.47) - (box[1] + box[3]) // 2), "VIP", font=f, fill=BLACK + (255,))
+    d.rectangle((0, H - int(H * 0.07), W, H), fill=RED + (255,))
+    d.rectangle((0, 0, W, int(H * 0.018)), fill=ICE + (255,))
+    fm = ImageFont.truetype(MONO, int(H * 0.07))
+    d.text((int(W * 0.04) + mk.width, int(H * 0.76)), "HOSPITALITY  /  GUESTS OF THE HOUSE  /  SV-VIP", font=fm, fill=(150, 148, 144, 255))
+    return weave(im.convert("RGB")).resize((W // S, H // S), Image.LANCZOS)
+
+
+CASE_DEPTS = ("AUDIO", "LIGHTING", "VIDEO", "RIGGING", "WARDROBE", "BACKLINE", "PRODUCTION", "FX")
+CASE_GROUND = (9, 9, 10)     # the case's black laminate, so the label panel disappears into the case face
+
+
+def case_labels():
+    """Road case stencils: white spray paint on black laminate, a little uneven like a real stencil, each with a
+    department line and a case number. 2 columns x 4 rows; label k sits at column k % 2, row k // 2 from the top."""
+    import random
+    cw, chh = 1024 * S, 512 * S
+    im = Image.new("RGBA", (cw * 2, chh * 4), CASE_GROUND + (255,))
+    rng = random.Random(85)
+    for k, dept in enumerate(CASE_DEPTS):
+        cell = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
+        wm = wordmark(int(chh * 0.26))
+        if wm.width > cw * 0.84:
+            wm = wm.resize((int(cw * 0.84), int(wm.height * cw * 0.84 / wm.width)), Image.LANCZOS)
+        white = Image.new("RGBA", wm.size, PAPER + (255,))          # one colour of paint: the stencil is all white
+        white.putalpha(wm.getchannel("A"))
+        cell.alpha_composite(white, ((cw - wm.width) // 2, int(chh * 0.20)))
+        d = ImageDraw.Draw(cell)
+        f = ImageFont.truetype(MONO, int(chh * 0.15))
+        line = f"{dept}  {k * 7 + 3:02d}"
+        tw = f.getlength(line)
+        d.text(((cw - tw) / 2, int(chh * 0.56)), line, font=f, fill=PAPER + (255,))
+        d.rectangle((int(cw * 0.08), int(chh * 0.50), int(cw * 0.92), int(chh * 0.515)), fill=RED + (255,))
+        f2 = ImageFont.truetype(MONO, int(chh * 0.07))
+        note = "THIS SIDE UP   /   FRAGILE   /   TOUR PROPERTY"
+        d.text(((cw - f2.getlength(note)) / 2, int(chh * 0.80)), note, font=f2, fill=(190, 188, 182, 255))
+        # stencil wear: thin the paint unevenly
+        a = cell.getchannel("A")
+        noise = Image.effect_noise((cw // 8, chh // 8), 60).resize((cw, chh), Image.BILINEAR)
+        a = Image.composite(a, Image.new("L", a.size, 0), noise.point(lambda v: 255 if v > 86 + rng.randint(-4, 4) else 150))
+        cell.putalpha(a.filter(ImageFilter.GaussianBlur(S * 0.6)))
+        im.alpha_composite(cell, ((k % 2) * cw, (k // 2) * chh))
+    return im.convert("RGB").resize((cw * 2 // S, chh * 4 // S), Image.LANCZOS)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     banner().save(OUT / "T_Prod_BrandBanner.png", optimize=True)
     scrim().save(OUT / "T_Prod_BrandScrim.png", optimize=True)
-    print("wrote", OUT / "T_Prod_BrandBanner.png", OUT / "T_Prod_BrandScrim.png")
+    vip().save(OUT / "T_Prod_BrandVIP.png", optimize=True)
+    case_labels().save(OUT / "T_Prod_BrandCase.png", optimize=True)
+    print("wrote", ", ".join(f"T_Prod_Brand{n}.png" for n in ("Banner", "Scrim", "VIP", "Case")), "in", OUT)
 
 
 if __name__ == "__main__":

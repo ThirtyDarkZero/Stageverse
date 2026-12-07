@@ -6,7 +6,9 @@ Run headless with the Unreal Editor CLOSED, after build_stage_kit.py --floor has
 
 Step "floor" (pipeline/production/build_floor_assets.py):
   - imports the floor hardware modelled by pipeline/production/build_floor_assets.py (folding chairs, barricade,
-    front of house, camera riser, ADA platforms) and the black drapes over the killed seats;
+    front of house, camera riser, ADA platforms, the StageVerse VIP riser behind front of house) and the black
+    drapes over the killed seats (everything upstage of the stage front, and seats whose view the IMAG towers,
+    PA, front of house or the VIP riser cut);
   - builds real materials for them (white plastic, steel, aluminium, black deck, tent fabric, drape, consoles) and the
     grey turf-protection floor panels, tiled by world position so they never stretch;
   - places everything in the venue frame under the Outliner folder Show/Production/<stageKit>, and removes the old
@@ -19,6 +21,8 @@ Step "bowl" (pipeline/production/build_bowl_assets.py):
   - LED faces on every ribbon board round the bowl, both faces of the centre-hung sky board (a camera window at each
     end and side, inside and out) and the stage columns and IMAG towers (their greybox boxes become black cabinets);
   - the IMAG camera (Prod_IMAG_Camera -> RT_IMAG) keyed into the built show to follow the performer all night.
+Step "led" renews every screen without touching the seats, adds the screen at the VIP riser (the whole camera
+  picture) and puts the wall's picture on the band's riser fronts and the DJ booth (M_Prod_LEDWorld).
 Step "steel" (pipeline/production/build_steel_assets.py):
   - truss backbones with rakers and ballast behind every LED column, IMAG towers carrying the side PA, main PA wings
     with main and flown sub hangs, delay / follow-spot towers, chain motors, lip fills, pleated deck skirts, edge
@@ -74,12 +78,27 @@ SURFACES = {
     "Tape":         ((0.85, 0.85, 0.82), 0.60, 0.0),      # white edge tape
     "CableRamp":    ((0.55, 0.42, 0.02), 0.60, 0.0),      # yellow cable ramp lids
     "Fixture":      ((0.020, 0.020, 0.022), 0.45, 0.3),   # black powder-coated light fixtures, hazers
+    "VipCarpet":    ((0.11, 0.006, 0.012), 0.95, 0.0),    # the VIP riser: deep red event carpet
+    "VipGold":      ((0.83, 0.62, 0.28), 0.28, 1.0),      # brass nosings, rope posts, rails
+    "VipLeather":   ((0.018, 0.018, 0.02), 0.38, 0.0),    # black leather sofas, stools and rope
 }
 # M_Prod_LED instances: pixels per metre (LED pitch), brightness under the night exposure
+WORLD_LEDS = ("Riser",)
+# a face that carries no LED UVs (the band's risers, the DJ booth) gets them from where it stands: metres across the
+# stage as the audience sees it, metres above the deck, and the same place "round the building" as the LED columns
+# behind it, so chases and waves cross the risers in step with the wall
+LED_WORLD_HLSL = r"""
+float3 m = WP / 100.0;
+float s = (abs(N.y) > 0.7) ? m.x + 100.0 : 45.0 - m.y;
+return float4(s, m.z - Zero / 100.0, (45.0 - m.y) / 90.0, PictureH);
+"""
 LEDS = {
     "Ribbon":   {"Pitch": 62.5, "Bright": 0.9, "FeedGain": 0.45},   # 16 mm ribbon boards
     "SkyBoard": {"Pitch": 40.0, "Bright": 1.0, "FeedGain": 0.45},   # 25 mm centre-hung board, read from 60 m+
     "Stage":    {"Pitch": 100.0, "Bright": 1.0, "FeedGain": 0.45},  # 10 mm touring panels
+    "Vip":      {"Pitch": 256.0, "Bright": 1.0, "FeedGain": 0.45},  # 3.9 mm screen at the VIP riser, read from 5 m
+    # the band and DJ riser faces (M_Prod_LEDWorld: the same picture, laid out from where the face stands)
+    "Riser":    {"Pitch": 100.0, "Bright": 0.85, "FeedOn": 0.0, "PictureH": 2.4},   # the tallest riser = one whole picture
     # FeedGain: the camera picture is already a finished (tone-mapped) image; at full gain the night exposure
     # clipped it to white on Rob's Mac (2026-11-30), so it runs at 0.45
 }
@@ -270,9 +289,13 @@ def new_material(name, wpo=False):
     return tools().create_asset(name, MAT, unreal.Material, unreal.MaterialFactoryNew())
 
 
-def surface_master():
-    """M_Prod_Surface: Color / Roughness / Metallic parameters, for every hard surface on the floor."""
+def surface_master(keep=False):
+    """M_Prod_Surface: Color / Roughness / Metallic parameters, for every hard surface on the floor.
+    keep: use the one in the project if there is one (parts of the show that this run does not rebuild still wear
+    its instances, and deleting it would strip them)."""
     mel = unreal.MaterialEditingLibrary
+    if keep and unreal.EditorAssetLibrary.does_asset_exist(f"{MAT}/M_Prod_Surface"):
+        return unreal.EditorAssetLibrary.load_asset(f"{MAT}/M_Prod_Surface")
     mat = new_material("M_Prod_Surface")
     setp(mat, "used_with_instanced_static_meshes", True)  # the bowl seats are instanced
     c = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -400, 0)
@@ -310,7 +333,9 @@ return (float3(0.012, 0.022, 0.032) + col * (cell * on * 0.85)) * Bright * (1.0 
 """
 GLOWS = {"WorkLight": ((0.25, 0.45, 1.0), 1.5),     # blue work light under the FOH roof, rack status lights
          "EdgeLight": ((1.0, 0.62, 0.30), 1.1)}     # the warm line under the deck edges, desk lamps
-PRINTS = {"BrandBanner": "T_Prod_BrandBanner", "BrandScrim": "T_Prod_BrandScrim"}
+PRINTS = {"BrandBanner": "T_Prod_BrandBanner", "BrandScrim": "T_Prod_BrandScrim",
+          "BrandVIP": "T_Prod_BrandVIP",      # STAGEVERSE VIP: the riser's fronts, bar, entrance arch and screen header
+          "BrandCase": "T_Prod_BrandCase"}    # the white tour stencil on every road case
 
 
 def special_materials():
@@ -390,14 +415,21 @@ def special_materials():
     return out
 
 
-def surface(master, slot):
+def surface(master, slot, keep=False):
+    """MI_Prod_<slot>. keep: an instance already in the project is updated where it is, so everything wearing it
+    (seats, lights, parts this run does not rebuild) keeps it and the look step's detail."""
     mel = unreal.MaterialEditingLibrary
     name = f"MI_Prod_{slot}"
     path = f"{MAT}/{name}"
+    mi = None
     if unreal.EditorAssetLibrary.does_asset_exist(path):
-        unreal.EditorAssetLibrary.delete_asset(path)
-    mi = tools().create_asset(name, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-    mel.set_material_instance_parent(mi, master)
+        if keep:
+            mi = unreal.EditorAssetLibrary.load_asset(path)
+        else:
+            unreal.EditorAssetLibrary.delete_asset(path)
+    if mi is None:
+        mi = tools().create_asset(name, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, master)
     col, rough, metal = SURFACES[slot]
     mel.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(*col, 1.0))
     mel.set_material_instance_scalar_parameter_value(mi, "Roughness", rough)
@@ -623,11 +655,42 @@ def render_target():
     return rt
 
 
+LED_ZERO_CM = 0.0   # set by main(): the top of the stage deck, where the riser picture counts up from
+
+
 def led_master(rt, mpc=None):
     """M_Prod_LED: graphics + live camera picture, shown through an LED pixel grid (see LED_HLSL). With the show's
-    MPC_ShowLights it runs on the show clock and the lighting script picks its look and level (LedLook, LedBright)."""
+    MPC_ShowLights it runs on the show clock and the lighting script picks its look and level (LedLook, LedBright).
+    M_Prod_LEDWorld is the same wall for faces that carry no LED UVs (the band and DJ risers): it lays the picture
+    out from where the face stands. -> {role: material instance}"""
     mel = unreal.MaterialEditingLibrary
-    mat = new_material("M_Prod_LED")
+    masters = {False: led_material("M_Prod_LED", rt, mpc, False)}
+    try:
+        masters[True] = led_material("M_Prod_LEDWorld", rt, mpc, True)
+    except Exception as exc:   # the building's screens must not wait on the risers
+        warn(f"riser LED material not built ({exc}): the band risers keep their plain glow")
+    out = {}
+    for role, params in LEDS.items():
+        if (role in WORLD_LEDS) not in masters:
+            continue
+        name = f"MI_Prod_LED_{role}"
+        path = f"{MAT}/{name}"
+        if unreal.EditorAssetLibrary.does_asset_exist(path):
+            unreal.EditorAssetLibrary.delete_asset(path)
+        mi = tools().create_asset(name, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, masters[role in WORLD_LEDS])
+        for k, v in params.items():
+            mel.set_material_instance_scalar_parameter_value(mi, k, v)
+        if role in WORLD_LEDS:
+            mel.set_material_instance_scalar_parameter_value(mi, "Zero", LED_ZERO_CM)
+        unreal.EditorAssetLibrary.save_loaded_asset(mi)
+        out[role] = mi
+    return out
+
+
+def led_material(name, rt, mpc, world):
+    mel = unreal.MaterialEditingLibrary
+    mat = new_material(name)
 
     def expr(cls, x, y):
         return mel.create_material_expression(mat, cls, x, y)
@@ -644,11 +707,23 @@ def led_master(rt, mpc=None):
         setp(e, "default_value", unreal.LinearColor(*c, 1.0))
         return e
 
-    uvs = []
-    for k in range(4):
-        t = expr(unreal.MaterialExpressionTextureCoordinate, -1500, k * 120)
-        setp(t, "coordinate_index", k)
-        uvs.append(t)
+    if world:
+        lay = custom(mat, LED_WORLD_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT4,
+                     {"WP": (expr(unreal.MaterialExpressionWorldPosition, -2100, 0), ""),
+                      "N": (expr(unreal.MaterialExpressionVertexNormalWS, -2100, 120), ""),
+                      "Zero": (scalar("Zero", 0.0, -500), ""), "PictureH": (scalar("PictureH", 2.4, -400), "")},
+                     -1800, 0, "Picture laid out from the world position")
+
+        def pick(code, y):
+            return custom(mat, code, unreal.CustomMaterialOutputType.CMOT_FLOAT2, {"L": (lay, "")}, -1500, y, "")
+        uvs = [pick("return L.xy;", 0), pick("return L.zw;", 120), pick("return float2(-1.0, -1.0);", 240),
+               pick("return float2(0.0, 0.0);", 360)]
+    else:
+        uvs = []
+        for k in range(4):
+            t = expr(unreal.MaterialExpressionTextureCoordinate, -1500, k * 120)
+            setp(t, "coordinate_index", k)
+            uvs.append(t)
     # the camera picture: UV2 with V flipped (picture row 0 is the top)
     fuv = expr(unreal.MaterialExpressionCustom, -1200, -300)
     setp(fuv, "code", "return float2(UV2.x, 1.0 - UV2.y);")
@@ -709,19 +784,7 @@ def led_master(rt, mpc=None):
         mel.connect_material_property(c, "", prop)
     mel.recompile_material(mat)
     unreal.EditorAssetLibrary.save_loaded_asset(mat)
-    out = {}
-    for role, params in LEDS.items():
-        name = f"MI_Prod_LED_{role}"
-        path = f"{MAT}/{name}"
-        if unreal.EditorAssetLibrary.does_asset_exist(path):
-            unreal.EditorAssetLibrary.delete_asset(path)
-        mi = tools().create_asset(name, MAT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-        mel.set_material_instance_parent(mi, mat)
-        for k, v in params.items():
-            mel.set_material_instance_scalar_parameter_value(mi, k, v)
-        unreal.EditorAssetLibrary.save_loaded_asset(mi)
-        out[role] = mi
-    return out
+    return mat
 
 
 def full_precision_uvs(mesh):
@@ -785,13 +848,43 @@ def bowl_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     return n
 
 
-LED_LABELS = ("Prod_RibbonLED", "Prod_SkyBoardLED", "Prod_StageLED", "Prod_RibbonFrame", "Prod_SkyBoardFrame")
+LED_LABELS = ("Prod_RibbonLED", "Prod_SkyBoardLED", "Prod_StageLED", "Prod_VIPScreenLED", "Prod_RibbonFrame",
+              "Prod_SkyBoardFrame")
+LED_ROLES = {"RibbonLED": "Ribbon", "SkyBoardLED": "SkyBoard", "StageLED": "Stage", "VIPScreenLED": "Vip"}
+RISER_SLOTS = ("BandLED", "BoothFacade")    # sv_band.py: the band risers' fascia and the DJ booth's front
+
+
+def riser_leds(leds):
+    """The band's risers and the DJ booth carry the same picture as the LED wall behind them (they were a flat blue
+    and gold glow). They are built by sv_band.py (actors SV_Band_*), which keeps this material when it rebuilds."""
+    n = 0
+    if "Riser" not in leds:
+        return n
+    for x in actors():
+        if not isinstance(x, unreal.StaticMeshActor) or not x.get_actor_label().startswith("SV_Band_"):
+            continue
+        comp = x.static_mesh_component
+        mesh = comp.get_editor_property("static_mesh")
+        if not mesh:
+            continue
+        for i, sl in enumerate(mesh.get_editor_property("static_materials")):
+            slot = str(sl.get_editor_property("material_slot_name"))
+            if any(slot == k or slot.startswith(k + "_") or slot.startswith(k + ".") for k in RISER_SLOTS):
+                comp.set_material(i, leds["Riser"])
+                n += 1
+    if n:
+        log(f"band risers and DJ booth: {n} LED faces now play the show visuals with the wall")
+    else:
+        log("band risers: none in this level yet (build the band, then run --steps led)")
+    return n
 
 
 def led_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
-    """Every LED screen of the building and the stage, and the cabinet frames round the bowl's screens. Runs inside
-    the bowl step, and on its own (--steps led) to renew the screens without touching the seats."""
+    """Every LED screen of the building and the stage, the screen at the VIP riser, and the cabinet frames round
+    the bowl's screens. Runs inside the bowl step, and on its own (--steps led) to renew the screens without
+    touching the seats."""
     bm = json.load(open(os.path.join(src, "bowl_manifest.json")))
+    fm = json.load(open(os.path.join(src, "manifest.json")))
     dest = f"{DEST}/{kit['stageKit']}"
     for x in list(actors()):
         if x.get_actor_label() in LED_LABELS:
@@ -799,7 +892,7 @@ def led_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
     rt = render_target()
     mpc = unreal.EditorAssetLibrary.load_asset(sv_lights.MPC_PATH) if unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH) else None
     leds = led_master(rt, mpc)
-    for p in bm["led"]:
+    for p in bm["led"] + fm.get("led", []):
         name = os.path.splitext(p["file"])[0]
         mesh = import_mesh(os.path.join(src, p["file"]), name, dest, False)
         full_precision_uvs(mesh)
@@ -811,9 +904,10 @@ def led_step(a, kit, src, folder, venue_loc, floor_z_cm, mats):
         if uv_sets and uv_sets < 4:
             warn(f"{name}: imported with {uv_sets} UV sets, the LED picture needs 4 (pull the repository again)")
         loc = unreal.Vector(0, 0, floor_z_cm) if p["frame"] == "floor" else unreal.Vector(venue_loc.x, venue_loc.y, venue_loc.z)
-        role = {"RibbonLED": "Ribbon", "SkyBoardLED": "SkyBoard", "StageLED": "Stage"}[p["role"]]
+        role = LED_ROLES[p["role"]]
         place(mesh, name.replace("SM_Prod_", "Prod_"), f"{folder}/Bowl", loc, {"LED": leds[role]}, p["bbox_m"])
         log(f"{name}: {p['tris']:,} triangles of LED ({role})")
+    riser_leds(leds)
     for p in bm.get("frames", []):
         name = os.path.splitext(p["file"])[0]
         mesh = import_mesh(os.path.join(src, p["file"]), name, dest, False)
@@ -1368,7 +1462,7 @@ def relink_leds(folder, leds):
     n = 0
     for x in actors():
         lab = x.get_actor_label()
-        role = {"Prod_RibbonLED": "Ribbon", "Prod_SkyBoardLED": "SkyBoard", "Prod_StageLED": "Stage"}.get(lab)
+        role = LED_ROLES.get(lab[len("Prod_"):]) if lab.startswith("Prod_") else None
         if not role or not isinstance(x, unreal.StaticMeshActor):
             continue
         comp = x.static_mesh_component
@@ -1380,6 +1474,7 @@ def relink_leds(folder, leds):
         log(f"LED screens on the show clock ({n} faces)")
     else:
         warn("no LED screens in this level yet: run --steps bowl and they will pick up the show clock")
+    riser_leds(leds)
 
 
 def bind_shows(a, lm, folder):
@@ -1455,8 +1550,21 @@ def clear_sub(folder):
             sub().destroy_actor(x)
 
 
+def deck_top_m(kit):
+    for e in kit.get("elements", []):
+        if e.get("id") in ("main_deck", "deck", "main") or (e.get("kind") == "deck" and "main" in str(e.get("id", ""))):
+            return float(e.get("z", 0.0)) + float(e.get("h", 0.0))
+    m = kit.get("marks", {})
+    c = m.get("center") if isinstance(m, dict) else next((k for k in m if k.get("id") == "center"), None)
+    if isinstance(c, dict):
+        return float(c.get("z", 2.5))
+    if isinstance(c, (list, tuple)) and len(c) > 2:
+        return float(c[2])
+    return 2.5
+
+
 def main():
-    global STEEL_MANIFEST
+    global STEEL_MANIFEST, LED_ZERO_CM
     a = args()
     steps = {x.strip() for x in a.steps.split(",") if x.strip()}
     kit = json.load(open(a.kit))
@@ -1476,14 +1584,17 @@ def main():
         warn("Floor_ConcreteSubfloor not found: run build_stage_kit.py --floor first; placing the floor at z=0")
     seats = mesh_actor_of("SM_Stadium_Main_Seats")
     venue_loc = seats.get_actor_location() if seats else unreal.Vector(0, 0, 0)
+    LED_ZERO_CM = floor_z_cm + deck_top_m(kit) * 100.0
 
     eal = unreal.EditorAssetLibrary
     if steps <= {"led", "crowd"} and all(eal.does_asset_exist(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES):
         # only the LED screens or the crowd: keep the surface finishes as they are (and the look step's detail)
         mats = {slot: eal.load_asset(f"{MAT}/MI_Prod_{slot}") for slot in SURFACES}
     else:
-        master = surface_master()
-        mats = {slot: surface(master, slot) for slot in SURFACES}
+        # a run that rebuilds only part of the show keeps the finishes the rest of it wears and adds the new ones
+        keep = not ({"floor", "bowl", "steel", "lights"} <= steps)
+        master = surface_master(keep)
+        mats = {slot: surface(master, slot, keep) for slot in SURFACES}
     if steps & {"floor", "steel", "lights"}:
         special = special_materials()
         for slot in list(GLOWS) + list(PRINTS) + ["Screen"]:     # a missing one falls back to a plain finish

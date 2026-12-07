@@ -6,6 +6,8 @@ Builds, in the venue frame (kit metres: field centre at the origin, +x toward th
     SM_Prod_Barricade     aluminium crowd barrier sections (1 m) with the crowd-side base plate and pit-side step
     SM_Prod_FOH           front of house (foh_kit.py): two-level mix riser under a truss roof, StageVerse branding,
                           sound, lighting, video, show-call and effects positions, racks, cases, barricade ring
+    SM_Prod_VIP           the StageVerse VIP riser behind front of house (vip_kit.py): three carpeted decks with
+                          drink rails, a bar and a lounge, the way in under a truss arch, and the support of its screen
     SM_Prod_CamRiser      scaffold camera riser with handrails, stairs and two long-lens cameras
     SM_Prod_ADA           wheelchair platforms with rails and 1:12 ramps
   venue frame (absolute heights):
@@ -13,7 +15,8 @@ Builds, in the venue frame (kit metres: field centre at the origin, +x toward th
 
 Material slots (assigned to StageVerse master materials in Unreal by unreal/Scripts/build_production.py):
   ChairPlastic, Steel, Aluminium, DeckBlack, TentFabric, Drape, Console, Glass; and with their own materials:
-  Screen (lit control screens), WorkLight, EdgeLight, BrandBanner, BrandScrim (printed StageVerse panels)
+  Screen (lit control screens), WorkLight, EdgeLight, BrandBanner, BrandScrim, BrandVIP (printed StageVerse
+  panels), BrandCase (the StageVerse stencil on road cases); VipCarpet, VipGold, VipLeather
 
 Exported like pipeline/venues/stadium_prep.py (apply_unit_scale, -Y forward, Z up) so the parts land in the same
 frame as the venue. Run with Blender's Python module (bpy 5.0.1):
@@ -28,12 +31,17 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 REPO = Path(__file__).resolve().parents[2]
 SLOTS = ["ChairPlastic", "Steel", "Aluminium", "DeckBlack", "TentFabric", "Drape", "Console", "Glass", "SeatPlastic", "SeatFrame",
          "SteelBlack", "Ballast", "Chain", "Motor", "PABox", "PAGrille", "Skirt", "Tape", "CableRamp",
          "Fixture", "Lens", "Beam", "LowFog",
          # lit and printed finishes (their own materials in Unreal): control screens, work and edge lights, branding
-         "Screen", "WorkLight", "EdgeLight", "BrandBanner", "BrandScrim"]
+         "Screen", "WorkLight", "EdgeLight", "BrandBanner", "BrandScrim",
+         # the VIP riser's finishes, its print, and the stencil on the road cases
+         "VipCarpet", "VipGold", "VipLeather", "BrandVIP", "BrandCase"]
 M = {n: i for i, n in enumerate(SLOTS)}
 
 
@@ -173,6 +181,30 @@ def foh(c):
         sys.path.insert(0, here)
     import foh_kit
     return foh_kit.build(Mesh, c)
+
+
+def vip(item, screen):
+    """The StageVerse VIP riser behind front of house and the support of its screen (vip_kit.py)."""
+    import sys
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import vip_kit
+    return vip_kit.build(Mesh, item, screen)
+
+
+def vip_screen_led(screen):
+    """The lit face of the screen at the VIP riser: its own LED mesh (four UV sets, like every screen in the
+    building), facing the riser (+X) and carrying the show's whole camera picture."""
+    import numpy as np
+    import build_bowl_assets as bba
+    m = bba.LedMesh()
+    x, y, w, h, z0 = screen["x"], screen["y"], screen["w"], screen["h"], screen["z"]
+    y0, y1 = y - w / 2, y + w / 2
+    q = np.array([(x, y0, z0), (x, y1, z0), (x, y1, z0 + h), (x, y0, z0 + h)], float)
+    feed = lambda s, z: (s / w, (z - z0) / h)
+    bba.led_face(m, q, np.array([1.0, 0, 0]), 0.03, 0.0, (z0, z0), ((y0 + 45.0) / 90.0, (y1 + 45.0) / 90.0), feed)
+    return m
 
 
 def cam_riser(c):
@@ -325,6 +357,8 @@ def main() -> None:
     items = {i["kind"]: i for i in floor["items"]}
     parts["SM_Prod_FOH"] = (foh((items["foh_riser"]["x"], items["foh_riser"]["y"])), "floor")
     parts["SM_Prod_CamRiser"] = (cam_riser((items["camera_riser"]["x"], items["camera_riser"]["y"])), "floor")
+    if "vip_riser" in items:
+        parts["SM_Prod_VIP"] = (vip(items["vip_riser"], items["vip_screen"]), "floor")
     adam = Mesh()
     for p in floor["items"]:
         if p["kind"] == "ada_platform":
@@ -347,6 +381,18 @@ def main() -> None:
         manifest["parts"].append({"file": f.name, "frame": frame, "tris": int(tris), "slots": [m.name for m in ob.data.materials],
                                   "bbox_m": [[round(float(v), 2) for v in V.min(0)], [round(float(v), 2) for v in V.max(0)]]})
         print(f"{name}: {tris:,} tris -> {f}")
+    if "vip_screen" in items:   # an LED face like the building's screens: placed by the LED step, not the floor step
+        import numpy as np
+        import build_bowl_assets as bba
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o, do_unlink=True)
+        led = vip_screen_led(items["vip_screen"])
+        ob, tris = bba.led_to_blender("SM_Prod_VIPScreenLED", led, "LED")
+        bba.export(ob, out / "SM_Prod_VIPScreenLED.fbx")
+        V = np.array(led.v)
+        manifest["led"] = [{"file": "SM_Prod_VIPScreenLED.fbx", "frame": "floor", "tris": tris, "role": "VIPScreenLED",
+                            "bbox_m": [[round(float(v), 2) for v in V.min(0)], [round(float(v), 2) for v in V.max(0)]]}]
+        print(f"SM_Prod_VIPScreenLED: {tris} tris")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
 

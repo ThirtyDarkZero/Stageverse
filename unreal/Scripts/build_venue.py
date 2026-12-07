@@ -18,7 +18,8 @@ Steps:
   circulation  stair towers, elevators, tunnels, signs, backstage        build_circulation.py
   production   the show on the floor: front of house, barricade, chairs,  build_production.py
                the steel, PA and deck dressing, the crowd, the screens     --steps floor,steel,crowd,led
-               (not in the default run: ask for it, then walkable and look after it)
+               (not in the default run: ask for it, then walkable and look after it;
+               --production floor,steel,led picks its parts, e.g. to leave the crowd for a run of its own)
   walkable     solid floors and seats, aisle stairs, the player          make_walkable.py
   led          the bowl's ribbon boards, sky board and stage screens      build_production.py --steps led
   look         surface detail on every finish, lens, a quality read-out  build_look.py
@@ -39,7 +40,7 @@ STEPS = [("suites", "build_suites.py", []),
          ("merch", "build_merch.py", ["--start", "keep"]),
          ("concourse", "build_concourse.py", []),
          ("circulation", "build_circulation.py", []),
-         ("production", "build_production.py", ["--kit", "{kit}", "--steps", "floor,steel,crowd,led"]),
+         ("production", "build_production.py", ["--kit", "{kit}", "--steps", "{production}"]),
          ("walkable", "make_walkable.py", ["--kit", "{kit}", "--start", "{start}"]),
          ("led", "build_production.py", ["--kit", "{kit}", "--steps", "led"]),
          ("look", "build_look.py", [])]
@@ -58,7 +59,36 @@ def args():
     ap.add_argument("--from", dest="start", default="", help="start at this step and run every later one")
     ap.add_argument("--start", dest="play_start", choices=("floor", "backstage"), default="floor",
                     help="where Play begins: on the floor, or in the artist's dressing room backstage")
+    ap.add_argument("--production", default="floor,steel,crowd,led",
+                    help="which parts of the show the production step builds (build_production.py --steps)")
+    ap.add_argument("--keep-startup-map", action="store_true",
+                    help="leave the map the editor opens on as it is (default: the editor opens on this level)")
     return ap.parse_args(argv)
+
+
+def open_on(level):
+    """The editor opens on this level from now on. Rob's project opened on a template map (EditorStartupMap), so a
+    fresh build looked like nothing had changed until the stadium level was opened by hand."""
+    import re
+    try:
+        ini = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_config_dir()), "DefaultEngine.ini")
+        text = open(ini).read() if os.path.exists(ini) else ""
+        m = re.search(r"^EditorStartupMap\s*=\s*(\S*)\s*$", text, re.M)
+        want = f"{level}.{level.rsplit('/', 1)[-1]}"
+        if m and m.group(1) in (level, want):
+            return
+        if m:
+            text = text[:m.start()] + f"EditorStartupMap={want}" + text[m.end():]
+        elif re.search(r"^\[/Script/EngineSettings\.GameMapsSettings\]\s*$", text, re.M):
+            text = re.sub(r"^\[/Script/EngineSettings\.GameMapsSettings\]\s*$",
+                          f"[/Script/EngineSettings.GameMapsSettings]\nEditorStartupMap={want}", text, 1, re.M)
+        else:
+            text = text.rstrip() + f"\n\n[/Script/EngineSettings.GameMapsSettings]\nEditorStartupMap={want}\n"
+        open(ini, "w").write(text)
+        unreal.log(f"[StageVerse] the editor now opens on {level}" + (f" (it opened on {m.group(1)})" if m else ""))
+    except Exception as exc:
+        unreal.log_warning(f"[StageVerse] could not set the map the editor opens on ({exc}): open {level} from the "
+                           "Content Browser")
 
 
 def main():
@@ -94,7 +124,7 @@ def main():
             if name not in want:
                 continue
             step_now[0] = name
-            line = ["--level", a.level] + [x.format(kit=a.kit, start=a.play_start) for x in extra]
+            line = ["--level", a.level] + [x.format(kit=a.kit, start=a.play_start, production=a.production) for x in extra]
             sys.argv = [script, " ".join(shlex.quote(x) for x in line)]
             t0 = time.time()
             unreal.log(f"[StageVerse] ===== {name}: {script} =====")
@@ -108,6 +138,9 @@ def main():
             if failed:
                 break
             ran.append((name, time.time() - t0))
+        if not failed and not a.keep_startup_map:
+            step_now[0] = ran[-1][0] if ran else ""
+            open_on(a.level)
     finally:
         sys.argv = argv0
         unreal.log, unreal.log_warning, unreal.log_error = real_log, real_warn, real_err

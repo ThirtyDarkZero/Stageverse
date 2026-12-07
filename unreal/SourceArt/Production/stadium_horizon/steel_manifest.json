@@ -55,7 +55,7 @@
   {
    "file": "SM_Prod_Deck.fbx",
    "frame": "floor",
-   "tris": 23144,
+   "tris": 23300,
    "slots": [
     "Steel",
     "Aluminium",
@@ -68,7 +68,8 @@
     "Screen",
     "WorkLight",
     "EdgeLight",
-    "BrandScrim"
+    "BrandScrim",
+    "BrandCase"
    ],
    "bbox_m": [
     [
@@ -80,26 +81,6 @@
      33.7,
      50.0,
      34.5
-    ]
-   ]
-  },
-  {
-   "file": "SM_Prod_StructureDrape.fbx",
-   "frame": "venue",
-   "tris": 506,
-   "slots": [
-    "Drape"
-   ],
-   "bbox_m": [
-    [
-     -71.97,
-     -50.92,
-     1.76
-    ],
-    [
-     -57.08,
-     50.74,
-     6.24
     ]
    ]
   }

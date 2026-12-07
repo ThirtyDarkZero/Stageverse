@@ -17,10 +17,11 @@
   },
   {
    "file": "SM_Circ_Backstage.fbx",
-   "tris": 107230,
+   "tris": 107342,
    "slots": [
     "Fixture",
     "Screen",
+    "BrandCase",
     "Carpet",
     "Tile",
     "Plaster",

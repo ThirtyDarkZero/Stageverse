@@ -433,7 +433,22 @@ def merge_slots(ob):
     me.update()
 
 
+def drop_loose(ob):
+    """Vertices and edges no face uses. Thinning a mesh of many small pieces (buttons, belt loops, collar tips)
+    collapses the smallest of them to bare points; left in, they count toward the target and the body's real faces
+    are thinned again and again to make up for them."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.data.update()
+
+
 def decimate(ob, target):
+    drop_loose(ob)
     n = len(ob.data.vertices)
     if n <= target:
         return
@@ -448,6 +463,7 @@ def decimate(ob, target):
         while ob.modifiers[0].name != mod.name:
             bpy.ops.object.modifier_move_up(modifier=mod.name)
         bpy.ops.object.modifier_apply(modifier=mod.name)
+        drop_loose(ob)
 
 
 def world_coords(ob, evaluated=True):
@@ -539,7 +555,7 @@ def export_mesh(ob, path: Path, uv_addr):
     ob.select_set(True)
     bpy.context.view_layer.objects.active = ob
     bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, apply_unit_scale=True, axis_forward="-Y", axis_up="Z",
-                             mesh_smooth_type="OFF", add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False,
+                             mesh_smooth_type="EDGE", add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False,
                              use_mesh_modifiers=False, bake_anim=False)
 
 

@@ -587,10 +587,14 @@ def main() -> None:
     for name, mesh in (("SM_Prod_Steel", steel), ("SM_Prod_PA", pa), ("SM_Prod_Deck", deck), ("SM_Prod_StructureDrape", cover_mesh)):
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o, do_unlink=True)
+        f = out / f"{name}.fbx"
+        if not mesh.v:   # every seat under the steel is draped by the floor plan already (a 180-degree sell)
+            f.unlink(missing_ok=True)
+            print(f"{name}: nothing to cover")
+            continue
         ob, tris = to_blender(name, mesh)
         for o in bpy.data.objects:
             o.select_set(o == ob)
-        f = out / f"{name}.fbx"
         bpy.ops.export_scene.fbx(filepath=str(f), use_selection=True, apply_unit_scale=True, axis_forward="-Y", axis_up="Z",
                                  mesh_smooth_type="FACE", add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False)
         V = mesh.arrays()[0]

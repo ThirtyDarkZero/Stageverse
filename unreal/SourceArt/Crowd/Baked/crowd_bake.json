@@ -76,11 +76,11 @@
     },
     {
      "file": "SM_Crowd_F01_LOD1.fbx",
-     "vertices": 1113
+     "vertices": 1111
     },
     {
      "file": "SM_Crowd_F01_LOD2.fbx",
-     "vertices": 375
+     "vertices": 364
     }
    ],
    "pos": "T_Crowd_F01_Pos.exr",
@@ -141,15 +141,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F02_LOD0.fbx",
-     "vertices": 3549
+     "vertices": 3548
     },
     {
      "file": "SM_Crowd_F02_LOD1.fbx",
-     "vertices": 1133
+     "vertices": 1131
     },
     {
      "file": "SM_Crowd_F02_LOD2.fbx",
-     "vertices": 364
+     "vertices": 360
     }
    ],
    "pos": "T_Crowd_F02_Pos.exr",
@@ -206,15 +206,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F03_LOD0.fbx",
-     "vertices": 3749
+     "vertices": 3748
     },
     {
      "file": "SM_Crowd_F03_LOD1.fbx",
-     "vertices": 1103
+     "vertices": 1102
     },
     {
      "file": "SM_Crowd_F03_LOD2.fbx",
-     "vertices": 359
+     "vertices": 355
     }
    ],
    "pos": "T_Crowd_F03_Pos.exr",
@@ -279,11 +279,11 @@
     },
     {
      "file": "SM_Crowd_F04_LOD1.fbx",
-     "vertices": 1115
+     "vertices": 1113
     },
     {
      "file": "SM_Crowd_F04_LOD2.fbx",
-     "vertices": 367
+     "vertices": 359
     }
    ],
    "pos": "T_Crowd_F04_Pos.exr",
@@ -344,15 +344,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F05_LOD0.fbx",
-     "vertices": 3521
+     "vertices": 3520
     },
     {
      "file": "SM_Crowd_F05_LOD1.fbx",
-     "vertices": 1111
+     "vertices": 1107
     },
     {
      "file": "SM_Crowd_F05_LOD2.fbx",
-     "vertices": 366
+     "vertices": 359
     }
    ],
    "pos": "T_Crowd_F05_Pos.exr",
@@ -409,15 +409,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F06_LOD0.fbx",
-     "vertices": 3555
+     "vertices": 3554
     },
     {
      "file": "SM_Crowd_F06_LOD1.fbx",
-     "vertices": 1130
+     "vertices": 1128
     },
     {
      "file": "SM_Crowd_F06_LOD2.fbx",
-     "vertices": 362
+     "vertices": 356
     }
    ],
    "pos": "T_Crowd_F06_Pos.exr",
@@ -483,15 +483,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F07_LOD0.fbx",
-     "vertices": 3543
+     "vertices": 3542
     },
     {
      "file": "SM_Crowd_F07_LOD1.fbx",
-     "vertices": 1123
+     "vertices": 1121
     },
     {
      "file": "SM_Crowd_F07_LOD2.fbx",
-     "vertices": 371
+     "vertices": 359
     }
    ],
    "pos": "T_Crowd_F07_Pos.exr",
@@ -552,15 +552,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F08_LOD0.fbx",
-     "vertices": 3529
+     "vertices": 3779
     },
     {
      "file": "SM_Crowd_F08_LOD1.fbx",
-     "vertices": 1110
+     "vertices": 1109
     },
     {
      "file": "SM_Crowd_F08_LOD2.fbx",
-     "vertices": 368
+     "vertices": 359
     }
    ],
    "pos": "T_Crowd_F08_Pos.exr",
@@ -625,11 +625,11 @@
     },
     {
      "file": "SM_Crowd_F09_LOD1.fbx",
-     "vertices": 1107
+     "vertices": 1102
     },
     {
      "file": "SM_Crowd_F09_LOD2.fbx",
-     "vertices": 360
+     "vertices": 351
     }
    ],
    "pos": "T_Crowd_F09_Pos.exr",
@@ -686,15 +686,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F10_LOD0.fbx",
-     "vertices": 3547
+     "vertices": 3545
     },
     {
      "file": "SM_Crowd_F10_LOD1.fbx",
-     "vertices": 1123
+     "vertices": 1121
     },
     {
      "file": "SM_Crowd_F10_LOD2.fbx",
-     "vertices": 365
+     "vertices": 359
     }
    ],
    "pos": "T_Crowd_F10_Pos.exr",
@@ -760,15 +760,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F11_LOD0.fbx",
-     "vertices": 3539
+     "vertices": 3537
     },
     {
      "file": "SM_Crowd_F11_LOD1.fbx",
-     "vertices": 1117
+     "vertices": 1110
     },
     {
      "file": "SM_Crowd_F11_LOD2.fbx",
-     "vertices": 367
+     "vertices": 356
     }
    ],
    "pos": "T_Crowd_F11_Pos.exr",
@@ -842,7 +842,7 @@
     },
     {
      "file": "SM_Crowd_F12_LOD2.fbx",
-     "vertices": 356
+     "vertices": 349
     }
    ],
    "pos": "T_Crowd_F12_Pos.exr",
@@ -899,15 +899,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M01_LOD0.fbx",
-     "vertices": 3730
+     "vertices": 3715
     },
     {
      "file": "SM_Crowd_M01_LOD1.fbx",
-     "vertices": 1139
+     "vertices": 1163
     },
     {
      "file": "SM_Crowd_M01_LOD2.fbx",
-     "vertices": 406
+     "vertices": 354
     }
    ],
    "pos": "T_Crowd_M01_Pos.exr",
@@ -975,15 +975,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M02_LOD0.fbx",
-     "vertices": 3611
+     "vertices": 3586
     },
     {
      "file": "SM_Crowd_M02_LOD1.fbx",
-     "vertices": 1180
+     "vertices": 1137
     },
     {
      "file": "SM_Crowd_M02_LOD2.fbx",
-     "vertices": 666
+     "vertices": 365
     }
    ],
    "pos": "T_Crowd_M02_Pos.exr",
@@ -1047,15 +1047,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M03_LOD0.fbx",
-     "vertices": 3610
+     "vertices": 3602
     },
     {
      "file": "SM_Crowd_M03_LOD1.fbx",
-     "vertices": 1173
+     "vertices": 1148
     },
     {
      "file": "SM_Crowd_M03_LOD2.fbx",
-     "vertices": 579
+     "vertices": 375
     }
    ],
    "pos": "T_Crowd_M03_Pos.exr",
@@ -1110,7 +1110,7 @@
     0.0931
    ],
    "skinExact": false,
-   "maxOffset_cm": 122.7,
+   "maxOffset_cm": 122.8,
    "body": "m_tal_ovw",
    "top": "buttonDown",
    "bottom": "jeansLong_belt",
@@ -1123,15 +1123,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M04_LOD0.fbx",
-     "vertices": 3768
+     "vertices": 3730
     },
     {
      "file": "SM_Crowd_M04_LOD1.fbx",
-     "vertices": 1140
+     "vertices": 1153
     },
     {
      "file": "SM_Crowd_M04_LOD2.fbx",
-     "vertices": 450
+     "vertices": 367
     }
    ],
    "pos": "T_Crowd_M04_Pos.exr",
@@ -1195,15 +1195,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M05_LOD0.fbx",
-     "vertices": 3717
+     "vertices": 3712
     },
     {
      "file": "SM_Crowd_M05_LOD1.fbx",
-     "vertices": 1135
+     "vertices": 1158
     },
     {
      "file": "SM_Crowd_M05_LOD2.fbx",
-     "vertices": 379
+     "vertices": 362
     }
    ],
    "pos": "T_Crowd_M05_Pos.exr",
@@ -1267,15 +1267,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M06_LOD0.fbx",
-     "vertices": 3611
+     "vertices": 3605
     },
     {
      "file": "SM_Crowd_M06_LOD1.fbx",
-     "vertices": 1164
+     "vertices": 1140
     },
     {
      "file": "SM_Crowd_M06_LOD2.fbx",
-     "vertices": 569
+     "vertices": 369
     }
    ],
    "pos": "T_Crowd_M06_Pos.exr",
@@ -1343,15 +1343,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M07_LOD0.fbx",
-     "vertices": 3775
+     "vertices": 3730
     },
     {
      "file": "SM_Crowd_M07_LOD1.fbx",
-     "vertices": 1151
+     "vertices": 1142
     },
     {
      "file": "SM_Crowd_M07_LOD2.fbx",
-     "vertices": 534
+     "vertices": 375
     }
    ],
    "pos": "T_Crowd_M07_Pos.exr",
@@ -1419,15 +1419,15 @@
    "lods": [
     {
      "file": "SM_Crowd_M08_LOD0.fbx",
-     "vertices": 3704
+     "vertices": 3697
     },
     {
      "file": "SM_Crowd_M08_LOD1.fbx",
-     "vertices": 1179
+     "vertices": 1147
     },
     {
      "file": "SM_Crowd_M08_LOD2.fbx",
-     "vertices": 369
+     "vertices": 363
     }
    ],
    "pos": "T_Crowd_M08_Pos.exr",

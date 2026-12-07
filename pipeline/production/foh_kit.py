@@ -10,7 +10,8 @@ Inside, every position a show is run from, facing the stage (-X):
                         their emergency stops to one side, the network and playback position to the other; power
                         distribution, amplifier and drive racks along the back wall, road cases with the lids off
 Screens glow (slot Screen, their own UVs: u = screen number + 0..1, v = 0..1), blue work lights hang under the roof
-(WorkLight), branding is printed panels (BrandBanner 4:1, BrandScrim 2:1).
+(WorkLight), branding is printed panels (BrandBanner 4:1, BrandScrim 2:1), and every road case and rack carries a
+StageVerse stencil (BrandCase: one of eight labels on T_Prod_BrandCase).
 Used by build_floor_assets.py (SM_Prod_FOH).
 """
 from __future__ import annotations
@@ -38,6 +39,7 @@ class Kit:
         self.m = mesh
         self.o = np.array([origin[0], origin[1], 0.0])
         self.screens = 0
+        self.labels = 0
 
     def P(self, u, v, z):
         return self.o + [u, v, z]
@@ -76,9 +78,31 @@ class Kit:
                 self.box(u, v + a * sy / 2, z0 + sz / 2 + b * sz / 2, (sx + e, e, e), "Aluminium")
                 self.box(u + a * sx / 2, v, z0 + sz / 2 + b * sz / 2, (e, sy + e, e), "Aluminium")
 
-    def case(self, u, v, z0, s, lid_off=False):
-        """A road case on castors; lid_off: open, the lid leaning beside it."""
+    def label(self, c, n, face_w, face_h):
+        """A StageVerse stencil on a case face centred at c (u, v, z), facing n: one of the eight labels on
+        T_Prod_BrandCase (2 columns x 4 rows), a different one on each face in turn."""
+        w = min(0.62, face_w - 0.10)
+        h = w / 2
+        if h > face_h - 0.08:
+            h = face_h - 0.08
+            w = h * 2
+        if w < 0.24:
+            return
+        k = self.labels % 8
+        self.labels += 1
+        u0, v1 = (k % 2) / 2, 1.0 - (k // 2) / 4
+        self.panel(c, n, w, h, "BrandCase", ((u0, v1 - 0.25), (u0 + 0.5, v1 - 0.25), (u0 + 0.5, v1), (u0, v1)))
+
+    def case(self, u, v, z0, s, lid_off=False, front=None):
+        """A road case on castors; lid_off: open, the lid leaning beside it. StageVerse is stencilled on every side
+        wide enough to take it; front (+1 or -1): that u side is an open rack front and stays clear."""
         sx, sy, sz = s
+        zc = z0 + 0.10 + (sz - 0.10) * 0.5
+        hgt = sz - 0.10
+        for sgn in (-1, 1):
+            self.label((u, v + sgn * (sy / 2 + 0.004), zc), (0, sgn, 0), sx, hgt)
+            if front != sgn and not (lid_off and sgn == 1):
+                self.label((u + sgn * (sx / 2 + 0.004), v, zc - (0.06 if sgn == -1 else 0.0)), (sgn, 0, 0), sy, hgt * (0.62 if sgn == -1 else 1.0))
         for a in (-1, 1):
             for b in (-1, 1):
                 self.box(u + a * (sx / 2 - 0.08), v + b * (sy / 2 - 0.08), z0 + 0.05, (0.06, 0.04, 0.10), "SteelBlack")
@@ -90,7 +114,7 @@ class Kit:
 
     def rack(self, u, v, z0, h=1.25, w=0.56, face=1):
         """An equipment rack in a shock case, doors off; face: +1 the gear faces +u (the operator), -1 faces -u."""
-        self.case(u, v, z0, (0.75, w + 0.06, h))
+        self.case(u, v, z0, (0.75, w + 0.06, h), front=face)
         n = int((h - 0.2) / 0.089)                                  # 2U panels
         for k in range(n):
             z = z0 + 0.16 + 0.089 * (k + 0.5)

@@ -42,6 +42,8 @@ DEST = "/Game/Venues/Stadium_Main/Circulation"
 SUITE_MAT = "/Game/Venues/Stadium_Main/Suites/Materials"      # the finishes build_suites.py makes
 MERCH_MAT = "/Game/Venues/Stadium_Main/Merch/Materials/M_Merch_Garment"   # build_merch.py's, if the stores are built
 MERCH_SHEET = os.path.join(REPO, "unreal/SourceArt/Merch/T_Merch_Garments.png")
+CASE_PRINT = "/Game/Production/Materials/MI_ProdPrint_BrandCase"         # build_production.py's, if the show is built
+CASE_SHEET = os.path.join(REPO, "unreal/SourceArt/Production/Textures/T_Prod_BrandCase.png")
 FOLDER = "Venue/Circulation"
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
@@ -240,7 +242,44 @@ def special_materials(slots):
     feed = f"{SUITE_MAT}/M_Suite_ShowFeed"
     if "Screen" in slots and EAL.does_asset_exist(feed):
         out["Screen"] = EAL.load_asset(feed)
+    glass = f"{SUITE_MAT}/M_Suite_Glass"
+    if "GlassClear" in slots and EAL.does_asset_exist(glass):
+        out["GlassClear"] = EAL.load_asset(glass)
+    if "BrandCase" in slots:   # the tour's StageVerse stencil on the road cases
+        if EAL.does_asset_exist(CASE_PRINT):
+            out["BrandCase"] = EAL.load_asset(CASE_PRINT)
+        elif os.path.exists(CASE_SHEET):
+            tex = import_texture(CASE_SHEET, "T_Circ_CaseStencil")
+            if tex:
+                out["BrandCase"] = print_material("M_Circ_CaseStencil", tex)
+        if "BrandCase" not in out:
+            warn("road cases: no StageVerse stencil (unreal/SourceArt/Production/Textures/T_Prod_BrandCase.png): "
+                 "the cases are left plain")
     return out
+
+
+def print_material(name, tex):
+    """A printed panel: the texture as its colour, faintly lit so white lettering reads in a dim corridor."""
+    path = f"{DEST}/Materials/{name}"
+    if EAL.does_asset_exist(path):
+        EAL.delete_asset(path)
+    mat = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, f"{DEST}/Materials", unreal.Material,
+                                                                  unreal.MaterialFactoryNew())
+    t = MEL.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -500, 0)
+    setp(t, "texture", tex)
+    MEL.connect_material_property(t, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    k = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -500, 300)
+    setp(k, "r", 0.12)
+    mul = MEL.create_material_expression(mat, unreal.MaterialExpressionMultiply, -250, 200)
+    MEL.connect_material_expressions(t, "RGB", mul, "A")
+    MEL.connect_material_expressions(k, "", mul, "B")
+    MEL.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    r = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 450)
+    setp(r, "r", 0.6)
+    MEL.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    MEL.recompile_material(mat)
+    EAL.save_loaded_asset(mat)
+    return mat
 
 
 def finish(comp, mesh, slots, what):
