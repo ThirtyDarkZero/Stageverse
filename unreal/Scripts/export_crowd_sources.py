@@ -33,7 +33,7 @@ HELMET = re.compile(r"/Hair/Helmets/.*_LOD5$")               # ~500-vertex hair 
 PERSON = re.compile(r"/Character/(Male|Female)/([mf]_\d{3})/")  # one character's own folder (head, hair, materials)
 HEAD = re.compile(r"head|face", re.I)
 SKIN_MAP = re.compile(r"colou?r|albedo|diffuse|basecol", re.I)  # a head material's colour maps, by parameter name
-BLANK = re.compile(r"/Default/|1x1_|/Engine/", re.I)            # placeholder textures: nothing to export
+BLANK = re.compile(r"/Default/|1x1_|/Engine/|/DefaultTexture|/T_FlatNormal", re.I)  # placeholders: nothing to export
 MAX_PX = 2048
 
 
