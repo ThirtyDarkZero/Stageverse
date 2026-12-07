@@ -77,7 +77,7 @@ def main():
         raise RuntimeError(f"the production, walkable and led steps need --kit: {a.kit} not found")
 
     warnings = []
-    real_warn, real_err = unreal.log_warning, unreal.log_error
+    real_log, real_warn, real_err = unreal.log, unreal.log_warning, unreal.log_error
 
     def keep(kind, fn):
         def f(m):
@@ -86,7 +86,7 @@ def main():
         return f
 
     step_now = [""]
-    unreal.log_warning, unreal.log_error = keep("warning", real_warn), keep("error", real_err)
+    unreal.log, unreal.log_warning, unreal.log_error = keep("note", real_log), keep("warning", real_warn), keep("error", real_err)
     ran, failed = [], None
     argv0 = list(sys.argv)
     try:
@@ -110,11 +110,16 @@ def main():
             ran.append((name, time.time() - t0))
     finally:
         sys.argv = argv0
-        unreal.log_warning, unreal.log_error = real_warn, real_err
+        unreal.log, unreal.log_warning, unreal.log_error = real_log, real_warn, real_err
 
+    # the report says what each step did (its own lines), not only that it ran: a step can finish without a warning
+    # and still have found nothing to work on
     unreal.log("[StageVerse] ===== venue build report =====")
     for name, dt in ran:
         unreal.log(f"[StageVerse] done    {name} ({dt:.0f} s)")
+        for step, k, m in warnings:
+            if k == "note" and step == name and "[StageVerse]" in m and "=====" not in m:
+                unreal.log(f"[StageVerse]   {name}: {m.replace('[StageVerse] ', '')}")
     for kind in ("warning", "error"):
         for step, k, m in warnings:
             if k == kind:
