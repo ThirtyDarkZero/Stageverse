@@ -267,13 +267,27 @@ def kind_of(name, table):
 
 
 def detail_values(mi, k, texture):
-    """One kind's detail on one material instance."""
+    """One kind's detail on one material instance. -> the names of the values that did not take (none = all good).
+
+    An instance made earlier in the same Unreal session (the production step makes MI_Prod_* just before this one
+    runs) still holds its parent's old list of parameters, from before the parent was rebuilt with the detail on it.
+    Giving it its parent again makes it read the list afresh. Unreal's own yes/no answer from the setter is not
+    relied on (it said no for every MI_Prod_* on Rob's Mac, 2026-12-06): each value is read back instead."""
+    par = mi.get_editor_property("parent")
+    if par:
+        MEL.set_material_instance_parent(mi, par)
     MEL.set_material_instance_texture_parameter_value(mi, "DetailTex", texture)
-    ok = True
+    missed = []
     for pn, val in (("DetailScale", k["tile_m"] * 100.0), ("ColorVar", k["tone"]), ("RoughVar", k["rough"]),
                     ("Bump", k["bump"]), ("AccentAmt", k.get("accent", 0.0)), ("Macro", k.get("macro", 0.0))):
-        ok = MEL.set_material_instance_scalar_parameter_value(mi, pn, float(val)) and ok
-    return ok
+        MEL.set_material_instance_scalar_parameter_value(mi, pn, float(val))
+        try:
+            got = float(MEL.get_material_instance_scalar_parameter_value(mi, pn))
+        except Exception:
+            got = None
+        if got is None or abs(got - float(val)) > 1e-3 * max(1.0, abs(float(val))):
+            missed.append(pn)
+    return missed
 
 
 def instances(mats, table, tex):
@@ -300,14 +314,14 @@ def instances(mats, table, tex):
                 plain.append(base)
                 continue
             k = table["kinds"][kind]
-            ok = detail_values(mi, k, tex[kind])
+            missed = detail_values(mi, k, tex[kind])
             if k.get("accent"):
                 c = MEL.get_material_instance_vector_parameter_value(mi, "Color")
                 dark = (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) < 0.15
                 vein = unreal.LinearColor(0.62, 0.50, 0.32, 1.0) if dark else unreal.LinearColor(c.r * 0.45, c.g * 0.45, c.b * 0.45, 1.0)
                 MEL.set_material_instance_vector_parameter_value(mi, "Accent", vein)
-            if not ok:
-                warn(f"{base}: detail values not taken")
+            if missed:
+                warn(f"{base}: detail values not taken ({', '.join(missed)})")
             MEL.update_material_instance(mi)
             EAL.save_loaded_asset(mi)
             counts[kind] = counts.get(kind, 0) + 1
