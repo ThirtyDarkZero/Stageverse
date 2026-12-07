@@ -409,6 +409,7 @@ def main():
     ap.add_argument("--review", help="png: studio pictures in the real finishes (name_front.png, _rear, _side)")
     ap.add_argument("--game", help="folder for the showroom copy: SM_Obsidian_V8.fbx + obsidian_v8_parts.json")
     ap.add_argument("--game-triangles", type=int, default=220000)
+    ap.add_argument("--fair", type=int, default=8, help="rounds of surface fairing; more is smoother and softer")
     ap.add_argument("--shots", default="front,rear,side")
     ap.add_argument("--percent", type=int, default=100)
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
@@ -417,7 +418,7 @@ def main():
     col = face_colour(uv, px)
     v, meta = shape(v, t, col, a.nose)
     f, _ = parts(v, t, col, meta)
-    v = fair(v, t)
+    v = fair(v, t, a.fair)
     area = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1) / 2
     meta["finish_share"] = {ORDER[k]: round(float(area[f == k].sum() / area.sum()), 4) for k in range(len(ORDER))}
     say("parts:", meta["finish_share"])

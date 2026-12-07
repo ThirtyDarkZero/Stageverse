@@ -13,7 +13,7 @@ lights, no performer: those live in Unreal.
 All surfaces get box-projected UVs at 1 UV unit = 1 m, so a tiling material keeps its real size on every wall.
 Kit frame throughout: metres, field centre at the origin, stage at -x, z up.
 
-    bpyenv/bin/python -I pipeline/venues/twinmotion_pack.py [--out <file.fbx>] [--no-chairs] [--no-seats]
+    bpyenv/bin/python -I pipeline/venues/twinmotion_pack.py [--out <file.fbx>] [--no-chairs] [--no-seats] [--dressed]
 """
 from __future__ import annotations
 
@@ -270,11 +270,92 @@ def led(bpy):
     return out
 
 
+# finishes the look table's word rules do not reach: finish -> kind of surface detail
+KIND_OF = {"ShowFloor": "concrete", "Ground": "concrete", "Paving": "tile", "Landscape": "carpet", "SeatPlastic": "plastic",
+           "ChairPlastic": "plastic", "Aluminium": "brushed", "TentFabric": "fabric", "BrandBanner": "fabric",
+           "BrandScrim": "fabric", "Ballast": "concrete", "Tape": "plastic"}
+GLOW = {"Screen": ((0.10, 0.32, 0.85), 2.5), "LedFace": ((0.10, 0.32, 0.85), 2.5), "WorkLight": ((0.25, 0.45, 1.0), 4.0),
+        "EdgeLight": ((1.0, 0.62, 0.30), 4.0)}
+LOOK = REPO / "unreal/SourceArt/Look"
+
+
+def dress(bpy, obs, table, tex_dir, px=512):
+    """Arrive dressed: every finish gets the game's own surface detail as real textures (a colour map with the
+    finish's tone break-up, and its kind's bump as a normal map), and each surface's UVs are scaled so one tile is the
+    kind's real size. The file then opens in Twinmotion looking like concrete, steel and fabric with nothing to drag."""
+    from PIL import Image
+    tex_dir.mkdir(parents=True, exist_ok=True)
+    kinds, rows = table["kinds"], {r["name"]: r["kind"] for r in table.get("shell", [])}
+    detail, normal_img, tile, made = {}, {}, {}, []
+
+    def srgb(c):
+        c = np.clip(c, 0.0, 1.0)
+        return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+
+    for m in bpy.data.materials:
+        if not m.users or not m.node_tree:
+            continue
+        bs = m.node_tree.nodes["Principled BSDF"]
+        if m.name in GLOW:
+            col, strength = GLOW[m.name]
+            bs.inputs["Emission Color"].default_value = (*col, 1.0)
+            bs.inputs["Emission Strength"].default_value = strength
+            continue
+        low = m.name.lower()
+        kind = rows.get(m.name) or KIND_OF.get(m.name) or next((k for w, k in table["rules"] if w in low), None)
+        if not kind or kind in ("none", "marble") or "glass" in low:
+            continue
+        k = kinds[kind]
+        if kind not in detail:
+            d = Image.open(LOOK / f"{k['tex']}.png").convert("RGB").resize((px, px), Image.LANCZOS)
+            detail[kind] = np.asarray(d, np.float32) / 255.0
+            d = detail[kind]
+            nx, ny = -(d[..., 1] - 0.5) * 2.0 * k["bump"] * 1.6, -(d[..., 2] - 0.5) * 2.0 * k["bump"] * 1.6
+            n = np.stack([nx, ny, np.ones_like(nx)], -1)
+            n /= np.linalg.norm(n, axis=-1, keepdims=True)
+            f = tex_dir / f"TM_{kind}_Normal.png"
+            Image.fromarray(np.uint8(np.round((n * 0.5 + 0.5) * 255))).save(f)
+            normal_img[kind] = bpy.data.images.load(str(f))
+            normal_img[kind].colorspace_settings.name = "Non-Color"
+        col = np.array(bs.inputs["Base Color"].default_value[:3], np.float32)
+        tone = 1.0 + k["tone"] * 2.0 * (detail[kind][..., 0:1] - 0.5) * 2.0
+        f = tex_dir / f"TM_{m.name}_Color.png"
+        Image.fromarray(np.uint8(np.round(srgb(col[None, None] * tone) * 255))).save(f)
+        nt = m.node_tree
+        ct = nt.nodes.new("ShaderNodeTexImage")
+        ct.image = bpy.data.images.load(str(f))
+        nt.links.new(ct.outputs["Color"], bs.inputs["Base Color"])
+        if k["bump"] > 0:
+            ni = nt.nodes.new("ShaderNodeTexImage")
+            ni.image = normal_img[kind]
+            nm = nt.nodes.new("ShaderNodeNormalMap")
+            nt.links.new(ni.outputs["Color"], nm.inputs["Color"])
+            nt.links.new(nm.outputs["Normal"], bs.inputs["Normal"])
+        tile[m.name] = float(k["tile_m"])
+        made.append(f"{m.name}={kind}")
+    for ob in obs:                              # one tile = the kind's real size (the LED meshes keep their own UVs)
+        me = ob.data
+        if ob.name.startswith("Led_") or not me.uv_layers:
+            continue
+        per_slot = np.array([1.0 / tile.get(m.name, 1.0) if m else 1.0 for m in me.materials] or [1.0], np.float32)
+        mi = np.empty(len(me.polygons), np.int32)
+        me.polygons.foreach_get("material_index", mi)
+        tot = np.empty(len(me.polygons), np.int32)
+        me.polygons.foreach_get("loop_total", tot)
+        uv = np.empty(len(me.loops) * 2, np.float32)
+        me.uv_layers[0].data.foreach_get("uv", uv)
+        uv = uv.reshape(-1, 2) * np.repeat(per_slot[np.clip(mi, 0, len(per_slot) - 1)], tot)[:, None]
+        me.uv_layers[0].data.foreach_set("uv", uv.ravel())
+    print(f"dressed {len(made)} finishes:", ", ".join(sorted(made)))
+    return sorted(made)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(REPO / "build/twinmotion/StageVerse_Stadium.fbx"))
     ap.add_argument("--no-chairs", action="store_true")
     ap.add_argument("--no-seats", action="store_true")
+    ap.add_argument("--dressed", action="store_true", help="textured finishes built in: it opens in Twinmotion already dressed")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     import bpy  # type: ignore
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -293,15 +374,17 @@ def main():
         tris += sum(len(p.vertices) - 2 for p in ob.data.polygons)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    dressed = dress(bpy, obs, table, out.parent / "textures") if a.dressed else []
     bpy.ops.object.select_all(action="DESELECT")
     for ob in obs:
         ob.select_set(True)
     bpy.ops.export_scene.fbx(filepath=str(out), use_selection=True, apply_unit_scale=True, mesh_smooth_type="FACE",
-                             add_leaf_bones=False, path_mode="RELATIVE", embed_textures=False, object_types={"MESH"})
+                             add_leaf_bones=False, path_mode="COPY" if a.dressed else "RELATIVE", embed_textures=bool(a.dressed),
+                             object_types={"MESH"})
     finishes = sorted(m.name for m in bpy.data.materials if m.users)
     (out.with_suffix(".json")).write_text(json.dumps({
         "file": out.name, "frame": "kit metres, field centre at the origin, stage at -x, z up",
-        "objects": [ob.name for ob in obs], "tris": tris, "finishes": finishes,
+        "objects": [ob.name for ob in obs], "tris": tris, "finishes": finishes, "dressed": dressed,
         "note": "one material per finish, named as the game names it; UVs are box-projected at 1 unit = 1 m"}, indent=1) + "\n")
     print(f"packed {len(obs)} objects, {tris:,} tris, {len(finishes)} finishes -> {out} ({out.stat().st_size / 1e6:.0f} MB)")
     print("finishes:", ", ".join(finishes))
