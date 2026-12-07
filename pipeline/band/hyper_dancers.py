@@ -58,6 +58,7 @@ def prep_dancer(raw: Path, n: int, out: Path = OUT, moves=True, faces=150000):
         rig = rr.load_rig(sk)
         clip = rr.retarget(rig, f, in_place=False)
         rr.write_fbx(rig, clip, out / "Anims" / f"A_{name}_{mv}.fbx", name=f"A_{name}_{mv}")
+    hr.write_clips(out / "Anims", name)
     print(f"dancer {n}: {len(hr.MOVES)} moves")
 
 

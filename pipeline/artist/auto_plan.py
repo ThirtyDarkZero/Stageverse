@@ -73,7 +73,10 @@ def main() -> None:
     ap.add_argument("--kit", default="stadium_horizon")
     ap.add_argument("--job", default="other")
     ap.add_argument("--signature", action="store_true", help="the artist has a signature routine for the hooks")
-    ap.add_argument("--dancers", type=int, default=6)
+    ap.add_argument("--dancers", type=int, default=6, help="dancers on the song (0: the artist alone)")
+    ap.add_argument("--lasers", choices=("auto", "show", "off"), default="auto",
+                    help="show: a full laser show (lasers on every hook and drop, a fan through the haze on the build "
+                         "and the bridge); off: no lasers at all; auto: the lighting desk's default")
     ap.add_argument("--credits", nargs="*", default=[])
     a = ap.parse_args()
     b = json.loads(a.beats.read_text())
@@ -117,7 +120,14 @@ def main() -> None:
         if hooks >= 2 and "travel" not in perf and lab not in ("intro",):
             perf["at"] = "downstage"
         sec = {"label": lab, "startMs": int(s), "endMs": int(e), "bars": bars, "energy": en, "performer": perf}
-        if lab in ("prechorus", "chorus") or dancers_in and lab not in ("outro", "breakdown"):
+        if a.lasers == "show":
+            if lab in ("chorus", "drop", "dance_break") or en >= 0.8:
+                sec["cues"] = ["lasers full"]
+            elif lab in ("prechorus", "bridge", "breakdown"):
+                sec["cues"] = ["laser fan through the haze"]
+        elif a.lasers == "off":
+            sec["cues"] = ["no lasers"]
+        if a.dancers > 0 and (lab in ("prechorus", "chorus") or dancers_in and lab not in ("outro", "breakdown")):
             dancers_in = True
             sec["dancers"] = {"count": a.dancers, "formation": FORMATIONS[i % len(FORMATIONS)], "at": "center",
                               "moves": perf["moves"] if lab == "chorus" else ["HipHopBounce"]}

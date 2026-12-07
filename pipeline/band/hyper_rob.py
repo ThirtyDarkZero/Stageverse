@@ -36,6 +36,21 @@ MOVES = ("Idle", "IdleBreathe", "Walk", "WalkStart", "WalkStop", "WalkTurn180", 
          "HipHopFootwork", "HipHopCombo", "HipHopDance", "HipHopFull", "Shuffle", "SlideStep", "StepTouch")
 
 
+def write_clips(anims: Path, ident: str, names=MOVES):
+    """clips.json for the moves carried over from Arizona (same timing, beat and travel as hers), so
+    make_routines.py and build_show.py can use them."""
+    import json
+    az = json.loads((AZ_ANIMS / "clips.json").read_text())
+    side = anims / "clips.json"
+    have = json.loads(side.read_text()) if side.exists() else {}
+    for n in names:
+        src = az.get(f"A_ArizonaRae_{n}")
+        if src and (anims / f"A_{ident}_{n}.fbx").exists():
+            have[f"A_{ident}_{n}"] = dict(src, source=f"{src.get('source', '')} (from A_ArizonaRae_{n})")
+    side.write_text(json.dumps(have, indent=2, sort_keys=True) + "\n")
+    return side
+
+
 def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=200000):
     arm, mesh = hp.normalize(raw / "rob_rig.fbx", HEIGHT, faces)
     img = np.asarray(Image.open(raw / "rob_diffuse.png").convert("RGB")).astype(np.float32)
@@ -79,6 +94,7 @@ def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=200000):
         clip = rr.retarget(rig, f, in_place=False)
         rr.write_fbx(rig, clip, out / "Anims" / f"A_RobHayes_{name}.fbx", name=f"A_RobHayes_{name}")
         print(f"rob: {name} {len(clip.quat)} frames")
+    write_clips(out / "Anims", "RobHayes")
 
 
 def main():

@@ -4,7 +4,7 @@
   "slug": "rob_hayes",
   "id": "RobHayes",
   "band": "content/band/stadium_horizon.json",
-  "about": "Headliner. Setlist from Rob 2026-12-06 4:52 PM CT, in show order. dancers/laserShow are his own marks per song. Audio, song videos and LED visuals are in his desktop folder 'robhayes stageverse performance' (not uploaded yet): fill audio/video once they are in project files, then run pipeline/artist/onboard.py.",
+  "about": "Headliner. Setlist from Rob 2026-12-06 4:52 PM CT, in show order (KingMaker in slot 5, Rob 2026-12-07). dancers/laserShow are his own marks per song. His uploads (songs, 13 performance videos, show visuals, Arizona Rae's LED package) are on branch rob-performance-assets under content/artists/rob_hayes/source/; the mastered WAVs are also in /mnt/project-files/assets/rob-hayes/songs/.",
   "avatar": {
     "fbx": "unreal/SourceArt/Characters/RobHayes/SK_RobHayes_UE4.fbx",
     "notes": "Hyper3D Max model in his set outfit (hyper_rob.py), 5 ft 8 in, two iced chains, Richard Mille on the left wrist."
@@ -13,43 +13,47 @@
   "set": {
     "name": "Rob Hayes Live",
     "gapMs": 3000,
-    "notes": "13 songs. Dancers on 8 songs; full laser shows on Cuban Thrones, Invincible 8th and LA Nites 2."
+    "notes": "13 songs. His 4 dancers (SK_RobDancer1-4) on 8 songs; full laser shows on Cuban Thrones, Invincible 8th and LA Nites 2, no lasers on the rest.",
+    "dancers": 4
   },
   "songs": [
     {
       "key": "authority_intro",
       "title": "Authority intro",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Authority Intro 85 Bpm Written and Produced By RobHayes_HD.wav",
       "video": null,
       "plan": "authority_intro.json",
       "job": "intro",
       "dancers": false,
-      "laserShow": false
+      "laserShow": false,
+      "bpm": 85
     },
     {
       "key": "man_x_choice",
       "title": "Man x choice",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Man X Choice Final Mix RobHayes 116bpm Prod by YoM_HD.wav",
       "video": null,
       "plan": "man_x_choice.json",
       "job": "set",
       "dancers": true,
-      "laserShow": false
+      "laserShow": false,
+      "bpm": 116
     },
     {
       "key": "cuban_thrones",
       "title": "Cuban Thrones",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_RobHayes Cuban Thrones Produced By Rob Evn 160 Bpm_HD.wav",
       "video": null,
       "plan": "cuban_thrones.json",
       "job": "set",
       "dancers": true,
-      "laserShow": true
+      "laserShow": true,
+      "bpm": 160
     },
     {
       "key": "show_me_the_money",
       "title": "Show me the money",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_show me the money ruff_HD.wav",
       "video": null,
       "plan": "show_me_the_money.json",
       "job": "set",
@@ -57,11 +61,11 @@
       "laserShow": false
     },
     {
-      "key": "long_term_thing",
-      "title": "Long term thing",
-      "audio": null,
+      "key": "kingmaker",
+      "title": "KingMaker",
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_KingMaker MIXED Written and Produced By RobHayes 9_HD.wav",
       "video": null,
-      "plan": "long_term_thing.json",
+      "plan": "kingmaker.json",
       "job": "set",
       "dancers": false,
       "laserShow": false
@@ -69,27 +73,29 @@
     {
       "key": "first_love_me",
       "title": "First Love Me",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_First Love Me Mixed Prod by LegionBeats 90 bpm_HD.wav",
       "video": null,
       "plan": "first_love_me.json",
       "job": "set",
       "dancers": false,
-      "laserShow": false
+      "laserShow": false,
+      "bpm": 90
     },
     {
       "key": "invincible_8th",
       "title": "Invincible 8th",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_The Invincible 8th produced by Rob Evn 125 bpm_HD.wav",
       "video": null,
       "plan": "invincible_8th.json",
       "job": "set",
       "dancers": true,
-      "laserShow": true
+      "laserShow": true,
+      "bpm": 125
     },
     {
       "key": "this_is_it",
       "title": "This is it",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_This Is It final mix RobHayes Produced By Cheap Li_HD.wav",
       "video": null,
       "plan": "this_is_it.json",
       "job": "set",
@@ -99,7 +105,7 @@
     {
       "key": "work_for_more",
       "title": "Work For More",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Work For More rough v3_HD.wav",
       "video": null,
       "plan": "work_for_more.json",
       "job": "set",
@@ -109,17 +115,18 @@
     {
       "key": "control",
       "title": "Control",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Kontrol Robhayes 125bpm Produced by YohMyGod 1_HD.wav",
       "video": null,
       "plan": "control.json",
       "job": "set",
       "dancers": true,
-      "laserShow": false
+      "laserShow": false,
+      "bpm": 125
     },
     {
       "key": "la_nites_2",
       "title": "LA Nites 2",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_LA Nites Part 2 Final Mix RobHayes v2_HD.wav",
       "video": null,
       "plan": "la_nites_2.json",
       "job": "set",
@@ -129,7 +136,7 @@
     {
       "key": "silk_balcony_confessions",
       "title": "Silk Balcony Confessions",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Silk Balcony Confessions Written and Produced by R_HD.wav",
       "video": null,
       "plan": "silk_balcony_confessions.json",
       "job": "set",
@@ -139,12 +146,13 @@
     {
       "key": "black_eden",
       "title": "Black Eden",
-      "audio": null,
+      "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Black Eden Rough 96 Bpm Produced By RobHayes_HD.wav",
       "video": null,
       "plan": "black_eden.json",
       "job": "closer",
       "dancers": false,
-      "laserShow": false
+      "laserShow": false,
+      "bpm": 96
     }
   ],
   "dance_videos": [],

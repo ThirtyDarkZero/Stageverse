@@ -1,0 +1,100 @@
+{
+  "name": "Rob Hayes Live",
+  "artist": "Rob Hayes",
+  "stageKit": "stadium_horizon",
+  "gapMs": 3000,
+  "notes": "13 songs. His 4 dancers (SK_RobDancer1-4) on 8 songs; full laser shows on Cuban Thrones, Invincible 8th and LA Nites 2, no lasers on the rest.",
+  "songs": [
+    {
+      "plan": "authority_intro.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/AuthorityIntro.wav",
+      "job": "intro",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "man_x_choice.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/ManXChoice.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "cuban_thrones.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/CubanThrones.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "show_me_the_money.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/ShowMeTheMoney.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "kingmaker.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/KingMaker.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "first_love_me.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/FirstLoveMe.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "invincible_8th.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/Invincible8th.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "this_is_it.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/ThisIsIt.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "work_for_more.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/WorkForMore.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "control.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/Control.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "la_nites_2.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/LANites2.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "silk_balcony_confessions.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/SilkBalconyConfessions.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center"
+    },
+    {
+      "plan": "black_eden.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/BlackEden.wav",
+      "job": "closer",
+      "starts": "center",
+      "ends": "center"
+    }
+  ]
+}

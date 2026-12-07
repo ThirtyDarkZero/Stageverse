@@ -122,7 +122,9 @@ def apply_words(L, led, words):
         L["follow"] = _lvl(0.0)
     if "picks her up" in w:
         L["follow"] = _lvl(1.0, 1.0)
-    if "laser" in w:
+    if "no lasers" in w:  # the artist keeps the lasers for other songs
+        L["lasers"] = _lvl(0.0)
+    elif "laser" in w:
         L["lasers"] = _lvl(1.0, 1.0, 1.4 if "full" in w else 1.0)
     if "strobe" in w:
         L["strobes"] = _lvl(1.0, 0, 0, 1.0)

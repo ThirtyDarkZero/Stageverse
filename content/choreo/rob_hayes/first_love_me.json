@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "song": "First Love Me",
+  "artist": "Rob Hayes",
+  "audio": "eMastered_First Love Me Mixed Prod by LegionBeats 90 bpm_HD.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 90.1,
+  "showJob": "set",
+  "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
+  "credits": [],
+  "clips": {},
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 21408,
+      "bars": 8,
+      "energy": 0.1,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Still silhouette while the track builds."
+      },
+      "cues": [
+        "no lasers"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 21408,
+      "endMs": 42747,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "routine": [
+          {
+            "move": "HipHopFull",
+            "clip": "A_RobHayes_HipHopFull",
+            "startMs": 21408,
+            "endMs": 26743,
+            "rate": 1.1012,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
+            "startMs": 26743,
+            "endMs": 32078,
+            "rate": 0.876,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
+            "startMs": 32078,
+            "endMs": 37412,
+            "rate": 0.901,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFootwork",
+            "clip": "A_RobHayes_HipHopFootwork",
+            "startMs": 37412,
+            "endMs": 42747,
+            "rate": 0.8008,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ]
+    },
+    {
+      "label": "prechorus",
+      "startMs": 42747,
+      "endMs": 64063,
+      "bars": 8,
+      "energy": 0.63,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 64063,
+      "endMs": 85240,
+      "bars": 8,
+      "energy": 0.8,
+      "performer": {
+        "travel": {
+          "from": "center",
+          "to": "downstage",
+          "style": "strut",
+          "startMs": 64063,
+          "endMs": 69390
+        },
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "Struts to the downstage edge on the hook.",
+        "routine": [
+          {
+            "move": "HipHopFull",
+            "clip": "A_RobHayes_HipHopFull",
+            "startMs": 64063,
+            "endMs": 69357,
+            "rate": 1.1012,
+            "offsetS": 5.133
+          },
+          {
+            "move": "SlideStep",
+            "clip": "A_RobHayes_SlideStep",
+            "startMs": 69357,
+            "endMs": 74652,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "FistPump",
+            "clip": "A_RobHayes_FistPump",
+            "startMs": 74652,
+            "endMs": 79946,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "ExcitedHype",
+            "clip": "A_RobHayes_ExcitedHype",
+            "startMs": 79946,
+            "endMs": 85240,
+            "rate": 1.001,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ]
+    },
+    {
+      "label": "outro",
+      "startMs": 85240,
+      "endMs": 128550,
+      "bars": 16,
+      "energy": 0.42,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "Freeze on the last hit."
+      },
+      "cues": [
+        "no lasers"
+      ]
+    }
+  ]
+}

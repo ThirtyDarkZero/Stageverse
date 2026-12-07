@@ -131,7 +131,8 @@ class Onboard:
                     shutil.copy(s["audio"], wav)
             if self.need("songs", beats.exists()):
                 beats.parent.mkdir(parents=True, exist_ok=True)
-                self.run([REPO / "pipeline/tools/analyze_song.py", "--audio", wav, "--out", beats], self.a.audio_python)
+                self.run([REPO / "pipeline/tools/analyze_song.py", "--audio", wav, "--out", beats]
+                         + (["--bpm", s["bpm"]] if s.get("bpm") else []), self.a.audio_python)
 
     def plans_step(self):
         for s in self.art["songs"]:
@@ -143,6 +144,9 @@ class Onboard:
                       "--artist", self.art["name"], "--audio", Path(s["audio"]).name, "--out", plan,
                       "--kit", self.art.get("stageKit", "stadium_horizon"), "--job", s.get("job", "other")]
                      + (["--signature"] if s.get("signature_hooks") and self.art.get("signature") else [])
+                     + (["--dancers", str(self.art.get("set", {}).get("dancers", 6) if s["dancers"] else 0)]
+                        if "dancers" in s else [])
+                     + (["--lasers", "show" if s["laserShow"] else "off"] if "laserShow" in s else [])
                      + (["--credits", *self.art["credits"]] if self.art.get("credits") else []), self.a.audio_python)
 
     def setlist(self):
