@@ -513,6 +513,9 @@ def ensure_mpc(manifest, log=print):
         p.set_editor_property("parameter_name", k)
         p.set_editor_property("default_value", unreal.LinearColor(*[float(x) for x in v]))
         V.append(p)
+    # a parameter another build added (the LED reels' ReelOn, say) stays, with its id: materials already read it
+    S += [p for k, p in old_s.items() if k not in scal]
+    V += [p for k, p in old_v.items() if k not in vec]
     mpc.set_editor_property("scalar_parameters", S)
     mpc.set_editor_property("vector_parameters", V)
     unreal.EditorAssetLibrary.save_loaded_asset(mpc)
