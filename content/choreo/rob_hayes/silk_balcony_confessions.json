@@ -50,11 +50,11 @@
             "offsetS": 0.0
           },
           {
-            "move": "HappyBounce",
-            "clip": "A_RobHayes_HappyBounce",
+            "move": "HipHopArms",
+            "clip": "A_RobHayes_HipHopArms",
             "startMs": 15313,
             "endMs": 23173,
-            "rate": 1.0,
+            "rate": 0.8472,
             "offsetS": 0.0
           }
         ]
@@ -85,11 +85,11 @@
             "offsetS": 0.6
           },
           {
-            "move": "HipHopFootwork",
-            "clip": "A_RobHayes_HipHopFootwork",
+            "move": "FistPump",
+            "clip": "A_RobHayes_FistPump",
             "startMs": 31033,
             "endMs": 38893,
-            "rate": 1.0844,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -120,11 +120,11 @@
             "offsetS": 1.2
           },
           {
-            "move": "HipHopArms",
-            "clip": "A_RobHayes_HipHopArms",
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
             "startMs": 46776,
             "endMs": 54659,
-            "rate": 0.8472,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -155,8 +155,8 @@
             "offsetS": 1.8
           },
           {
-            "move": "SlideStep",
-            "clip": "A_RobHayes_SlideStep",
+            "move": "ExcitedHype",
+            "clip": "A_RobHayes_ExcitedHype",
             "startMs": 62519,
             "endMs": 70379,
             "rate": 1.0,
@@ -190,8 +190,8 @@
             "offsetS": 2.4
           },
           {
-            "move": "FistPump",
-            "clip": "A_RobHayes_FistPump",
+            "move": "HappyBounce",
+            "clip": "A_RobHayes_HappyBounce",
             "startMs": 78250,
             "endMs": 86122,
             "rate": 1.0,
@@ -308,20 +308,20 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
-            "startMs": 125480,
-            "endMs": 129416,
-            "rate": 1.22,
-            "offsetS": 0.0
-          },
-          {
             "move": "HipHopFull",
             "clip": "A_RobHayes_HipHopFull",
-            "startMs": 129416,
-            "endMs": 133352,
+            "startMs": 125480,
+            "endMs": 129416,
             "rate": 1.0,
             "offsetS": 3.666
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
+            "startMs": 129416,
+            "endMs": 133352,
+            "rate": 1.22,
+            "offsetS": 0.0
           }
         ]
       },
@@ -353,20 +353,20 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
-            "startMs": 125480,
-            "endMs": 129416,
-            "rate": 1.22,
-            "offsetS": 0.0
-          },
-          {
             "move": "HipHopFull",
             "clip": "A_RobHayes_HipHopFull",
-            "startMs": 129416,
-            "endMs": 133352,
+            "startMs": 125480,
+            "endMs": 129416,
             "rate": 1.0,
             "offsetS": 3.666
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
+            "startMs": 129416,
+            "endMs": 133352,
+            "rate": 1.22,
+            "offsetS": 0.0
           }
         ]
       }
@@ -393,8 +393,8 @@
             "offsetS": 8.066
           },
           {
-            "move": "ExcitedHype",
-            "clip": "A_RobHayes_ExcitedHype",
+            "move": "Shuffle",
+            "clip": "A_RobHayes_Shuffle",
             "startMs": 137726,
             "endMs": 142100,
             "rate": 1.0,
@@ -422,8 +422,8 @@
             "offsetS": 8.066
           },
           {
-            "move": "ExcitedHype",
-            "clip": "A_RobHayes_ExcitedHype",
+            "move": "Shuffle",
+            "clip": "A_RobHayes_Shuffle",
             "startMs": 137726,
             "endMs": 142100,
             "rate": 1.0,
