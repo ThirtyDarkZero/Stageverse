@@ -631,6 +631,25 @@
    ],
    "travel_mps": 0.015
   },
+  "RobHookInvincible8th": {
+   "beat0_s": 0.04,
+   "beat_s": 0.476,
+   "clip": "A_RobHayes_RobHookInvincible8th",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 7.667,
+   "source": "Rob Hayes performance video (his own)",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.1
+  },
   "RobHookKingmaker": {
    "beat0_s": 0.59,
    "beat_s": 0.6502,

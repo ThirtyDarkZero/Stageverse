@@ -299,6 +299,22 @@
     "speed_mps": 0.015,
     "stride_m": 0.157
   },
+  "A_RobHayes_RobHookInvincible8th": {
+    "beat0_s": 0.04,
+    "beat_s": 0.476,
+    "bpm": 126.05,
+    "fps": 30.0,
+    "frames": [
+      1,
+      231
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 7.667,
+    "source": "Rob Hayes performance video (his own)",
+    "speed_mps": 0.1,
+    "stride_m": 0.764
+  },
   "A_RobHayes_RobHookKingmaker": {
     "beat0_s": 0.59,
     "beat_s": 0.6502,

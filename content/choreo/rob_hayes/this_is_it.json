@@ -117,11 +117,11 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopFootwork",
-            "clip": "A_RobHayes_HipHopFootwork",
+            "move": "HipHopFull",
+            "clip": "A_RobHayes_HipHopFull",
             "startMs": 42033,
             "endMs": 46857,
-            "rate": 0.8868,
+            "rate": 1.2194,
             "offsetS": 0.0
           }
         ]
@@ -166,7 +166,7 @@
             "startMs": 65805,
             "endMs": 70612,
             "rate": 1.2194,
-            "offsetS": 0.0
+            "offsetS": 5.133
           },
           {
             "move": "HipHopTravel",
@@ -177,12 +177,12 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopFull",
-            "clip": "A_RobHayes_HipHopFull",
+            "move": "HipHopFootwork",
+            "clip": "A_RobHayes_HipHopFootwork",
             "startMs": 75418,
             "endMs": 80224,
-            "rate": 1.2194,
-            "offsetS": 5.133
+            "rate": 0.8868,
+            "offsetS": 0.0
           },
           {
             "move": "SlideStep",
@@ -227,28 +227,28 @@
             "offsetS": 1.467
           },
           {
-            "move": "FistPump",
-            "clip": "A_RobHayes_FistPump",
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
             "startMs": 89791,
             "endMs": 94551,
+            "rate": 0.9977,
+            "offsetS": 4.2
+          },
+          {
+            "move": "FistPump",
+            "clip": "A_RobHayes_FistPump",
+            "startMs": 94551,
+            "endMs": 99311,
             "rate": 1.0,
             "offsetS": 0.0
           },
           {
             "move": "ExcitedHype",
             "clip": "A_RobHayes_ExcitedHype",
-            "startMs": 94551,
-            "endMs": 99311,
-            "rate": 1.1084,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
             "startMs": 99311,
             "endMs": 104071,
-            "rate": 0.97,
-            "offsetS": 3.5
+            "rate": 1.1084,
+            "offsetS": 0.0
           }
         ]
       },
@@ -350,27 +350,27 @@
             "offsetS": 7.333
           },
           {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
             "startMs": 147998,
             "endMs": 152798,
-            "rate": 0.9977,
-            "offsetS": 4.2
-          },
-          {
-            "move": "Shuffle",
-            "clip": "A_RobHayes_Shuffle",
-            "startMs": 152798,
-            "endMs": 157599,
-            "rate": 1.0531,
-            "offsetS": 0.0
+            "rate": 0.97,
+            "offsetS": 3.5
           },
           {
             "move": "HipHopStep",
             "clip": "A_RobHayes_HipHopStep",
+            "startMs": 152798,
+            "endMs": 157599,
+            "rate": 0.9977,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Shuffle",
+            "clip": "A_RobHayes_Shuffle",
             "startMs": 157599,
             "endMs": 162400,
-            "rate": 0.9977,
+            "rate": 1.0531,
             "offsetS": 0.0
           }
         ]
