@@ -573,6 +573,38 @@
     "speed_mps": 0.63,
     "stride_m": 0.0
   },
+  "A_Dancer_RobHookAuthorityIntro": {
+    "beat0_s": 0.056,
+    "beat_s": 0.3483,
+    "bpm": 172.27,
+    "fps": 30.0,
+    "frames": [
+      1,
+      338
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 11.233,
+    "source": "Rob Hayes performance video (his own)",
+    "speed_mps": 0.069,
+    "stride_m": 0.77
+  },
+  "A_Dancer_RobHookManXChoice": {
+    "beat0_s": 0.032,
+    "beat_s": 0.5108,
+    "bpm": 117.46,
+    "fps": 30.0,
+    "frames": [
+      1,
+      248
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 8.233,
+    "source": "Rob Hayes performance video (his own)",
+    "speed_mps": 0.067,
+    "stride_m": 0.554
+  },
   "A_Dancer_Salsa": {
     "beat_s": 0.4667,
     "fps": 30.0,
