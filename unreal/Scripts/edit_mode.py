@@ -65,6 +65,13 @@ LIGHT = [
     # far things: lights and crowds that have a draw distance (1.5 km) are dropped beyond 60 m and 120 m
     ("r.LightMaxDrawDistanceScale", "0.04"),
     ("r.ViewDistanceScale", "0.08"),
+    # the packaged app reads this block too: on an older Mac GPU (a 2013 Mac Pro's FirePro D500) the full look never
+    # finishes a frame. Plain lighting and screen-space reflections instead of Lumen, ordinary shadow maps instead of
+    # virtual ones, and the game drawn at half resolution.
+    ("r.DynamicGlobalIlluminationMethod", "0"),
+    ("r.ReflectionMethod", "2"),
+    ("r.Shadow.Virtual.Enable", "0"),
+    ("r.ScreenPercentage", "50"),
 ]
 DRAW_CM = 150000.0           # the draw distance given to small lights and crowds: far beyond the stadium, so it
                              # changes nothing in full mode even with the editor's view distance set to low
