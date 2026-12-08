@@ -717,6 +717,22 @@
     "speed_mps": 0.157,
     "stride_m": 1.504
   },
+  "A_Dancer_RobHookSilkBalconyConfessions": {
+    "beat0_s": 0.013,
+    "beat_s": 0.4876,
+    "bpm": 123.05,
+    "fps": 30.0,
+    "frames": [
+      1,
+      237
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 7.867,
+    "source": "Rob Hayes performance video (his own)",
+    "speed_mps": 0.089,
+    "stride_m": 0.701
+  },
   "A_Dancer_RobHookThisIsIt": {
     "beat0_s": 0.097,
     "beat_s": 0.5573,

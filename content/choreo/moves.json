@@ -745,6 +745,25 @@
    ],
    "travel_mps": 0.154
   },
+  "RobHookSilkBalconyConfessions": {
+   "beat0_s": 0.013,
+   "beat_s": 0.4876,
+   "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 7.867,
+   "source": "Rob Hayes performance video (his own)",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.088
+  },
   "RobHookThisIsIt": {
    "beat0_s": 0.097,
    "beat_s": 0.5573,
