@@ -1,0 +1,287 @@
+{
+ "stageKit": "stadium_horizon",
+ "seat": {
+  "LOD0": {
+   "file": "SM_Prod_StadiumSeat.fbx",
+   "tris": 176,
+   "slots": [
+    "SeatPlastic",
+    "SeatFrame"
+   ]
+  },
+  "LOD1": {
+   "file": "SM_Prod_StadiumSeat_LOD1.fbx",
+   "tris": 36,
+   "slots": [
+    "SeatPlastic",
+    "SeatFrame"
+   ]
+  },
+  "LOD2": {
+   "file": "SM_Prod_StadiumSeat_LOD2.fbx",
+   "tris": 12,
+   "slots": [
+    "SeatPlastic"
+   ]
+  },
+  "tread_below_seat_m": 0.318
+ },
+ "led": [
+  {
+   "file": "SM_Prod_RibbonLED.fbx",
+   "frame": "venue",
+   "tris": 2252,
+   "role": "RibbonLED",
+   "bbox_m": [
+    [
+     -143.04,
+     -121.88,
+     12.19
+    ],
+    [
+     142.68,
+     126.07,
+     55.61
+    ]
+   ],
+   "bands": [
+    {
+     "z_m": 12.4,
+     "faces": 80,
+     "length_m": 547.4,
+     "height_m": 0.5,
+     "ring": true
+    },
+    {
+     "z_m": 24.5,
+     "faces": 9,
+     "length_m": 152.6,
+     "height_m": 0.41,
+     "ring": false
+    },
+    {
+     "z_m": 24.5,
+     "faces": 9,
+     "length_m": 152.6,
+     "height_m": 0.41,
+     "ring": false
+    },
+    {
+     "z_m": 29.2,
+     "faces": 9,
+     "length_m": 152.6,
+     "height_m": 0.41,
+     "ring": false
+    },
+    {
+     "z_m": 29.2,
+     "faces": 9,
+     "length_m": 152.6,
+     "height_m": 0.41,
+     "ring": false
+    },
+    {
+     "z_m": 30.2,
+     "faces": 6,
+     "length_m": 50.3,
+     "height_m": 0.5,
+     "ring": false
+    },
+    {
+     "z_m": 32.0,
+     "faces": 4,
+     "length_m": 41.3,
+     "height_m": 0.5,
+     "ring": false
+    },
+    {
+     "z_m": 34.8,
+     "faces": 5,
+     "length_m": 47.1,
+     "height_m": 0.5,
+     "ring": false
+    },
+    {
+     "z_m": 35.1,
+     "faces": 11,
+     "length_m": 100.8,
+     "height_m": 0.5,
+     "ring": false
+    },
+    {
+     "z_m": 35.1,
+     "faces": 5,
+     "length_m": 47.5,
+     "height_m": 0.5,
+     "ring": false
+    },
+    {
+     "z_m": 35.1,
+     "faces": 8,
+     "length_m": 100.7,
+     "height_m": 0.5,
+     "ring": false
+    },
+    {
+     "z_m": 35.1,
+     "faces": 21,
+     "length_m": 235.6,
+     "height_m": 0.5,
+     "ring": false
+    },
+    {
+     "z_m": 44.8,
+     "faces": 70,
+     "length_m": 720.2,
+     "height_m": 1.92,
+     "ring": false
+    },
+    {
+     "z_m": 54.8,
+     "faces": 45,
+     "length_m": 342.3,
+     "height_m": 0.62,
+     "ring": false
+    },
+    {
+     "z_m": 54.8,
+     "faces": 45,
+     "length_m": 342.3,
+     "height_m": 0.62,
+     "ring": false
+    }
+   ]
+  },
+  {
+   "file": "SM_Prod_SkyBoardLED.fbx",
+   "frame": "venue",
+   "tris": 2710,
+   "role": "SkyBoardLED",
+   "bbox_m": [
+    [
+     -71.56,
+     -41.68,
+     55.32
+    ],
+    [
+     68.69,
+     44.8,
+     68.99
+    ]
+   ],
+   "faces": [
+    {
+     "side": "outside",
+     "faces": 94,
+     "length_m": 375.2,
+     "canvas_m": 13.68,
+     "windows": [
+      {
+       "angle": 0,
+       "height_m": 8.81,
+       "width_m": 15.67
+      },
+      {
+       "angle": 90,
+       "height_m": 13.68,
+       "width_m": 24.31
+      },
+      {
+       "angle": 180,
+       "height_m": 8.94,
+       "width_m": 15.9
+      },
+      {
+       "angle": -90,
+       "height_m": 13.68,
+       "width_m": 24.31
+      }
+     ]
+    },
+    {
+     "side": "inside",
+     "faces": 94,
+     "length_m": 357.6,
+     "canvas_m": 13.68,
+     "windows": [
+      {
+       "angle": 0,
+       "height_m": 8.81,
+       "width_m": 15.67
+      },
+      {
+       "angle": 90,
+       "height_m": 13.68,
+       "width_m": 24.31
+      },
+      {
+       "angle": 180,
+       "height_m": 8.94,
+       "width_m": 15.9
+      },
+      {
+       "angle": -90,
+       "height_m": 13.68,
+       "width_m": 24.31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "SM_Prod_StageLED.fbx",
+   "frame": "floor",
+   "tris": 260,
+   "role": "StageLED",
+   "bbox_m": [
+    [
+     -69.97,
+     -50.0,
+     2.5
+    ],
+    [
+     -59.47,
+     50.0,
+     34.5
+    ]
+   ]
+  }
+ ],
+ "frames": [
+  {
+   "file": "SM_Prod_RibbonFrame.fbx",
+   "frame": "venue",
+   "tris": 8400,
+   "bbox_m": [
+    [
+     -143.06,
+     -121.89,
+     12.12
+    ],
+    [
+     142.7,
+     126.08,
+     55.68
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_SkyBoardFrame.fbx",
+   "frame": "venue",
+   "tris": 4512,
+   "bbox_m": [
+    [
+     -71.62,
+     -41.74,
+     55.25
+    ],
+    [
+     68.75,
+     44.85,
+     69.06
+    ]
+   ]
+  }
+ ],
+ "led_cell_m": 4.0
+}

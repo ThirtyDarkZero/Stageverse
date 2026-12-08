@@ -1,0 +1,2024 @@
+{
+ "project": "/Users/thirtydarkzero/Documents/Unreal Projects/MyProject2/MyProject2.uproject",
+ "engine": "5.3.2-29314046+++UE5+Release-5.3",
+ "folders": {
+  "/Game": {
+   "assets": 2,
+   "byType": {
+    "World": 1,
+    "MapBuildDataRegistry": 1
+   }
+  },
+  "/Game/Characters": {
+   "assets": 14,
+   "byType": {
+    "Texture2D": 2,
+    "PhysicsAsset": 1,
+    "Material": 1,
+    "Skeleton": 1,
+    "SkeletalMesh": 1,
+    "AnimSequence": 8
+   }
+  },
+  "/Game/CitySampleCrowd": {
+   "assets": 1422,
+   "byType": {
+    "MaterialInstanceConstant": 233,
+    "World": 1,
+    "Material": 18,
+    "Texture2D": 520,
+    "StaticMesh": 139,
+    "Blueprint": 5,
+    "AnimSequence": 151,
+    "MaterialFunction": 16,
+    "Texture2DArray": 1,
+    "MaterialParameterCollection": 2,
+    "UserDefinedEnum": 3,
+    "ControlRigBlueprint": 4,
+    "Skeleton": 3,
+    "PhysicsAsset": 8,
+    "AnimBlueprint": 4,
+    "ControlRigShapeLibrary": 1,
+    "UserDefinedStruct": 15,
+    "SkeletalMeshLODSettings": 2,
+    "BP_CrowdCharacterDataAsset_C": 1,
+    "SubsurfaceProfile": 3,
+    "SkeletalMesh": 123,
+    "GroomAsset": 21,
+    "PoseAsset": 28,
+    "GroomBindingAsset": 120
+   }
+  },
+  "/Game/Production": {
+   "assets": 127,
+   "byType": {
+    "StaticMesh": 30,
+    "Texture2D": 3,
+    "MaterialInstanceConstant": 86,
+    "Material": 6,
+    "TextureRenderTarget2D": 1,
+    "MaterialParameterCollection": 1
+   }
+  },
+  "/Game/Scanned3DPeoplePack": {
+   "assets": 162,
+   "byType": {
+    "World": 2,
+    "MapBuildDataRegistry": 2,
+    "Skeleton": 1,
+    "PhysicsAsset": 1,
+    "SkeletalMesh": 13,
+    "Texture2D": 101,
+    "MaterialInstanceConstant": 24,
+    "Material": 2,
+    "MaterialFunction": 4,
+    "StaticMesh": 6,
+    "AnimSequence": 6
+   }
+  },
+  "/Game/Shows": {
+   "assets": 7,
+   "byType": {
+    "LevelSequence": 2,
+    "Material": 1,
+    "SoundWave": 4
+   }
+  },
+  "/Game/StageVerse": {
+   "assets": 7,
+   "byType": {
+    "Material": 7
+   }
+  },
+  "/Game/StageVol1": {
+   "assets": 149,
+   "byType": {
+    "World": 2,
+    "MapBuildDataRegistry": 2,
+    "StaticMesh": 54,
+    "Texture2D": 30,
+    "MaterialInstanceConstant": 22,
+    "Material": 5,
+    "Blueprint": 34
+   }
+  },
+  "/Game/Venues": {
+   "assets": 55,
+   "byType": {
+    "Material": 26,
+    "StaticMesh": 17,
+    "Texture2D": 10,
+    "DataTable": 1,
+    "World": 1
+   }
+  },
+  "/Game/VprodProject": {
+   "assets": 33,
+   "byType": {
+    "World": 5,
+    "MapBuildDataRegistry": 5,
+    "MaterialInstanceConstant": 5,
+    "Material": 2,
+    "ProxyMediaSource": 2,
+    "ProxyMediaOutput": 1,
+    "MediaBundle": 2,
+    "MediaProfile": 3,
+    "MediaTexture": 2,
+    "MediaPlayer": 2,
+    "TextureRenderTarget2D": 2,
+    "StaticMesh": 2
+   }
+  }
+ },
+ "packs": {
+  "/Game/CitySampleCrowd": {
+   "AnimSequence": [
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/HandsClosed_MetaHuman",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel.metahuman_base_skel'",
+     "seconds": 10.63,
+     "frames": 319.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Facial/Crowd_Stare",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/Face_Archetype_Skeleton.Face_Archetype_Skeleton'",
+     "seconds": 20.0,
+     "frames": 1200.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Facial/Crowd_Angry",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/Face_Archetype_Skeleton.Face_Archetype_Skeleton'",
+     "seconds": 20.03,
+     "frames": 1202.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Facial/Crowd_Happy",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/Face_Archetype_Skeleton.Face_Archetype_Skeleton'",
+     "seconds": 19.03,
+     "frames": 1142.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Facial/Crowd_Reaction_002",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/Face_Archetype_Skeleton.Face_Archetype_Skeleton'",
+     "seconds": 3.73,
+     "frames": 224.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Facial/Crowd_Concerned",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/Face_Archetype_Skeleton.Face_Archetype_Skeleton'",
+     "seconds": 20.03,
+     "frames": 1202.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Facial/Crowd_Neutral",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/Face_Archetype_Skeleton.Face_Archetype_Skeleton'",
+     "seconds": 20.0,
+     "frames": 1200.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_RF_InPlace",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.33,
+     "frames": 40.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_WalkQuickly_F",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.7,
+     "frames": 102.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FP_Idle_AO_RBC",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.03,
+     "frames": 1.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_45FL",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 5.57,
+     "frames": 167.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FP_Idle_AO_CC",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.03,
+     "frames": 1.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_InPlace",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.33,
+     "frames": 40.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Idle",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 7.5,
+     "frames": 450.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_45FR",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 5.57,
+     "frames": 167.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_LF_InPlace",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.33,
+     "frames": 40.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_RF",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.47,
+     "frames": 268.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_45BR",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.53,
+     "frames": 136.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.53,
+     "frames": 272.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_F",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 5.57,
+     "frames": 167.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_LF",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.47,
+     "frames": 268.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_N_Walk_45BL",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.53,
+     "frames": 136.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Idle_C",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 32.4,
+     "frames": 972.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Phone_LookAt_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 13.33,
+     "frames": 400.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Backpack_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 17.17,
+     "frames": 515.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Idle",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 7.5,
+     "frames": 225.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Briefcase_Hold",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 12.97,
+     "frames": 389.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Idle_E",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 31.3,
+     "frames": 939.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Walk_F_VarE",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.43,
+     "frames": 103.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Cup_Hold_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 16.33,
+     "frames": 490.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Backpack_Hold_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 25.5,
+     "frames": 765.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Idle_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 29.97,
+     "frames": 899.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Briefcase_Walk_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.13,
+     "frames": 94.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Walk_F_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.27,
+     "frames": 98.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Phone_Talk_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 50.0,
+     "frames": 1500.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Idle_D",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 36.67,
+     "frames": 1100.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Cup_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 41.5,
+     "frames": 1245.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_N_Walk_F_VarF",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 5.57,
+     "frames": 167.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTU_Set/MTU_Phone_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 18.33,
+     "frames": 550.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Walk_F_VarA",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 2.97,
+     "frames": 89.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Walk_F",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.1,
+     "frames": 123.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_CellPhoneIdle_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 27.2,
+     "frames": 816.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Idle_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_BackPack_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 32.27,
+     "frames": 968.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Idle_VarD",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 10.0,
+     "frames": 300.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Idle_VarA",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 23.77,
+     "frames": 713.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Idle_Base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 10.0,
+     "frames": 300.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Walk_F_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.23,
+     "frames": 97.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Idle_VarC",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_CupIdle_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 9.27,
+     "frames": 278.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_BackPack_2",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 33.9,
+     "frames": 1017.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_N_Walk_F_Quickly",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.8,
+     "frames": 54.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTO_Set/FTO_Purse_Hold",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_BlockReact_Angry",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 2.9,
+     "frames": 87.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BlockReact_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 2.87,
+     "frames": 86.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_BlockReact",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 2.67,
+     "frames": 80.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BlockReact_C",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 2.87,
+     "frames": 86.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BackPack_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 32.27,
+     "frames": 968.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Idle_VarC",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Walk_F_Quickly",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.8,
+     "frames": 54.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Walk_F_VarA",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 2.97,
+     "frames": 89.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_CellPhoneIdle_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 27.2,
+     "frames": 816.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BlockReact_E",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.6,
+     "frames": 108.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Idle_VarA",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 23.77,
+     "frames": 713.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Walk_F",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.1,
+     "frames": 123.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Idle_Base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 10.0,
+     "frames": 300.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_CupIdle_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 9.27,
+     "frames": 278.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Idle_VarD",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 10.0,
+     "frames": 300.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BlockReact_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.67,
+     "frames": 110.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Idle_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BlockReact_F",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.2,
+     "frames": 96.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_Purse_Hold",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BackPack_2",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 33.9,
+     "frames": 1017.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_N_Walk_F_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.23,
+     "frames": 97.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTN_Set/FTN_BlockReact_D",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.0,
+     "frames": 90.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Walk_F",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 4.1,
+     "frames": 123.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Idle_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_BackPack_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 32.27,
+     "frames": 968.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Walk_F_VarA",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 2.97,
+     "frames": 89.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Idle_VarD",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 10.0,
+     "frames": 300.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_CellPhoneIdle_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 27.2,
+     "frames": 816.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Idle_VarA",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 23.77,
+     "frames": 713.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Idle_Base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 10.0,
+     "frames": 300.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_CupIdle_1",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 9.27,
+     "frames": 278.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Idle_VarC",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Walk_F_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.23,
+     "frames": 97.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_Purse_Hold",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 11.0,
+     "frames": 330.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_N_Walk_F_Quickly",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.8,
+     "frames": 54.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/FTU_Set/FTU_BackPack_2",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 33.9,
+     "frames": 1017.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Idle_E",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 31.3,
+     "frames": 939.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Briefcase_Walk_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.13,
+     "frames": 94.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Phone_LookAt_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 13.33,
+     "frames": 400.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Walk_F_VarE",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.43,
+     "frames": 103.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Idle",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 7.5,
+     "frames": 225.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Cup_Hold_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 16.33,
+     "frames": 490.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Backpack_Hold_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 25.5,
+     "frames": 765.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Briefcase_Hold",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 12.97,
+     "frames": 389.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Idle_C",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 32.4,
+     "frames": 972.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Walk_F_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.27,
+     "frames": 98.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Phone_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 18.33,
+     "frames": 550.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Idle_D",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 36.67,
+     "frames": 1100.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_WalkInPlace",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 1.33,
+     "frames": 40.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Backpack_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 17.17,
+     "frames": 515.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Cup_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 41.5,
+     "frames": 1245.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Walk_F_VarF",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 5.57,
+     "frames": 167.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_N_Idle_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 30.0,
+     "frames": 900.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTN_Set/MTN_Phone_Talk_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 50.0,
+     "frames": 1500.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Backpack_Hold_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 25.5,
+     "frames": 765.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Idle_C",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 32.4,
+     "frames": 972.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Walk_F_VarE",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.43,
+     "frames": 103.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Cup_Hold_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 16.33,
+     "frames": 490.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Idle_E",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 31.3,
+     "frames": 939.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Idle_B",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 29.97,
+     "frames": 899.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Briefcase_Walk_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.13,
+     "frames": 94.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Phone_LookAt_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 13.33,
+     "frames": 400.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Walk_F_VarF",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 5.57,
+     "frames": 167.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Idle",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 7.5,
+     "frames": 225.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Phone_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 18.33,
+     "frames": 550.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Idle_D",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 36.67,
+     "frames": 1100.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_N_Walk_F_VarB",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 3.27,
+     "frames": 98.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Briefcase_Hold",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 12.97,
+     "frames": 389.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Cup_Hold_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 41.5,
+     "frames": 1245.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Anims/Loco/MTO_Set/MTO_Phone_Talk_A",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 50.0,
+     "frames": 1500.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_clavicle_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.17,
+     "frames": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_thigh_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.54,
+     "frames": 13.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_upperarm_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.62,
+     "frames": 15.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_foot_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.08,
+     "frames": 2.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_hand_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.12,
+     "frames": 3.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_lowerarm_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.33,
+     "frames": 8.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_calf_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.21,
+     "frames": 5.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_upperarm_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.62,
+     "frames": 15.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_thigh_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.54,
+     "frames": 13.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_foot_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.08,
+     "frames": 2.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_clavicle_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.17,
+     "frames": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_hand_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.12,
+     "frames": 3.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_lowerarm_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.33,
+     "frames": 8.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/Rig/Poses/m_tal_nrw_calf_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.21,
+     "frames": 5.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_foot_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.08,
+     "frames": 2.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_lowerarm_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.38,
+     "frames": 9.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_thigh_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.54,
+     "frames": 13.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_clavicle_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.17,
+     "frames": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_upperarm_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.62,
+     "frames": 15.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_calf_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.21,
+     "frames": 5.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_hand_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.12,
+     "frames": 3.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_foot_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.08,
+     "frames": 2.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_lowerarm_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.42,
+     "frames": 10.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_upperarm_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.67,
+     "frames": 16.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_calf_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.21,
+     "frames": 5.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_hand_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.12,
+     "frames": 3.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_clavicle_l_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.17,
+     "frames": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/Rig/Poses/f_tal_nrw_thigh_r_anim",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "seconds": 0.54,
+     "frames": 13.0
+    }
+   ],
+   "Skeleton": [
+    {
+     "path": "/Game/CitySampleCrowd/Character/Shared/Rig/Face_Archetype_Skeleton"
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel"
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base"
+    }
+   ],
+   "SkeletalMesh": [
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonDown_tie",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 18064.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_turtleneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7092.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_jeansLong",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11199.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_slacks",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 14266.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_loafers",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3206.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_jeansLong_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13401.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_jeans",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 14610.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_crewneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 20032.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonDown_tie_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 24594.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonDown_tie_vest_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 23735.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonDown_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 24175.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_turtleneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 20312.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonDown",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 17456.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonOpen_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 22734.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonDown_tie_vest",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15757.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_oxfords",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 5522.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_crewneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7083.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_slacks_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 16468.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_body",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel.metahuman_base_skel'",
+     "vertices": 10648.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_jeans_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 16812.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/NormalWeight/Meshes/m_tal_nrw_buttonOpen",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11691.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_jeans",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 14610.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_slacks",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 14266.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonOpen",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 9932.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_jeans_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 16812.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_crewneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13137.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonDown_tie_vest_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15062.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_turtleneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13919.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_jeansLong_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13401.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonOpen_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15029.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonDown_tie",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 10481.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_turtleneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7529.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_crewneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 6918.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_oxfords",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 5522.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonDown_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 14859.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_slacks_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 16468.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonDown_tie_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15278.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_jeansLong",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11199.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_loafers",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3206.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_body",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel.metahuman_base_skel'",
+     "vertices": 10648.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonDown",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 9873.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/OverWeight/Meshes/m_tal_ovw_buttonDown_tie_vest",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 12120.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_oxfords",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 5522.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_turtleneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7092.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonDown_tie_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 24596.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_turtleneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 20312.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonDown",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 17508.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonOpen_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 22734.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_body",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel.metahuman_base_skel'",
+     "vertices": 10648.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonDown_tie_vest_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 23746.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_jeansLong_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13401.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_crewneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7083.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_crewneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 19953.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_loafers",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3206.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonDown_tie",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 18116.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonDown_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 24177.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_slacks_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 16468.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonDown_tie_vest",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15805.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_jeans",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 14610.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_slacks",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 14266.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_jeansLong",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11199.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_jeans_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 16812.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Male/UnderWeight/Meshes/m_tal_unw_buttonOpen",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11691.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_oxfords",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 5522.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_scoopneck_croppedJacket",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 10225.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_buttonDown_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15513.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_buttonOpen_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 19802.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_turtleneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13252.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_dressFlats",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 2704.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_jeans_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13747.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_buttonOpen",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 18938.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_scoopneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 12433.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_scoopneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7441.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_jeans",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11562.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_loafers",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3206.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_body",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel.metahuman_base_skel'",
+     "vertices": 10942.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_slacks",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15752.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_turtleneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7215.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_skirt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 10591.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_buttonDown",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13298.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/NormalWeight/Meshes/f_tal_nrw_slacks_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 17937.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_turtleneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 6946.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_jeans",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11587.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_scoopneck_croppedJacket",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 10232.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_buttonDown",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 12943.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_slacks",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15752.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_scoopneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7454.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_body",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel.metahuman_base_skel'",
+     "vertices": 10647.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_skirt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 10589.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_slacks_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 17937.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_loafers",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3206.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_scoopneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 12066.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_buttonOpen_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 19435.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_turtleneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 12885.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_oxfords",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 5522.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_buttonOpen",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 18559.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_jeans_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13772.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_dressFlats",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 2704.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/OverWeight/Meshes/f_tal_ovw_buttonDown_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15146.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_skirt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 10585.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_loafers",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3206.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_buttonOpen_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 19804.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_turtleneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13252.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_body",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/metahuman_base_skel.metahuman_base_skel'",
+     "vertices": 10658.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_buttonDown_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15513.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_slacks",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 15753.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_scoopneck_blazer",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 12433.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_oxfords",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 5522.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_dressFlats",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 2704.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_jeans_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13747.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_buttonOpen",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 18937.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_scoopneck_croppedJacket",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 10225.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_turtleneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7213.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_slacks_belt",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 17938.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_jeans",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 11562.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_base",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 3.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_buttonDown",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 13298.0,
+     "lods": 4.0
+    },
+    {
+     "path": "/Game/CitySampleCrowd/Character/Female/UnderWeight/Meshes/f_tal_unw_scoopneck",
+     "skeleton": "/Script/Engine.Skeleton'/Game/CitySampleCrowd/Character/Shared/Rig/SK_Base.SK_Base'",
+     "vertices": 7441.0,
+     "lods": 4.0
+    }
+   ]
+  },
+  "/Game/Characters": {
+   "AnimSequence": [
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_Telephone",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 10.03,
+     "frames": 301.0
+    },
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_Idle",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 1.88,
+     "frames": 45.0
+    },
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_ConfidentStrut",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 2.67,
+     "frames": 64.0
+    },
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_RedCarpetWalk",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 4.46,
+     "frames": 107.0
+    },
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_StageWalk",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 2.38,
+     "frames": 57.0
+    },
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_PopDance",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 11.04,
+     "frames": 265.0
+    },
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_HipHopDance",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 3.33,
+     "frames": 80.0
+    },
+    {
+     "path": "/Game/Characters/ArizonaRae/Anims/A_ArizonaRae_Walk",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Characters/ArizonaRae/SK_ArizonaRae_Skeleton.SK_ArizonaRae_Skeleton'",
+     "seconds": 1.54,
+     "frames": 37.0
+    }
+   ]
+  },
+  "/Game/Shows": {
+   "SoundWave": [
+    {
+     "path": "/Game/Shows/ArizonaRae/Audio/SW_CathedralHeart",
+     "seconds": 195.88,
+     "channels": 2.0
+    },
+    {
+     "path": "/Game/Shows/ArizonaRae/Audio/SW_HeavenInHighHeels",
+     "seconds": 181.12,
+     "channels": 2.0
+    },
+    {
+     "path": "/Game/Shows/ArizonaRae/Audio/SW_VelvetElectricity",
+     "seconds": 177.52,
+     "channels": 2.0
+    },
+    {
+     "path": "/Game/Shows/ArizonaRae/Audio/SW_DigitalHalo",
+     "seconds": 181.76,
+     "channels": 2.0
+    }
+   ]
+  },
+  "/Game/Scanned3DPeoplePack": {
+   "Skeleton": [
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton"
+    }
+   ],
+   "SkeletalMesh": [
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_ue4/rp_sophia_rigged_003_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_ue4/rp_manuel_rigged_001_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_sophia_rigged_003_Mobile_ue4/rp_sophia_rigged_003_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_Mobile_ue4/rp_nathan_rigged_003_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_nathan_rigged_003_ue4/rp_nathan_rigged_003_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_manuel_rigged_001_Mobile_ue4/rp_manuel_rigged_001_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_Mobile_ue4/rp_claudia_rigged_002_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_ue4/rp_eric_rigged_001_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_Mobile_ue4/rp_carla_rigged_001_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_eric_rigged_001_Mobile_ue4/rp_eric_rigged_001_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_carla_rigged_001_ue4/rp_carla_rigged_001_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/rp_claudia_rigged_002_ue4/rp_claudia_rigged_002_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "vertices": null,
+     "lods": null
+    }
+   ],
+   "AnimSequence": [
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_Animations/rp_sophia_animated_003_idling_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "seconds": 20.37,
+     "frames": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_Animations/rp_manuel_animated_001_dancing_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "seconds": 44.7,
+     "frames": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_Animations/rp_manuel_animated_001_dancing_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "seconds": 44.7,
+     "frames": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_Animations/rp_sophia_animated_003_idling_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "seconds": 20.63,
+     "frames": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_Animations/rp_nathan_animated_003_walking_Mobile_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "seconds": 2.27,
+     "frames": null
+    },
+    {
+     "path": "/Game/Scanned3DPeoplePack/RP_Character/00_Animations/rp_nathan_animated_003_walking_ue4",
+     "skeleton": "/Script/Engine.Skeleton'/Game/Scanned3DPeoplePack/RP_Character/00_rp_master/Mannequin/UE4_Mannequin_Skeleton.UE4_Mannequin_Skeleton'",
+     "seconds": 2.27,
+     "frames": null
+    }
+   ]
+  }
+ },
+ "enabledPlugins": [
+  "OpenXR",
+  "VirtualScouting",
+  "PythonScriptPlugin",
+  "HDRIBackdrop",
+  "SunPosition",
+  "SequencerScripting",
+  "Takes",
+  "VirtualProductionUtilities",
+  "VirtualCamera",
+  "LiveLink",
+  "Composure",
+  "MediaFrameworkUtilities",
+  "MediaIOFramework",
+  "RemoteControl",
+  "nDisplay",
+  "AjaMedia",
+  "BlackmagicMedia",
+  "AppleProResMedia",
+  "HAPMedia",
+  "AppleARKit",
+  "AppleARKitFaceSupport",
+  "PixelStreaming",
+  "VariantManager",
+  "DMXProtocol",
+  "MovieRenderPipeline"
+ ]
+}

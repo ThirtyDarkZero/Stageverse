@@ -1,0 +1,236 @@
+{
+ "stageKit": "stadium_horizon",
+ "units": "metres in the venue frame; 'floor' parts sit on the floor top (z 0 = floor), 'venue' parts at absolute venue heights",
+ "slots": [
+  "ChairPlastic",
+  "Steel",
+  "Aluminium",
+  "DeckBlack",
+  "TentFabric",
+  "Drape",
+  "Console",
+  "Glass",
+  "SeatPlastic",
+  "SeatFrame",
+  "SteelBlack",
+  "Ballast",
+  "Chain",
+  "Motor",
+  "PABox",
+  "PAGrille",
+  "Skirt",
+  "Tape",
+  "CableRamp",
+  "Fixture",
+  "Lens",
+  "Beam",
+  "LowFog",
+  "Screen",
+  "WorkLight",
+  "EdgeLight",
+  "BrandBanner",
+  "BrandScrim",
+  "VipCarpet",
+  "VipGold",
+  "VipLeather",
+  "BrandVIP",
+  "BrandCase"
+ ],
+ "parts": [
+  {
+   "file": "SM_Prod_FloorChairs.fbx",
+   "frame": "floor",
+   "tris": 868200,
+   "slots": [
+    "ChairPlastic",
+    "Steel"
+   ],
+   "bbox_m": [
+    [
+     -11.21,
+     -45.25,
+     -0.01
+    ],
+    [
+     73.49,
+     44.73,
+     0.94
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_Barricade.fbx",
+   "frame": "floor",
+   "tris": 19968,
+   "slots": [
+    "Steel",
+    "Aluminium"
+   ],
+   "bbox_m": [
+    [
+     -52.49,
+     -30.01,
+     0.0
+    ],
+    [
+     18.86,
+     30.01,
+     1.19
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_FOH.fbx",
+   "frame": "floor",
+   "tris": 25810,
+   "slots": [
+    "Steel",
+    "Aluminium",
+    "DeckBlack",
+    "TentFabric",
+    "Console",
+    "SteelBlack",
+    "PABox",
+    "PAGrille",
+    "Skirt",
+    "Tape",
+    "CableRamp",
+    "Screen",
+    "WorkLight",
+    "EdgeLight",
+    "BrandBanner",
+    "BrandScrim",
+    "BrandCase"
+   ],
+   "bbox_m": [
+    [
+     29.75,
+     -8.5,
+     0.0
+    ],
+    [
+     41.9,
+     8.5,
+     5.25
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_CamRiser.fbx",
+   "frame": "floor",
+   "tris": 372,
+   "slots": [
+    "Steel",
+    "DeckBlack",
+    "Console"
+   ],
+   "bbox_m": [
+    [
+     27.0,
+     -2.52,
+     -0.02
+    ],
+    [
+     30.02,
+     4.19,
+     3.4
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_VIP.fbx",
+   "frame": "floor",
+   "tris": 22510,
+   "slots": [
+    "Steel",
+    "DeckBlack",
+    "Console",
+    "Glass",
+    "SteelBlack",
+    "Ballast",
+    "PABox",
+    "PAGrille",
+    "Skirt",
+    "EdgeLight",
+    "BrandScrim",
+    "VipCarpet",
+    "VipGold",
+    "VipLeather",
+    "BrandVIP"
+   ],
+   "bbox_m": [
+    [
+     41.07,
+     -10.9,
+     0.0
+    ],
+    [
+     66.58,
+     10.9,
+     6.42
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_ADA.fbx",
+   "frame": "floor",
+   "tris": 384,
+   "slots": [
+    "Aluminium",
+    "DeckBlack"
+   ],
+   "bbox_m": [
+    [
+     58.5,
+     -27.02,
+     -0.02
+    ],
+    [
+     68.7,
+     27.02,
+     1.67
+    ]
+   ]
+  },
+  {
+   "file": "SM_Prod_KillDrape.fbx",
+   "frame": "venue",
+   "tris": 80815,
+   "slots": [
+    "Drape"
+   ],
+   "bbox_m": [
+    [
+     -164.23,
+     -146.42,
+     2.58
+    ],
+    [
+     89.05,
+     150.6,
+     68.62
+    ]
+   ]
+  }
+ ],
+ "led": [
+  {
+   "file": "SM_Prod_VIPScreenLED.fbx",
+   "frame": "floor",
+   "tris": 8,
+   "role": "VIPScreenLED",
+   "bbox_m": [
+    [
+     43.33,
+     -4.0,
+     1.4
+    ],
+    [
+     43.33,
+     4.0,
+     5.9
+    ]
+   ]
+  }
+ ]
+}

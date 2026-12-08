@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "song": "Heaven in High Heels (Jack Traid Radio Remix)",
+  "artist": "Arizona Rae",
+  "audio": "Heaven in High Heels Jack Traid Radio Remix - Arizona Rae.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 110.0,
+  "showJob": "runway",
+  "summary": "The heels song is the runway song. She opens as a silhouette against the LED skyline, owns the downstage edge for the first hook with four dancers in a wedge behind her, then struts the whole 63 m runway in two legs, stopping to play to each side, hits the big drop halfway out, and arrives at the B-stage exactly on the final chorus. Last chord: the B-stage lift raises her 4 m into a single white spot.",
+  "credits": [
+    "Hook choreography: Nakyung ('Telephone' class combination), used with permission (written OK to be kept on file).",
+    "Moves: Mixamo animations retargeted to her rig; library content/choreo/moves.json."
+  ],
+  "photoMoment": "Outro: Arizona Rae rising on the B-stage lift in one white spot, the whole bowl behind her.",
+  "clips": {
+    "telephone_a": "A_ArizonaRae_Telephone",
+    "walk": "A_ArizonaRae_StageWalk",
+    "strut": "A_ArizonaRae_ConfidentStrut",
+    "walk_slow": "A_ArizonaRae_RedCarpetWalk",
+    "idle": "A_ArizonaRae_Idle",
+    "groove": "A_ArizonaRae_HipHopGroove",
+    "groove_b": "A_ArizonaRae_HipHopBounce",
+    "hit": "A_ArizonaRae_HipHopHit",
+    "body_roll": "A_ArizonaRae_BodyWave",
+    "pose": null,
+    "point": null,
+    "hair": null,
+    "turn": "A_ArizonaRae_SoulSpin"
+  },
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 9984,
+      "bars": 5,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "PoseD"
+        ],
+        "notes": "Hold a silhouette pose against the LED skyline; one hit on the bar-4 downbeat. Withhold."
+      },
+      "energy": 0.56,
+      "dancers": {
+        "count": 4,
+        "formation": "line",
+        "at": "center",
+        "moves": [
+          "PoseA"
+        ],
+        "notes": "Upstage line, backlit, still."
+      },
+      "camera": "Wide from FOH, she is a silhouette; no IMAG close-up yet.",
+      "cues": [
+        "LED skyline fades up from black",
+        "backlight only, no follow spot until bar 4"
+      ]
+    },
+    {
+      "label": "verse",
+      "startMs": 9984,
+      "endMs": 36130,
+      "bars": 12,
+      "performer": {
+        "travel": {
+          "from": "center",
+          "to": "downstage",
+          "style": "strut",
+          "startMs": 27422,
+          "endMs": 36130
+        },
+        "facing": "audience",
+        "moves": [
+          "BootyBounce",
+          "strut"
+        ],
+        "notes": "Vocal priority: groove and accent hits for 8 bars at centre, then a slow 5 m strut to the downstage edge on bars 9-12.",
+        "routine": [
+          {
+            "move": "BootyBounce",
+            "clip": "A_ArizonaRae_BootyBounce",
+            "startMs": 9984,
+            "endMs": 18699,
+            "rate": 1.1,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopDance",
+            "clip": "A_ArizonaRae_PopDance",
+            "startMs": 18699,
+            "endMs": 27415,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "MaraschinoStep",
+            "clip": "A_ArizonaRae_MaraschinoStep",
+            "startMs": 27415,
+            "endMs": 36130,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "energy": 0.59,
+      "dancers": {
+        "count": 4,
+        "formation": "stagger",
+        "at": "center",
+        "moves": [
+          "StepTouch"
+        ],
+        "notes": "Two staggered rows behind her, grooving in unison.",
+        "routine": [
+          {
+            "move": "StepTouch",
+            "clip": "A_ArizonaRae_StepTouch",
+            "startMs": 9984,
+            "endMs": 18699,
+            "rate": 1.2221,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopDance",
+            "clip": "A_ArizonaRae_PopDance",
+            "startMs": 18699,
+            "endMs": 27415,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopBounce",
+            "clip": "A_ArizonaRae_HipHopBounce",
+            "startMs": 27415,
+            "endMs": 36130,
+            "rate": 1.1305,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "IMAG on her face from the first vocal line.",
+      "cues": [
+        "follow spot picks her up",
+        "floor beams fan on bar 9"
+      ]
+    },
+    {
+      "label": "prechorus",
+      "startMs": 36130,
+      "endMs": 53614,
+      "bars": 8,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "MaraschinoStep"
+        ],
+        "notes": "Gather: points to stage left then stage right (4 bars each). Last 4 bars the bass drops out: freeze, then inhale into the hook.",
+        "routine": [
+          {
+            "move": "MaraschinoStep",
+            "clip": "A_ArizonaRae_MaraschinoStep",
+            "startMs": 36130,
+            "endMs": 44872,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "BodyWave",
+            "clip": "A_ArizonaRae_BodyWave",
+            "startMs": 44872,
+            "endMs": 53614,
+            "rate": 1.039,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "energy": 0.67,
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": "downstage",
+        "moves": [
+          "MaraschinoStep"
+        ],
+        "notes": "Dancers walk into a V with her at the point, arriving on the bar-21 downbeat.",
+        "routine": [
+          {
+            "move": "MaraschinoStep",
+            "clip": "A_ArizonaRae_MaraschinoStep",
+            "startMs": 36130,
+            "endMs": 44872,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopStep",
+            "clip": "A_ArizonaRae_HipHopStep",
+            "startMs": 44872,
+            "endMs": 53614,
+            "rate": 1.1,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Push in slowly on IMAG.",
+      "cues": [
+        "beams close in to a tunnel on the bass drop-out"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 53614,
+      "endMs": 88491,
+      "bars": 16,
+      "performer": {
+        "at": "downstage",
+        "facing": "audience",
+        "moves": [
+          "PopRoutine"
+        ],
+        "notes": "Full hook choreography in unison with the dancers. Signature move on each hook line.",
+        "routine": [
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 53614,
+            "endMs": 57974,
+            "rate": 0.9777,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 57974,
+            "endMs": 62333,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 62333,
+            "endMs": 66693,
+            "rate": 0.9777,
+            "offsetS": 3.733
+          },
+          {
+            "move": "HipHopChorus",
+            "clip": "A_ArizonaRae_HipHopChorus",
+            "startMs": 66693,
+            "endMs": 71052,
+            "rate": 0.9167,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_ArizonaRae_HipHopTravel",
+            "startMs": 71052,
+            "endMs": 75412,
+            "rate": 1.1,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Twerk",
+            "clip": "A_ArizonaRae_Twerk",
+            "startMs": 75412,
+            "endMs": 79772,
+            "rate": 1.1,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_ArizonaRae_HipHopCombo",
+            "startMs": 79772,
+            "endMs": 84131,
+            "rate": 1.0695,
+            "offsetS": 0.0
+          },
+          {
+            "move": "BootyBounce",
+            "clip": "A_ArizonaRae_BootyBounce",
+            "startMs": 84131,
+            "endMs": 88491,
+            "rate": 1.1,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "energy": 0.83,
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": "downstage",
+        "moves": [
+          "PopRoutine"
+        ],
+        "notes": "Unison with her.",
+        "routine": [
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 53614,
+            "endMs": 57974,
+            "rate": 0.9777,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 57974,
+            "endMs": 62333,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 62333,
+            "endMs": 66693,
+            "rate": 0.9777,
+            "offsetS": 3.733
+          },
+          {
+            "move": "HipHopChorus",
+            "clip": "A_ArizonaRae_HipHopChorus",
+            "startMs": 66693,
+            "endMs": 71052,
+            "rate": 0.9167,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_ArizonaRae_HipHopTravel",
+            "startMs": 71052,
+            "endMs": 75412,
+            "rate": 1.1,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Twerk",
+            "clip": "A_ArizonaRae_Twerk",
+            "startMs": 75412,
+            "endMs": 79772,
+            "rate": 1.1,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_ArizonaRae_HipHopCombo",
+            "startMs": 79772,
+            "endMs": 84131,
+            "rate": 1.0695,
+            "offsetS": 0.0
+          },
+          {
+            "move": "BootyBounce",
+            "clip": "A_ArizonaRae_BootyBounce",
+            "startMs": 84131,
+            "endMs": 88491,
+            "rate": 1.1,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide on the hook, close-up on the last line of each 8 bars.",
+      "cues": [
+        "LED skyline full, Riot Red accent on the bass hits",
+        "beams open over the crowd"
+      ]
+    },
+    {
+      "label": "dance_break",
+      "startMs": 88491,
+      "endMs": 114683,
+      "bars": 12,
+      "performer": {
+        "travel": {
+          "from": "downstage",
+          "to": "runway_mid",
+          "style": "strut",
+          "startMs": 88491,
+          "endMs": 114683,
+          "pauses": [
+            {
+              "atMs": 97221,
+              "forMs": 4366,
+              "action": "point and play to stage left"
+            },
+            {
+              "atMs": 105952,
+              "forMs": 4366,
+              "action": "point and play to stage right"
+            }
+          ]
+        },
+        "facing": "audience",
+        "moves": [
+          "strut",
+          "point",
+          "hair"
+        ],
+        "notes": "First runway leg, 28 m over 12 bars (~1.1 m/s, a heels strut), two pause-and-plays on the way.",
+        "routine": [
+          {
+            "move": "HipHopFootwork",
+            "clip": "A_ArizonaRae_HipHopFootwork",
+            "startMs": 88491,
+            "endMs": 92856,
+            "rate": 0.9777,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SalsaB",
+            "clip": "A_ArizonaRae_SalsaB",
+            "startMs": 92856,
+            "endMs": 97222,
+            "rate": 0.8555,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SlideStep",
+            "clip": "A_ArizonaRae_SlideStep",
+            "startMs": 97222,
+            "endMs": 101587,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFootwork",
+            "clip": "A_ArizonaRae_HipHopFootwork",
+            "startMs": 101587,
+            "endMs": 105952,
+            "rate": 0.9777,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Salsa",
+            "clip": "A_ArizonaRae_Salsa",
+            "startMs": 105952,
+            "endMs": 110318,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SoulDance",
+            "clip": "A_ArizonaRae_SoulDance",
+            "startMs": 110318,
+            "endMs": 114683,
+            "rate": 0.8556,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "energy": 0.85,
+      "dancers": {
+        "count": 4,
+        "formation": "split_wings",
+        "at": "downstage",
+        "moves": [
+          "HipHopCombo"
+        ],
+        "notes": "Dancers take the main stage for their break while she walks out.",
+        "routine": [
+          {
+            "move": "HipHopFootwork",
+            "clip": "A_ArizonaRae_HipHopFootwork",
+            "startMs": 88491,
+            "endMs": 92856,
+            "rate": 0.9777,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SalsaB",
+            "clip": "A_ArizonaRae_SalsaB",
+            "startMs": 92856,
+            "endMs": 97222,
+            "rate": 0.8555,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SlideStep",
+            "clip": "A_ArizonaRae_SlideStep",
+            "startMs": 97222,
+            "endMs": 101587,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFootwork",
+            "clip": "A_ArizonaRae_HipHopFootwork",
+            "startMs": 101587,
+            "endMs": 105952,
+            "rate": 0.9777,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Salsa",
+            "clip": "A_ArizonaRae_Salsa",
+            "startMs": 105952,
+            "endMs": 110318,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SoulDance",
+            "clip": "A_ArizonaRae_SoulDance",
+            "startMs": 110318,
+            "endMs": 114683,
+            "rate": 0.8556,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Low angle tracking her down the runway; cut to the dancers on the break.",
+      "cues": [
+        "runway edge lights chase toward the B-stage"
+      ]
+    },
+    {
+      "label": "verse",
+      "startMs": 114683,
+      "endMs": 123414,
+      "bars": 4,
+      "performer": {
+        "at": "runway_mid",
+        "facing": "around",
+        "moves": [
+          "HipHopArms"
+        ],
+        "notes": "Arrive mid-runway; play to both sides of the field.",
+        "routine": [
+          {
+            "move": "HipHopArms",
+            "clip": "A_ArizonaRae_HipHopArms",
+            "startMs": 114683,
+            "endMs": 123414,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "energy": 0.66,
+      "dancers": {
+        "count": 4,
+        "formation": "flank",
+        "at": "downstage",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "routine": [
+          {
+            "move": "HipHopGroove",
+            "clip": "A_ArizonaRae_HipHopGroove",
+            "startMs": 114683,
+            "endMs": 123414,
+            "rate": 1.1,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "IMAG close-up, crowd reaction shots."
+    },
+    {
+      "label": "drop",
+      "startMs": 123414,
+      "endMs": 132144,
+      "bars": 4,
+      "performer": {
+        "at": "runway_mid",
+        "facing": "audience",
+        "moves": [
+          "JoyJump"
+        ],
+        "notes": "Biggest hit of the song, in the middle of the crowd.",
+        "routine": [
+          {
+            "move": "JoyJump",
+            "clip": "A_ArizonaRae_JoyJump",
+            "startMs": 123414,
+            "endMs": 127779,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Samba",
+            "clip": "A_ArizonaRae_Samba",
+            "startMs": 127779,
+            "endMs": 132144,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "energy": 1.0,
+      "dancers": {
+        "count": 4,
+        "formation": "line",
+        "at": "downstage",
+        "moves": [
+          "Shuffle"
+        ],
+        "routine": [
+          {
+            "move": "JoyJump",
+            "clip": "A_ArizonaRae_JoyJump",
+            "startMs": 123414,
+            "endMs": 127779,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Samba",
+            "clip": "A_ArizonaRae_Samba",
+            "startMs": 127779,
+            "endMs": 132144,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Overhead/wide: the whole field around her.",
+      "cues": [
+        "CO2 jets on the runway on the drop downbeat",
+        "strobes"
+      ]
+    },
+    {
+      "label": "breakdown",
+      "startMs": 132144,
+      "endMs": 158313,
+      "bars": 12,
+      "performer": {
+        "travel": {
+          "from": "runway_mid",
+          "to": "bstage",
+          "style": "walk",
+          "startMs": 132144,
+          "endMs": 158313,
+          "pauses": [
+            {
+              "atMs": 140875,
+              "forMs": 2183,
+              "action": "turn and look back at the main stage"
+            }
+          ]
+        },
+        "facing": "audience",
+        "moves": [
+          "walk"
+        ],
+        "notes": "Bass out, stripped back: a slow, confident 35 m walk to the B-stage (~1.3 m/s), arriving exactly on the final-chorus downbeat."
+      },
+      "energy": 0.6,
+      "dancers": {
+        "count": 4,
+        "formation": "none",
+        "at": "downstage",
+        "moves": [
+          "PoseC"
+        ],
+        "notes": "Dancers freeze in silhouette on the main stage."
+      },
+      "camera": "Follow-cam behind her looking out to the B-stage and the crowd.",
+      "cues": [
+        "single follow spot only",
+        "LED skyline drops to a dim glow"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 158313,
+      "endMs": 175775,
+      "bars": 8,
+      "performer": {
+        "at": "bstage",
+        "facing": "around",
+        "moves": [
+          "PopRoutine"
+        ],
+        "notes": "Final hook on the B-stage, turning to every side.",
+        "routine": [
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 158313,
+            "endMs": 162678,
+            "rate": 0.9777,
+            "offsetS": 8.533
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 162678,
+            "endMs": 167044,
+            "rate": 1.0,
+            "offsetS": 3.666
+          },
+          {
+            "move": "SambaB",
+            "clip": "A_ArizonaRae_SambaB",
+            "startMs": 167044,
+            "endMs": 171410,
+            "rate": 0.8556,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SambaC",
+            "clip": "A_ArizonaRae_SambaC",
+            "startMs": 171410,
+            "endMs": 175775,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "energy": 1.0,
+      "dancers": {
+        "count": 4,
+        "formation": "canon",
+        "at": "downstage",
+        "moves": [
+          "PopRoutine"
+        ],
+        "notes": "Dancers mirror her on the main stage in canon.",
+        "routine": [
+          {
+            "move": "PopRoutine",
+            "clip": "A_ArizonaRae_PopRoutine",
+            "startMs": 158313,
+            "endMs": 162678,
+            "rate": 0.9777,
+            "offsetS": 8.533
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_ArizonaRae_HipHopFull",
+            "startMs": 162678,
+            "endMs": 167044,
+            "rate": 1.0,
+            "offsetS": 3.666
+          },
+          {
+            "move": "SambaB",
+            "clip": "A_ArizonaRae_SambaB",
+            "startMs": 167044,
+            "endMs": 171410,
+            "rate": 0.8556,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SambaC",
+            "clip": "A_ArizonaRae_SambaC",
+            "startMs": 171410,
+            "endMs": 175775,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Orbit shot around the B-stage.",
+      "cues": [
+        "everything on",
+        "confetti on the last hook line"
+      ]
+    },
+    {
+      "label": "outro",
+      "startMs": 175775,
+      "endMs": 181119,
+      "bars": 2,
+      "performer": {
+        "at": "bstage",
+        "facing": "audience",
+        "moves": [
+          "PoseB"
+        ],
+        "notes": "Button pose on the last downbeat; the B-stage lift rises 4 m."
+      },
+      "energy": 0.3,
+      "camera": "Wide from FOH, she is a single figure above the crowd.",
+      "cues": [
+        "lift bstage_lift up 4 m",
+        "one white spot, blackout on the last beat"
+      ]
+    }
+  ]
+}

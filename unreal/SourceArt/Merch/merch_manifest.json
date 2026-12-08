@@ -1,0 +1,1128 @@
+{
+ "frame": "store: origin middle of the back wall on the floor, +X out to the concourse, metres",
+ "garments": [
+  {
+   "file": "SM_Merch_G_00.fbx",
+   "product": "6682ef6ecbd5e2405318dcf4",
+   "name": "5pm Shadow Man of the Hour Sweatsuit",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.703
+   ],
+   "uv": [
+    0.00073,
+    0.90405,
+    0.11035,
+    0.98511
+   ]
+  },
+  {
+   "file": "SM_Merch_G_01.fbx",
+   "product": "66f3246bfb352438616116a2",
+   "name": "TDZ GOLF CLUB POLO SET",
+   "kind": "top",
+   "size_m": [
+    0.887,
+    0.72
+   ],
+   "uv": [
+    0.11182,
+    0.90015,
+    0.22144,
+    0.98901
+   ]
+  },
+  {
+   "file": "SM_Merch_G_02.fbx",
+   "product": "66b5300bc77de424a8f9864b",
+   "name": "TDZ Rome & Riches Luggage Claim Set",
+   "kind": "top",
+   "size_m": [
+    0.894,
+    0.72
+   ],
+   "uv": [
+    0.2229,
+    0.90039,
+    0.33252,
+    0.98877
+   ]
+  },
+  {
+   "file": "SM_Merch_G_03.fbx",
+   "product": "65a6182ed856e54e96a37893",
+   "name": "Thirty Dark Zero World Tour Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.678,
+    0.72
+   ],
+   "uv": [
+    0.33716,
+    0.88965,
+    0.44043,
+    0.99927
+   ]
+  },
+  {
+   "file": "SM_Merch_G_04.fbx",
+   "product": "65a6d00f3f9cce64e7ebb975",
+   "name": "The Wanted Sweat Suit",
+   "kind": "top",
+   "size_m": [
+    0.384,
+    0.72
+   ],
+   "uv": [
+    0.4707,
+    0.88965,
+    0.52905,
+    0.99927
+   ]
+  },
+  {
+   "file": "SM_Merch_G_05.fbx",
+   "product": "6674e65ed3d8b7626fbeb51b",
+   "name": "TDZ Sleeveless Hoodie x Shorts Set",
+   "kind": "top",
+   "size_m": [
+    0.418,
+    0.72
+   ],
+   "uv": [
+    0.5791,
+    0.88965,
+    0.64282,
+    0.99927
+   ]
+  },
+  {
+   "file": "SM_Merch_G_06.fbx",
+   "product": "6681a71927bc3208285f9b56",
+   "name": "TDZ Rome & Riches Pop Tags Set",
+   "kind": "top",
+   "size_m": [
+    0.899,
+    0.72
+   ],
+   "uv": [
+    0.66724,
+    0.90063,
+    0.77686,
+    0.98853
+   ]
+  },
+  {
+   "file": "SM_Merch_G_07.fbx",
+   "product": "6681a990cbd5e240531823ae",
+   "name": "TDZ Rome & Riches Carry On Set",
+   "kind": "top",
+   "size_m": [
+    0.899,
+    0.72
+   ],
+   "uv": [
+    0.77832,
+    0.90063,
+    0.88794,
+    0.98853
+   ]
+  },
+  {
+   "file": "SM_Merch_G_08.fbx",
+   "product": "6681ae09d3d8b7626fc52f60",
+   "name": "TDZ ROME & RICHES POP TAGS POLO SET",
+   "kind": "top",
+   "size_m": [
+    0.887,
+    0.72
+   ],
+   "uv": [
+    0.8894,
+    0.90015,
+    0.99902,
+    0.98901
+   ]
+  },
+  {
+   "file": "SM_Merch_G_09.fbx",
+   "product": "65a612fc3f9cce64e7eb4d31",
+   "name": "TDZ Authentic Turtleneck Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.648,
+    0.72
+   ],
+   "uv": [
+    0.0061,
+    0.77856,
+    0.10474,
+    0.88818
+   ]
+  },
+  {
+   "file": "SM_Merch_G_10.fbx",
+   "product": "6681b0d127bc3208285fa164",
+   "name": "TDZ Rome & Riches Trunk Set",
+   "kind": "top",
+   "size_m": [
+    0.899,
+    0.72
+   ],
+   "uv": [
+    0.11182,
+    0.78955,
+    0.22144,
+    0.87744
+   ]
+  },
+  {
+   "file": "SM_Merch_G_11.fbx",
+   "product": "6681b25b687af43a7a597ba6",
+   "name": "TDZ Rome & Riches Monogram Set",
+   "kind": "top",
+   "size_m": [
+    0.743,
+    0.72
+   ],
+   "uv": [
+    0.2229,
+    0.78027,
+    0.33252,
+    0.88647
+   ]
+  },
+  {
+   "file": "SM_Merch_G_12.fbx",
+   "product": "6682ee87687af43a7a5a339b",
+   "name": "5pm Shadow Man of the Hour Tee and Shorts",
+   "kind": "top",
+   "size_m": [
+    0.894,
+    0.72
+   ],
+   "uv": [
+    0.33398,
+    0.78931,
+    0.4436,
+    0.87769
+   ]
+  },
+  {
+   "file": "SM_Merch_G_13.fbx",
+   "product": "66f3346ffc02ff6f2b73c016",
+   "name": "Bucket Hat",
+   "kind": "hat",
+   "size_m": [
+    0.496,
+    0.3
+   ],
+   "uv": [
+    0.44507,
+    0.80029,
+    0.55469,
+    0.8667
+   ]
+  },
+  {
+   "file": "SM_Merch_G_14.fbx",
+   "product": "66f5d586e8e0cb01bff1a41a",
+   "name": "TDZ INNER CIRCLE HOODIE",
+   "kind": "top",
+   "size_m": [
+    0.759,
+    0.72
+   ],
+   "uv": [
+    0.55615,
+    0.78149,
+    0.66577,
+    0.8855
+   ]
+  },
+  {
+   "file": "SM_Merch_G_15.fbx",
+   "product": "66f5da3ffb783433b96b5222",
+   "name": "TDZ inner circle Foam trucker hat",
+   "kind": "hat",
+   "size_m": [
+    0.316,
+    0.3
+   ],
+   "uv": [
+    0.66724,
+    0.78125,
+    0.77686,
+    0.8855
+   ]
+  },
+  {
+   "file": "SM_Merch_G_16.fbx",
+   "product": "66f642b860a18077259737d2",
+   "name": "TDZ ATHLETIC SET",
+   "kind": "top",
+   "size_m": [
+    0.9,
+    0.72
+   ],
+   "uv": [
+    0.77832,
+    0.78955,
+    0.88794,
+    0.8772
+   ]
+  },
+  {
+   "file": "SM_Merch_G_17.fbx",
+   "product": "66f83436fb783433b96cde0d",
+   "name": "TDZ Run Club Set",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.691
+   ],
+   "uv": [
+    0.8894,
+    0.79346,
+    0.99902,
+    0.87329
+   ]
+  },
+  {
+   "file": "SM_Merch_G_18.fbx",
+   "product": "66f8365460a18077259875f0",
+   "name": "TDZ ATHLETIC LONG SLEEVE",
+   "kind": "top",
+   "size_m": [
+    0.929,
+    0.72
+   ],
+   "uv": [
+    0.00073,
+    0.67993,
+    0.11035,
+    0.76489
+   ]
+  },
+  {
+   "file": "SM_Merch_G_19.fbx",
+   "product": "66f83681fb783433b96cdfbd",
+   "name": "TDZ ATHLETIC CLIPPED SHORTS",
+   "kind": "shorts",
+   "size_m": [
+    0.559,
+    0.52
+   ],
+   "uv": [
+    0.11182,
+    0.67139,
+    0.22144,
+    0.77344
+   ]
+  },
+  {
+   "file": "SM_Merch_G_20.fbx",
+   "product": "66f8a1c9fb783433b96d302d",
+   "name": "CHANGE THE NARRATIVE SWEATSHIRT",
+   "kind": "top",
+   "size_m": [
+    0.943,
+    0.72
+   ],
+   "uv": [
+    0.2229,
+    0.68042,
+    0.33252,
+    0.76416
+   ]
+  },
+  {
+   "file": "SM_Merch_G_21.fbx",
+   "product": "66f8aa1da4c24b619b547da6",
+   "name": "Foam trucker hat copy",
+   "kind": "hat",
+   "size_m": [
+    0.316,
+    0.3
+   ],
+   "uv": [
+    0.33398,
+    0.67017,
+    0.4436,
+    0.77441
+   ]
+  },
+  {
+   "file": "SM_Merch_G_22.fbx",
+   "product": "679e8b51e2bd8f1267786ed6",
+   "name": "Thirty Dark Zero Dirty Washed Zip-up Fleece Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.781,
+    0.72
+   ],
+   "uv": [
+    0.44507,
+    0.67188,
+    0.55469,
+    0.77295
+   ]
+  },
+  {
+   "file": "SM_Merch_G_23.fbx",
+   "product": "679e8babddbfb14367e38b8d",
+   "name": "Thirty Dark Zero Dirty Washed Fleece Sweatpants",
+   "kind": "pants",
+   "size_m": [
+    0.592,
+    1.04
+   ],
+   "uv": [
+    0.57983,
+    0.66748,
+    0.64209,
+    0.7771
+   ]
+  },
+  {
+   "file": "SM_Merch_G_24.fbx",
+   "product": "679e8c5eddbfb14367e38c37",
+   "name": "Thirty Dark Zero Ladies Jogger Pants",
+   "kind": "pants",
+   "size_m": [
+    0.517,
+    1.04
+   ],
+   "uv": [
+    0.69482,
+    0.66748,
+    0.74927,
+    0.7771
+   ]
+  },
+  {
+   "file": "SM_Merch_G_25.fbx",
+   "product": "682d2b04f4a94755c381aabc",
+   "name": "Thirty Dark Zero Womens Cropped Zip-Through Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.453,
+    0.72
+   ],
+   "uv": [
+    0.79858,
+    0.66748,
+    0.86743,
+    0.7771
+   ]
+  },
+  {
+   "file": "SM_Merch_G_26.fbx",
+   "product": "685ae91622419c70c651c71e",
+   "name": "RobHayes Authority Hoodie & Short Set",
+   "kind": "top",
+   "size_m": [
+    0.692,
+    0.72
+   ],
+   "uv": [
+    0.89136,
+    0.66748,
+    0.99683,
+    0.7771
+   ]
+  },
+  {
+   "file": "SM_Merch_G_27.fbx",
+   "product": "6841b475b91f060aa51c7119",
+   "name": "See-through Boxy Net T-shirt",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.636
+   ],
+   "uv": [
+    0.00073,
+    0.57471,
+    0.11035,
+    0.64795
+   ]
+  },
+  {
+   "file": "SM_Merch_G_28.fbx",
+   "product": "6841b4a1b91f060aa51c713e",
+   "name": "Taped Mesh Boxy T-shirt",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.588
+   ],
+   "uv": [
+    0.11182,
+    0.57739,
+    0.22144,
+    0.64526
+   ]
+  },
+  {
+   "file": "SM_Merch_G_29.fbx",
+   "product": "685aef012eea6715dcb97768",
+   "name": "RobHayes Authority Foam Trucker Hat",
+   "kind": "hat",
+   "size_m": [
+    0.316,
+    0.3
+   ],
+   "uv": [
+    0.2229,
+    0.55908,
+    0.33252,
+    0.66333
+   ]
+  },
+  {
+   "file": "SM_Merch_G_30.fbx",
+   "product": "6841b4de397acc7eac10c09e",
+   "name": "Contrast Panel Cotton T-Shirt",
+   "kind": "top",
+   "size_m": [
+    0.874,
+    0.72
+   ],
+   "uv": [
+    0.33398,
+    0.56616,
+    0.4436,
+    0.65649
+   ]
+  },
+  {
+   "file": "SM_Merch_G_31.fbx",
+   "product": "6841b4fbb91f060aa51c718e",
+   "name": "Flared Sweatpants",
+   "kind": "pants",
+   "size_m": [
+    0.69,
+    1.04
+   ],
+   "uv": [
+    0.46338,
+    0.5564,
+    0.53613,
+    0.66602
+   ]
+  },
+  {
+   "file": "SM_Merch_G_32.fbx",
+   "product": "6841b529cc6de75b44d94f02",
+   "name": "Snow Washed Raw Edge Crop Top",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.509
+   ],
+   "uv": [
+    0.55615,
+    0.58179,
+    0.66577,
+    0.64062
+   ]
+  },
+  {
+   "file": "SM_Merch_G_33.fbx",
+   "product": "685aae522eea6715dcb92946",
+   "name": "RobHayes Authority Snow Washed Raw Edge Drawstring Shorts",
+   "kind": "shorts",
+   "size_m": [
+    0.719,
+    0.52
+   ],
+   "uv": [
+    0.66724,
+    0.57153,
+    0.77686,
+    0.65088
+   ]
+  },
+  {
+   "file": "SM_Merch_G_34.fbx",
+   "product": "6965bc84904eb77fafc02e22",
+   "name": "TDZ Distro NYC Zip-Up Fleeced Varsity Jacket",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.674
+   ],
+   "uv": [
+    0.77832,
+    0.57251,
+    0.88794,
+    0.65015
+   ]
+  },
+  {
+   "file": "SM_Merch_G_35.fbx",
+   "product": "6841b565cc6de75b44d94f42",
+   "name": "Snow Washed Raw Edge Drawstring Shorts",
+   "kind": "shorts",
+   "size_m": [
+    0.719,
+    0.52
+   ],
+   "uv": [
+    0.8894,
+    0.57153,
+    0.99902,
+    0.65088
+   ]
+  },
+  {
+   "file": "SM_Merch_G_36.fbx",
+   "product": "6841b637b91f060aa51c72ae",
+   "name": "French Terry Boxy Tank Top",
+   "kind": "top",
+   "size_m": [
+    0.734,
+    0.72
+   ],
+   "uv": [
+    0.00073,
+    0.44629,
+    0.11035,
+    0.55396
+   ]
+  },
+  {
+   "file": "SM_Merch_G_37.fbx",
+   "product": "6841b67236c31823d939c854",
+   "name": "Streetwear Unisex Heavyweight 460G Fleece Loose Fit Shorts",
+   "kind": "shorts",
+   "size_m": [
+    0.648,
+    0.52
+   ],
+   "uv": [
+    0.11182,
+    0.45605,
+    0.22144,
+    0.54419
+   ]
+  },
+  {
+   "file": "SM_Merch_G_38.fbx",
+   "product": "6841b6bdcc6de75b44d950aa",
+   "name": "The TDZ Kit Authentic Player Jersey",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.718
+   ],
+   "uv": [
+    0.2229,
+    0.45874,
+    0.33252,
+    0.54175
+   ]
+  },
+  {
+   "file": "SM_Merch_G_39.fbx",
+   "product": "68585fd12eea6715dcb79183",
+   "name": "TDZ Athletic Kit Taped Performance Crop Top",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.637
+   ],
+   "uv": [
+    0.33398,
+    0.46338,
+    0.4436,
+    0.53687
+   ]
+  },
+  {
+   "file": "SM_Merch_G_40.fbx",
+   "product": "685a233822419c70c651355d",
+   "name": "RobHayes Authority Snow Washed Raw-Hem T-Shirt",
+   "kind": "top",
+   "size_m": [
+    0.93,
+    0.72
+   ],
+   "uv": [
+    0.44507,
+    0.45776,
+    0.55469,
+    0.54272
+   ]
+  },
+  {
+   "file": "SM_Merch_G_41.fbx",
+   "product": "6858610cc130655fc0b0789b",
+   "name": "TDZ Apricot Asymmetric Shoulder Oversized Cotton T-Shirt",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.592
+   ],
+   "uv": [
+    0.55615,
+    0.46606,
+    0.66577,
+    0.53442
+   ]
+  },
+  {
+   "file": "SM_Merch_G_42.fbx",
+   "product": "685a2294a17d4c1cff4b2ff4",
+   "name": "RobHayes Authority Taped Mesh Jersey",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.588
+   ],
+   "uv": [
+    0.66724,
+    0.46631,
+    0.77686,
+    0.53418
+   ]
+  },
+  {
+   "file": "SM_Merch_G_43.fbx",
+   "product": "685aae26a17d4c1cff4b792e",
+   "name": "RobHayes Authority Snow Washed Raw Edge Crop Top",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.509
+   ],
+   "uv": [
+    0.77832,
+    0.4707,
+    0.88794,
+    0.52954
+   ]
+  },
+  {
+   "file": "SM_Merch_G_44.fbx",
+   "product": "685a23752eea6715dcb8e159",
+   "name": "Taped Cooling Performance Short Skirt",
+   "kind": "skirt",
+   "size_m": [
+    0.586,
+    0.42
+   ],
+   "uv": [
+    0.8894,
+    0.46094,
+    0.99902,
+    0.53955
+   ]
+  },
+  {
+   "file": "SM_Merch_G_45.fbx",
+   "product": "685a2c6c2eea6715dcb8e624",
+   "name": "RobHayes Authority Flared Sweatpants",
+   "kind": "pants",
+   "size_m": [
+    0.69,
+    1.04
+   ],
+   "uv": [
+    0.01904,
+    0.33423,
+    0.0918,
+    0.44385
+   ]
+  },
+  {
+   "file": "SM_Merch_G_46.fbx",
+   "product": "6966947ec76f1c015b3bf10c",
+   "name": "TDZ Distro NYC Straight-Leg Sweatpants",
+   "kind": "pants",
+   "size_m": [
+    0.576,
+    1.04
+   ],
+   "uv": [
+    0.13623,
+    0.33423,
+    0.19702,
+    0.44385
+   ]
+  },
+  {
+   "file": "SM_Merch_G_47.fbx",
+   "product": "6966c8e03da3b7279bb41adf",
+   "name": "Contrast Striped Lapel Collar Sweatshirt",
+   "kind": "top",
+   "size_m": [
+    0.87,
+    0.72
+   ],
+   "uv": [
+    0.2229,
+    0.34375,
+    0.33252,
+    0.43433
+   ]
+  },
+  {
+   "file": "SM_Merch_G_48.fbx",
+   "product": "6966c8f7eaf3c81f6e26dfc2",
+   "name": "Contrast Collar Short-Sleeve Polo Shirt",
+   "kind": "top",
+   "size_m": [
+    0.852,
+    0.72
+   ],
+   "uv": [
+    0.33398,
+    0.34277,
+    0.4436,
+    0.43555
+   ]
+  },
+  {
+   "file": "SM_Merch_G_49.fbx",
+   "product": "6966c910420446132fe63c59",
+   "name": "Sun Fade Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.865,
+    0.72
+   ],
+   "uv": [
+    0.44507,
+    0.34351,
+    0.55469,
+    0.43481
+   ]
+  },
+  {
+   "file": "SM_Merch_G_50.fbx",
+   "product": "6966c925420446132fe63c68",
+   "name": "Essential Heavyweight Crewneck Sweatshirt",
+   "kind": "top",
+   "size_m": [
+    0.901,
+    0.72
+   ],
+   "uv": [
+    0.55615,
+    0.34521,
+    0.66577,
+    0.43286
+   ]
+  },
+  {
+   "file": "SM_Merch_G_51.fbx",
+   "product": "6966c92b127b2e2d8672cadf",
+   "name": "Boxy Cinched Hem Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.788,
+    0.72
+   ],
+   "uv": [
+    0.66724,
+    0.33911,
+    0.77686,
+    0.43921
+   ]
+  },
+  {
+   "file": "SM_Merch_G_52.fbx",
+   "product": "6966c937127b2e2d8672caf2",
+   "name": "Mineral Wash Piping Raw Hem Sweatshirt",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.638
+   ],
+   "uv": [
+    0.77832,
+    0.35229,
+    0.88794,
+    0.42603
+   ]
+  },
+  {
+   "file": "SM_Merch_G_53.fbx",
+   "product": "6966c940420446132fe63c91",
+   "name": "Wide Leg Drawstring Sweatpants",
+   "kind": "pants",
+   "size_m": [
+    0.699,
+    1.04
+   ],
+   "uv": [
+    0.90723,
+    0.33423,
+    0.98096,
+    0.44385
+   ]
+  },
+  {
+   "file": "SM_Merch_G_54.fbx",
+   "product": "6966c94c3da3b7279bb41b5e",
+   "name": "Contrast Collar Striped Soccer Jersey",
+   "kind": "top",
+   "size_m": [
+    0.861,
+    0.72
+   ],
+   "uv": [
+    0.00073,
+    0.23218,
+    0.11035,
+    0.32397
+   ]
+  },
+  {
+   "file": "SM_Merch_G_55.fbx",
+   "product": "6966c965eaf3c81f6e26e03f",
+   "name": "Stand Collar Bomber Jacket",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.613
+   ],
+   "uv": [
+    0.11182,
+    0.24268,
+    0.22144,
+    0.31348
+   ]
+  },
+  {
+   "file": "SM_Merch_G_56.fbx",
+   "product": "6966c967127b2e2d8672cb3d",
+   "name": "Sun Fade Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.865,
+    0.72
+   ],
+   "uv": [
+    0.2229,
+    0.23242,
+    0.33252,
+    0.32373
+   ]
+  },
+  {
+   "file": "SM_Merch_G_57.fbx",
+   "product": "6969312a03f48f79836cee8f",
+   "name": "TDZ x Scream Snow Washed Oversized Cotton T-Shirt",
+   "kind": "top",
+   "size_m": [
+    0.9,
+    0.72
+   ],
+   "uv": [
+    0.33398,
+    0.23413,
+    0.4436,
+    0.32178
+   ]
+  },
+  {
+   "file": "SM_Merch_G_58.fbx",
+   "product": "6969317578619b61bf4aeda4",
+   "name": "Vintage Wash Baggy Denim Jeans",
+   "kind": "pants",
+   "size_m": [
+    0.712,
+    1.04
+   ],
+   "uv": [
+    0.4624,
+    0.22314,
+    0.53735,
+    0.33276
+   ]
+  },
+  {
+   "file": "SM_Merch_G_59.fbx",
+   "product": "696931fcd6e6514f2b47cc4d",
+   "name": "Vintage Washed Fleece Baseball Jacket",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.618
+   ],
+   "uv": [
+    0.55615,
+    0.24243,
+    0.66577,
+    0.31372
+   ]
+  },
+  {
+   "file": "SM_Merch_G_60.fbx",
+   "product": "6969325678619b61bf4aeee6",
+   "name": "Denim Vintage Washed Jacket",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.625
+   ],
+   "uv": [
+    0.66724,
+    0.24194,
+    0.77686,
+    0.31396
+   ]
+  },
+  {
+   "file": "SM_Merch_G_61.fbx",
+   "product": "69693274d17db30d32ffceac",
+   "name": "Adjustable Waist Straight-Leg Pants",
+   "kind": "pants",
+   "size_m": [
+    0.771,
+    1.04
+   ],
+   "uv": [
+    0.79248,
+    0.22314,
+    0.87378,
+    0.33276
+   ]
+  },
+  {
+   "file": "SM_Merch_G_62.fbx",
+   "product": "6969341803f48f79836cf2fb",
+   "name": "TDZ X Rolling Stones Contrast-Stitched Fleece Sweatpants",
+   "kind": "pants",
+   "size_m": [
+    0.539,
+    1.04
+   ],
+   "uv": [
+    0.91577,
+    0.22314,
+    0.97266,
+    0.33276
+   ]
+  },
+  {
+   "file": "SM_Merch_G_63.fbx",
+   "product": "6969344578619b61bf4af1cc",
+   "name": "TDZ X Rolling Stones Contrast-Stitched Boxy Fleece Zip Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.79,
+    0.72
+   ],
+   "uv": [
+    0.00073,
+    0.11694,
+    0.11035,
+    0.2168
+   ]
+  },
+  {
+   "file": "SM_Merch_G_64.fbx",
+   "product": "696a68b7a47dd024338d41bc",
+   "name": "Bridgeport Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.845,
+    0.72
+   ],
+   "uv": [
+    0.11182,
+    0.12036,
+    0.22144,
+    0.21362
+   ]
+  },
+  {
+   "file": "SM_Merch_G_65.fbx",
+   "product": "696a68e281cdf043feb2ea34",
+   "name": "Side Stripe Straight-Leg Pants",
+   "kind": "pants",
+   "size_m": [
+    0.525,
+    1.04
+   ],
+   "uv": [
+    0.25,
+    0.11206,
+    0.30542,
+    0.22168
+   ]
+  },
+  {
+   "file": "SM_Merch_G_66.fbx",
+   "product": "696a6c2aaf354953174a8f0a",
+   "name": "$1 Per Stream Curved Panel Raglan Hoodie",
+   "kind": "top",
+   "size_m": [
+    0.95,
+    0.685
+   ],
+   "uv": [
+    0.33398,
+    0.12744,
+    0.4436,
+    0.20654
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "file": "SM_Merch_Store.fbx",
+   "tris": 2158,
+   "slots": [
+    "StoreFloor",
+    "StoreWall",
+    "Slatwall",
+    "Chrome",
+    "Wood",
+    "BlackGloss",
+    "Leather",
+    "LightPanel",
+    "GlassClear",
+    "Mirror",
+    "Screen"
+   ]
+  },
+  {
+   "file": "SM_Merch_Signs.fbx",
+   "tris": 54,
+   "slots": [
+    "SignText"
+   ]
+  },
+  {
+   "file": "SM_Merch_Hanger.fbx",
+   "tris": 68,
+   "slots": [
+    "Chrome",
+    "BlackGloss"
+   ]
+  },
+  {
+   "file": "SM_Merch_FoldStack.fbx",
+   "tris": 36,
+   "slots": [
+    "Fabric"
+   ]
+  }
+ ],
+ "stores": [
+  {
+   "id": "MERCH-E",
+   "items": 442
+  },
+  {
+   "id": "MERCH-W",
+   "items": 442
+  }
+ ]
+}

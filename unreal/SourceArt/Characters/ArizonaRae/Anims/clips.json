@@ -1,0 +1,926 @@
+{
+  "A_ArizonaRae_ArmsWave": {
+    "beat_s": 0.6667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      660
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 21.967,
+    "source": "Mixamo: Arms Hip Hop Dance",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_BackTurn": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      60
+    ],
+    "kind": "turn",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.967,
+    "source": "Mixamo: Backward Walking Turn",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_BodyWave": {
+    "beat_s": 0.5667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      480
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 15.967,
+    "source": "Mixamo: Wave Hip Hop Dance",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_BootyBounce": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      148
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 4.9,
+    "source": "Mixamo: Booty Hip Hop Dance",
+    "speed_mps": 0.246,
+    "stride_m": 1.203
+  },
+  "A_ArizonaRae_ConfidentStrut": {
+    "beat_s": 0.0,
+    "fps": 24.0,
+    "frames": [
+      1,
+      65
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.667,
+    "source": "Meshy mocap: ConfidentStrut",
+    "speed_mps": 0.993,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_ExcitedHype": {
+    "beat_s": 0.3333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      198
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 6.567,
+    "source": "Mixamo: Excited",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_FemaleWalk": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      36
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.167,
+    "source": "Mixamo: Female Walk",
+    "speed_mps": 1.063,
+    "stride_m": 1.24
+  },
+  "A_ArizonaRae_FistPump": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      62
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.033,
+    "source": "Mixamo: Fist Pump",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HappyBounce": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      301
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 10.0,
+    "source": "Mixamo: Happy",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipCircles": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      762
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 25.367,
+    "source": "Mixamo: Bellydancing",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopArms": {
+    "beat_s": 0.8333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      157
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 5.2,
+    "source": "Mixamo: Hip Hop Dancing 9",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopBounce": {
+    "beat_s": 1.2333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      392
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 13.033,
+    "source": "Mixamo: Hip Hop Dancing 1",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopChorus": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      474
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 15.767,
+    "source": "Mixamo: Hip Hop Dancing 10",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopCombo": {
+    "beat_s": 1.1667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      410
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 13.633,
+    "source": "Mixamo: Hip Hop Dancing 8",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopDance": {
+    "beat_s": 0.8333,
+    "fps": 24.0,
+    "frames": [
+      1,
+      81
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 3.333,
+    "source": "Meshy mocap: HipHopDance",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopFootwork": {
+    "beat_s": 0.5333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      191
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 6.333,
+    "source": "Mixamo: Hip Hop Dancing 5",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopFull": {
+    "beat_s": 0.7333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      471
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 15.667,
+    "source": "Mixamo: Hip Hop Dancing 2",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopGroove": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      558
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 18.567,
+    "source": "Mixamo: Hip Hop Dancing 6",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopHit": {
+    "beat_s": 0.8333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      102
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 3.367,
+    "source": "Mixamo: Hip Hop Dancing 3",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopStep": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      143
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 4.733,
+    "source": "Mixamo: Hip Hop Dancing 7",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_HipHopTravel": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      360
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 11.967,
+    "source": "Mixamo: Hip Hop Dancing 4",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Idle": {
+    "beat_s": 0.0,
+    "fps": 24.0,
+    "frames": [
+      1,
+      46
+    ],
+    "kind": "idle",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.875,
+    "source": "Meshy mocap: Idle",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_IdleBreathe": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      250
+    ],
+    "kind": "idle",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 8.3,
+    "source": "Mixamo: idle",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_JazzAccent": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      62
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.033,
+    "source": "Mixamo: Jazz Dancing 4",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_JazzKick": {
+    "beat_s": 0.4333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      164
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 5.433,
+    "source": "Mixamo: Jazz Dancing",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_JazzTravel": {
+    "beat_s": 1.1,
+    "fps": 30.0,
+    "frames": [
+      1,
+      69
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.267,
+    "source": "Mixamo: Jazz Dancing 2",
+    "speed_mps": 0.534,
+    "stride_m": 1.21
+  },
+  "A_ArizonaRae_JazzTurn": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      83
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.733,
+    "source": "Mixamo: Jazz Dancing 3",
+    "speed_mps": 0.536,
+    "stride_m": 1.465
+  },
+  "A_ArizonaRae_JoyJump": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      57
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.867,
+    "source": "Mixamo: Joyful Jump",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_MaraschinoStep": {
+    "beat_s": 0.4,
+    "fps": 30.0,
+    "frames": [
+      1,
+      98
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 3.233,
+    "source": "Mixamo: Dancing Maraschino Step",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PopArms": {
+    "beat_s": 0.7333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      244
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 8.1,
+    "source": "Mixamo: Dancing 3",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PopDance": {
+    "beat_s": 0.7083,
+    "fps": 24.0,
+    "frames": [
+      1,
+      266
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 11.042,
+    "source": "Meshy mocap: PopDance",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PopGroove": {
+    "beat_s": 1.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      372
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 12.367,
+    "source": "Mixamo: Dancing",
+    "speed_mps": 0.153,
+    "stride_m": 1.886
+  },
+  "A_ArizonaRae_PopRoutine": {
+    "beat_s": 0.5333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      643
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 21.4,
+    "source": "Mixamo: Dancing 4",
+    "speed_mps": 0.04,
+    "stride_m": 0.864
+  },
+  "A_ArizonaRae_PopTravel": {
+    "beat_s": 1.1667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      80
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.633,
+    "source": "Mixamo: Dancing 2",
+    "speed_mps": 1.447,
+    "stride_m": 3.811
+  },
+  "A_ArizonaRae_PoseA": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "pose",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 0.033,
+    "source": "Mixamo: Female Dance Pose",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PoseB": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "pose",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 0.033,
+    "source": "Mixamo: Female Dance Pose 2",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PoseC": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "pose",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 0.033,
+    "source": "Mixamo: Female Dance Pose 3",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_PoseD": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      2
+    ],
+    "kind": "pose",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 0.033,
+    "source": "Mixamo: Female Dance Pose 4",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_RaeWalk": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      36
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.167,
+    "source": "Mixamo: Arizona Rae Walk",
+    "speed_mps": 0.882,
+    "stride_m": 1.029
+  },
+  "A_ArizonaRae_RaeWalkLong": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      455
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 15.133,
+    "source": "Mixamo: Arizona Rae Walk 2",
+    "speed_mps": 0.704,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_RedCarpetWalk": {
+    "beat_s": 0.0,
+    "fps": 24.0,
+    "frames": [
+      1,
+      108
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 4.458,
+    "source": "Meshy mocap: RedCarpetWalk",
+    "speed_mps": 0.63,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Salsa": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      74
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.433,
+    "source": "Mixamo: Salsa Dancing",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SalsaB": {
+    "beat_s": 0.9333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      360
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 11.967,
+    "source": "Mixamo: Salsa Dancing 2",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Samba": {
+    "beat_s": 0.8333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      595
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 19.8,
+    "source": "Mixamo: Samba Dancing",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SambaB": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      837
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 27.867,
+    "source": "Mixamo: Samba Dancing 2",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SambaC": {
+    "beat_s": 0.7,
+    "fps": 30.0,
+    "frames": [
+      1,
+      655
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 21.8,
+    "source": "Mixamo: Samba Dancing 3",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SambaD": {
+    "beat_s": 0.9,
+    "fps": 30.0,
+    "frames": [
+      1,
+      324
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 10.767,
+    "source": "Mixamo: Samba Dancing 4",
+    "speed_mps": 0.3,
+    "stride_m": 3.231
+  },
+  "A_ArizonaRae_SambaE": {
+    "beat_s": 0.7333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      822
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 27.367,
+    "source": "Mixamo: Samba Dancing 5",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Shuffle": {
+    "beat_s": 0.6333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      226
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 7.5,
+    "source": "Mixamo: Shuffling",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SlideStep": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      520
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 17.3,
+    "source": "Mixamo: Slide Hip Hop Dance",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulDance": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      483
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 16.067,
+    "source": "Mixamo: Northern Soul Dance",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulFloorCombo": {
+    "beat_s": 0.6333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      319
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 10.6,
+    "source": "Mixamo: Northern Soul Floor Combo",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulFloorSpin": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      225
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 7.467,
+    "source": "Mixamo: Northern Soul Floor Spin",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulSpin": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      122
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 4.033,
+    "source": "Mixamo: Northern Soul Spin",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_SoulSpinCombo": {
+    "beat_s": 1.2333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      266
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 8.833,
+    "source": "Mixamo: Northern Soul Spin Combo",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_StageWalk": {
+    "beat_s": 0.0,
+    "fps": 24.0,
+    "frames": [
+      1,
+      58
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 2.375,
+    "source": "Meshy mocap: StageWalk",
+    "speed_mps": 1.115,
+    "stride_m": 2.647
+  },
+  "A_ArizonaRae_StepTouch": {
+    "beat_s": 0.3333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      235
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 7.8,
+    "source": "Mixamo: Step Hip Hop Dance",
+    "speed_mps": 0.291,
+    "stride_m": 2.271
+  },
+  "A_ArizonaRae_Telephone": {
+    "beat_s": 0.0,
+    "fps": 23.976,
+    "frames": [
+      1,
+      241
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 10.01,
+    "source": "Telephone class video (Nakyung)",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_TurnLeft90": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      28
+    ],
+    "kind": "turn",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 0.9,
+    "source": "Mixamo: left turn 90",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_TurnRight90": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      29
+    ],
+    "kind": "turn",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 0.933,
+    "source": "Mixamo: right turn 90",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Twerk": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      457
+    ],
+    "kind": "dance",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 15.2,
+    "source": "Mixamo: Dancing Twerk",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_Walk": {
+    "beat_s": 0.0,
+    "fps": 24.0,
+    "frames": [
+      1,
+      38
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.542,
+    "source": "Meshy mocap: Walk",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkCircle": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      377
+    ],
+    "kind": "walk",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 12.533,
+    "source": "Mixamo: Walk In Circle",
+    "speed_mps": 0.856,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkStart": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      57
+    ],
+    "kind": "walk_start",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.867,
+    "source": "Mixamo: Female Start Walking",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkStop": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      47
+    ],
+    "kind": "walk_stop",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.533,
+    "source": "Mixamo: Female Stop Walking",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_ArizonaRae_WalkTurn180": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      31
+    ],
+    "kind": "turn",
+    "retarget": "rotation (retarget_rot.py)",
+    "seconds": 1.0,
+    "source": "Mixamo: Walking Turn 180",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  }
+}

@@ -1,0 +1,555 @@
+{
+ "note": "Surface detail kinds for build_look.py. Made by pipeline/look/make_detail_textures.py.",
+ "kinds": {
+  "none": {
+   "tile_m": 1.0,
+   "tone": 0.0,
+   "rough": 0.0,
+   "bump": 0.0,
+   "tex": "T_SV_Detail_none"
+  },
+  "concrete": {
+   "tile_m": 2.4,
+   "tone": 0.16,
+   "rough": 0.1,
+   "bump": 0.35,
+   "tex": "T_SV_Detail_concrete"
+  },
+  "plaster": {
+   "tile_m": 1.2,
+   "tone": 0.05,
+   "rough": 0.05,
+   "bump": 0.16,
+   "tex": "T_SV_Detail_plaster"
+  },
+  "carpet": {
+   "tile_m": 0.5,
+   "tone": 0.24,
+   "rough": 0.03,
+   "bump": 0.8,
+   "tex": "T_SV_Detail_carpet"
+  },
+  "fabric": {
+   "tile_m": 0.16,
+   "tone": 0.14,
+   "rough": 0.04,
+   "bump": 0.55,
+   "tex": "T_SV_Detail_fabric"
+  },
+  "leather": {
+   "tile_m": 0.35,
+   "tone": 0.1,
+   "rough": 0.1,
+   "bump": 0.45,
+   "tex": "T_SV_Detail_leather"
+  },
+  "wood": {
+   "tile_m": 1.2,
+   "tone": 0.3,
+   "rough": 0.08,
+   "bump": 0.14,
+   "tex": "T_SV_Detail_wood"
+  },
+  "marble": {
+   "tile_m": 2.6,
+   "tone": 0.0,
+   "rough": 0.0,
+   "bump": 0.0,
+   "accent": 0.75,
+   "tex": "T_SV_Detail_marble"
+  },
+  "brushed": {
+   "tile_m": 0.4,
+   "tone": 0.05,
+   "rough": 0.1,
+   "bump": 0.1,
+   "tex": "T_SV_Detail_brushed"
+  },
+  "polished": {
+   "tile_m": 0.9,
+   "tone": 0.02,
+   "rough": 0.05,
+   "bump": 0.0,
+   "tex": "T_SV_Detail_polished"
+  },
+  "tile": {
+   "tile_m": 1.2,
+   "tone": 0.22,
+   "rough": -0.18,
+   "bump": 0.5,
+   "tex": "T_SV_Detail_tile"
+  },
+  "plastic": {
+   "tile_m": 0.25,
+   "tone": 0.03,
+   "rough": 0.05,
+   "bump": 0.1,
+   "tex": "T_SV_Detail_plastic"
+  },
+  "precast": {
+   "tile_m": 4.8,
+   "tone": 0.3,
+   "rough": 0.12,
+   "bump": 0.6,
+   "macro": 0.22,
+   "tex": "T_SV_Detail_precast"
+  },
+  "panel": {
+   "tile_m": 2.4,
+   "tone": 0.22,
+   "rough": 0.1,
+   "bump": 0.45,
+   "macro": 0.1,
+   "tex": "T_SV_Detail_panel"
+  },
+  "paint": {
+   "tile_m": 1.6,
+   "tone": 0.07,
+   "rough": 0.08,
+   "bump": 0.08,
+   "macro": 0.08,
+   "tex": "T_SV_Detail_paint"
+  }
+ },
+ "skip": [
+  "Car[A-Z]",
+  "Mirror",
+  "Glass",
+  "Bottle",
+  "L[Ee][Dd]",
+  "Glow",
+  "Screen",
+  "Lens",
+  "Beam",
+  "Tape",
+  "Hedge",
+  "Soil",
+  "Bulb"
+ ],
+ "rules": [
+  [
+   "marble",
+   "marble"
+  ],
+  [
+   "stone",
+   "marble"
+  ],
+  [
+   "obsfloor",
+   "marble"
+  ],
+  [
+   "storefloor",
+   "concrete"
+  ],
+  [
+   "concrete",
+   "concrete"
+  ],
+  [
+   "ballast",
+   "concrete"
+  ],
+  [
+   "planter",
+   "concrete"
+  ],
+  [
+   "carpet",
+   "carpet"
+  ],
+  [
+   "velvet",
+   "fabric"
+  ],
+  [
+   "upholstery",
+   "fabric"
+  ],
+  [
+   "fabric",
+   "fabric"
+  ],
+  [
+   "drape",
+   "fabric"
+  ],
+  [
+   "skirt",
+   "fabric"
+  ],
+  [
+   "rope",
+   "fabric"
+  ],
+  [
+   "leather",
+   "leather"
+  ],
+  [
+   "wood",
+   "wood"
+  ],
+  [
+   "luxwall",
+   "wood"
+  ],
+  [
+   "tile",
+   "tile"
+  ],
+  [
+   "steel",
+   "brushed"
+  ],
+  [
+   "alumin",
+   "brushed"
+  ],
+  [
+   "duct",
+   "brushed"
+  ],
+  [
+   "chain",
+   "brushed"
+  ],
+  [
+   "frame",
+   "brushed"
+  ],
+  [
+   "grille",
+   "brushed"
+  ],
+  [
+   "gold",
+   "polished"
+  ],
+  [
+   "chrome",
+   "polished"
+  ],
+  [
+   "gloss",
+   "polished"
+  ],
+  [
+   "fascia",
+   "polished"
+  ],
+  [
+   "porcelain",
+   "polished"
+  ],
+  [
+   "plaster",
+   "plaster"
+  ],
+  [
+   "wall",
+   "plaster"
+  ],
+  [
+   "ceiling",
+   "plaster"
+  ],
+  [
+   "white",
+   "plaster"
+  ],
+  [
+   "charcoal",
+   "plaster"
+  ],
+  [
+   "plastic",
+   "plastic"
+  ],
+  [
+   "console",
+   "plastic"
+  ],
+  [
+   "motor",
+   "plastic"
+  ],
+  [
+   "pabox",
+   "plastic"
+  ],
+  [
+   "fixture",
+   "plastic"
+  ],
+  [
+   "lid",
+   "plastic"
+  ],
+  [
+   "brand",
+   "plastic"
+  ],
+  [
+   "kiosk",
+   "plastic"
+  ],
+  [
+   "band",
+   "plastic"
+  ],
+  [
+   "black",
+   "plastic"
+  ],
+  [
+   "rubber",
+   "plastic"
+  ],
+  [
+   "deck",
+   "plastic"
+  ],
+  [
+   "cableramp",
+   "plastic"
+  ]
+ ],
+ "shell": [
+  {
+   "part": "Bowl",
+   "slot": "Sofi_stadium_B_C_Gray",
+   "name": "BowlConcrete",
+   "kind": "precast",
+   "color": [
+    0.4,
+    0.39,
+    0.375
+   ],
+   "roughness": 0.84,
+   "metallic": 0.0
+  },
+  {
+   "part": "Bowl",
+   "slot": "Sofi_stadium_",
+   "name": "BowlConcrete",
+   "kind": "precast",
+   "color": [
+    0.4,
+    0.39,
+    0.375
+   ],
+   "roughness": 0.84,
+   "metallic": 0.0
+  },
+  {
+   "part": "Bowl",
+   "slot": "Sofi_stadium_B_C_Gray.001",
+   "name": "BowlSealed",
+   "kind": "concrete",
+   "color": [
+    0.2,
+    0.2,
+    0.205
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0
+  },
+  {
+   "part": "Bowl",
+   "slot": "Sofi_stadium_B_C_Gray.002",
+   "name": "BowlSealed",
+   "kind": "concrete",
+   "color": [
+    0.2,
+    0.2,
+    0.205
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0
+  },
+  {
+   "part": "Bowl",
+   "slot": "Sofi_stadium_B_C_Gray.003",
+   "name": "BowlSealed",
+   "kind": "concrete",
+   "color": [
+    0.2,
+    0.2,
+    0.205
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0
+  },
+  {
+   "part": "Bowl",
+   "slot": "Sofi_stadium_Matle",
+   "name": "BowlMetal",
+   "kind": "brushed",
+   "color": [
+    0.6,
+    0.6,
+    0.61
+   ],
+   "roughness": 0.38,
+   "metallic": 0.9
+  },
+  {
+   "part": "BowlFrame",
+   "slot": "Sofi_stadium_B_C_",
+   "name": "FramePaint",
+   "kind": "paint",
+   "color": [
+    0.02,
+    0.036,
+    0.052
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0
+  },
+  {
+   "part": "BowlFrame",
+   "slot": "Material_#431",
+   "name": "FramePrecast",
+   "kind": "precast",
+   "color": [
+    0.52,
+    0.515,
+    0.5
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0
+  },
+  {
+   "part": "BowlFrame",
+   "slot": "Sofi_stadium_B_C_White",
+   "name": "FrameWhite",
+   "kind": "paint",
+   "color": [
+    0.7,
+    0.7,
+    0.68
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  {
+   "part": "BowlFrame",
+   "slot": "Material_#689",
+   "name": "FramePanel",
+   "kind": "panel",
+   "color": [
+    0.022,
+    0.038,
+    0.055
+   ],
+   "roughness": 0.3,
+   "metallic": 0.25
+  },
+  {
+   "part": "BowlFrame",
+   "slot": "Material.001",
+   "name": "LedCabinet",
+   "kind": "plastic",
+   "color": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0
+  },
+  {
+   "part": "Canopy",
+   "slot": "Sofi_stadium_B_C_Gray",
+   "name": "RoofSteel",
+   "kind": "paint",
+   "color": [
+    0.5,
+    0.51,
+    0.52
+   ],
+   "roughness": 0.48,
+   "metallic": 0.0
+  },
+  {
+   "part": "Canopy",
+   "slot": "Sofi_stadium_",
+   "name": "RoofConcrete",
+   "kind": "precast",
+   "color": [
+    0.4,
+    0.39,
+    0.375
+   ],
+   "roughness": 0.84,
+   "metallic": 0.0
+  },
+  {
+   "part": "CanopyBody",
+   "slot": "Sofi_stadium_Pattern",
+   "name": "RoofPanel",
+   "kind": "panel",
+   "color": [
+    0.24,
+    0.245,
+    0.25
+   ],
+   "roughness": 0.46,
+   "metallic": 0.35
+  },
+  {
+   "part": "CanopyFrame",
+   "slot": "Sofi_stadium_Clading",
+   "name": "RoofCladding",
+   "kind": "panel",
+   "color": [
+    0.19,
+    0.195,
+    0.2
+   ],
+   "roughness": 0.5,
+   "metallic": 0.35
+  },
+  {
+   "part": "CenterBoard",
+   "slot": "Sofi_stadium_Material_Smart",
+   "name": "LedCabinet",
+   "kind": "plastic",
+   "color": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0
+  },
+  {
+   "part": "InteriorStructure",
+   "slot": "Sofi_stadium_B_C_Gray",
+   "name": "InnerConcrete",
+   "kind": "precast",
+   "color": [
+    0.38,
+    0.375,
+    0.36
+   ],
+   "roughness": 0.84,
+   "metallic": 0.0
+  },
+  {
+   "part": "InteriorStructure",
+   "slot": "Sofi_stadium_B_C_Balak",
+   "name": "InnerBlack",
+   "kind": "paint",
+   "color": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0
+  }
+ ]
+}
