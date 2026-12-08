@@ -593,6 +593,25 @@
    ],
    "travel_mps": 0.067
   },
+  "RobHookCubanThrones": {
+   "beat0_s": 0.0,
+   "beat_s": 0.5573,
+   "clip": "A_RobHayes_RobHookCubanThrones",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.967,
+   "source": "Rob Hayes performance video (his own)",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.048
+  },
   "RobHookManXChoice": {
    "beat0_s": 0.032,
    "beat_s": 0.5108,

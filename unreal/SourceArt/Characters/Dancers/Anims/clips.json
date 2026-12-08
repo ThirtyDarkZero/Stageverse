@@ -589,6 +589,22 @@
     "speed_mps": 0.069,
     "stride_m": 0.77
   },
+  "A_Dancer_RobHookCubanThrones": {
+    "beat0_s": 0.0,
+    "beat_s": 0.5573,
+    "bpm": 107.66,
+    "fps": 30.0,
+    "frames": [
+      1,
+      360
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 11.967,
+    "source": "Rob Hayes performance video (his own)",
+    "speed_mps": 0.048,
+    "stride_m": 0.579
+  },
   "A_Dancer_RobHookManXChoice": {
     "beat0_s": 0.032,
     "beat_s": 0.5108,
