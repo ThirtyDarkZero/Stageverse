@@ -8,7 +8,10 @@
   "showJob": "set",
   "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
   "credits": [],
-  "clips": {},
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
   "sections": [
     {
       "label": "intro",
@@ -17,12 +20,41 @@
       "bars": 8,
       "energy": 0.1,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.72,
+          0.85
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Still silhouette while the track builds."
+        "notes": "Still silhouette while the track builds.",
+        "path": [
+          {
+            "from": [
+              -58.72,
+              0.85
+            ],
+            "to": [
+              -59.33,
+              -1.77
+            ],
+            "startMs": 6600,
+            "endMs": 8842,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobFirstLoveMe01",
+            "clip": "A_RobHayes_RobFirstLoveMe01",
+            "startMs": 0,
+            "endMs": 21408,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "cues": [
         "no lasers"
@@ -35,43 +67,38 @@
       "bars": 8,
       "energy": 1.0,
       "performer": {
-        "at": "center",
+        "at": [
+          -59.33,
+          -1.77
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
+        "path": [
+          {
+            "from": [
+              -59.33,
+              -1.77
+            ],
+            "to": [
+              -59.02,
+              0.12
+            ],
+            "startMs": 21408,
+            "endMs": 24072,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
+            "move": "RobFirstLoveMe02",
+            "clip": "A_RobHayes_RobFirstLoveMe02",
             "startMs": 21408,
-            "endMs": 26743,
-            "rate": 1.0,
-            "offsetS": 0.028
-          },
-          {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
-            "startMs": 26743,
-            "endMs": 32078,
-            "rate": 1.0,
-            "offsetS": 4.114
-          },
-          {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
-            "startMs": 32078,
-            "endMs": 37412,
-            "rate": 1.0,
-            "offsetS": 0.028
-          },
-          {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
-            "startMs": 37412,
             "endMs": 42747,
             "rate": 1.0,
-            "offsetS": 4.114
+            "offsetS": 0.0
           }
         ]
       },
@@ -86,10 +113,39 @@
       "bars": 8,
       "energy": 0.63,
       "performer": {
-        "at": "center",
+        "at": [
+          -59.02,
+          0.12
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -59.02,
+              0.12
+            ],
+            "to": [
+              -58.95,
+              -15.66
+            ],
+            "startMs": 42747,
+            "endMs": 55897,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobFirstLoveMe03",
+            "clip": "A_RobHayes_RobFirstLoveMe03",
+            "startMs": 42747,
+            "endMs": 64063,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
         ]
       },
       "cues": [
@@ -103,50 +159,39 @@
       "bars": 8,
       "energy": 0.8,
       "performer": {
-        "travel": {
-          "from": "center",
-          "to": "downstage",
-          "style": "strut",
-          "startMs": 64063,
-          "endMs": 69390
-        },
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
         "notes": "Struts to the downstage edge on the hook.",
+        "at": [
+          -58.95,
+          -15.66
+        ],
+        "path": [
+          {
+            "from": [
+              -58.95,
+              -15.66
+            ],
+            "to": [
+              -57.69,
+              -1.04
+            ],
+            "startMs": 64063,
+            "endMs": 76291,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
+            "move": "RobFirstLoveMe04",
+            "clip": "A_RobHayes_RobFirstLoveMe04",
             "startMs": 64063,
-            "endMs": 69357,
-            "rate": 1.0,
-            "offsetS": 0.028
-          },
-          {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
-            "startMs": 69357,
-            "endMs": 74652,
-            "rate": 1.0,
-            "offsetS": 4.114
-          },
-          {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
-            "startMs": 74652,
-            "endMs": 79946,
-            "rate": 1.0,
-            "offsetS": 0.028
-          },
-          {
-            "move": "RobHookFirstLoveMe",
-            "clip": "A_RobHayes_RobHookFirstLoveMe",
-            "startMs": 79946,
             "endMs": 85240,
             "rate": 1.0,
-            "offsetS": 4.114
+            "offsetS": 0.0
           }
         ]
       },
@@ -161,17 +206,73 @@
       "bars": 16,
       "energy": 0.42,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -57.69,
+          -1.04
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Freeze on the last hit."
+        "notes": "Freeze on the last hit.",
+        "path": [
+          {
+            "from": [
+              -57.69,
+              -1.04
+            ],
+            "to": [
+              -58.81,
+              13.94
+            ],
+            "startMs": 85240,
+            "endMs": 97758,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.81,
+              13.94
+            ],
+            "to": [
+              -57.86,
+              15.52
+            ],
+            "startMs": 127400,
+            "endMs": 128550,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobFirstLoveMe05",
+            "clip": "A_RobHayes_RobFirstLoveMe05",
+            "startMs": 85240,
+            "endMs": 103886,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "RobFirstLoveMe06",
+            "clip": "A_RobHayes_RobFirstLoveMe06",
+            "startMs": 103886,
+            "endMs": 128550,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "cues": [
         "no lasers"
       ]
     }
   ],
-  "lips": "A_RobHayes_Lips_FirstLoveMe"
+  "lips": "A_RobHayes_Lips_FirstLoveMe",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "scaleAcross": 4.0,
+    "bStage": null
+  }
 }

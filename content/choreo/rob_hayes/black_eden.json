@@ -8,7 +8,10 @@
   "showJob": "closer",
   "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
   "credits": [],
-  "clips": {},
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
   "sections": [
     {
       "label": "intro",
@@ -17,12 +20,41 @@
       "bars": 7,
       "energy": 0.1,
       "performer": {
-        "at": "center",
+        "at": [
+          -57.76,
+          2.67
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Still silhouette while the track builds."
+        "notes": "Still silhouette while the track builds.",
+        "path": [
+          {
+            "from": [
+              -57.76,
+              2.67
+            ],
+            "to": [
+              -59.18,
+              -1.96
+            ],
+            "startMs": 400,
+            "endMs": 4436,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden01",
+            "clip": "A_RobHayes_RobBlackEden01",
+            "startMs": 0,
+            "endMs": 16973,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "cues": [
         "no lasers"
@@ -35,26 +67,37 @@
       "bars": 8,
       "energy": 0.79,
       "performer": {
-        "at": "center",
+        "at": [
+          -59.18,
+          -1.96
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -59.18,
+              -1.96
+            ],
+            "to": [
+              -58.69,
+              -0.09
+            ],
+            "startMs": 16973,
+            "endMs": 19469,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobBlackEden02",
+            "clip": "A_RobHayes_RobBlackEden02",
             "startMs": 16973,
-            "endMs": 26934,
-            "rate": 0.9617,
-            "offsetS": 0.0
-          },
-          {
-            "move": "Shuffle",
-            "clip": "A_RobHayes_Shuffle",
-            "startMs": 26934,
             "endMs": 36896,
-            "rate": 1.0151,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -70,40 +113,35 @@
       "bars": 8,
       "energy": 0.97,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.69,
+          -0.09
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -58.69,
+              -0.09
+            ],
+            "to": [
+              -58.56,
+              -14.65
+            ],
+            "startMs": 36896,
+            "endMs": 49030,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobBlackEden03",
+            "clip": "A_RobHayes_RobBlackEden03",
             "startMs": 36896,
-            "endMs": 41940,
-            "rate": 0.9617,
-            "offsetS": 4.8
-          },
-          {
-            "move": "HipHopFull",
-            "clip": "A_RobHayes_HipHopFull",
-            "startMs": 41940,
-            "endMs": 46985,
-            "rate": 1.1754,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
-            "startMs": 46985,
-            "endMs": 52030,
-            "rate": 0.935,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
-            "startMs": 52030,
             "endMs": 57074,
             "rate": 1.0,
             "offsetS": 0.0
@@ -121,10 +159,39 @@
       "bars": 8,
       "energy": 0.93,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.56,
+          -14.65
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -58.56,
+              -14.65
+            ],
+            "to": [
+              -58.81,
+              -0.65
+            ],
+            "startMs": 57074,
+            "endMs": 68743,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden04",
+            "clip": "A_RobHayes_RobBlackEden04",
+            "startMs": 57074,
+            "endMs": 77252,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
         ]
       },
       "cues": [
@@ -138,43 +205,38 @@
       "bars": 8,
       "energy": 0.99,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.81,
+          -0.65
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
+        "path": [
+          {
+            "from": [
+              -58.81,
+              -0.65
+            ],
+            "to": [
+              -58.4,
+              14.64
+            ],
+            "startMs": 77252,
+            "endMs": 89998,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
+            "move": "RobBlackEden05",
+            "clip": "A_RobHayes_RobBlackEden05",
             "startMs": 77252,
-            "endMs": 82274,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 82274,
-            "endMs": 87295,
-            "rate": 1.0,
-            "offsetS": 3.623
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 87295,
-            "endMs": 92316,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 92316,
             "endMs": 97338,
             "rate": 1.0,
-            "offsetS": 3.623
+            "offsetS": 0.0
           }
         ]
       },
@@ -189,50 +251,53 @@
       "bars": 8,
       "energy": 1.0,
       "performer": {
-        "travel": {
-          "from": "center",
-          "to": "downstage",
-          "style": "strut",
-          "startMs": 97338,
-          "endMs": 102329
-        },
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
         "notes": "Struts to the downstage edge on the hook.",
+        "at": [
+          -58.4,
+          14.64
+        ],
+        "path": [
+          {
+            "from": [
+              -58.4,
+              14.64
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 97338,
+            "endMs": 109963,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              8.15,
+              0.45
+            ],
+            "startMs": 109963,
+            "endMs": 134060,
+            "style": "run",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
+            "move": "RobBlackEden06",
+            "clip": "A_RobHayes_RobBlackEden06",
             "startMs": 97338,
-            "endMs": 102284,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 102284,
-            "endMs": 107230,
-            "rate": 1.0,
-            "offsetS": 3.623
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 107230,
-            "endMs": 112175,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 112175,
             "endMs": 117121,
             "rate": 1.0,
-            "offsetS": 3.623
+            "offsetS": 0.0
           }
         ]
       },
@@ -247,7 +312,10 @@
       "bars": 8,
       "energy": 0.93,
       "performer": {
-        "at": "downstage",
+        "at": [
+          8.15,
+          0.45
+        ],
         "facing": "audience",
         "moves": [
           "point",
@@ -255,35 +323,11 @@
         ],
         "routine": [
           {
-            "move": "ArmsWave",
-            "clip": "A_RobHayes_ArmsWave",
+            "move": "RobBlackEden07",
+            "clip": "A_RobHayes_RobBlackEden07",
             "startMs": 117121,
-            "endMs": 122154,
-            "rate": 1.0686,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopHit",
-            "clip": "A_RobHayes_HipHopHit",
-            "startMs": 122154,
-            "endMs": 127187,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "ArmsWave",
-            "clip": "A_RobHayes_ArmsWave",
-            "startMs": 127187,
-            "endMs": 132220,
-            "rate": 1.0686,
-            "offsetS": 5.334
-          },
-          {
-            "move": "HipHopFootwork",
-            "clip": "A_RobHayes_HipHopFootwork",
-            "startMs": 132220,
             "endMs": 137253,
-            "rate": 0.8548,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -299,43 +343,22 @@
       "bars": 8,
       "energy": 0.98,
       "performer": {
-        "at": "downstage",
+        "at": [
+          8.15,
+          0.45
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
         "routine": [
           {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
+            "move": "RobBlackEden08",
+            "clip": "A_RobHayes_RobBlackEden08",
             "startMs": 137253,
-            "endMs": 142181,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 142181,
-            "endMs": 147110,
-            "rate": 1.0,
-            "offsetS": 3.623
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 147110,
-            "endMs": 152038,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 152038,
             "endMs": 156966,
             "rate": 1.0,
-            "offsetS": 3.623
+            "offsetS": 0.0
           }
         ]
       },
@@ -350,43 +373,52 @@
       "bars": 8,
       "energy": 0.99,
       "performer": {
-        "at": "downstage",
+        "at": [
+          8.15,
+          0.45
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
+        "path": [
+          {
+            "from": [
+              8.15,
+              0.45
+            ],
+            "to": [
+              1.5,
+              0.0
+            ],
+            "startMs": 156966,
+            "endMs": 162520,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 162520,
+            "endMs": 184059,
+            "style": "run",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
+            "move": "RobBlackEden09",
+            "clip": "A_RobHayes_RobBlackEden09",
             "startMs": 156966,
-            "endMs": 161952,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 161952,
-            "endMs": 166939,
-            "rate": 1.0,
-            "offsetS": 3.623
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 166939,
-            "endMs": 171926,
-            "rate": 1.0,
-            "offsetS": 0.001
-          },
-          {
-            "move": "RobHookBlackEden",
-            "clip": "A_RobHayes_RobHookBlackEden",
-            "startMs": 171926,
             "endMs": 176912,
             "rate": 1.0,
-            "offsetS": 3.623
+            "offsetS": 0.0
           }
         ]
       },
@@ -401,40 +433,35 @@
       "bars": 8,
       "energy": 0.94,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -54.5,
+          0.0
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -58.49,
+              0.19
+            ],
+            "startMs": 184059,
+            "endMs": 187388,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobBlackEden10",
+            "clip": "A_RobHayes_RobBlackEden10",
             "startMs": 176912,
-            "endMs": 181840,
-            "rate": 0.9617,
-            "offsetS": 9.0
-          },
-          {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
-            "startMs": 181840,
-            "endMs": 186769,
-            "rate": 0.9617,
-            "offsetS": 0.0
-          },
-          {
-            "move": "SlideStep",
-            "clip": "A_RobHayes_SlideStep",
-            "startMs": 186769,
-            "endMs": 191698,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "FistPump",
-            "clip": "A_RobHayes_FistPump",
-            "startMs": 191698,
             "endMs": 196626,
             "rate": 1.0,
             "offsetS": 0.0
@@ -452,17 +479,54 @@
       "bars": 9,
       "energy": 0.94,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.49,
+          0.19
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Freeze on the last hit."
+        "notes": "Freeze on the last hit.",
+        "path": [
+          {
+            "from": [
+              -58.49,
+              0.19
+            ],
+            "to": [
+              -58.8,
+              -14.66
+            ],
+            "startMs": 196626,
+            "endMs": 209004,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden11",
+            "clip": "A_RobHayes_RobBlackEden11",
+            "startMs": 196626,
+            "endMs": 220000,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "cues": [
         "no lasers"
       ]
     }
   ],
-  "lips": "A_RobHayes_Lips_BlackEden"
+  "lips": "A_RobHayes_Lips_BlackEden",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "scaleAcross": 4.0,
+    "bStage": [
+      5,
+      8
+    ]
+  }
 }

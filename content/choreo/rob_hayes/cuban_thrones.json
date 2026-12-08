@@ -40,9 +40,19 @@
               -1.12
             ],
             "startMs": 1000,
-            "endMs": 3670,
+            "endMs": 4004,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones01",
+            "clip": "A_RobHayes_RobCubanThrones01",
+            "startMs": 0,
+            "endMs": 7569,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       }
@@ -87,9 +97,19 @@
               -0.18
             ],
             "startMs": 9600,
-            "endMs": 11734,
+            "endMs": 12000,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones02",
+            "clip": "A_RobHayes_RobCubanThrones02",
+            "startMs": 7569,
+            "endMs": 19551,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -138,40 +158,6 @@
         "moves": [
           "HipHopFull"
         ],
-        "routine": [
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 19551,
-            "endMs": 22552,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 22552,
-            "endMs": 25553,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 25553,
-            "endMs": 28554,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 28554,
-            "endMs": 31555,
-            "rate": 1.0,
-            "offsetS": 0.0
-          }
-        ],
         "path": [
           {
             "from": [
@@ -183,9 +169,19 @@
               -15.0
             ],
             "startMs": 19551,
-            "endMs": 30542,
+            "endMs": 31916,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones03",
+            "clip": "A_RobHayes_RobCubanThrones03",
+            "startMs": 19551,
+            "endMs": 31555,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -201,33 +197,9 @@
         ],
         "routine": [
           {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
+            "move": "RobCubanThrones03",
+            "clip": "A_RobHayes_RobCubanThrones03",
             "startMs": 19551,
-            "endMs": 22552,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 22552,
-            "endMs": 25553,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 25553,
-            "endMs": 28554,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 28554,
             "endMs": 31555,
             "rate": 1.0,
             "offsetS": 0.0
@@ -257,13 +229,23 @@
               -15.0
             ],
             "to": [
-              -58.49,
-              0.27
+              -58.42,
+              0.24
             ],
-            "startMs": 31555,
-            "endMs": 42875,
+            "startMs": 31916,
+            "endMs": 44628,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones04",
+            "clip": "A_RobHayes_RobCubanThrones04",
+            "startMs": 31555,
+            "endMs": 43560,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -287,27 +269,27 @@
             "offsetS": 2.467
           },
           {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
+            "move": "ArmsWave",
+            "clip": "A_RobHayes_ArmsWave",
             "startMs": 34556,
             "endMs": 37558,
-            "rate": 0.8015,
+            "rate": 0.8906,
             "offsetS": 0.0
           },
           {
-            "move": "SlideStep",
-            "clip": "A_RobHayes_SlideStep",
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
             "startMs": 37558,
             "endMs": 40559,
-            "rate": 1.0,
+            "rate": 0.8905,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopHit",
-            "clip": "A_RobHayes_HipHopHit",
+            "move": "HipHopFootwork",
+            "clip": "A_RobHayes_HipHopFootwork",
             "startMs": 40559,
             "endMs": 43560,
-            "rate": 1.1131,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -325,58 +307,34 @@
           "HipHopFull"
         ],
         "notes": "Struts to the downstage edge on the hook.",
-        "routine": [
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 43560,
-            "endMs": 46561,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 46561,
-            "endMs": 49562,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 49562,
-            "endMs": 52564,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 52564,
-            "endMs": 55565,
-            "rate": 1.0,
-            "offsetS": 4.458
-          }
-        ],
         "at": [
-          -58.49,
-          0.27
+          -58.42,
+          0.24
         ],
         "path": [
           {
             "from": [
-              -58.49,
-              0.27
+              -58.42,
+              0.24
             ],
             "to": [
-              -58.14,
-              16.3
+              -57.45,
+              14.1
             ],
-            "startMs": 43560,
-            "endMs": 55437,
+            "startMs": 44628,
+            "endMs": 56207,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones05",
+            "clip": "A_RobHayes_RobCubanThrones05",
+            "startMs": 43560,
+            "endMs": 55565,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -392,36 +350,12 @@
         ],
         "routine": [
           {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
+            "move": "RobCubanThrones05",
+            "clip": "A_RobHayes_RobCubanThrones05",
             "startMs": 43560,
-            "endMs": 46561,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 46561,
-            "endMs": 49562,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 49562,
-            "endMs": 52564,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 52564,
             "endMs": 55565,
             "rate": 1.0,
-            "offsetS": 4.458
+            "offsetS": 0.0
           }
         ]
       }
@@ -434,60 +368,38 @@
       "energy": 0.54,
       "performer": {
         "at": [
-          -58.14,
-          16.3
+          -57.45,
+          14.1
         ],
         "facing": "audience",
         "moves": [
           "point",
           "hair"
         ],
-        "routine": [
-          {
-            "move": "ArmsWave",
-            "clip": "A_RobHayes_ArmsWave",
-            "startMs": 55565,
-            "endMs": 61532,
-            "rate": 0.8906,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopArms",
-            "clip": "A_RobHayes_HipHopArms",
-            "startMs": 61532,
-            "endMs": 67500,
-            "rate": 1.1131,
-            "offsetS": 0.0
-          }
-        ],
         "path": [
           {
             "from": [
-              -58.14,
-              16.3
+              -57.45,
+              14.1
             ],
             "to": [
-              -58.39,
-              1.99
+              -58.1,
+              0.47
             ],
-            "startMs": 55565,
-            "endMs": 66167,
+            "startMs": 56207,
+            "endMs": 67578,
             "style": "walk",
             "own": true
-          },
+          }
+        ],
+        "routine": [
           {
-            "from": [
-              -58.39,
-              1.99
-            ],
-            "to": [
-              -58.4,
-              -1.6
-            ],
-            "startMs": 67100,
-            "endMs": 68997,
-            "style": "walk",
-            "own": true
+            "move": "RobCubanThrones06",
+            "clip": "A_RobHayes_RobCubanThrones06",
+            "startMs": 55565,
+            "endMs": 67500,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -503,45 +415,37 @@
       "energy": 0.75,
       "performer": {
         "at": [
-          -58.4,
-          -1.6
+          -58.1,
+          0.47
         ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
-        "routine": [
-          {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
-            "startMs": 67500,
-            "endMs": 73537,
-            "rate": 0.8015,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
-            "startMs": 73537,
-            "endMs": 79574,
-            "rate": 1.1131,
-            "offsetS": 0.0
-          }
-        ],
         "path": [
           {
             "from": [
-              -58.4,
-              -1.6
+              -58.1,
+              0.47
             ],
             "to": [
-              -59.09,
-              -16.07
+              -59.17,
+              -13.75
             ],
-            "startMs": 68997,
-            "endMs": 79728,
+            "startMs": 67578,
+            "endMs": 79461,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones07",
+            "clip": "A_RobHayes_RobCubanThrones07",
+            "startMs": 67500,
+            "endMs": 79574,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -562,11 +466,11 @@
             "offsetS": 1.233
           },
           {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
             "startMs": 73537,
             "endMs": 79574,
-            "rate": 0.8905,
+            "rate": 1.1131,
             "offsetS": 0.0
           }
         ]
@@ -580,8 +484,8 @@
       "energy": 0.86,
       "performer": {
         "at": [
-          -59.09,
-          -16.07
+          -59.17,
+          -13.75
         ],
         "facing": "audience",
         "moves": [
@@ -590,17 +494,27 @@
         "path": [
           {
             "from": [
-              -59.09,
-              -16.07
+              -59.17,
+              -13.75
             ],
             "to": [
-              -59.39,
-              0.62
+              -59.31,
+              0.55
             ],
-            "startMs": 79728,
-            "endMs": 92093,
+            "startMs": 79574,
+            "endMs": 91491,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones08",
+            "clip": "A_RobHayes_RobCubanThrones08",
+            "startMs": 79574,
+            "endMs": 91556,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -624,16 +538,16 @@
             "offsetS": 7.4
           },
           {
-            "move": "HipHopStep",
-            "clip": "A_RobHayes_HipHopStep",
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
             "startMs": 82570,
             "endMs": 85565,
             "rate": 0.8015,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopFootwork",
-            "clip": "A_RobHayes_HipHopFootwork",
+            "move": "SlideStep",
+            "clip": "A_RobHayes_SlideStep",
             "startMs": 85565,
             "endMs": 88560,
             "rate": 1.0,
@@ -658,61 +572,37 @@
       "energy": 0.95,
       "performer": {
         "at": [
-          -59.39,
-          0.62
+          -59.31,
+          0.55
         ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
-        "routine": [
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 91556,
-            "endMs": 94557,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 94557,
-            "endMs": 97558,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 97558,
-            "endMs": 100559,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 100559,
-            "endMs": 103560,
-            "rate": 1.0,
-            "offsetS": 8.917
-          }
-        ],
         "path": [
           {
             "from": [
-              -59.39,
-              0.62
+              -59.31,
+              0.55
             ],
             "to": [
-              -59.03,
-              16.75
+              -59.12,
+              16.55
             ],
-            "startMs": 92093,
-            "endMs": 104044,
+            "startMs": 91556,
+            "endMs": 104890,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones09",
+            "clip": "A_RobHayes_RobCubanThrones09",
+            "startMs": 91556,
+            "endMs": 103560,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -728,36 +618,12 @@
         ],
         "routine": [
           {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
+            "move": "RobCubanThrones09",
+            "clip": "A_RobHayes_RobCubanThrones09",
             "startMs": 91556,
-            "endMs": 94557,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 94557,
-            "endMs": 97558,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 97558,
-            "endMs": 100559,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 100559,
             "endMs": 103560,
             "rate": 1.0,
-            "offsetS": 8.917
+            "offsetS": 0.0
           }
         ]
       }
@@ -770,46 +636,38 @@
       "energy": 0.7,
       "performer": {
         "at": [
-          -59.03,
-          16.75
+          -59.12,
+          16.55
         ],
         "facing": "audience",
         "moves": [
           "point",
           "hair"
         ],
-        "routine": [
-          {
-            "move": "ArmsWave",
-            "clip": "A_RobHayes_ArmsWave",
-            "startMs": 103560,
-            "endMs": 109562,
-            "rate": 0.8906,
-            "offsetS": 5.334
-          },
-          {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
-            "startMs": 109562,
-            "endMs": 115565,
-            "rate": 0.8015,
-            "offsetS": 0.0
-          }
-        ],
         "path": [
           {
             "from": [
-              -59.03,
-              16.75
+              -59.12,
+              16.55
             ],
             "to": [
-              -58.36,
-              1.04
+              -58.14,
+              2.03
             ],
-            "startMs": 104044,
-            "endMs": 115692,
+            "startMs": 104890,
+            "endMs": 117018,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones10",
+            "clip": "A_RobHayes_RobCubanThrones10",
+            "startMs": 103560,
+            "endMs": 115565,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -825,45 +683,37 @@
       "energy": 0.73,
       "performer": {
         "at": [
-          -58.36,
-          1.04
+          -58.14,
+          2.03
         ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
-        "routine": [
-          {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
-            "startMs": 115565,
-            "endMs": 121556,
-            "rate": 0.8015,
-            "offsetS": 4.8
-          },
-          {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
-            "startMs": 121556,
-            "endMs": 127547,
-            "rate": 0.8905,
-            "offsetS": 0.0
-          }
-        ],
         "path": [
           {
             "from": [
-              -58.36,
-              1.04
+              -58.14,
+              2.03
             ],
             "to": [
-              -59.03,
-              -15.77
+              -58.44,
+              -15.69
             ],
-            "startMs": 115692,
-            "endMs": 128153,
+            "startMs": 117018,
+            "endMs": 131787,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones11",
+            "clip": "A_RobHayes_RobCubanThrones11",
+            "startMs": 115565,
+            "endMs": 127547,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -884,11 +734,11 @@
             "offsetS": 2.467
           },
           {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
+            "move": "HipHopGroove",
+            "clip": "A_RobHayes_HipHopGroove",
             "startMs": 121556,
             "endMs": 127547,
-            "rate": 1.1131,
+            "rate": 0.8015,
             "offsetS": 0.0
           }
         ]
@@ -902,8 +752,8 @@
       "energy": 0.92,
       "performer": {
         "at": [
-          -59.03,
-          -15.77
+          -58.44,
+          -15.69
         ],
         "facing": "audience",
         "moves": [
@@ -912,17 +762,27 @@
         "path": [
           {
             "from": [
-              -59.03,
-              -15.77
+              -58.44,
+              -15.69
             ],
             "to": [
-              -58.8,
-              -3.81
+              -58.95,
+              -0.69
             ],
-            "startMs": 128153,
-            "endMs": 137014,
+            "startMs": 131787,
+            "endMs": 144294,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones12",
+            "clip": "A_RobHayes_RobCubanThrones12",
+            "startMs": 127547,
+            "endMs": 139551,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -954,19 +814,19 @@
             "offsetS": 0.0
           },
           {
-            "move": "ExcitedHype",
-            "clip": "A_RobHayes_ExcitedHype",
+            "move": "HipHopHit",
+            "clip": "A_RobHayes_HipHopHit",
             "startMs": 133549,
             "endMs": 136550,
-            "rate": 0.8905,
+            "rate": 1.1131,
             "offsetS": 0.0
           },
           {
-            "move": "Shuffle",
-            "clip": "A_RobHayes_Shuffle",
+            "move": "HipHopArms",
+            "clip": "A_RobHayes_HipHopArms",
             "startMs": 136550,
             "endMs": 139551,
-            "rate": 0.846,
+            "rate": 1.1131,
             "offsetS": 0.0
           }
         ]
@@ -980,61 +840,37 @@
       "energy": 1.0,
       "performer": {
         "at": [
-          -58.8,
-          -3.81
+          -58.95,
+          -0.69
         ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
-        "routine": [
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 139551,
-            "endMs": 142523,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 142523,
-            "endMs": 145496,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 145496,
-            "endMs": 148468,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 148468,
-            "endMs": 151440,
-            "rate": 1.0,
-            "offsetS": 0.0
-          }
-        ],
         "path": [
           {
             "from": [
-              -58.8,
-              -3.81
+              -58.95,
+              -0.69
             ],
             "to": [
-              -58.0,
-              11.5
+              -58.52,
+              15.67
             ],
-            "startMs": 139551,
-            "endMs": 150907,
+            "startMs": 144294,
+            "endMs": 157932,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones13",
+            "clip": "A_RobHayes_RobCubanThrones13",
+            "startMs": 139551,
+            "endMs": 151440,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -1050,33 +886,9 @@
         ],
         "routine": [
           {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
+            "move": "RobCubanThrones13",
+            "clip": "A_RobHayes_RobCubanThrones13",
             "startMs": 139551,
-            "endMs": 142523,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 142523,
-            "endMs": 145496,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 145496,
-            "endMs": 148468,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 148468,
             "endMs": 151440,
             "rate": 1.0,
             "offsetS": 0.0
@@ -1092,8 +904,8 @@
       "energy": 0.79,
       "performer": {
         "at": [
-          -58.0,
-          11.5
+          -58.52,
+          15.67
         ],
         "facing": "audience",
         "moves": [
@@ -1102,17 +914,27 @@
         "path": [
           {
             "from": [
-              -58.0,
-              11.5
+              -58.52,
+              15.67
             ],
             "to": [
-              -58.72,
-              0.85
+              -59.23,
+              -0.65
             ],
-            "startMs": 151440,
-            "endMs": 159347,
+            "startMs": 157932,
+            "endMs": 171545,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones14",
+            "clip": "A_RobHayes_RobCubanThrones14",
+            "startMs": 151440,
+            "endMs": 163189,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -1136,11 +958,11 @@
             "offsetS": 3.7
           },
           {
-            "move": "ArmsWave",
-            "clip": "A_RobHayes_ArmsWave",
+            "move": "HipHopStep",
+            "clip": "A_RobHayes_HipHopStep",
             "startMs": 157314,
             "endMs": 163189,
-            "rate": 0.8906,
+            "rate": 0.8015,
             "offsetS": 0.0
           }
         ]
@@ -1154,61 +976,37 @@
       "energy": 0.93,
       "performer": {
         "at": [
-          -58.72,
-          0.85
+          -59.23,
+          -0.65
         ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
-        "routine": [
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 163189,
-            "endMs": 166190,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 166190,
-            "endMs": 169192,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 169192,
-            "endMs": 172193,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 172193,
-            "endMs": 175194,
-            "rate": 1.0,
-            "offsetS": 4.458
-          }
-        ],
         "path": [
           {
             "from": [
-              -58.72,
-              0.85
+              -59.23,
+              -0.65
             ],
             "to": [
-              -58.35,
-              -13.86
+              -59.03,
+              -14.19
             ],
-            "startMs": 163189,
-            "endMs": 174089,
+            "startMs": 171545,
+            "endMs": 182829,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones15",
+            "clip": "A_RobHayes_RobCubanThrones15",
+            "startMs": 163189,
+            "endMs": 175194,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -1224,36 +1022,12 @@
         ],
         "routine": [
           {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
+            "move": "RobCubanThrones15",
+            "clip": "A_RobHayes_RobCubanThrones15",
             "startMs": 163189,
-            "endMs": 166190,
-            "rate": 1.0,
-            "offsetS": 4.458
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 166190,
-            "endMs": 169192,
-            "rate": 1.0,
-            "offsetS": 8.917
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 169192,
-            "endMs": 172193,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobHookCubanThrones",
-            "clip": "A_RobHayes_RobHookCubanThrones",
-            "startMs": 172193,
             "endMs": 175194,
             "rate": 1.0,
-            "offsetS": 4.458
+            "offsetS": 0.0
           }
         ]
       }
@@ -1266,8 +1040,8 @@
       "energy": 0.75,
       "performer": {
         "at": [
-          -58.35,
-          -13.86
+          -59.03,
+          -14.19
         ],
         "facing": "audience",
         "moves": [
@@ -1277,17 +1051,27 @@
         "path": [
           {
             "from": [
-              -58.35,
-              -13.86
+              -59.03,
+              -14.19
             ],
             "to": [
-              -58.47,
-              1.26
+              -59.7,
+              0.51
             ],
-            "startMs": 175194,
-            "endMs": 186394,
+            "startMs": 182829,
+            "endMs": 195092,
             "style": "walk",
             "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobCubanThrones16",
+            "clip": "A_RobHayes_RobCubanThrones16",
+            "startMs": 175194,
+            "endMs": 192450,
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       }

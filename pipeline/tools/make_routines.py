@@ -268,16 +268,15 @@ def main():
             if d and d.get("count"):
                 d.pop("routine", None)
                 fd = first_dance(d.get("moves"), moves, cm, True)
-                if fd:
-                    # the artist's own captured moves are theirs alone, except on the hooks, where the dancers
-                    # mirror the artist move for move
-                    own = any(p["move"] in picker.reserved for p in perf.get("routine", []))
-                    mirror = sec.get("label") in UNISON and (not own or sec.get("label") == "chorus")
-                    if mirror and perf.get("routine"):
-                        d["routine"] = [dict(p) for p in perf["routine"]]
-                    else:
-                        d["routine"] = routine(sec, fd, picker, styles, beat, their_uses,
-                                               sig and not hook_move_used, True, bar_ms, avoid)
+                # the artist's own captured moves are theirs alone, except on the hooks, where the dancers
+                # mirror the artist move for move
+                own = any(p["move"] in picker.reserved for p in perf.get("routine", []))
+                mirror = sec.get("label") in UNISON and (not own or sec.get("label") == "chorus")
+                if mirror and perf.get("routine"):
+                    d["routine"] = [dict(p) for p in perf["routine"]]
+                elif fd:
+                    d["routine"] = routine(sec, fd, picker, styles, beat, their_uses,
+                                           sig and not hook_move_used, True, bar_ms, avoid)
             hr = " ".join(p["move"] for p in perf.get("routine", [])) or "-"
             dr = " ".join(p["move"] for p in (d or {}).get("routine", [])) or "-"
             used_all |= {p["move"] for p in perf.get("routine", [])} | {p["move"] for p in (d or {}).get("routine", [])}

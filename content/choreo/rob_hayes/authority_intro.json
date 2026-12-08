@@ -40,7 +40,7 @@
               -1.48
             ],
             "startMs": 2800,
-            "endMs": 5400,
+            "endMs": 5725,
             "style": "walk",
             "own": true
           },
@@ -54,7 +54,7 @@
               0.78
             ],
             "startMs": 8400,
-            "endMs": 10346,
+            "endMs": 10589,
             "style": "walk",
             "own": true
           }
@@ -100,7 +100,7 @@
               -0.87
             ],
             "startMs": 11600,
-            "endMs": 12877,
+            "endMs": 13037,
             "style": "walk",
             "own": true
           },
@@ -114,7 +114,7 @@
               0.76
             ],
             "startMs": 26800,
-            "endMs": 28103,
+            "endMs": 28265,
             "style": "walk",
             "own": true
           },
@@ -128,7 +128,7 @@
               0.04
             ],
             "startMs": 28500,
-            "endMs": 29800,
+            "endMs": 29962,
             "style": "walk",
             "own": true
           },
@@ -142,7 +142,7 @@
               -0.16
             ],
             "startMs": 30300,
-            "endMs": 31627,
+            "endMs": 31793,
             "style": "walk",
             "own": true
           }
@@ -188,7 +188,7 @@
               -15.27
             ],
             "startMs": 32531,
-            "endMs": 43724,
+            "endMs": 45123,
             "style": "walk",
             "own": true
           },
@@ -202,7 +202,7 @@
               -11.98
             ],
             "startMs": 47400,
-            "endMs": 49905,
+            "endMs": 50100,
             "style": "walk",
             "own": true
           },
@@ -212,8 +212,8 @@
               -11.98
             ],
             "to": [
-              -58.33,
-              -15.74
+              -58.38,
+              -15.32
             ],
             "startMs": 50100,
             "endMs": 52100,
@@ -244,8 +244,8 @@
       "energy": 0.92,
       "performer": {
         "at": [
-          -58.33,
-          -15.74
+          -58.38,
+          -15.32
         ],
         "facing": "audience",
         "moves": [
@@ -254,15 +254,15 @@
         "path": [
           {
             "from": [
-              -58.33,
-              -15.74
+              -58.38,
+              -15.32
             ],
             "to": [
               -54.5,
               0.0
             ],
             "startMs": 55077,
-            "endMs": 67076,
+            "endMs": 68247,
             "style": "walk",
             "own": true
           },
@@ -272,11 +272,11 @@
               0.0
             ],
             "to": [
-              8.15,
-              1.06
+              8.3,
+              1.52
             ],
-            "startMs": 67076,
-            "endMs": 82741,
+            "startMs": 68247,
+            "endMs": 92408,
             "style": "run",
             "own": true
           }
@@ -304,8 +304,8 @@
       "energy": 0.92,
       "performer": {
         "at": [
-          8.15,
-          1.06
+          8.3,
+          1.52
         ],
         "facing": "audience",
         "moves": [
@@ -339,21 +339,21 @@
         ],
         "notes": "Struts to the downstage edge on the hook.",
         "at": [
-          8.15,
-          1.06
+          8.3,
+          1.52
         ],
         "path": [
           {
             "from": [
-              8.15,
-              1.06
+              8.3,
+              1.52
             ],
             "to": [
               7.77,
               -1.18
             ],
             "startMs": 100300,
-            "endMs": 101983,
+            "endMs": 102593,
             "style": "walk",
             "own": true
           },
@@ -367,7 +367,7 @@
               -0.83
             ],
             "startMs": 112800,
-            "endMs": 114253,
+            "endMs": 114435,
             "style": "walk",
             "own": true
           },
@@ -381,7 +381,7 @@
               2.4
             ],
             "startMs": 115500,
-            "endMs": 118232,
+            "endMs": 118573,
             "style": "walk",
             "own": true
           },
@@ -395,7 +395,7 @@
               -1.13
             ],
             "startMs": 119200,
-            "endMs": 121825,
+            "endMs": 122153,
             "style": "walk",
             "own": true
           }
@@ -441,7 +441,7 @@
               0.55
             ],
             "startMs": 125500,
-            "endMs": 126812,
+            "endMs": 126976,
             "style": "walk",
             "own": true
           },
@@ -455,7 +455,7 @@
               -0.67
             ],
             "startMs": 130500,
-            "endMs": 131831,
+            "endMs": 131998,
             "style": "walk",
             "own": true
           },
@@ -469,7 +469,7 @@
               0.93
             ],
             "startMs": 133000,
-            "endMs": 134909,
+            "endMs": 135147,
             "style": "walk",
             "own": true
           },
@@ -483,7 +483,7 @@
               -0.92
             ],
             "startMs": 139800,
-            "endMs": 141171,
+            "endMs": 141342,
             "style": "walk",
             "own": true
           },
@@ -497,7 +497,7 @@
               1.32
             ],
             "startMs": 143100,
-            "endMs": 144809,
+            "endMs": 145022,
             "style": "walk",
             "own": true
           }
@@ -569,8 +569,8 @@
               1.32
             ],
             "to": [
-              7.27,
-              -0.8
+              7.29,
+              -0.76
             ],
             "startMs": 169000,
             "endMs": 170400,
@@ -601,8 +601,8 @@
       "energy": 0.94,
       "performer": {
         "at": [
-          7.27,
-          -0.8
+          7.29,
+          -0.76
         ],
         "facing": "audience",
         "moves": [
@@ -611,15 +611,15 @@
         "path": [
           {
             "from": [
-              7.27,
-              -0.8
+              7.29,
+              -0.76
             ],
             "to": [
               1.5,
               0.0
             ],
             "startMs": 189939,
-            "endMs": 194254,
+            "endMs": 194805,
             "style": "walk",
             "own": true
           },
@@ -632,23 +632,9 @@
               -54.5,
               0.0
             ],
-            "startMs": 194254,
-            "endMs": 208254,
+            "startMs": 194805,
+            "endMs": 216344,
             "style": "run",
-            "own": true
-          },
-          {
-            "from": [
-              -54.5,
-              0.0
-            ],
-            "to": [
-              -59.36,
-              2.19
-            ],
-            "startMs": 210800,
-            "endMs": 214749,
-            "style": "walk",
             "own": true
           }
         ],
@@ -675,8 +661,8 @@
       "energy": 0.45,
       "performer": {
         "at": [
-          -59.36,
-          2.19
+          -54.5,
+          0.0
         ],
         "facing": "audience",
         "moves": [
@@ -686,26 +672,26 @@
         "path": [
           {
             "from": [
-              -59.36,
-              2.19
+              -54.5,
+              0.0
             ],
             "to": [
-              -58.53,
-              -11.26
+              -56.88,
+              -15.11
             ],
-            "startMs": 214749,
-            "endMs": 224731,
+            "startMs": 216344,
+            "endMs": 229091,
             "style": "walk",
             "own": true
           },
           {
             "from": [
-              -58.53,
-              -11.26
+              -56.88,
+              -15.11
             ],
             "to": [
-              -58.25,
-              -15.6
+              -58.12,
+              -17.7
             ],
             "startMs": 230000,
             "endMs": 232300,
@@ -714,15 +700,29 @@
           },
           {
             "from": [
-              -58.25,
-              -15.6
+              -58.12,
+              -17.7
+            ],
+            "to": [
+              -59.3,
+              -14.78
+            ],
+            "startMs": 232300,
+            "endMs": 234400,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.3,
+              -14.78
             ],
             "to": [
               -58.26,
               -19.07
             ],
             "startMs": 234400,
-            "endMs": 236970,
+            "endMs": 237500,
             "style": "walk",
             "own": true
           },
@@ -736,7 +736,7 @@
               -12.83
             ],
             "startMs": 237500,
-            "endMs": 242141,
+            "endMs": 242721,
             "style": "walk",
             "own": true
           }

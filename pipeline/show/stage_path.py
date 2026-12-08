@@ -30,9 +30,9 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 HZ = 10.0
-WALK_MAX, RUN_MAX = 2.4, 6.0  # stage m/s: above WALK_MAX a crossing is a run; never faster than RUN_MAX
-WALK_PACE, RUN_PACE = 1.2, 4.0  # his stage pace walking (a mic-in-hand strut) and running, m/s
-RUN_ROOM = 1.3  # room m/s above which he was running in the video
+WALK_MAX, RUN_MAX = 1.9, 4.0  # stage m/s: above WALK_MAX a crossing is a run; never faster than RUN_MAX
+WALK_PACE, RUN_PACE = 1.2, 2.6  # his stage pace walking (a mic-in-hand strut) and running, m/s
+RUN_ROOM = 1.0  # room m/s above which he was running in the video
 MIN_STAGE_M = 1.5  # crossings shorter than this on the stage are left out (he plays where he stands)
 
 

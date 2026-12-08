@@ -8,7 +8,10 @@
   "showJob": "set",
   "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
   "credits": [],
-  "clips": {},
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
   "sections": [
     {
       "label": "intro",
@@ -17,12 +20,55 @@
       "bars": 4,
       "energy": 0.1,
       "performer": {
-        "at": "center",
+        "at": [
+          -57.9,
+          3.38
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Still silhouette while the track builds."
+        "notes": "Still silhouette while the track builds.",
+        "path": [
+          {
+            "from": [
+              -57.9,
+              3.38
+            ],
+            "to": [
+              -59.24,
+              -0.75
+            ],
+            "startMs": 500,
+            "endMs": 3900,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.24,
+              -0.75
+            ],
+            "to": [
+              -58.59,
+              -3.05
+            ],
+            "startMs": 3900,
+            "endMs": 5892,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobSilkBalconyConfessions01",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions01",
+            "startMs": 0,
+            "endMs": 7453,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "cues": [
         "no lasers"
@@ -35,26 +81,65 @@
       "bars": 8,
       "energy": 0.63,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.59,
+          -3.05
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
-        "routine": [
+        "path": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
-            "startMs": 7453,
-            "endMs": 15313,
-            "rate": 1.22,
-            "offsetS": 0.0
+            "from": [
+              -58.59,
+              -3.05
+            ],
+            "to": [
+              -59.25,
+              1.57
+            ],
+            "startMs": 10600,
+            "endMs": 14489,
+            "style": "walk",
+            "own": true
           },
           {
-            "move": "HipHopArms",
-            "clip": "A_RobHayes_HipHopArms",
-            "startMs": 15313,
+            "from": [
+              -59.25,
+              1.57
+            ],
+            "to": [
+              -57.66,
+              0.46
+            ],
+            "startMs": 14700,
+            "endMs": 16316,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.66,
+              0.46
+            ],
+            "to": [
+              -59.78,
+              0.08
+            ],
+            "startMs": 20300,
+            "endMs": 22095,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobSilkBalconyConfessions02",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions02",
+            "startMs": 7453,
             "endMs": 23173,
-            "rate": 0.8472,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -70,24 +155,35 @@
       "bars": 8,
       "energy": 0.75,
       "performer": {
-        "at": "center",
+        "at": [
+          -59.78,
+          0.08
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -59.78,
+              0.08
+            ],
+            "to": [
+              -59.95,
+              -15.65
+            ],
+            "startMs": 23173,
+            "endMs": 36282,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobSilkBalconyConfessions03",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions03",
             "startMs": 23173,
-            "endMs": 31033,
-            "rate": 1.22,
-            "offsetS": 0.6
-          },
-          {
-            "move": "FistPump",
-            "clip": "A_RobHayes_FistPump",
-            "startMs": 31033,
             "endMs": 38893,
             "rate": 1.0,
             "offsetS": 0.0
@@ -105,24 +201,35 @@
       "bars": 8,
       "energy": 0.52,
       "performer": {
-        "at": "center",
+        "at": [
+          -59.95,
+          -15.65
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -59.95,
+              -15.65
+            ],
+            "to": [
+              -58.64,
+              2.75
+            ],
+            "startMs": 38893,
+            "endMs": 54265,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobSilkBalconyConfessions04",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions04",
             "startMs": 38893,
-            "endMs": 46776,
-            "rate": 1.22,
-            "offsetS": 1.2
-          },
-          {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
-            "startMs": 46776,
             "endMs": 54659,
             "rate": 1.0,
             "offsetS": 0.0
@@ -140,24 +247,35 @@
       "bars": 8,
       "energy": 0.76,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.64,
+          2.75
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -58.64,
+              2.75
+            ],
+            "to": [
+              -58.85,
+              19.14
+            ],
+            "startMs": 54659,
+            "endMs": 68318,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobSilkBalconyConfessions05",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions05",
             "startMs": 54659,
-            "endMs": 62519,
-            "rate": 1.22,
-            "offsetS": 1.8
-          },
-          {
-            "move": "ExcitedHype",
-            "clip": "A_RobHayes_ExcitedHype",
-            "startMs": 62519,
             "endMs": 70379,
             "rate": 1.0,
             "offsetS": 0.0
@@ -175,24 +293,35 @@
       "bars": 8,
       "energy": 0.78,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.85,
+          19.14
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -58.85,
+              19.14
+            ],
+            "to": [
+              -58.62,
+              0.64
+            ],
+            "startMs": 70379,
+            "endMs": 85797,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobSilkBalconyConfessions06",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions06",
             "startMs": 70379,
-            "endMs": 78250,
-            "rate": 1.22,
-            "offsetS": 2.4
-          },
-          {
-            "move": "HappyBounce",
-            "clip": "A_RobHayes_HappyBounce",
-            "startMs": 78250,
             "endMs": 86122,
             "rate": 1.0,
             "offsetS": 0.0
@@ -210,10 +339,53 @@
       "bars": 8,
       "energy": 0.57,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.62,
+          0.64
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -58.62,
+              0.64
+            ],
+            "to": [
+              -58.71,
+              -11.33
+            ],
+            "startMs": 86122,
+            "endMs": 96097,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.71,
+              -11.33
+            ],
+            "to": [
+              -58.01,
+              -17.34
+            ],
+            "startMs": 98000,
+            "endMs": 101600,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobSilkBalconyConfessions07",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions07",
+            "startMs": 86122,
+            "endMs": 101889,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
         ]
       },
       "cues": [
@@ -253,10 +425,39 @@
       "bars": 8,
       "energy": 0.79,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.01,
+          -17.34
+        ],
         "facing": "audience",
         "moves": [
           "PopRoutine"
+        ],
+        "path": [
+          {
+            "from": [
+              -58.01,
+              -17.34
+            ],
+            "to": [
+              -57.8,
+              -3.21
+            ],
+            "startMs": 101889,
+            "endMs": 113665,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobSilkBalconyConfessions08",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions08",
+            "startMs": 101889,
+            "endMs": 117609,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
         ]
       },
       "cues": [
@@ -268,6 +469,16 @@
         "at": "center",
         "moves": [
           "PopRoutine"
+        ],
+        "routine": [
+          {
+            "move": "RobSilkBalconyConfessions08",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions08",
+            "startMs": 101889,
+            "endMs": 117609,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
         ]
       }
     },
@@ -278,50 +489,39 @@
       "bars": 8,
       "energy": 1.0,
       "performer": {
-        "travel": {
-          "from": "center",
-          "to": "downstage",
-          "style": "strut",
-          "startMs": 117609,
-          "endMs": 121543
-        },
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
         "notes": "Struts to the downstage edge on the hook.",
+        "at": [
+          -57.8,
+          -3.21
+        ],
+        "path": [
+          {
+            "from": [
+              -57.8,
+              -3.21
+            ],
+            "to": [
+              -58.14,
+              13.6
+            ],
+            "startMs": 117609,
+            "endMs": 131620,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
+            "move": "RobSilkBalconyConfessions09",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions09",
             "startMs": 117609,
-            "endMs": 121545,
-            "rate": 0.9915,
-            "offsetS": 0.013
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 121545,
-            "endMs": 125480,
-            "rate": 0.9915,
-            "offsetS": 3.914
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 125480,
-            "endMs": 129416,
-            "rate": 0.9915,
-            "offsetS": 0.013
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 129416,
             "endMs": 133352,
-            "rate": 0.9915,
-            "offsetS": 3.914
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -337,36 +537,12 @@
         ],
         "routine": [
           {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
+            "move": "RobSilkBalconyConfessions09",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions09",
             "startMs": 117609,
-            "endMs": 121545,
-            "rate": 0.9915,
-            "offsetS": 0.013
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 121545,
-            "endMs": 125480,
-            "rate": 0.9915,
-            "offsetS": 3.914
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 125480,
-            "endMs": 129416,
-            "rate": 0.9915,
-            "offsetS": 0.013
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 129416,
             "endMs": 133352,
-            "rate": 0.9915,
-            "offsetS": 3.914
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       }
@@ -378,27 +554,38 @@
       "bars": 4,
       "energy": 0.85,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.14,
+          13.6
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
+        "path": [
+          {
+            "from": [
+              -58.14,
+              13.6
+            ],
+            "to": [
+              -58.75,
+              -2.31
+            ],
+            "startMs": 133352,
+            "endMs": 146620,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
+            "move": "RobSilkBalconyConfessions10",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions10",
             "startMs": 133352,
-            "endMs": 137726,
-            "rate": 0.9915,
-            "offsetS": 0.013
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 137726,
             "endMs": 142100,
-            "rate": 0.9915,
-            "offsetS": 0.013
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -414,24 +601,21 @@
         ],
         "routine": [
           {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
+            "move": "RobSilkBalconyConfessions10",
+            "clip": "A_RobHayes_RobSilkBalconyConfessions10",
             "startMs": 133352,
-            "endMs": 137726,
-            "rate": 0.9915,
-            "offsetS": 0.013
-          },
-          {
-            "move": "RobHookSilkBalconyConfessions",
-            "clip": "A_RobHayes_RobHookSilkBalconyConfessions",
-            "startMs": 137726,
             "endMs": 142100,
-            "rate": 0.9915,
-            "offsetS": 0.013
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       }
     }
   ],
-  "lips": "A_RobHayes_Lips_SilkBalconyConfessions"
+  "lips": "A_RobHayes_Lips_SilkBalconyConfessions",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "scaleAcross": 4.0,
+    "bStage": null
+  }
 }

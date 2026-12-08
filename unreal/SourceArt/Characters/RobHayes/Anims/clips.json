@@ -419,6 +419,300 @@
     "speed_mps": 0.102,
     "stride_m": 1.936
   },
+  "A_RobHayes_RobBlackEden01": {
+    "beat_s": 0.6667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      510
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 16.967,
+    "source": "Rob Hayes performance video (his own), black_eden intro",
+    "speed_mps": 0.115,
+    "stride_m": 1.958
+  },
+  "A_RobHayes_RobBlackEden02": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      599
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.933,
+    "source": "Rob Hayes performance video (his own), black_eden verse",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_RobHayes_RobBlackEden03": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      605
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.133,
+    "source": "Rob Hayes performance video (his own), black_eden verse",
+    "speed_mps": 0.015,
+    "stride_m": 0.301
+  },
+  "A_RobHayes_RobBlackEden04": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      606
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.167,
+    "source": "Rob Hayes performance video (his own), black_eden prechorus",
+    "speed_mps": 0.012,
+    "stride_m": 0.252
+  },
+  "A_RobHayes_RobBlackEden05": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      602
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.033,
+    "source": "Rob Hayes performance video (his own), black_eden chorus",
+    "speed_mps": 0.01,
+    "stride_m": 0.199
+  },
+  "A_RobHayes_RobBlackEden06": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      594
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.767,
+    "source": "Rob Hayes performance video (his own), black_eden chorus",
+    "speed_mps": 0.026,
+    "stride_m": 0.519
+  },
+  "A_RobHayes_RobBlackEden07": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      604
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.1,
+    "source": "Rob Hayes performance video (his own), black_eden breakdown",
+    "speed_mps": 0.009,
+    "stride_m": 0.187
+  },
+  "A_RobHayes_RobBlackEden08": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      592
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.7,
+    "source": "Rob Hayes performance video (his own), black_eden chorus",
+    "speed_mps": 0.01,
+    "stride_m": 0.2
+  },
+  "A_RobHayes_RobBlackEden09": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      599
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.933,
+    "source": "Rob Hayes performance video (his own), black_eden chorus",
+    "speed_mps": 0.024,
+    "stride_m": 0.472
+  },
+  "A_RobHayes_RobBlackEden10": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      591
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.667,
+    "source": "Rob Hayes performance video (his own), black_eden verse",
+    "speed_mps": 0.005,
+    "stride_m": 0.094
+  },
+  "A_RobHayes_RobBlackEden11": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      701
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 23.333,
+    "source": "Rob Hayes performance video (his own), black_eden outro",
+    "speed_mps": 0.019,
+    "stride_m": 0.452
+  },
+  "A_RobHayes_RobControl01": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      219
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 7.267,
+    "source": "Rob Hayes performance video (his own), control intro",
+    "speed_mps": 0.324,
+    "stride_m": 2.355
+  },
+  "A_RobHayes_RobControl02": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      461
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.333,
+    "source": "Rob Hayes performance video (his own), control verse",
+    "speed_mps": 0.013,
+    "stride_m": 0.2
+  },
+  "A_RobHayes_RobControl03": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      464
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.433,
+    "source": "Rob Hayes performance video (his own), control prechorus",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_RobHayes_RobControl04": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      461
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.333,
+    "source": "Rob Hayes performance video (his own), control chorus",
+    "speed_mps": 0.111,
+    "stride_m": 1.706
+  },
+  "A_RobHayes_RobControl05": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      463
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.4,
+    "source": "Rob Hayes performance video (his own), control chorus",
+    "speed_mps": 0.042,
+    "stride_m": 0.646
+  },
+  "A_RobHayes_RobControl06": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      462
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.367,
+    "source": "Rob Hayes performance video (his own), control verse",
+    "speed_mps": 0.014,
+    "stride_m": 0.216
+  },
+  "A_RobHayes_RobControl07": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      454
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.1,
+    "source": "Rob Hayes performance video (his own), control verse",
+    "speed_mps": 0.025,
+    "stride_m": 0.376
+  },
+  "A_RobHayes_RobControl08": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), control prechorus",
+    "speed_mps": 0.054,
+    "stride_m": 0.844
+  },
+  "A_RobHayes_RobControl09": {
+    "beat_s": 0.9333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      460
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.3,
+    "source": "Rob Hayes performance video (his own), control chorus",
+    "speed_mps": 0.057,
+    "stride_m": 0.874
+  },
+  "A_RobHayes_RobControl10": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      348
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 11.567,
+    "source": "Rob Hayes performance video (his own), control outro",
+    "speed_mps": 0.141,
+    "stride_m": 1.633
+  },
   "A_RobHayes_RobCubanThrones01": {
     "beat_s": 0.7667,
     "fps": 30.0,
@@ -643,6 +937,90 @@
     "speed_mps": 0.034,
     "stride_m": 0.584
   },
+  "A_RobHayes_RobFirstLoveMe01": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      643
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 21.4,
+    "source": "Rob Hayes performance video (his own), first_love_me intro",
+    "speed_mps": 0.086,
+    "stride_m": 1.842
+  },
+  "A_RobHayes_RobFirstLoveMe02": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      640
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 21.3,
+    "source": "Rob Hayes performance video (his own), first_love_me chorus",
+    "speed_mps": 0.01,
+    "stride_m": 0.217
+  },
+  "A_RobHayes_RobFirstLoveMe03": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      640
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 21.3,
+    "source": "Rob Hayes performance video (his own), first_love_me prechorus",
+    "speed_mps": 0.026,
+    "stride_m": 0.559
+  },
+  "A_RobHayes_RobFirstLoveMe04": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      635
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 21.133,
+    "source": "Rob Hayes performance video (his own), first_love_me chorus",
+    "speed_mps": 0.043,
+    "stride_m": 0.905
+  },
+  "A_RobHayes_RobFirstLoveMe05": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      560
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 18.633,
+    "source": "Rob Hayes performance video (his own), first_love_me outro",
+    "speed_mps": 0.019,
+    "stride_m": 0.355
+  },
+  "A_RobHayes_RobFirstLoveMe06": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      740
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 24.633,
+    "source": "Rob Hayes performance video (his own), first_love_me outro",
+    "speed_mps": 0.024,
+    "stride_m": 0.597
+  },
   "A_RobHayes_RobHookAuthorityIntro": {
     "beat0_s": 0.056,
     "beat_s": 0.3483,
@@ -851,6 +1229,510 @@
     "speed_mps": 0.024,
     "stride_m": 0.244
   },
+  "A_RobHayes_RobInvincible8th01": {
+    "beat_s": 0.8,
+    "fps": 30.0,
+    "frames": [
+      1,
+      222
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 7.367,
+    "source": "Rob Hayes performance video (his own), invincible_8th intro",
+    "speed_mps": 0.252,
+    "stride_m": 1.857
+  },
+  "A_RobHayes_RobInvincible8th02": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), invincible_8th prechorus",
+    "speed_mps": 0.023,
+    "stride_m": 0.364
+  },
+  "A_RobHayes_RobInvincible8th03": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      462
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.367,
+    "source": "Rob Hayes performance video (his own), invincible_8th chorus",
+    "speed_mps": 0.055,
+    "stride_m": 0.842
+  },
+  "A_RobHayes_RobInvincible8th04": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      461
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.333,
+    "source": "Rob Hayes performance video (his own), invincible_8th prechorus",
+    "speed_mps": 0.044,
+    "stride_m": 0.676
+  },
+  "A_RobHayes_RobInvincible8th05": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      461
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.333,
+    "source": "Rob Hayes performance video (his own), invincible_8th chorus",
+    "speed_mps": 0.05,
+    "stride_m": 0.773
+  },
+  "A_RobHayes_RobInvincible8th06": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      462
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.367,
+    "source": "Rob Hayes performance video (his own), invincible_8th prechorus",
+    "speed_mps": 0.029,
+    "stride_m": 0.449
+  },
+  "A_RobHayes_RobInvincible8th07": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      460
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.3,
+    "source": "Rob Hayes performance video (his own), invincible_8th chorus",
+    "speed_mps": 0.057,
+    "stride_m": 0.876
+  },
+  "A_RobHayes_RobInvincible8th08": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      461
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.333,
+    "source": "Rob Hayes performance video (his own), invincible_8th prechorus",
+    "speed_mps": 0.041,
+    "stride_m": 0.624
+  },
+  "A_RobHayes_RobInvincible8th09": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      462
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.367,
+    "source": "Rob Hayes performance video (his own), invincible_8th chorus",
+    "speed_mps": 0.102,
+    "stride_m": 1.57
+  },
+  "A_RobHayes_RobInvincible8th10": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      461
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.333,
+    "source": "Rob Hayes performance video (his own), invincible_8th prechorus",
+    "speed_mps": 0.084,
+    "stride_m": 1.28
+  },
+  "A_RobHayes_RobInvincible8th11": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      460
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.3,
+    "source": "Rob Hayes performance video (his own), invincible_8th chorus",
+    "speed_mps": 0.026,
+    "stride_m": 0.395
+  },
+  "A_RobHayes_RobInvincible8th12": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      464
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.433,
+    "source": "Rob Hayes performance video (his own), invincible_8th verse",
+    "speed_mps": 0.024,
+    "stride_m": 0.375
+  },
+  "A_RobHayes_RobInvincible8th13": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      460
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.3,
+    "source": "Rob Hayes performance video (his own), invincible_8th verse",
+    "speed_mps": 0.043,
+    "stride_m": 0.652
+  },
+  "A_RobHayes_RobInvincible8th14": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      460
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.3,
+    "source": "Rob Hayes performance video (his own), invincible_8th breakdown",
+    "speed_mps": 0.032,
+    "stride_m": 0.485
+  },
+  "A_RobHayes_RobInvincible8th15": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      246
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 8.167,
+    "source": "Rob Hayes performance video (his own), invincible_8th outro",
+    "speed_mps": 0.053,
+    "stride_m": 0.431
+  },
+  "A_RobHayes_RobKingMaker01": {
+    "beat_s": 0.6667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      292
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 9.7,
+    "source": "Rob Hayes performance video (his own), kingmaker intro",
+    "speed_mps": 0.208,
+    "stride_m": 2.015
+  },
+  "A_RobHayes_RobKingMaker02": {
+    "beat_s": 0.6667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      621
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.667,
+    "source": "Rob Hayes performance video (his own), kingmaker verse",
+    "speed_mps": 0.029,
+    "stride_m": 0.594
+  },
+  "A_RobHayes_RobKingMaker03": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      619
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.6,
+    "source": "Rob Hayes performance video (his own), kingmaker prechorus",
+    "speed_mps": 0.02,
+    "stride_m": 0.411
+  },
+  "A_RobHayes_RobKingMaker04": {
+    "beat_s": 0.6333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      626
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.833,
+    "source": "Rob Hayes performance video (his own), kingmaker chorus",
+    "speed_mps": 0.064,
+    "stride_m": 1.34
+  },
+  "A_RobHayes_RobKingMaker05": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      614
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.433,
+    "source": "Rob Hayes performance video (his own), kingmaker verse",
+    "speed_mps": 0.051,
+    "stride_m": 1.05
+  },
+  "A_RobHayes_RobKingMaker06": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      620
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.633,
+    "source": "Rob Hayes performance video (his own), kingmaker prechorus",
+    "speed_mps": 0.048,
+    "stride_m": 0.992
+  },
+  "A_RobHayes_RobKingMaker07": {
+    "beat_s": 0.6333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      620
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.633,
+    "source": "Rob Hayes performance video (his own), kingmaker chorus",
+    "speed_mps": 0.02,
+    "stride_m": 0.408
+  },
+  "A_RobHayes_RobKingMaker08": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      621
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.667,
+    "source": "Rob Hayes performance video (his own), kingmaker chorus",
+    "speed_mps": 0.0,
+    "stride_m": 0.0
+  },
+  "A_RobHayes_RobKingMaker09": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      619
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.6,
+    "source": "Rob Hayes performance video (his own), kingmaker verse",
+    "speed_mps": 0.039,
+    "stride_m": 0.796
+  },
+  "A_RobHayes_RobKingMaker10": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      638
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 21.233,
+    "source": "Rob Hayes performance video (his own), kingmaker outro",
+    "speed_mps": 0.015,
+    "stride_m": 0.313
+  },
+  "A_RobHayes_RobLANites201": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      287
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 9.533,
+    "source": "Rob Hayes performance video (his own), la_nites_2 intro",
+    "speed_mps": 0.287,
+    "stride_m": 2.732
+  },
+  "A_RobHayes_RobLANites202": {
+    "beat_s": 1.1667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      572
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.033,
+    "source": "Rob Hayes performance video (his own), la_nites_2 chorus",
+    "speed_mps": 0.107,
+    "stride_m": 2.038
+  },
+  "A_RobHayes_RobLANites203": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      570
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 18.967,
+    "source": "Rob Hayes performance video (his own), la_nites_2 chorus",
+    "speed_mps": 0.048,
+    "stride_m": 0.911
+  },
+  "A_RobHayes_RobLANites204": {
+    "beat_s": 1.1667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      572
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.033,
+    "source": "Rob Hayes performance video (his own), la_nites_2 breakdown",
+    "speed_mps": 0.018,
+    "stride_m": 0.347
+  },
+  "A_RobHayes_RobLANites205": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      571
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.0,
+    "source": "Rob Hayes performance video (his own), la_nites_2 verse",
+    "speed_mps": 0.074,
+    "stride_m": 1.411
+  },
+  "A_RobHayes_RobLANites206": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      570
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 18.967,
+    "source": "Rob Hayes performance video (his own), la_nites_2 prechorus",
+    "speed_mps": 0.107,
+    "stride_m": 2.039
+  },
+  "A_RobHayes_RobLANites207": {
+    "beat_s": 0.5667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      572
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.033,
+    "source": "Rob Hayes performance video (his own), la_nites_2 chorus",
+    "speed_mps": 0.056,
+    "stride_m": 1.068
+  },
+  "A_RobHayes_RobLANites208": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      571
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.0,
+    "source": "Rob Hayes performance video (his own), la_nites_2 verse",
+    "speed_mps": 0.017,
+    "stride_m": 0.324
+  },
+  "A_RobHayes_RobLANites209": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      570
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 18.967,
+    "source": "Rob Hayes performance video (his own), la_nites_2 verse",
+    "speed_mps": 0.025,
+    "stride_m": 0.477
+  },
+  "A_RobHayes_RobLANites210": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      571
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.0,
+    "source": "Rob Hayes performance video (his own), la_nites_2 outro",
+    "speed_mps": 0.037,
+    "stride_m": 0.711
+  },
+  "A_RobHayes_RobLANites211": {
+    "beat_s": 1.1667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      283
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 9.4,
+    "source": "Rob Hayes performance video (his own), la_nites_2 outro",
+    "speed_mps": 0.084,
+    "stride_m": 0.794
+  },
   "A_RobHayes_RobManXChoice01": {
     "beat_s": 1.0333,
     "fps": 30.0,
@@ -991,6 +1873,20 @@
     "speed_mps": 0.174,
     "stride_m": 1.639
   },
+  "A_RobHayes_RobRun": {
+    "beat_s": 0.433,
+    "fps": 30.0,
+    "frames": [
+      1,
+      27
+    ],
+    "kind": "walk",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap), looped",
+    "seconds": 0.867,
+    "source": "Rob Hayes performance video (his own), Silk Balcony Confessions 137.1-138 s: his run across the stage, mic up",
+    "speed_mps": 1.168,
+    "stride_m": 1.012
+  },
   "A_RobHayes_RobShowMeTheMoney01": {
     "beat_s": 1.2667,
     "fps": 30.0,
@@ -1033,6 +1929,398 @@
     "speed_mps": 0.042,
     "stride_m": 0.796
   },
+  "A_RobHayes_RobShowMeTheMoney04": {
+    "beat_s": 0.9,
+    "fps": 30.0,
+    "frames": [
+      1,
+      577
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.2,
+    "source": "Rob Hayes performance video (his own), show_me_the_money prechorus",
+    "speed_mps": 0.022,
+    "stride_m": 0.415
+  },
+  "A_RobHayes_RobShowMeTheMoney05": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      577
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.2,
+    "source": "Rob Hayes performance video (his own), show_me_the_money chorus",
+    "speed_mps": 0.015,
+    "stride_m": 0.286
+  },
+  "A_RobHayes_RobShowMeTheMoney06": {
+    "beat_s": 0.6667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      576
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.167,
+    "source": "Rob Hayes performance video (his own), show_me_the_money chorus",
+    "speed_mps": 0.02,
+    "stride_m": 0.381
+  },
+  "A_RobHayes_RobShowMeTheMoney07": {
+    "beat_s": 1.2,
+    "fps": 30.0,
+    "frames": [
+      1,
+      577
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.2,
+    "source": "Rob Hayes performance video (his own), show_me_the_money prechorus",
+    "speed_mps": 0.004,
+    "stride_m": 0.077
+  },
+  "A_RobHayes_RobShowMeTheMoney08": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      576
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.167,
+    "source": "Rob Hayes performance video (his own), show_me_the_money chorus",
+    "speed_mps": 0.024,
+    "stride_m": 0.46
+  },
+  "A_RobHayes_RobShowMeTheMoney09": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      582
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.367,
+    "source": "Rob Hayes performance video (his own), show_me_the_money breakdown",
+    "speed_mps": 0.02,
+    "stride_m": 0.382
+  },
+  "A_RobHayes_RobShowMeTheMoney10": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      590
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.633,
+    "source": "Rob Hayes performance video (his own), show_me_the_money breakdown",
+    "speed_mps": 0.031,
+    "stride_m": 0.609
+  },
+  "A_RobHayes_RobShowMeTheMoney11": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      600
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.967,
+    "source": "Rob Hayes performance video (his own), show_me_the_money outro",
+    "speed_mps": 0.041,
+    "stride_m": 0.824
+  },
+  "A_RobHayes_RobSilkBalconyConfessions01": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      225
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 7.467,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions intro",
+    "speed_mps": 0.319,
+    "stride_m": 2.38
+  },
+  "A_RobHayes_RobSilkBalconyConfessions02": {
+    "beat_s": 1.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions verse",
+    "speed_mps": 0.068,
+    "stride_m": 1.075
+  },
+  "A_RobHayes_RobSilkBalconyConfessions03": {
+    "beat_s": 1.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions verse",
+    "speed_mps": 0.064,
+    "stride_m": 1.01
+  },
+  "A_RobHayes_RobSilkBalconyConfessions04": {
+    "beat_s": 0.4667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions verse",
+    "speed_mps": 0.036,
+    "stride_m": 0.572
+  },
+  "A_RobHayes_RobSilkBalconyConfessions05": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions verse",
+    "speed_mps": 0.064,
+    "stride_m": 1.007
+  },
+  "A_RobHayes_RobSilkBalconyConfessions06": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions verse",
+    "speed_mps": 0.069,
+    "stride_m": 1.093
+  },
+  "A_RobHayes_RobSilkBalconyConfessions07": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions prechorus",
+    "speed_mps": 0.132,
+    "stride_m": 2.082
+  },
+  "A_RobHayes_RobSilkBalconyConfessions08": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions chorus",
+    "speed_mps": 0.038,
+    "stride_m": 0.593
+  },
+  "A_RobHayes_RobSilkBalconyConfessions09": {
+    "beat_s": 0.9667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      473
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 15.733,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions chorus",
+    "speed_mps": 0.043,
+    "stride_m": 0.681
+  },
+  "A_RobHayes_RobSilkBalconyConfessions10": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      262
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 8.7,
+    "source": "Rob Hayes performance video (his own), silk_balcony_confessions chorus",
+    "speed_mps": 0.246,
+    "stride_m": 2.143
+  },
+  "A_RobHayes_RobThisIsIt01": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      255
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 8.467,
+    "source": "Rob Hayes performance video (his own), this_is_it intro",
+    "speed_mps": 0.267,
+    "stride_m": 2.258
+  },
+  "A_RobHayes_RobThisIsIt02": {
+    "beat_s": 1.2,
+    "fps": 30.0,
+    "frames": [
+      1,
+      574
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.1,
+    "source": "Rob Hayes performance video (his own), this_is_it verse",
+    "speed_mps": 0.055,
+    "stride_m": 1.052
+  },
+  "A_RobHayes_RobThisIsIt03": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      579
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.267,
+    "source": "Rob Hayes performance video (his own), this_is_it verse",
+    "speed_mps": 0.035,
+    "stride_m": 0.674
+  },
+  "A_RobHayes_RobThisIsIt04": {
+    "beat_s": 0.5667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      569
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 18.933,
+    "source": "Rob Hayes performance video (his own), this_is_it prechorus",
+    "speed_mps": 0.066,
+    "stride_m": 1.252
+  },
+  "A_RobHayes_RobThisIsIt05": {
+    "beat_s": 0.5667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      578
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.233,
+    "source": "Rob Hayes performance video (his own), this_is_it chorus",
+    "speed_mps": 0.013,
+    "stride_m": 0.241
+  },
+  "A_RobHayes_RobThisIsIt06": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      571
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.0,
+    "source": "Rob Hayes performance video (his own), this_is_it chorus",
+    "speed_mps": 0.061,
+    "stride_m": 1.16
+  },
+  "A_RobHayes_RobThisIsIt07": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      597
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.867,
+    "source": "Rob Hayes performance video (his own), this_is_it breakdown",
+    "speed_mps": 0.04,
+    "stride_m": 0.792
+  },
+  "A_RobHayes_RobThisIsIt08": {
+    "beat_s": 1.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      579
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.267,
+    "source": "Rob Hayes performance video (his own), this_is_it breakdown",
+    "speed_mps": 0.069,
+    "stride_m": 1.329
+  },
+  "A_RobHayes_RobThisIsIt09": {
+    "beat_s": 0.5667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      575
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.133,
+    "source": "Rob Hayes performance video (his own), this_is_it chorus",
+    "speed_mps": 0.013,
+    "stride_m": 0.244
+  },
+  "A_RobHayes_RobThisIsIt10": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      528
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 17.567,
+    "source": "Rob Hayes performance video (his own), this_is_it outro",
+    "speed_mps": 0.036,
+    "stride_m": 0.634
+  },
   "A_RobHayes_RobWalk": {
     "beat_s": 0.6,
     "fps": 30.0,
@@ -1046,6 +2334,132 @@
     "source": "Rob Hayes performance video (his own), Show me the money 24.2-25.4 s: his walk across the stage, mic up",
     "speed_mps": 0.855,
     "stride_m": 1.026
+  },
+  "A_RobHayes_RobWorkForMore01": {
+    "beat_s": 0.6667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      305
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 10.133,
+    "source": "Rob Hayes performance video (his own), work_for_more intro",
+    "speed_mps": 0.101,
+    "stride_m": 1.026
+  },
+  "A_RobHayes_RobWorkForMore02": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      608
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.233,
+    "source": "Rob Hayes performance video (his own), work_for_more chorus",
+    "speed_mps": 0.036,
+    "stride_m": 0.718
+  },
+  "A_RobHayes_RobWorkForMore03": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      606
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.167,
+    "source": "Rob Hayes performance video (his own), work_for_more verse",
+    "speed_mps": 0.029,
+    "stride_m": 0.587
+  },
+  "A_RobHayes_RobWorkForMore04": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      608
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.233,
+    "source": "Rob Hayes performance video (his own), work_for_more verse",
+    "speed_mps": 0.023,
+    "stride_m": 0.464
+  },
+  "A_RobHayes_RobWorkForMore05": {
+    "beat_s": 0.6333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      605
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.133,
+    "source": "Rob Hayes performance video (his own), work_for_more prechorus",
+    "speed_mps": 0.013,
+    "stride_m": 0.263
+  },
+  "A_RobHayes_RobWorkForMore06": {
+    "beat_s": 0.0,
+    "fps": 30.0,
+    "frames": [
+      1,
+      607
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.2,
+    "source": "Rob Hayes performance video (his own), work_for_more chorus",
+    "speed_mps": 0.008,
+    "stride_m": 0.159
+  },
+  "A_RobHayes_RobWorkForMore07": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      606
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.167,
+    "source": "Rob Hayes performance video (his own), work_for_more chorus",
+    "speed_mps": 0.011,
+    "stride_m": 0.214
+  },
+  "A_RobHayes_RobWorkForMore08": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      608
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.233,
+    "source": "Rob Hayes performance video (his own), work_for_more verse",
+    "speed_mps": 0.014,
+    "stride_m": 0.28
+  },
+  "A_RobHayes_RobWorkForMore09": {
+    "beat_s": 1.2667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      604
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 20.1,
+    "source": "Rob Hayes performance video (his own), work_for_more outro",
+    "speed_mps": 0.005,
+    "stride_m": 0.104
   },
   "A_RobHayes_Shuffle": {
     "beat_s": 0.6333,

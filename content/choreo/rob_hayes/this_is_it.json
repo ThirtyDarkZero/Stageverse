@@ -8,7 +8,10 @@
   "showJob": "set",
   "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
   "credits": [],
-  "clips": {},
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
   "sections": [
     {
       "label": "intro",
@@ -17,12 +20,69 @@
       "bars": 4,
       "energy": 0.87,
       "performer": {
-        "at": "center",
+        "at": [
+          -57.88,
+          2.59
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Still silhouette while the track builds."
+        "notes": "Still silhouette while the track builds.",
+        "path": [
+          {
+            "from": [
+              -57.88,
+              2.59
+            ],
+            "to": [
+              -60.17,
+              -0.71
+            ],
+            "startMs": 200,
+            "endMs": 3547,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -60.17,
+              -0.71
+            ],
+            "to": [
+              -58.44,
+              0.11
+            ],
+            "startMs": 3700,
+            "endMs": 5295,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.44,
+              0.11
+            ],
+            "to": [
+              -58.94,
+              2.69
+            ],
+            "startMs": 5800,
+            "endMs": 7990,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt01",
+            "clip": "A_RobHayes_RobThisIsIt01",
+            "startMs": 0,
+            "endMs": 8452,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "cues": [
         "no lasers"
@@ -35,42 +95,93 @@
       "bars": 8,
       "energy": 0.92,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.94,
+          2.69
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -58.94,
+              2.69
+            ],
+            "to": [
+              -59.9,
+              -2.25
+            ],
+            "startMs": 8452,
+            "endMs": 12646,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.9,
+              -2.25
+            ],
+            "to": [
+              -58.37,
+              -2.05
+            ],
+            "startMs": 14000,
+            "endMs": 15286,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.37,
+              -2.05
+            ],
+            "to": [
+              -57.84,
+              2.43
+            ],
+            "startMs": 17300,
+            "endMs": 21059,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.84,
+              2.43
+            ],
+            "to": [
+              -58.15,
+              0.44
+            ],
+            "startMs": 25500,
+            "endMs": 26700,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.15,
+              0.44
+            ],
+            "to": [
+              -58.19,
+              -2.22
+            ],
+            "startMs": 26700,
+            "endMs": 28917,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobThisIsIt02",
+            "clip": "A_RobHayes_RobThisIsIt02",
             "startMs": 8452,
-            "endMs": 13230,
-            "rate": 0.9977,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
-            "startMs": 13230,
-            "endMs": 18007,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopArms",
-            "clip": "A_RobHayes_HipHopArms",
-            "startMs": 18007,
-            "endMs": 22784,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
-            "startMs": 22784,
             "endMs": 27562,
-            "rate": 1.1084,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -86,42 +197,37 @@
       "bars": 8,
       "energy": 0.95,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.19,
+          -2.22
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
         ],
+        "path": [
+          {
+            "from": [
+              -58.19,
+              -2.22
+            ],
+            "to": [
+              -58.31,
+              -18.66
+            ],
+            "startMs": 28917,
+            "endMs": 42617,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "HipHopGroove",
-            "clip": "A_RobHayes_HipHopGroove",
+            "move": "RobThisIsIt03",
+            "clip": "A_RobHayes_RobThisIsIt03",
             "startMs": 27562,
-            "endMs": 32386,
-            "rate": 0.9977,
-            "offsetS": 4.8
-          },
-          {
-            "move": "Shuffle",
-            "clip": "A_RobHayes_Shuffle",
-            "startMs": 32386,
-            "endMs": 37210,
-            "rate": 1.0531,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
-            "startMs": 37210,
-            "endMs": 42033,
-            "rate": 0.97,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopFull",
-            "clip": "A_RobHayes_HipHopFull",
-            "startMs": 42033,
             "endMs": 46857,
-            "rate": 1.2194,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -137,10 +243,39 @@
       "bars": 8,
       "energy": 0.9,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.31,
+          -18.66
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -58.31,
+              -18.66
+            ],
+            "to": [
+              -58.41,
+              -3.51
+            ],
+            "startMs": 46857,
+            "endMs": 59482,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt04",
+            "clip": "A_RobHayes_RobThisIsIt04",
+            "startMs": 46857,
+            "endMs": 65805,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
         ]
       },
       "cues": [
@@ -154,43 +289,38 @@
       "bars": 8,
       "energy": 0.99,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.41,
+          -3.51
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
+        "path": [
+          {
+            "from": [
+              -58.41,
+              -3.51
+            ],
+            "to": [
+              -58.82,
+              16.48
+            ],
+            "startMs": 65805,
+            "endMs": 82467,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
+            "move": "RobThisIsIt05",
+            "clip": "A_RobHayes_RobThisIsIt05",
             "startMs": 65805,
-            "endMs": 70612,
-            "rate": 0.9267,
-            "offsetS": 0.097
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 70612,
-            "endMs": 75418,
-            "rate": 0.9267,
-            "offsetS": 4.555
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 75418,
-            "endMs": 80224,
-            "rate": 0.9267,
-            "offsetS": 0.097
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 80224,
             "endMs": 85031,
-            "rate": 0.9267,
-            "offsetS": 4.555
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -205,50 +335,53 @@
       "bars": 8,
       "energy": 0.99,
       "performer": {
-        "travel": {
-          "from": "center",
-          "to": "downstage",
-          "style": "strut",
-          "startMs": 85031,
-          "endMs": 89842
-        },
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
         "notes": "Struts to the downstage edge on the hook.",
+        "at": [
+          -58.82,
+          16.48
+        ],
+        "path": [
+          {
+            "from": [
+              -58.82,
+              16.48
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 85031,
+            "endMs": 99228,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              7.9,
+              0.43
+            ],
+            "startMs": 99228,
+            "endMs": 123229,
+            "style": "run",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
+            "move": "RobThisIsIt06",
+            "clip": "A_RobHayes_RobThisIsIt06",
             "startMs": 85031,
-            "endMs": 89791,
-            "rate": 0.9267,
-            "offsetS": 0.097
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 89791,
-            "endMs": 94551,
-            "rate": 0.9267,
-            "offsetS": 4.555
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 94551,
-            "endMs": 99311,
-            "rate": 0.9267,
-            "offsetS": 0.097
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 99311,
             "endMs": 104071,
-            "rate": 0.9267,
-            "offsetS": 4.555
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -263,7 +396,10 @@
       "bars": 8,
       "energy": 0.79,
       "performer": {
-        "at": "downstage",
+        "at": [
+          7.9,
+          0.43
+        ],
         "facing": "audience",
         "moves": [
           "point",
@@ -271,19 +407,11 @@
         ],
         "routine": [
           {
-            "move": "ArmsWave",
-            "clip": "A_RobHayes_ArmsWave",
+            "move": "RobThisIsIt07",
+            "clip": "A_RobHayes_RobThisIsIt07",
             "startMs": 104071,
-            "endMs": 113998,
-            "rate": 1.1086,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopFootwork",
-            "clip": "A_RobHayes_HipHopFootwork",
-            "startMs": 113998,
             "endMs": 123924,
-            "rate": 0.8868,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -299,25 +427,78 @@
       "bars": 8,
       "energy": 0.7,
       "performer": {
-        "at": "downstage",
+        "at": [
+          7.9,
+          0.43
+        ],
         "facing": "audience",
         "moves": [
           "point",
           "hair"
         ],
-        "routine": [
+        "path": [
           {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
-            "startMs": 123924,
-            "endMs": 133560,
-            "rate": 0.9977,
-            "offsetS": 0.0
+            "from": [
+              7.9,
+              0.43
+            ],
+            "to": [
+              8.02,
+              2.15
+            ],
+            "startMs": 125600,
+            "endMs": 127037,
+            "style": "walk",
+            "own": true
           },
           {
-            "move": "SlideStep",
-            "clip": "A_RobHayes_SlideStep",
-            "startMs": 133560,
+            "from": [
+              8.02,
+              2.15
+            ],
+            "to": [
+              8.11,
+              -4.19
+            ],
+            "startMs": 129300,
+            "endMs": 134584,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.11,
+              -4.19
+            ],
+            "to": [
+              8.06,
+              -0.63
+            ],
+            "startMs": 134700,
+            "endMs": 137667,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.06,
+              -0.63
+            ],
+            "to": [
+              7.82,
+              2.9
+            ],
+            "startMs": 138600,
+            "endMs": 141548,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt08",
+            "clip": "A_RobHayes_RobThisIsIt08",
+            "startMs": 123924,
             "endMs": 143197,
             "rate": 1.0,
             "offsetS": 0.0
@@ -335,43 +516,52 @@
       "bars": 8,
       "energy": 1.0,
       "performer": {
-        "at": "downstage",
+        "at": [
+          7.82,
+          2.9
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
+        "path": [
+          {
+            "from": [
+              7.82,
+              2.9
+            ],
+            "to": [
+              1.5,
+              0.0
+            ],
+            "startMs": 143197,
+            "endMs": 148992,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 148992,
+            "endMs": 170530,
+            "style": "run",
+            "own": true
+          }
+        ],
         "routine": [
           {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
+            "move": "RobThisIsIt09",
+            "clip": "A_RobHayes_RobThisIsIt09",
             "startMs": 143197,
-            "endMs": 147998,
-            "rate": 0.9267,
-            "offsetS": 0.097
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 147998,
-            "endMs": 152798,
-            "rate": 0.9267,
-            "offsetS": 4.555
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 152798,
-            "endMs": 157599,
-            "rate": 0.9267,
-            "offsetS": 0.097
-          },
-          {
-            "move": "RobHookThisIsIt",
-            "clip": "A_RobHayes_RobHookThisIsIt",
-            "startMs": 157599,
             "endMs": 162400,
-            "rate": 0.9267,
-            "offsetS": 4.555
+            "rate": 1.0,
+            "offsetS": 0.0
           }
         ]
       },
@@ -386,17 +576,54 @@
       "bars": 7,
       "energy": 0.1,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -54.5,
+          0.0
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Freeze on the last hit."
+        "notes": "Freeze on the last hit.",
+        "path": [
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -58.84,
+              -3.18
+            ],
+            "startMs": 170530,
+            "endMs": 175014,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt10",
+            "clip": "A_RobHayes_RobThisIsIt10",
+            "startMs": 162400,
+            "endMs": 180000,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
       },
       "cues": [
         "no lasers"
       ]
     }
   ],
-  "lips": "A_RobHayes_Lips_ThisIsIt"
+  "lips": "A_RobHayes_Lips_ThisIsIt",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "scaleAcross": 4.0,
+    "bStage": [
+      5,
+      8
+    ]
+  }
 }
