@@ -363,6 +363,22 @@
     "speed_mps": 0.154,
     "stride_m": 1.478
   },
+  "A_RobHayes_RobHookThisIsIt": {
+    "beat0_s": 0.097,
+    "beat_s": 0.5573,
+    "bpm": 107.66,
+    "fps": 30.0,
+    "frames": [
+      1,
+      289
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 9.6,
+    "source": "Rob Hayes performance video (his own)",
+    "speed_mps": 0.181,
+    "stride_m": 1.734
+  },
   "A_RobHayes_Shuffle": {
     "beat_s": 0.6333,
     "fps": 30.0,

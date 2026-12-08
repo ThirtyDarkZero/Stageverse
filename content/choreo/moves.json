@@ -707,6 +707,25 @@
    ],
    "travel_mps": 0.154
   },
+  "RobHookThisIsIt": {
+   "beat0_s": 0.097,
+   "beat_s": 0.5573,
+   "clip": "A_RobHayes_RobHookThisIsIt",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 9.6,
+   "source": "Rob Hayes performance video (his own)",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.181
+  },
   "Salsa": {
    "beat_s": 0.0,
    "clip": "A_ArizonaRae_Salsa",
