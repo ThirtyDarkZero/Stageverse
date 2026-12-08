@@ -62,7 +62,7 @@ About 59 minutes with no dead air.
 ```
 unreal/Scripts/render_concert.sh preview 1060-1130   # Rob's walk-on and the top of Authority intro at 720p
 unreal/Scripts/render_concert.sh final 1100-1360     # one song at 1080p
-unreal/Scripts/render_concert.sh final               # all of it (several nights on an Intel Mac: render it song by song)
+unreal/Scripts/render_concert.sh final all           # the whole show in one command and one MP4 (runs for days, resumes after a crash)
 ```
 
 1. `unreal/Scripts/build_concert.py` builds every act into one sequence (`/Game/Shows/Concerts/LS_ObsidianStadiumLive`)

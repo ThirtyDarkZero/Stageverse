@@ -34,7 +34,9 @@ if [ -f "$EDIT_MODE" ]; then
   fi
   python3 "$EDIT_MODE" --mode full --project "$(dirname "$PROJECT")"
 fi
-if [ -n "${CONCERT:-}" ]; then
+if [ -n "${SKIP_BUILD:-}" ]; then
+  : # render_concert.sh all: built once before the first part
+elif [ -n "${CONCERT:-}" ]; then
   # the whole concert (render_concert.sh): build every act into one show sequence, then plan its broadcast cut
   "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
     -script="$LINK/unreal/Scripts/build_concert.py --concert $LINK/$CONCERT --level $LEVEL"
@@ -42,8 +44,10 @@ if [ -n "${CONCERT:-}" ]; then
 else
   python3 pipeline/video/plan_cut.py --video "${CUT%.cut.json}.json" --out "$CUT"
 fi
-"$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
-  -script="$LINK/unreal/Scripts/build_video.py --level $LEVEL --cut $CUT --name $NAME"
+if [ -z "${SKIP_BUILD:-}" ]; then
+  "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
+    -script="$LINK/unreal/Scripts/build_video.py --level $LEVEL --cut $CUT --name $NAME"
+fi
 EXTRA=""
 [ -n "$SECONDS_ARG" ] && EXTRA="--seconds $SECONDS_ARG"
 # -ExecCmds "py ..." and not -ExecutePythonScript: with the latter the editor quits as soon as the script returns, which
@@ -52,5 +56,7 @@ EXTRA=""
   -ExecCmds="py $LINK/unreal/Scripts/render_video.py --level $LEVEL --cut $CUT --name $NAME --quality $QUALITY $EXTRA"
 FRAMES="$(dirname "$PROJECT")/Saved/MovieRenders/${NAME}_${QUALITY}"
 OUT="$REPO/../${NAME}_${QUALITY}${SECONDS_ARG:+_$SECONDS_ARG}.mp4"
-python3 pipeline/video/mux_video.py --frames "$FRAMES" --cut "$CUT" --out "$OUT" ${SECONDS_ARG:+--seconds $SECONDS_ARG}
-echo "Done: $OUT"
+if [ -z "${NO_MUX:-}" ]; then
+  python3 pipeline/video/mux_video.py --frames "$FRAMES" --cut "$CUT" --out "$OUT" ${SECONDS_ARG:+--seconds $SECONDS_ARG}
+  echo "Done: $OUT"
+fi
