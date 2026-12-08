@@ -50,6 +50,7 @@ if [ -z "${SKIP_BUILD:-}" ]; then
 fi
 EXTRA=""
 [ -n "$SECONDS_ARG" ] && EXTRA="--seconds $SECONDS_ARG"
+[ -n "${RES:-}" ] && EXTRA="$EXTRA --res $RES"   # e.g. RES=3840x2160 for 4K (final only)
 # -ExecCmds "py ..." and not -ExecutePythonScript: with the latter the editor quits as soon as the script returns, which
 # stops Movie Render Queue during its warm-up; render_video.py quits the editor itself when the render is done
 "$UE" "$PROJECT" -windowed -resx=1280 -resy=720 -nosplash \

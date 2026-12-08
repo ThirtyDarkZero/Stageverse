@@ -36,6 +36,7 @@ def args():
     ap.add_argument("--name", default="PreshowDJ")
     ap.add_argument("--quality", choices=("preview", "final"), default="preview")
     ap.add_argument("--seconds", help="a part only, e.g. 0-60")
+    ap.add_argument("--res", help="final resolution, e.g. 3840x2160 for 4K (default: the cut's, 1920x1080)")
     ap.add_argument("--no-quit", action="store_true")
     return ap.parse_known_args(argv)[0]
 
@@ -58,6 +59,8 @@ def main():
     job.map = unreal.SoftObjectPath(f"{lvl}.{lvl.rsplit('/', 1)[-1]}")
     cfg = job.get_configuration()
     w, h = cut.get("resolution", [1920, 1080]) if final else (1280, 720)
+    if final and a.res:
+        w, h = (int(x) for x in a.res.lower().split("x"))
     out = cfg.find_or_add_setting_by_class(unreal.MoviePipelineOutputSetting)
     out.output_resolution = unreal.IntPoint(w, h)
     out.output_directory = unreal.DirectoryPath(os.path.join(unreal.Paths.project_saved_dir(), "MovieRenders",

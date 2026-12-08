@@ -2,6 +2,7 @@
 # The concert special: the whole night (DJ, Arizona Rae, the changeover, Rob Hayes) built, cut and rendered.
 #
 #   unreal/Scripts/render_concert.sh final all            # THE WHOLE SHOW, one command, one MP4 (runs for days)
+#   RES=3840x2160 unreal/Scripts/render_concert.sh final all   # the same in 4K (about 4x the time and disk)
 #   unreal/Scripts/render_concert.sh preview 1060-1130    # a minute of it at 720p (Rob's walk-on), to check
 #   unreal/Scripts/render_concert.sh final 1100-1360      # one song at 1080p
 #
@@ -16,7 +17,7 @@
 set -euo pipefail
 export CONCERT="${CONCERT:-content/show/obsidian_live.setlist.json}"
 export CUT="${CUT:-content/video/obsidian_live.cut.json}"
-export NAME="${NAME:-ObsidianLive}"
+export NAME="${NAME:-ObsidianLive${RES:+_$RES}}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 QUALITY="${1:-preview}"
@@ -30,6 +31,7 @@ if command -v caffeinate >/dev/null && [ -z "${CAFFEINATED:-}" ]; then
 fi
 PROJECT="${PROJECT:-$HOME/Documents/Unreal Projects/MyProject2/MyProject2.uproject}"
 FRAMES="$(dirname "$PROJECT")/Saved/MovieRenders/${NAME}_${QUALITY}"
+[ -n "${RES:-}" ] && echo "== resolution ${RES}"
 STATE="$REPO/../${NAME}_${QUALITY}_parts.txt"   # parts already rendered (start seconds), survives a reboot
 PART="${PART_SECONDS:-120}"
 touch "$STATE"
