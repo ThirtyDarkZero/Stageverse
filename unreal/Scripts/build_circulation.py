@@ -183,7 +183,14 @@ def import_texture(png, name):
         setp(task, k, v)
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
     path = f"{DEST}/Textures/{name}"
-    if not EAL.does_asset_exist(path):     # (asking first: loading a missing asset logs an Error and fails the run)
+    # (asking first: loading a missing asset logs an Error and fails the run)
+    if not EAL.does_asset_exist(path):
+        # Unreal 5.3's importer can ignore the name asked for and name the asset after the file (seen on the Mac,
+        # 2026-12-07: T_Prod_BrandCase.png arrived as .../Textures/T_Prod_BrandCase): use it where it landed
+        landed = f"{DEST}/Textures/{os.path.splitext(os.path.basename(png))[0]}"
+        if EAL.does_asset_exist(landed):
+            return EAL.load_asset(landed)
+    if not EAL.does_asset_exist(path):
         size = os.path.getsize(png) if os.path.exists(png) else -1
         log(f"texture {name}: the import of {os.path.basename(png)} made no asset ({size:,} bytes on disk)")
         return None
