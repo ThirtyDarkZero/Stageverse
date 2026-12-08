@@ -151,13 +151,27 @@ def ensure_params(mpc, groups):
     unreal.EditorAssetLibrary.save_loaded_asset(mpc)
 
 
+def _local_position(mat, x, y):
+    """The vertex's position in the actor's own space. UE 5.4 has a LocalPosition node; UE 5.3 does not, so there it
+    is the world position carried into local space (TransformPosition, World -> Local): the same value."""
+    mel = unreal.MaterialEditingLibrary
+    if hasattr(unreal, "MaterialExpressionLocalPosition"):
+        return mel.create_material_expression(mat, unreal.MaterialExpressionLocalPosition, x, y)
+    wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, x - 250, y)
+    tp = mel.create_material_expression(mat, unreal.MaterialExpressionTransformPosition, x, y)
+    _setp(tp, "transform_source_type", unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD)
+    _setp(tp, "transform_type", unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_LOCAL)
+    mel.connect_material_expressions(wp, "", tp, "")
+    return tp
+
+
 def effect_material(group, kind, mpc):
     mel = unreal.MaterialEditingLibrary
     mat = _new_material(f"M_SFX_{group}")
     _setp(mat, "blend_mode", unreal.BlendMode.BLEND_ADDITIVE)
     _setp(mat, "shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
     _setp(mat, "two_sided", True)
-    lp = mel.create_material_expression(mat, unreal.MaterialExpressionLocalPosition, -900, 0)
+    lp = _local_position(mat, -900, 0)
     tm = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -900, 120)
     lv = mel.create_material_expression(mat, unreal.MaterialExpressionCollectionParameter, -900, 240)
     _setp(lv, "collection", mpc)
@@ -196,7 +210,7 @@ def confetti_material(group, mpc, height_m, ground_m):
         mat = _tools().create_asset(f"M_SFX_{group}", MAT, unreal.Material, unreal.MaterialFactoryNew())
     _setp(mat, "two_sided", True)
     _setp(mat, "blend_mode", unreal.BlendMode.BLEND_OPAQUE)
-    lp = mel.create_material_expression(mat, unreal.MaterialExpressionLocalPosition, -1100, 0)
+    lp = _local_position(mat, -1100, 0)
     uv1 = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -1100, 120)
     _setp(uv1, "coordinate_index", 1)
     uv2 = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -1100, 240)
