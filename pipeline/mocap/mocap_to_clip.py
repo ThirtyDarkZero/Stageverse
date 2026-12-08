@@ -28,6 +28,7 @@ def main() -> None:
     ap.add_argument("--cache", type=Path)
     ap.add_argument("--keep-travel", action="store_true")
     ap.add_argument("--trim", type=int, nargs=2, help="first and last frame to keep (1-based)")
+    ap.add_argument("--grip", type=Path, help="grip.json from the avatar build (e.g. Rob's hand on his mic)")
     ap.add_argument("--src-fbx", type=Path, help="also write the raw SOMA skeleton animation (debugging)")
     a = ap.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -44,7 +45,11 @@ def main() -> None:
         a.cache.parent.mkdir(parents=True, exist_ok=True)
         rr.save_npz(clip, a.cache)
     if a.out:
-        rr.write_fbx(rig, clip, a.out, a.out.stem)
+        grip = None
+        if a.grip and a.grip.exists():
+            import json
+            grip = {b: tuple(q) for b, q in json.loads(a.grip.read_text())["quats"].items()}
+        rr.write_fbx(rig, clip, a.out, a.out.stem, grip=grip)
         print(f"FBX -> {a.out}")
 
 

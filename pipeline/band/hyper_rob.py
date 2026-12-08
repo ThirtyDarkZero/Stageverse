@@ -9,6 +9,7 @@ SK_RobHayes_UE4.fbx (texture embedded, like Arizona's) and carries a set of Ariz
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hyper_jewellery as hj  # noqa: E402
 import hyper_people as hp  # noqa: E402
+import hyper_mic as hm  # noqa: E402
 import hyper_watch as hw  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -74,6 +76,10 @@ def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=200000):
         jewels.append(hj.necklace(arm, mesh, hj.SRC / "chain.glb", hj.SRC / "pendant.glb", c, pd, f"Jewel_{c:g}in",
                                   under=jewels))
     jewels.append(hw.wear(arm, mesh))
+    mic, grip = hm.hold(arm, mesh)  # his handheld mic, right hand; every clip keeps the hand closed on it
+    jewels.append(mic)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "grip.json").write_text(json.dumps({"side": "r", "quats": grip}, indent=1) + "\n")
     # one skeletal mesh: body, M_Jewel_Chain, M_Jewel_Pendant and M_Watch slots
     bpy.ops.object.select_all(action="DESELECT")
     for o in (mesh, *jewels):
@@ -92,7 +98,7 @@ def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=200000):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         rig = rr.load_rig(sk)
         clip = rr.retarget(rig, f, in_place=False)
-        rr.write_fbx(rig, clip, out / "Anims" / f"A_RobHayes_{name}.fbx", name=f"A_RobHayes_{name}")
+        rr.write_fbx(rig, clip, out / "Anims" / f"A_RobHayes_{name}.fbx", name=f"A_RobHayes_{name}", grip=grip)
         print(f"rob: {name} {len(clip.quat)} frames")
     write_clips(out / "Anims", "RobHayes")
 

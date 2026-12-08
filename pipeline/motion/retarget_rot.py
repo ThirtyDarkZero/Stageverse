@@ -282,7 +282,12 @@ def apply_clip(rig: Rig, clip: Clip, name="Anim"):
     return act
 
 
-def write_fbx(rig: Rig, clip: Clip, path, name="Anim", with_mesh=False):
+def write_fbx(rig: Rig, clip: Clip, path, name="Anim", with_mesh=False, grip=None):
+    """grip: {bone: (w, x, y, z)} held on every frame (a hand closed round a prop, e.g. Rob's mic)."""
+    if grip:
+        for b, q in grip.items():
+            if b in rig.names:
+                clip.quat[:, rig.names.index(b)] = q
     apply_clip(rig, clip, name)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
