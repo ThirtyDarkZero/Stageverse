@@ -31,12 +31,13 @@
     "SV_Dancer_"
    ],
    "walkOnFor": "RobHayes",
-   "walkOnStartsAt": "outro"
+   "walkOnStartsAt": "outro",
+   "build": "build_show --setlist content/choreo/rob_hayes/setlist_after_arizona.json --walk-on content/venues/stadium_main/circulation.json (the changeover opens Rob's sequence)"
   },
   {
    "segment": "set",
    "artist": "Rob Hayes",
-   "setlist": "content/choreo/rob_hayes/setlist.json"
+   "setlist": "content/choreo/rob_hayes/setlist_after_arizona.json (after the changeover)"
   }
  ]
 }

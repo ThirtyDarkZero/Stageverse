@@ -527,6 +527,9 @@ def main():
         base = os.path.dirname(os.path.abspath(a.setlist))
         plan_paths = [os.path.join(base, s["plan"]) for s in sl["songs"]]
         songs = [(json.load(open(pp)), repo_path(s["audio"])) for pp, s in zip(plan_paths, sl["songs"])]
+        for (p, _), s in zip(songs, sl["songs"]):
+            if s.get("changeover"):  # the DJ's changeover song: nobody on the deck, the artist walks on in its outro
+                p["changeover"] = True
         gap = sl.get("gapMs", 3000)
         show_name = sl.get("name", "Show")
     else:
@@ -615,15 +618,21 @@ def main():
         mk = marks.get(sm["id"]) or am
         dx, dy, dz = (mk["x"] - sm["at_m"][0], mk["y"] - sm["at_m"][1], mk["z"] - sm["at_m"][2])
         walk_on = [world_pt(x + dx, y + dy, z + dz) for x, y, z in bs["path_m"]]
-        walk_on_end = WALK_ON_HOLD_MS + walk_on_ms(walk_on, a.walk_on_speed)
+        walk_ms = walk_on_ms(walk_on, a.walk_on_speed)
+        walk_start = WALK_ON_HOLD_MS
+        if songs[0][0].get("changeover"):  # timed so the artist reaches the mark as the DJ's song ends
+            walk_start = max(WALK_ON_HOLD_MS, songs[0][0]["sections"][-1]["endMs"] - WALK_ON_SETTLE_MS - walk_ms)
+        walk_on_end = walk_start + walk_ms
         log(f"walk-on: {len(walk_on)} points, {sum(math.dist(p, q) for p, q in zip(walk_on, walk_on[1:])) / 100:.1f} m, "
             f"{walk_on_end / 1000:.1f} s from the dressing room to {sm['id']}")
 
     # ---- timeline: songs back to back (after the walk-on) ----
-    offsets, t = [], (walk_on_end + WALK_ON_SETTLE_MS if walk_on else 0)
+    offsets, t = [], (walk_on_end + WALK_ON_SETTLE_MS if walk_on and not songs[0][0].get("changeover") else 0)
     for p, _ in songs:
         offsets.append(t)
         t += p["sections"][-1]["endMs"] + gap
+        if p.get("changeover") and walk_on:
+            t = max(t, walk_on_end + WALK_ON_SETTLE_MS)
     end_ms = t - gap
     end_frame = fr(end_ms).value
     slug = "".join(c for c in show_name.title() if c.isalnum())
@@ -671,9 +680,13 @@ def main():
         wc = clips.get(cm0.get("walk") or "") or next(iter(clips.values()))
         idle_any = clips.get(cm0.get("idle") or "") or idle_any
         yaw_keys[0] = (0, to_yaw(walk_on[1][0] - walk_on[0][0], walk_on[1][1] - walk_on[0][1]))
-        walk_spans.append(key_walk_on(walk_on, a.walk_on_speed, WALK_ON_HOLD_MS, key, turn, to_yaw, wc, natural_speed))
+        if walk_start > WALK_ON_HOLD_MS:
+            key(0, walk_on[0])  # in the dressing room while the DJ plays
+        walk_spans.append(key_walk_on(walk_on, a.walk_on_speed, walk_start, key, turn, to_yaw, wc, natural_speed))
         key(walk_on_end + WALK_ON_SETTLE_MS, walk_on[-1])
     for (p, _), off in zip(songs, offsets):
+        if p.get("changeover"):  # the DJ's song: the artist is backstage (or on the walk-on)
+            continue
         cm = p.get("clips", {})
         dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
         walk = clips.get(cm.get("walk") or "", walk or dance)
@@ -1102,6 +1115,8 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
     cur = [None] * n               # (x, y, yaw) in kit metres, None when offstage
     busy = [0.0] * n               # a long crossing can run past its section; the next one starts after it
     for (p, _), off in zip(songs, offsets):
+        if p.get("changeover"):  # the DJ's song: the artist is backstage (or on the walk-on)
+            continue
         cm = p.get("clips", {})
         dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
         dwalk = clips.get(cm.get("walk") or "") or walk
