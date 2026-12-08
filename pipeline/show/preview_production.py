@@ -60,9 +60,46 @@ def pose_baked(mesh_fbx, clip_fbx, frame, x, y, sc):
     return out
 
 
+def riser_leds(image, names=("BandLED", "BoothFacade")):
+    """The band and DJ riser LED faces play the same picture as the stage wall, laid out by world position like
+    the game's MI_Prod_LED_Riser: the 16:9 picture spans the stage width, a 0.6-high band of it over the riser."""
+    img = bpy.data.images.load(str(image))
+    for n in names:
+        m = bpy.data.materials.get(n)
+        if m is None:
+            continue
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+        u = nt.nodes.new("ShaderNodeMath")
+        u.operation, u.inputs[1].default_value = "MULTIPLY_ADD", 1 / 78.0
+        u.inputs[2].default_value = 0.5
+        nt.links.new(sep.outputs["Y"], u.inputs[0])
+        v = nt.nodes.new("ShaderNodeMath")
+        v.operation, v.inputs[1].default_value = "MULTIPLY_ADD", 0.6 / 2.4
+        v.inputs[2].default_value = 0.2 - 2.5 * 0.6 / 2.4
+        nt.links.new(sep.outputs["Z"], v.inputs[0])
+        comb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(u.outputs[0], comb.inputs[0])
+        nt.links.new(v.outputs[0], comb.inputs[1])
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = img
+        tex.extension = "EXTEND"
+        nt.links.new(comb.outputs[0], tex.inputs[0])
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Strength"].default_value = 2.0
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        nt.links.new(tex.outputs["Color"], em.inputs["Color"])
+        nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+
+
 def add(sc, led_images=()):
     if led_images:
         led_screens(sc, led_images)
+        riser_leds(led_images[-1])
     for mesh, clip, f, x, y in CAST:
         pose_baked(mesh, clip, f, x, y, sc)
     # follow spots from the front of house truss on Rob and a warm wash over the dancers
