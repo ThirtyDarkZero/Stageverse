@@ -445,6 +445,8 @@ def prep_arizona(raw: Path, height=1.76, faces=200000, moves=True, anims_from: P
     mesh.data.materials.clear()
     mesh.data.materials.append(m)
     mesh.name = "SK_ArizonaRae"
+    import hyper_face as hf
+    print(f"arizona: jaw {hf.add_jaw(arm, mesh)}")  # for lip sync (pipeline/show/lip_sync.py)
     sk = AZ_DIR / "SK_ArizonaRae_UE4.fbx"
     export_person(arm, mesh, sk, embed=True)
     print(f"arizona: {sk}")

@@ -1,0 +1,993 @@
+{
+ "about": "Rob's whole performance videos captured take by take (GEM-X on a GPU). Each take is a stretch of one song in song time; make_routines plays them at rate 1 so every section is his own performance.",
+ "source": "content/artists/rob_hayes/source/performance videos (IMG_1220-1233), synced by audio",
+ "takes": [
+  {
+   "name": "RobAuthorityIntro01",
+   "song": "authority_intro",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 10.031
+  },
+  {
+   "name": "RobAuthorityIntro02",
+   "song": "authority_intro",
+   "section": "prechorus",
+   "startS": 10.031,
+   "durS": 22.5
+  },
+  {
+   "name": "RobAuthorityIntro03",
+   "song": "authority_intro",
+   "section": "chorus",
+   "startS": 32.531,
+   "durS": 22.546
+  },
+  {
+   "name": "RobAuthorityIntro04",
+   "song": "authority_intro",
+   "section": "verse",
+   "startS": 55.077,
+   "durS": 22.593
+  },
+  {
+   "name": "RobAuthorityIntro05",
+   "song": "authority_intro",
+   "section": "prechorus",
+   "startS": 77.67,
+   "durS": 22.616
+  },
+  {
+   "name": "RobAuthorityIntro06",
+   "song": "authority_intro",
+   "section": "chorus",
+   "startS": 100.286,
+   "durS": 22.268
+  },
+  {
+   "name": "RobAuthorityIntro07",
+   "song": "authority_intro",
+   "section": "verse",
+   "startS": 122.554,
+   "durS": 22.199
+  },
+  {
+   "name": "RobAuthorityIntro08",
+   "song": "authority_intro",
+   "section": "prechorus",
+   "startS": 144.753,
+   "durS": 22.593
+  },
+  {
+   "name": "RobAuthorityIntro09",
+   "song": "authority_intro",
+   "section": "chorus",
+   "startS": 167.346,
+   "durS": 22.593
+  },
+  {
+   "name": "RobAuthorityIntro10",
+   "song": "authority_intro",
+   "section": "chorus",
+   "startS": 189.939,
+   "durS": 22.57
+  },
+  {
+   "name": "RobAuthorityIntro11",
+   "song": "authority_intro",
+   "section": "outro",
+   "startS": 212.509,
+   "durS": 19.668
+  },
+  {
+   "name": "RobAuthorityIntro12",
+   "song": "authority_intro",
+   "section": "outro",
+   "startS": 232.177,
+   "durS": 19.123
+  },
+  {
+   "name": "RobManXChoice01",
+   "song": "man_x_choice",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 7.267
+  },
+  {
+   "name": "RobManXChoice02",
+   "song": "man_x_choice",
+   "section": "chorus",
+   "startS": 7.267,
+   "durS": 16.487
+  },
+  {
+   "name": "RobManXChoice03",
+   "song": "man_x_choice",
+   "section": "verse",
+   "startS": 23.754,
+   "durS": 16.509
+  },
+  {
+   "name": "RobManXChoice04",
+   "song": "man_x_choice",
+   "section": "prechorus",
+   "startS": 40.263,
+   "durS": 16.486
+  },
+  {
+   "name": "RobManXChoice05",
+   "song": "man_x_choice",
+   "section": "chorus",
+   "startS": 56.749,
+   "durS": 16.486
+  },
+  {
+   "name": "RobManXChoice06",
+   "song": "man_x_choice",
+   "section": "breakdown",
+   "startS": 73.235,
+   "durS": 16.51
+  },
+  {
+   "name": "RobManXChoice07",
+   "song": "man_x_choice",
+   "section": "verse",
+   "startS": 89.745,
+   "durS": 16.486
+  },
+  {
+   "name": "RobManXChoice08",
+   "song": "man_x_choice",
+   "section": "breakdown",
+   "startS": 106.231,
+   "durS": 16.486
+  },
+  {
+   "name": "RobManXChoice09",
+   "song": "man_x_choice",
+   "section": "chorus",
+   "startS": 122.717,
+   "durS": 16.509
+  },
+  {
+   "name": "RobManXChoice10",
+   "song": "man_x_choice",
+   "section": "verse",
+   "startS": 139.226,
+   "durS": 9.424
+  },
+  {
+   "name": "RobCubanThrones01",
+   "song": "cuban_thrones",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 7.569
+  },
+  {
+   "name": "RobCubanThrones02",
+   "song": "cuban_thrones",
+   "section": "prechorus",
+   "startS": 7.569,
+   "durS": 11.982
+  },
+  {
+   "name": "RobCubanThrones03",
+   "song": "cuban_thrones",
+   "section": "chorus",
+   "startS": 19.551,
+   "durS": 12.004
+  },
+  {
+   "name": "RobCubanThrones04",
+   "song": "cuban_thrones",
+   "section": "prechorus",
+   "startS": 31.555,
+   "durS": 12.005
+  },
+  {
+   "name": "RobCubanThrones05",
+   "song": "cuban_thrones",
+   "section": "chorus",
+   "startS": 43.56,
+   "durS": 12.005
+  },
+  {
+   "name": "RobCubanThrones06",
+   "song": "cuban_thrones",
+   "section": "breakdown",
+   "startS": 55.565,
+   "durS": 11.935
+  },
+  {
+   "name": "RobCubanThrones07",
+   "song": "cuban_thrones",
+   "section": "verse",
+   "startS": 67.5,
+   "durS": 12.074
+  },
+  {
+   "name": "RobCubanThrones08",
+   "song": "cuban_thrones",
+   "section": "prechorus",
+   "startS": 79.574,
+   "durS": 11.982
+  },
+  {
+   "name": "RobCubanThrones09",
+   "song": "cuban_thrones",
+   "section": "chorus",
+   "startS": 91.556,
+   "durS": 12.004
+  },
+  {
+   "name": "RobCubanThrones10",
+   "song": "cuban_thrones",
+   "section": "breakdown",
+   "startS": 103.56,
+   "durS": 12.005
+  },
+  {
+   "name": "RobCubanThrones11",
+   "song": "cuban_thrones",
+   "section": "verse",
+   "startS": 115.565,
+   "durS": 11.982
+  },
+  {
+   "name": "RobCubanThrones12",
+   "song": "cuban_thrones",
+   "section": "prechorus",
+   "startS": 127.547,
+   "durS": 12.004
+  },
+  {
+   "name": "RobCubanThrones13",
+   "song": "cuban_thrones",
+   "section": "chorus",
+   "startS": 139.551,
+   "durS": 11.889
+  },
+  {
+   "name": "RobCubanThrones14",
+   "song": "cuban_thrones",
+   "section": "prechorus",
+   "startS": 151.44,
+   "durS": 11.749
+  },
+  {
+   "name": "RobCubanThrones15",
+   "song": "cuban_thrones",
+   "section": "chorus",
+   "startS": 163.189,
+   "durS": 12.005
+  },
+  {
+   "name": "RobCubanThrones16",
+   "song": "cuban_thrones",
+   "section": "outro",
+   "startS": 175.194,
+   "durS": 17.256
+  },
+  {
+   "name": "RobShowMeTheMoney01",
+   "song": "show_me_the_money",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 8.01
+  },
+  {
+   "name": "RobShowMeTheMoney02",
+   "song": "show_me_the_money",
+   "section": "prechorus",
+   "startS": 8.01,
+   "durS": 19.343
+  },
+  {
+   "name": "RobShowMeTheMoney03",
+   "song": "show_me_the_money",
+   "section": "chorus",
+   "startS": 27.353,
+   "durS": 19.203
+  },
+  {
+   "name": "RobShowMeTheMoney04",
+   "song": "show_me_the_money",
+   "section": "prechorus",
+   "startS": 46.556,
+   "durS": 19.202
+  },
+  {
+   "name": "RobShowMeTheMoney05",
+   "song": "show_me_the_money",
+   "section": "chorus",
+   "startS": 65.758,
+   "durS": 19.203
+  },
+  {
+   "name": "RobShowMeTheMoney06",
+   "song": "show_me_the_money",
+   "section": "chorus",
+   "startS": 84.961,
+   "durS": 19.203
+  },
+  {
+   "name": "RobShowMeTheMoney07",
+   "song": "show_me_the_money",
+   "section": "prechorus",
+   "startS": 104.164,
+   "durS": 19.203
+  },
+  {
+   "name": "RobShowMeTheMoney08",
+   "song": "show_me_the_money",
+   "section": "chorus",
+   "startS": 123.367,
+   "durS": 19.18
+  },
+  {
+   "name": "RobShowMeTheMoney09",
+   "song": "show_me_the_money",
+   "section": "breakdown",
+   "startS": 142.547,
+   "durS": 19.388
+  },
+  {
+   "name": "RobShowMeTheMoney10",
+   "song": "show_me_the_money",
+   "section": "breakdown",
+   "startS": 161.935,
+   "durS": 19.645
+  },
+  {
+   "name": "RobShowMeTheMoney11",
+   "song": "show_me_the_money",
+   "section": "outro",
+   "startS": 181.58,
+   "durS": 20.02
+  },
+  {
+   "name": "RobKingMaker01",
+   "song": "kingmaker",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 9.705
+  },
+  {
+   "name": "RobKingMaker02",
+   "song": "kingmaker",
+   "section": "verse",
+   "startS": 9.705,
+   "durS": 20.666
+  },
+  {
+   "name": "RobKingMaker03",
+   "song": "kingmaker",
+   "section": "prechorus",
+   "startS": 30.371,
+   "durS": 20.643
+  },
+  {
+   "name": "RobKingMaker04",
+   "song": "kingmaker",
+   "section": "chorus",
+   "startS": 51.014,
+   "durS": 20.828
+  },
+  {
+   "name": "RobKingMaker05",
+   "song": "kingmaker",
+   "section": "verse",
+   "startS": 71.842,
+   "durS": 20.48
+  },
+  {
+   "name": "RobKingMaker06",
+   "song": "kingmaker",
+   "section": "prechorus",
+   "startS": 92.322,
+   "durS": 20.643
+  },
+  {
+   "name": "RobKingMaker07",
+   "song": "kingmaker",
+   "section": "chorus",
+   "startS": 112.965,
+   "durS": 20.642
+  },
+  {
+   "name": "RobKingMaker08",
+   "song": "kingmaker",
+   "section": "chorus",
+   "startS": 133.607,
+   "durS": 20.666
+  },
+  {
+   "name": "RobKingMaker09",
+   "song": "kingmaker",
+   "section": "verse",
+   "startS": 154.273,
+   "durS": 20.642
+  },
+  {
+   "name": "RobKingMaker10",
+   "song": "kingmaker",
+   "section": "outro",
+   "startS": 174.915,
+   "durS": 21.285
+  },
+  {
+   "name": "RobFirstLoveMe01",
+   "song": "first_love_me",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 21.408
+  },
+  {
+   "name": "RobFirstLoveMe02",
+   "song": "first_love_me",
+   "section": "chorus",
+   "startS": 21.408,
+   "durS": 21.339
+  },
+  {
+   "name": "RobFirstLoveMe03",
+   "song": "first_love_me",
+   "section": "prechorus",
+   "startS": 42.747,
+   "durS": 21.316
+  },
+  {
+   "name": "RobFirstLoveMe04",
+   "song": "first_love_me",
+   "section": "chorus",
+   "startS": 64.063,
+   "durS": 21.177
+  },
+  {
+   "name": "RobFirstLoveMe05",
+   "song": "first_love_me",
+   "section": "outro",
+   "startS": 85.24,
+   "durS": 18.646
+  },
+  {
+   "name": "RobFirstLoveMe06",
+   "song": "first_love_me",
+   "section": "outro",
+   "startS": 103.886,
+   "durS": 24.664
+  },
+  {
+   "name": "RobInvincible8th01",
+   "song": "invincible_8th",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 7.36
+  },
+  {
+   "name": "RobInvincible8th02",
+   "song": "invincible_8th",
+   "section": "prechorus",
+   "startS": 7.36,
+   "durS": 15.72
+  },
+  {
+   "name": "RobInvincible8th03",
+   "song": "invincible_8th",
+   "section": "chorus",
+   "startS": 23.08,
+   "durS": 15.372
+  },
+  {
+   "name": "RobInvincible8th04",
+   "song": "invincible_8th",
+   "section": "prechorus",
+   "startS": 38.452,
+   "durS": 15.395
+  },
+  {
+   "name": "RobInvincible8th05",
+   "song": "invincible_8th",
+   "section": "chorus",
+   "startS": 53.847,
+   "durS": 15.325
+  },
+  {
+   "name": "RobInvincible8th06",
+   "song": "invincible_8th",
+   "section": "prechorus",
+   "startS": 69.172,
+   "durS": 15.371
+  },
+  {
+   "name": "RobInvincible8th07",
+   "song": "invincible_8th",
+   "section": "chorus",
+   "startS": 84.543,
+   "durS": 15.349
+  },
+  {
+   "name": "RobInvincible8th08",
+   "song": "invincible_8th",
+   "section": "prechorus",
+   "startS": 99.892,
+   "durS": 15.348
+  },
+  {
+   "name": "RobInvincible8th09",
+   "song": "invincible_8th",
+   "section": "chorus",
+   "startS": 115.24,
+   "durS": 15.372
+  },
+  {
+   "name": "RobInvincible8th10",
+   "song": "invincible_8th",
+   "section": "prechorus",
+   "startS": 130.612,
+   "durS": 15.371
+  },
+  {
+   "name": "RobInvincible8th11",
+   "song": "invincible_8th",
+   "section": "chorus",
+   "startS": 145.983,
+   "durS": 15.302
+  },
+  {
+   "name": "RobInvincible8th12",
+   "song": "invincible_8th",
+   "section": "verse",
+   "startS": 161.285,
+   "durS": 15.418
+  },
+  {
+   "name": "RobInvincible8th13",
+   "song": "invincible_8th",
+   "section": "verse",
+   "startS": 176.703,
+   "durS": 15.349
+  },
+  {
+   "name": "RobInvincible8th14",
+   "song": "invincible_8th",
+   "section": "breakdown",
+   "startS": 192.052,
+   "durS": 15.302
+  },
+  {
+   "name": "RobInvincible8th15",
+   "song": "invincible_8th",
+   "section": "outro",
+   "startS": 207.354,
+   "durS": 8.196
+  },
+  {
+   "name": "RobThisIsIt01",
+   "song": "this_is_it",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 8.452
+  },
+  {
+   "name": "RobThisIsIt02",
+   "song": "this_is_it",
+   "section": "verse",
+   "startS": 8.452,
+   "durS": 19.11
+  },
+  {
+   "name": "RobThisIsIt03",
+   "song": "this_is_it",
+   "section": "verse",
+   "startS": 27.562,
+   "durS": 19.295
+  },
+  {
+   "name": "RobThisIsIt04",
+   "song": "this_is_it",
+   "section": "prechorus",
+   "startS": 46.857,
+   "durS": 18.948
+  },
+  {
+   "name": "RobThisIsIt05",
+   "song": "this_is_it",
+   "section": "chorus",
+   "startS": 65.805,
+   "durS": 19.226
+  },
+  {
+   "name": "RobThisIsIt06",
+   "song": "this_is_it",
+   "section": "chorus",
+   "startS": 85.031,
+   "durS": 19.04
+  },
+  {
+   "name": "RobThisIsIt07",
+   "song": "this_is_it",
+   "section": "breakdown",
+   "startS": 104.071,
+   "durS": 19.853
+  },
+  {
+   "name": "RobThisIsIt08",
+   "song": "this_is_it",
+   "section": "breakdown",
+   "startS": 123.924,
+   "durS": 19.273
+  },
+  {
+   "name": "RobThisIsIt09",
+   "song": "this_is_it",
+   "section": "chorus",
+   "startS": 143.197,
+   "durS": 19.203
+  },
+  {
+   "name": "RobThisIsIt10",
+   "song": "this_is_it",
+   "section": "outro",
+   "startS": 162.4,
+   "durS": 17.6
+  },
+  {
+   "name": "RobWorkForMore01",
+   "song": "work_for_more",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 10.147
+  },
+  {
+   "name": "RobWorkForMore02",
+   "song": "work_for_more",
+   "section": "chorus",
+   "startS": 10.147,
+   "durS": 20.224
+  },
+  {
+   "name": "RobWorkForMore03",
+   "song": "work_for_more",
+   "section": "verse",
+   "startS": 30.371,
+   "durS": 20.202
+  },
+  {
+   "name": "RobWorkForMore04",
+   "song": "work_for_more",
+   "section": "verse",
+   "startS": 50.573,
+   "durS": 20.224
+  },
+  {
+   "name": "RobWorkForMore05",
+   "song": "work_for_more",
+   "section": "prechorus",
+   "startS": 70.797,
+   "durS": 20.202
+  },
+  {
+   "name": "RobWorkForMore06",
+   "song": "work_for_more",
+   "section": "chorus",
+   "startS": 90.999,
+   "durS": 20.201
+  },
+  {
+   "name": "RobWorkForMore07",
+   "song": "work_for_more",
+   "section": "chorus",
+   "startS": 111.2,
+   "durS": 20.201
+  },
+  {
+   "name": "RobWorkForMore08",
+   "song": "work_for_more",
+   "section": "verse",
+   "startS": 131.401,
+   "durS": 20.225
+  },
+  {
+   "name": "RobWorkForMore09",
+   "song": "work_for_more",
+   "section": "outro",
+   "startS": 151.626,
+   "durS": 20.174
+  },
+  {
+   "name": "RobControl01",
+   "song": "control",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 7.267
+  },
+  {
+   "name": "RobControl02",
+   "song": "control",
+   "section": "verse",
+   "startS": 7.267,
+   "durS": 15.326
+  },
+  {
+   "name": "RobControl03",
+   "song": "control",
+   "section": "prechorus",
+   "startS": 22.593,
+   "durS": 15.441
+  },
+  {
+   "name": "RobControl04",
+   "song": "control",
+   "section": "chorus",
+   "startS": 38.034,
+   "durS": 15.371
+  },
+  {
+   "name": "RobControl05",
+   "song": "control",
+   "section": "chorus",
+   "startS": 53.405,
+   "durS": 15.395
+  },
+  {
+   "name": "RobControl06",
+   "song": "control",
+   "section": "verse",
+   "startS": 68.8,
+   "durS": 15.372
+  },
+  {
+   "name": "RobControl07",
+   "song": "control",
+   "section": "verse",
+   "startS": 84.172,
+   "durS": 15.139
+  },
+  {
+   "name": "RobControl08",
+   "song": "control",
+   "section": "prechorus",
+   "startS": 99.311,
+   "durS": 15.72
+  },
+  {
+   "name": "RobControl09",
+   "song": "control",
+   "section": "chorus",
+   "startS": 115.031,
+   "durS": 15.302
+  },
+  {
+   "name": "RobControl10",
+   "song": "control",
+   "section": "outro",
+   "startS": 130.333,
+   "durS": 11.617
+  },
+  {
+   "name": "RobLANites201",
+   "song": "la_nites_2",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 9.543
+  },
+  {
+   "name": "RobLANites202",
+   "song": "la_nites_2",
+   "section": "chorus",
+   "startS": 9.543,
+   "durS": 19.017
+  },
+  {
+   "name": "RobLANites203",
+   "song": "la_nites_2",
+   "section": "chorus",
+   "startS": 28.56,
+   "durS": 19.017
+  },
+  {
+   "name": "RobLANites204",
+   "song": "la_nites_2",
+   "section": "breakdown",
+   "startS": 47.577,
+   "durS": 19.017
+  },
+  {
+   "name": "RobLANites205",
+   "song": "la_nites_2",
+   "section": "verse",
+   "startS": 66.594,
+   "durS": 18.994
+  },
+  {
+   "name": "RobLANites206",
+   "song": "la_nites_2",
+   "section": "prechorus",
+   "startS": 85.588,
+   "durS": 18.994
+  },
+  {
+   "name": "RobLANites207",
+   "song": "la_nites_2",
+   "section": "chorus",
+   "startS": 104.582,
+   "durS": 19.041
+  },
+  {
+   "name": "RobLANites208",
+   "song": "la_nites_2",
+   "section": "verse",
+   "startS": 123.623,
+   "durS": 18.993
+  },
+  {
+   "name": "RobLANites209",
+   "song": "la_nites_2",
+   "section": "verse",
+   "startS": 142.616,
+   "durS": 19.018
+  },
+  {
+   "name": "RobLANites210",
+   "song": "la_nites_2",
+   "section": "outro",
+   "startS": 161.634,
+   "durS": 19.01
+  },
+  {
+   "name": "RobLANites211",
+   "song": "la_nites_2",
+   "section": "outro",
+   "startS": 180.644,
+   "durS": 9.456
+  },
+  {
+   "name": "RobSilkBalconyConfessions01",
+   "song": "silk_balcony_confessions",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 7.453
+  },
+  {
+   "name": "RobSilkBalconyConfessions02",
+   "song": "silk_balcony_confessions",
+   "section": "verse",
+   "startS": 7.453,
+   "durS": 15.72
+  },
+  {
+   "name": "RobSilkBalconyConfessions03",
+   "song": "silk_balcony_confessions",
+   "section": "verse",
+   "startS": 23.173,
+   "durS": 15.72
+  },
+  {
+   "name": "RobSilkBalconyConfessions04",
+   "song": "silk_balcony_confessions",
+   "section": "verse",
+   "startS": 38.893,
+   "durS": 15.766
+  },
+  {
+   "name": "RobSilkBalconyConfessions05",
+   "song": "silk_balcony_confessions",
+   "section": "verse",
+   "startS": 54.659,
+   "durS": 15.72
+  },
+  {
+   "name": "RobSilkBalconyConfessions06",
+   "song": "silk_balcony_confessions",
+   "section": "verse",
+   "startS": 70.379,
+   "durS": 15.743
+  },
+  {
+   "name": "RobSilkBalconyConfessions07",
+   "song": "silk_balcony_confessions",
+   "section": "prechorus",
+   "startS": 86.122,
+   "durS": 15.767
+  },
+  {
+   "name": "RobSilkBalconyConfessions08",
+   "song": "silk_balcony_confessions",
+   "section": "chorus",
+   "startS": 101.889,
+   "durS": 15.72
+  },
+  {
+   "name": "RobSilkBalconyConfessions09",
+   "song": "silk_balcony_confessions",
+   "section": "chorus",
+   "startS": 117.609,
+   "durS": 15.743
+  },
+  {
+   "name": "RobSilkBalconyConfessions10",
+   "song": "silk_balcony_confessions",
+   "section": "chorus",
+   "startS": 133.352,
+   "durS": 8.748
+  },
+  {
+   "name": "RobBlackEden01",
+   "song": "black_eden",
+   "section": "intro",
+   "startS": 0.0,
+   "durS": 16.973
+  },
+  {
+   "name": "RobBlackEden02",
+   "song": "black_eden",
+   "section": "verse",
+   "startS": 16.973,
+   "durS": 19.923
+  },
+  {
+   "name": "RobBlackEden03",
+   "song": "black_eden",
+   "section": "verse",
+   "startS": 36.896,
+   "durS": 20.178
+  },
+  {
+   "name": "RobBlackEden04",
+   "song": "black_eden",
+   "section": "prechorus",
+   "startS": 57.074,
+   "durS": 20.178
+  },
+  {
+   "name": "RobBlackEden05",
+   "song": "black_eden",
+   "section": "chorus",
+   "startS": 77.252,
+   "durS": 20.086
+  },
+  {
+   "name": "RobBlackEden06",
+   "song": "black_eden",
+   "section": "chorus",
+   "startS": 97.338,
+   "durS": 19.783
+  },
+  {
+   "name": "RobBlackEden07",
+   "song": "black_eden",
+   "section": "breakdown",
+   "startS": 117.121,
+   "durS": 20.132
+  },
+  {
+   "name": "RobBlackEden08",
+   "song": "black_eden",
+   "section": "chorus",
+   "startS": 137.253,
+   "durS": 19.713
+  },
+  {
+   "name": "RobBlackEden09",
+   "song": "black_eden",
+   "section": "chorus",
+   "startS": 156.966,
+   "durS": 19.946
+  },
+  {
+   "name": "RobBlackEden10",
+   "song": "black_eden",
+   "section": "verse",
+   "startS": 176.912,
+   "durS": 19.714
+  },
+  {
+   "name": "RobBlackEden11",
+   "song": "black_eden",
+   "section": "outro",
+   "startS": 196.626,
+   "durS": 23.374
+  }
+ ]
+}

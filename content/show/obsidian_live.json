@@ -1,0 +1,42 @@
+{
+ "schema": "stageverse-show.v1",
+ "name": "Obsidian Stadium Live: Arizona Rae and Rob Hayes",
+ "venue": "content/venues/stadium_main",
+ "stageKit": "stadium_horizon",
+ "standard": "Produced to hold up next to the best real concert specials (Rob 2026-12-08): no dead air between segments, every changeover covered by music, IMAG and broadcast cameras live through the whole night.",
+ "running_order": [
+  {
+   "segment": "preshow",
+   "what": "DJ warms up the crowd: My Situation Critical, Lift Me Up",
+   "spec": "content/video/preshow_dj.json"
+  },
+  {
+   "segment": "set",
+   "artist": "Arizona Rae",
+   "setlist": "content/choreo/arizona_rae/setlist.json",
+   "walkOn": true
+  },
+  {
+   "segment": "changeover",
+   "what": "Arizona exits up the runway to the wings in the first bars; the DJ plays I Feel It Tonight (Rob Hayes) while the stage turns over; Rob's walk-on from his dressing room starts in the outro and lands on his mark on the last downbeat",
+   "plan": "content/video/changeover_dj/i_feel_it_tonight.plan.json",
+   "audio": "unreal/SourceArt/Audio/RobHayes/IFeelItTonight.wav",
+   "beats": "content/analysis/rob_hayes/i_feel_it_tonight.beats.json",
+   "dj": {
+    "actor": "SV_Band_DJ",
+    "loop_bpm": 120.0
+   },
+   "hide": [
+    "ArizonaRae",
+    "SV_Dancer_"
+   ],
+   "walkOnFor": "RobHayes",
+   "walkOnStartsAt": "outro"
+  },
+  {
+   "segment": "set",
+   "artist": "Rob Hayes",
+   "setlist": "content/choreo/rob_hayes/setlist.json"
+  }
+ ]
+}

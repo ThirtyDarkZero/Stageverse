@@ -574,6 +574,482 @@
    ],
    "travel_mps": 0.63
   },
+  "RobAuthorityIntro01": {
+   "beat_s": 0.8333,
+   "clip": "A_RobHayes_RobAuthorityIntro01",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 10.0,
+   "source": "Rob Hayes performance video (his own), authority_intro intro",
+   "style": "hip hop",
+   "tags": [
+    "intro",
+    "rob-full"
+   ],
+   "travel_mps": 0.131
+  },
+  "RobAuthorityIntro02": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro02",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.467,
+   "source": "Rob Hayes performance video (his own), authority_intro prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.031
+  },
+  "RobAuthorityIntro03": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro03",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.533,
+   "source": "Rob Hayes performance video (his own), authority_intro chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.016
+  },
+  "RobAuthorityIntro04": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro04",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.567,
+   "source": "Rob Hayes performance video (his own), authority_intro verse",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "rob-full"
+   ],
+   "travel_mps": 0.055
+  },
+  "RobAuthorityIntro05": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro05",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.6,
+   "source": "Rob Hayes performance video (his own), authority_intro prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.016
+  },
+  "RobAuthorityIntro06": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro06",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.233,
+   "source": "Rob Hayes performance video (his own), authority_intro chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.022
+  },
+  "RobAuthorityIntro07": {
+   "beat_s": 0.0,
+   "clip": "A_RobHayes_RobAuthorityIntro07",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.2,
+   "source": "Rob Hayes performance video (his own), authority_intro verse",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "rob-full"
+   ],
+   "travel_mps": 0.029
+  },
+  "RobAuthorityIntro08": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro08",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.567,
+   "source": "Rob Hayes performance video (his own), authority_intro prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.041
+  },
+  "RobAuthorityIntro09": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro09",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.6,
+   "source": "Rob Hayes performance video (his own), authority_intro chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.003
+  },
+  "RobAuthorityIntro10": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro10",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 22.5,
+   "source": "Rob Hayes performance video (his own), authority_intro chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.059
+  },
+  "RobAuthorityIntro11": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro11",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 19.667,
+   "source": "Rob Hayes performance video (his own), authority_intro outro",
+   "style": "hip hop",
+   "tags": [
+    "outro",
+    "rob-full"
+   ],
+   "travel_mps": 0.044
+  },
+  "RobAuthorityIntro12": {
+   "beat_s": 0.7,
+   "clip": "A_RobHayes_RobAuthorityIntro12",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 19.067,
+   "source": "Rob Hayes performance video (his own), authority_intro outro",
+   "style": "hip hop",
+   "tags": [
+    "outro",
+    "rob-full"
+   ],
+   "travel_mps": 0.102
+  },
+  "RobCubanThrones01": {
+   "beat_s": 0.7667,
+   "clip": "A_RobHayes_RobCubanThrones01",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 7.567,
+   "source": "Rob Hayes performance video (his own), cuban_thrones intro",
+   "style": "hip hop",
+   "tags": [
+    "intro",
+    "rob-full"
+   ],
+   "travel_mps": 0.278
+  },
+  "RobCubanThrones02": {
+   "beat_s": 0.4,
+   "clip": "A_RobHayes_RobCubanThrones02",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.967,
+   "source": "Rob Hayes performance video (his own), cuban_thrones prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.072
+  },
+  "RobCubanThrones03": {
+   "beat_s": 0.7667,
+   "clip": "A_RobHayes_RobCubanThrones03",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 12.0,
+   "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.068
+  },
+  "RobCubanThrones04": {
+   "beat_s": 0.7667,
+   "clip": "A_RobHayes_RobCubanThrones04",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 12.0,
+   "source": "Rob Hayes performance video (his own), cuban_thrones prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.08
+  },
+  "RobCubanThrones05": {
+   "beat_s": 0.7333,
+   "clip": "A_RobHayes_RobCubanThrones05",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.967,
+   "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.059
+  },
+  "RobCubanThrones06": {
+   "beat_s": 0.7667,
+   "clip": "A_RobHayes_RobCubanThrones06",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.933,
+   "source": "Rob Hayes performance video (his own), cuban_thrones breakdown",
+   "style": "hip hop",
+   "tags": [
+    "breakdown",
+    "rob-full"
+   ],
+   "travel_mps": 0.011
+  },
+  "RobCubanThrones07": {
+   "beat_s": 0.7333,
+   "clip": "A_RobHayes_RobCubanThrones07",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 12.067,
+   "source": "Rob Hayes performance video (his own), cuban_thrones verse",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "rob-full"
+   ],
+   "travel_mps": 0.012
+  },
+  "RobCubanThrones08": {
+   "beat_s": 0.7667,
+   "clip": "A_RobHayes_RobCubanThrones08",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.967,
+   "source": "Rob Hayes performance video (his own), cuban_thrones prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.058
+  },
+  "RobCubanThrones09": {
+   "beat_s": 0.7333,
+   "clip": "A_RobHayes_RobCubanThrones09",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.967,
+   "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.112
+  },
+  "RobCubanThrones10": {
+   "beat_s": 1.1,
+   "clip": "A_RobHayes_RobCubanThrones10",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 12.0,
+   "source": "Rob Hayes performance video (his own), cuban_thrones breakdown",
+   "style": "hip hop",
+   "tags": [
+    "breakdown",
+    "rob-full"
+   ],
+   "travel_mps": 0.019
+  },
+  "RobCubanThrones11": {
+   "beat_s": 0.7333,
+   "clip": "A_RobHayes_RobCubanThrones11",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.967,
+   "source": "Rob Hayes performance video (his own), cuban_thrones verse",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "rob-full"
+   ],
+   "travel_mps": 0.03
+  },
+  "RobCubanThrones12": {
+   "beat_s": 0.7333,
+   "clip": "A_RobHayes_RobCubanThrones12",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 12.0,
+   "source": "Rob Hayes performance video (his own), cuban_thrones prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.075
+  },
+  "RobCubanThrones13": {
+   "beat_s": 0.7333,
+   "clip": "A_RobHayes_RobCubanThrones13",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.833,
+   "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.091
+  },
+  "RobCubanThrones14": {
+   "beat_s": 0.4667,
+   "clip": "A_RobHayes_RobCubanThrones14",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 11.733,
+   "source": "Rob Hayes performance video (his own), cuban_thrones prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.033
+  },
+  "RobCubanThrones15": {
+   "beat_s": 0.7667,
+   "clip": "A_RobHayes_RobCubanThrones15",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 12.0,
+   "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.053
+  },
+  "RobCubanThrones16": {
+   "beat_s": 0.7667,
+   "clip": "A_RobHayes_RobCubanThrones16",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 17.2,
+   "source": "Rob Hayes performance video (his own), cuban_thrones outro",
+   "style": "hip hop",
+   "tags": [
+    "outro",
+    "rob-full"
+   ],
+   "travel_mps": 0.034
+  },
   "RobHookAuthorityIntro": {
    "beat0_s": 0.056,
    "beat_s": 0.3483,
@@ -820,6 +1296,244 @@
     "signature"
    ],
    "travel_mps": 0.024
+  },
+  "RobManXChoice01": {
+   "beat_s": 1.0333,
+   "clip": "A_RobHayes_RobManXChoice01",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 7.267,
+   "source": "Rob Hayes performance video (his own), man_x_choice intro",
+   "style": "hip hop",
+   "tags": [
+    "intro",
+    "rob-full"
+   ],
+   "travel_mps": 0.269
+  },
+  "RobManXChoice02": {
+   "beat_s": 1.0333,
+   "clip": "A_RobHayes_RobManXChoice02",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.5,
+   "source": "Rob Hayes performance video (his own), man_x_choice chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.004
+  },
+  "RobManXChoice03": {
+   "beat_s": 1.0333,
+   "clip": "A_RobHayes_RobManXChoice03",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.5,
+   "source": "Rob Hayes performance video (his own), man_x_choice verse",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "rob-full"
+   ],
+   "travel_mps": 0.056
+  },
+  "RobManXChoice04": {
+   "beat_s": 1.0333,
+   "clip": "A_RobHayes_RobManXChoice04",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.433,
+   "source": "Rob Hayes performance video (his own), man_x_choice prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.032
+  },
+  "RobManXChoice05": {
+   "beat_s": 0.5,
+   "clip": "A_RobHayes_RobManXChoice05",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.5,
+   "source": "Rob Hayes performance video (his own), man_x_choice chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.019
+  },
+  "RobManXChoice06": {
+   "beat_s": 0.5333,
+   "clip": "A_RobHayes_RobManXChoice06",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.5,
+   "source": "Rob Hayes performance video (his own), man_x_choice breakdown",
+   "style": "hip hop",
+   "tags": [
+    "breakdown",
+    "rob-full"
+   ],
+   "travel_mps": 0.059
+  },
+  "RobManXChoice07": {
+   "beat_s": 0.5333,
+   "clip": "A_RobHayes_RobManXChoice07",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.433,
+   "source": "Rob Hayes performance video (his own), man_x_choice verse",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "rob-full"
+   ],
+   "travel_mps": 0.07
+  },
+  "RobManXChoice08": {
+   "beat_s": 0.5,
+   "clip": "A_RobHayes_RobManXChoice08",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.5,
+   "source": "Rob Hayes performance video (his own), man_x_choice breakdown",
+   "style": "hip hop",
+   "tags": [
+    "breakdown",
+    "rob-full"
+   ],
+   "travel_mps": 0.059
+  },
+  "RobManXChoice09": {
+   "beat_s": 0.5,
+   "clip": "A_RobHayes_RobManXChoice09",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 16.5,
+   "source": "Rob Hayes performance video (his own), man_x_choice chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.07
+  },
+  "RobManXChoice10": {
+   "beat_s": 0.5,
+   "clip": "A_RobHayes_RobManXChoice10",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 9.4,
+   "source": "Rob Hayes performance video (his own), man_x_choice verse",
+   "style": "hip hop",
+   "tags": [
+    "verse",
+    "rob-full"
+   ],
+   "travel_mps": 0.174
+  },
+  "RobShowMeTheMoney01": {
+   "beat_s": 1.2667,
+   "clip": "A_RobHayes_RobShowMeTheMoney01",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 8.0,
+   "source": "Rob Hayes performance video (his own), show_me_the_money intro",
+   "style": "hip hop",
+   "tags": [
+    "intro",
+    "rob-full"
+   ],
+   "travel_mps": 0.247
+  },
+  "RobShowMeTheMoney02": {
+   "beat_s": 0.6,
+   "clip": "A_RobHayes_RobShowMeTheMoney02",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 19.333,
+   "source": "Rob Hayes performance video (his own), show_me_the_money prechorus",
+   "style": "hip hop",
+   "tags": [
+    "prechorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.049
+  },
+  "RobShowMeTheMoney03": {
+   "beat_s": 0.6,
+   "clip": "A_RobHayes_RobShowMeTheMoney03",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 19.167,
+   "source": "Rob Hayes performance video (his own), show_me_the_money chorus",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "rob-full"
+   ],
+   "travel_mps": 0.042
+  },
+  "RobWalk": {
+   "beat_s": 0.6,
+   "clip": "A_RobHayes_RobWalk",
+   "energy": 2,
+   "kind": "walk",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 1.2,
+   "source": "Rob Hayes performance video (his own), Show me the money",
+   "style": "hip hop",
+   "tags": [
+    "walk",
+    "travel"
+   ],
+   "travel_mps": 0.855
   },
   "Salsa": {
    "beat_s": 0.0,

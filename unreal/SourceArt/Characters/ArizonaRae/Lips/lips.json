@@ -1,0 +1,54 @@
+{
+  "A_ArizonaRae_Lips_CathedralHeart": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5878
+    ],
+    "maxDeg": 11.0,
+    "openFrac": 0.807,
+    "seconds": 195.9,
+    "source": "vocal stem of az_CathedralHeart.mp3 (Demucs)"
+  },
+  "A_ArizonaRae_Lips_DigitalHalo": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5455
+    ],
+    "maxDeg": 11.0,
+    "openFrac": 0.913,
+    "seconds": 181.8,
+    "source": "vocal stem of az_DigitalHalo.mp3 (Demucs)"
+  },
+  "A_ArizonaRae_Lips_HeavenInHighHeels": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5434
+    ],
+    "maxDeg": 11.0,
+    "openFrac": 0.96,
+    "seconds": 181.1,
+    "source": "vocal stem of az_HeavenInHighHeels.mp3 (Demucs)"
+  },
+  "A_ArizonaRae_Lips_VelvetElectricity": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5327
+    ],
+    "maxDeg": 11.0,
+    "openFrac": 0.857,
+    "seconds": 177.533,
+    "source": "vocal stem of az_VelvetElectricity.mp3 (Demucs)"
+  }
+}

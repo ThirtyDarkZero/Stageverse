@@ -91,6 +91,8 @@ def main() -> None:
     ap.add_argument("--source", help="credit line for moves.json (default: the video file name)")
     ap.add_argument("--keep", type=float, help="use only the first N seconds of the capture (e.g. where the tracker "
                     "stays on the right dancer)")
+    ap.add_argument("--grip", type=Path, help="grip.json for the artist's own clips (e.g. Rob's hand on his mic)")
+    ap.add_argument("--main-only", action="store_true", help="retarget onto the artist only, not the shared dancer rig")
     ap.add_argument("--music-beat", action="store_true",
                     help="take the move's beat from the video's music (librosa) instead of the hips' bounce; also "
                          "records the first beat (beat0_s) so routines start phrases on an 8-count")
@@ -103,6 +105,8 @@ def main() -> None:
         main_prefix, only = f"A_{art['id']}_", [art["slug"]]
         char = REPO / "unreal/SourceArt/Characters" / art["id"]
         rigs = {main_prefix: (char / f"SK_{art['id']}_UE4.fbx", char / "Anims"), "A_Dancer_": RIGS["A_Dancer_"]}
+    if a.main_only:
+        rigs = {k: v for k, v in rigs.items() if k == main_prefix}
     a.work.mkdir(parents=True, exist_ok=True)
     stem = a.work / a.name
     pt, npz = stem.with_suffix(".pt"), stem.with_suffix(".npz")
@@ -123,6 +127,8 @@ def main() -> None:
                "--cache", cache]
         if a.keep:
             cmd += ["--trim", "1", str(int(round(a.keep * 30)) + 1)]  # GEM-X output is 30 fps
+        if a.grip and prefix == main_prefix:
+            cmd += ["--grip", a.grip]
         run(cmd + (["--keep-travel"] if a.keep_travel else []))
         c = np.load(cache)
         F, fps = len(c["quat"]), float(c["fps"])

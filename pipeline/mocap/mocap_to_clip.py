@@ -29,6 +29,8 @@ def main() -> None:
     ap.add_argument("--keep-travel", action="store_true")
     ap.add_argument("--trim", type=int, nargs=2, help="first and last frame to keep (1-based)")
     ap.add_argument("--grip", type=Path, help="grip.json from the avatar build (e.g. Rob's hand on his mic)")
+    ap.add_argument("--loop", type=int, metavar="N", help="walk/run cycles: blend the last N frames into the first "
+                    "pose so the clip loops without a pop")
     ap.add_argument("--src-fbx", type=Path, help="also write the raw SOMA skeleton animation (debugging)")
     a = ap.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -40,6 +42,17 @@ def main() -> None:
         bpy.ops.export_scene.fbx(filepath=str(a.src_fbx), use_selection=True, object_types={"ARMATURE"},
                                  add_leaf_bones=False, bake_anim=True)
     clip = rr.retarget(rig, src, a.trim, not a.keep_travel)
+    if a.loop:
+        import numpy as np
+        q, n = clip.quat, min(a.loop, len(clip.quat) - 1)
+        for k in range(n):  # frame F-n+k moves toward frame 0 (the last frame becomes the first pose)
+            i = len(q) - n + k
+            w = (k + 1) / n
+            w = w * w * (3 - 2 * w)
+            q0 = np.where((q[i] * q[0]).sum(-1, keepdims=True) < 0, -q[0], q[0])
+            m = (1 - w) * q[i] + w * q0
+            q[i] = m / np.linalg.norm(m, axis=-1, keepdims=True)
+            clip.loc[i] = (1 - w) * clip.loc[i] + w * clip.loc[0]
     print(f"CLIP {a.npz.name}: {len(clip.quat)} frames at {clip.fps:.2f} fps, travel {clip.stride_m:.2f} m")
     if a.cache:
         a.cache.parent.mkdir(parents=True, exist_ok=True)

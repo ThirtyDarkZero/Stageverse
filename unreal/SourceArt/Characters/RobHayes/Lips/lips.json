@@ -1,0 +1,171 @@
+{
+  "A_RobHayes_Lips_AuthorityIntro": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      7540
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.781,
+    "seconds": 251.3,
+    "source": "vocal stem of rob_authority_intro.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_BlackEden": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      6601
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.752,
+    "seconds": 220.0,
+    "source": "vocal stem of rob_black_eden.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_Control": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      4259
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.98,
+    "seconds": 141.933,
+    "source": "vocal stem of rob_control.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_CubanThrones": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5774
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.947,
+    "seconds": 192.433,
+    "source": "vocal stem of rob_cuban_thrones.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_FirstLoveMe": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      3857
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.758,
+    "seconds": 128.533,
+    "source": "vocal stem of rob_first_love_me.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_Invincible8Th": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      6467
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.862,
+    "seconds": 215.533,
+    "source": "vocal stem of rob_invincible_8th.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_Kingmaker": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5887
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.835,
+    "seconds": 196.2,
+    "source": "vocal stem of rob_kingmaker.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_LaNites2": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5704
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.975,
+    "seconds": 190.1,
+    "source": "vocal stem of rob_la_nites_2.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_ManXChoice": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      4460
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.979,
+    "seconds": 148.633,
+    "source": "vocal stem of rob_man_x_choice.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_ShowMeTheMoney": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      6049
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.996,
+    "seconds": 201.6,
+    "source": "vocal stem of rob_show_me_the_money.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_SilkBalconyConfessions": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      4264
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.949,
+    "seconds": 142.1,
+    "source": "vocal stem of rob_silk_balcony_confessions.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_ThisIsIt": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5401
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.941,
+    "seconds": 180.0,
+    "source": "vocal stem of rob_this_is_it.mp3 (Demucs)"
+  },
+  "A_RobHayes_Lips_WorkForMore": {
+    "additive": true,
+    "bone": "jaw",
+    "fps": 30.0,
+    "frames": [
+      1,
+      5155
+    ],
+    "maxDeg": 10.0,
+    "openFrac": 0.782,
+    "seconds": 171.8,
+    "source": "vocal stem of rob_work_for_more.mp3 (Demucs)"
+  }
+}

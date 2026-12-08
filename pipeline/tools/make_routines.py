@@ -183,6 +183,21 @@ def routine(sec, first, picker, styles, song_beat, song_uses, signature_hooks, d
     return out
 
 
+def take_routine(sec, takes, moves):
+    """The artist's own whole-song capture over this section: every take that overlaps it, at rate 1 and song time."""
+    out = []
+    for tk in takes:
+        if tk["name"] not in moves:
+            continue
+        a, b = max(sec["startMs"], tk["startS"] * 1000), min(sec["endMs"], (tk["startS"] + tk["durS"]) * 1000)
+        if b - a < 200:
+            continue
+        out.append({"move": tk["name"], "clip": moves[tk["name"]]["clip"], "startMs": round(a), "endMs": round(b),
+                    "rate": 1.0, "offsetS": round(a / 1000 - tk["startS"], 3)})
+    covered = sum(p["endMs"] - p["startMs"] for p in out)
+    return out if covered >= 0.9 * (sec["endMs"] - sec["startMs"]) else None
+
+
 def first_dance(moves_list, moves, clips_map, dancer):
     for mv in moves_list or []:
         if mv in ("telephone_a", "signature"):
@@ -214,9 +229,13 @@ def main():
         if a.plans == REPO / "content/choreo/arizona_rae":
             a.plans = REPO / "content/choreo" / slug
     moves = load_library(prefix, slug)
+    takes_path = a.artist.parent / "takes.json" if a.artist else None
+    all_takes = json.loads(takes_path.read_text())["takes"] if takes_path and takes_path.exists() else []
+    take_names = {t["name"] for t in all_takes}
     picker = Picker(moves)
+    picker.reserved |= take_names
     base_seq = picker.sig_seq
-    picker.reserved = {v[3] for v in SONGS.values() if len(v) > 3 and v[3] in moves}
+    picker.reserved |= {v[3] for v in SONGS.values() if len(v) > 3 and v[3] in moves}
     setlist = json.loads((a.plans / "setlist.json").read_text())
     used_all = set()
     for song in setlist["songs"]:
@@ -240,7 +259,10 @@ def main():
             f = first_dance(perf.get("moves"), moves, cm, False)
             perf.pop("routine", None)
             gestures = [m for m in perf.get("moves") or [] if m in GESTURES - {"walk", "walk_slow", "pose", "idle"}]
-            if f or gestures:  # a strut with points and hair flips dances between the walks too
+            own_takes = take_routine(sec, [t for t in all_takes if t["song"] == path.stem], moves)
+            if own_takes:  # the artist's whole performance video, captured: every section is really them
+                perf["routine"] = own_takes
+            elif f or gestures:  # a strut with points and hair flips dances between the walks too
                 perf["routine"] = routine(sec, f, picker, styles, beat, her_uses, sig, False, bar_ms, avoid)
             d = sec.get("dancers")
             if d and d.get("count"):

@@ -573,6 +573,132 @@
     "speed_mps": 0.63,
     "stride_m": 0.0
   },
+  "A_Dancer_RobAuthorityIntro03": {
+    "beat_s": 0.7,
+    "fps": 30.0,
+    "frames": [
+      1,
+      677
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 22.533,
+    "source": "Rob Hayes performance video (his own), authority_intro chorus",
+    "speed_mps": 0.016,
+    "stride_m": 0.371
+  },
+  "A_Dancer_RobAuthorityIntro06": {
+    "beat_s": 0.7,
+    "fps": 30.0,
+    "frames": [
+      1,
+      668
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 22.233,
+    "source": "Rob Hayes performance video (his own), authority_intro chorus",
+    "speed_mps": 0.022,
+    "stride_m": 0.498
+  },
+  "A_Dancer_RobAuthorityIntro09": {
+    "beat_s": 0.7,
+    "fps": 30.0,
+    "frames": [
+      1,
+      679
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 22.6,
+    "source": "Rob Hayes performance video (his own), authority_intro chorus",
+    "speed_mps": 0.003,
+    "stride_m": 0.077
+  },
+  "A_Dancer_RobAuthorityIntro10": {
+    "beat_s": 0.7,
+    "fps": 30.0,
+    "frames": [
+      1,
+      676
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 22.5,
+    "source": "Rob Hayes performance video (his own), authority_intro chorus",
+    "speed_mps": 0.06,
+    "stride_m": 1.352
+  },
+  "A_Dancer_RobCubanThrones03": {
+    "beat_s": 0.7667,
+    "fps": 30.0,
+    "frames": [
+      1,
+      361
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 12.0,
+    "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+    "speed_mps": 0.069,
+    "stride_m": 0.825
+  },
+  "A_Dancer_RobCubanThrones05": {
+    "beat_s": 0.7333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      360
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 11.967,
+    "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+    "speed_mps": 0.06,
+    "stride_m": 0.713
+  },
+  "A_Dancer_RobCubanThrones09": {
+    "beat_s": 0.7333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      360
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 11.967,
+    "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+    "speed_mps": 0.114,
+    "stride_m": 1.363
+  },
+  "A_Dancer_RobCubanThrones13": {
+    "beat_s": 0.7333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      356
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 11.833,
+    "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+    "speed_mps": 0.092,
+    "stride_m": 1.092
+  },
+  "A_Dancer_RobCubanThrones15": {
+    "beat_s": 0.7333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      361
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 12.0,
+    "source": "Rob Hayes performance video (his own), cuban_thrones chorus",
+    "speed_mps": 0.054,
+    "stride_m": 0.643
+  },
   "A_Dancer_RobHookAuthorityIntro": {
     "beat0_s": 0.056,
     "beat_s": 0.3483,
@@ -780,6 +906,62 @@
     "source": "Rob Hayes performance video (his own)",
     "speed_mps": 0.025,
     "stride_m": 0.248
+  },
+  "A_Dancer_RobManXChoice02": {
+    "beat_s": 1.0333,
+    "fps": 30.0,
+    "frames": [
+      1,
+      496
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 16.5,
+    "source": "Rob Hayes performance video (his own), man_x_choice chorus",
+    "speed_mps": 0.004,
+    "stride_m": 0.072
+  },
+  "A_Dancer_RobManXChoice05": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      496
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 16.5,
+    "source": "Rob Hayes performance video (his own), man_x_choice chorus",
+    "speed_mps": 0.02,
+    "stride_m": 0.326
+  },
+  "A_Dancer_RobManXChoice09": {
+    "beat_s": 0.5,
+    "fps": 30.0,
+    "frames": [
+      1,
+      496
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 16.5,
+    "source": "Rob Hayes performance video (his own), man_x_choice chorus",
+    "speed_mps": 0.071,
+    "stride_m": 1.169
+  },
+  "A_Dancer_RobShowMeTheMoney03": {
+    "beat_s": 0.6,
+    "fps": 30.0,
+    "frames": [
+      1,
+      576
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 19.167,
+    "source": "Rob Hayes performance video (his own), show_me_the_money chorus",
+    "speed_mps": 0.042,
+    "stride_m": 0.811
   },
   "A_Dancer_Salsa": {
     "beat_s": 0.4667,

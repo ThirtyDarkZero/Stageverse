@@ -8,7 +8,10 @@
   "showJob": "set",
   "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
   "credits": [],
-  "clips": {},
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
   "sections": [
     {
       "label": "intro",
@@ -17,12 +20,31 @@
       "bars": 5,
       "energy": 0.1,
       "performer": {
-        "at": "center",
+        "at": [
+          -57.74,
+          2.11
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Still silhouette while the track builds."
+        "notes": "Still silhouette while the track builds.",
+        "path": [
+          {
+            "from": [
+              -57.74,
+              2.11
+            ],
+            "to": [
+              -59.34,
+              -1.12
+            ],
+            "startMs": 1000,
+            "endMs": 3670,
+            "style": "walk",
+            "own": true
+          }
+        ]
       }
     },
     {
@@ -32,10 +54,43 @@
       "bars": 8,
       "energy": 0.67,
       "performer": {
-        "at": "center",
+        "at": [
+          -59.34,
+          -1.12
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -59.34,
+              -1.12
+            ],
+            "to": [
+              -60.62,
+              -1.94
+            ],
+            "startMs": 7569,
+            "endMs": 9066,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -60.62,
+              -1.94
+            ],
+            "to": [
+              -58.34,
+              -0.18
+            ],
+            "startMs": 9600,
+            "endMs": 11734,
+            "style": "walk",
+            "own": true
+          }
         ]
       },
       "cues": [
@@ -75,7 +130,10 @@
       "bars": 8,
       "energy": 0.95,
       "performer": {
-        "at": "center",
+        "at": [
+          -58.34,
+          -0.18
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
@@ -112,6 +170,22 @@
             "endMs": 31555,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.34,
+              -0.18
+            ],
+            "to": [
+              -59.08,
+              -15.0
+            ],
+            "startMs": 19551,
+            "endMs": 30542,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -168,10 +242,29 @@
       "bars": 8,
       "energy": 0.82,
       "performer": {
-        "at": "center",
+        "at": [
+          -59.08,
+          -15.0
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -59.08,
+              -15.0
+            ],
+            "to": [
+              -58.49,
+              0.27
+            ],
+            "startMs": 31555,
+            "endMs": 42875,
+            "style": "walk",
+            "own": true
+          }
         ]
       },
       "cues": [
@@ -227,13 +320,6 @@
       "bars": 8,
       "energy": 0.96,
       "performer": {
-        "travel": {
-          "from": "center",
-          "to": "downstage",
-          "style": "strut",
-          "startMs": 43560,
-          "endMs": 46554
-        },
         "facing": "audience",
         "moves": [
           "HipHopFull"
@@ -271,6 +357,26 @@
             "endMs": 55565,
             "rate": 1.0,
             "offsetS": 4.458
+          }
+        ],
+        "at": [
+          -58.49,
+          0.27
+        ],
+        "path": [
+          {
+            "from": [
+              -58.49,
+              0.27
+            ],
+            "to": [
+              -58.14,
+              16.3
+            ],
+            "startMs": 43560,
+            "endMs": 55437,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -327,7 +433,10 @@
       "bars": 8,
       "energy": 0.54,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.14,
+          16.3
+        ],
         "facing": "audience",
         "moves": [
           "point",
@@ -350,6 +459,36 @@
             "rate": 1.1131,
             "offsetS": 0.0
           }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.14,
+              16.3
+            ],
+            "to": [
+              -58.39,
+              1.99
+            ],
+            "startMs": 55565,
+            "endMs": 66167,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.39,
+              1.99
+            ],
+            "to": [
+              -58.4,
+              -1.6
+            ],
+            "startMs": 67100,
+            "endMs": 68997,
+            "style": "walk",
+            "own": true
+          }
         ]
       },
       "cues": [
@@ -363,7 +502,10 @@
       "bars": 8,
       "energy": 0.75,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.4,
+          -1.6
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
@@ -384,6 +526,22 @@
             "endMs": 79574,
             "rate": 1.1131,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.4,
+              -1.6
+            ],
+            "to": [
+              -59.09,
+              -16.07
+            ],
+            "startMs": 68997,
+            "endMs": 79728,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -421,10 +579,29 @@
       "bars": 8,
       "energy": 0.86,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -59.09,
+          -16.07
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -59.09,
+              -16.07
+            ],
+            "to": [
+              -59.39,
+              0.62
+            ],
+            "startMs": 79728,
+            "endMs": 92093,
+            "style": "walk",
+            "own": true
+          }
         ]
       },
       "cues": [
@@ -480,7 +657,10 @@
       "bars": 8,
       "energy": 0.95,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -59.39,
+          0.62
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
@@ -517,6 +697,22 @@
             "endMs": 103560,
             "rate": 1.0,
             "offsetS": 8.917
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -59.39,
+              0.62
+            ],
+            "to": [
+              -59.03,
+              16.75
+            ],
+            "startMs": 92093,
+            "endMs": 104044,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -573,7 +769,10 @@
       "bars": 8,
       "energy": 0.7,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -59.03,
+          16.75
+        ],
         "facing": "audience",
         "moves": [
           "point",
@@ -596,6 +795,22 @@
             "rate": 0.8015,
             "offsetS": 0.0
           }
+        ],
+        "path": [
+          {
+            "from": [
+              -59.03,
+              16.75
+            ],
+            "to": [
+              -58.36,
+              1.04
+            ],
+            "startMs": 104044,
+            "endMs": 115692,
+            "style": "walk",
+            "own": true
+          }
         ]
       },
       "cues": [
@@ -609,7 +824,10 @@
       "bars": 8,
       "energy": 0.73,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.36,
+          1.04
+        ],
         "facing": "audience",
         "moves": [
           "HipHopGroove"
@@ -630,6 +848,22 @@
             "endMs": 127547,
             "rate": 0.8905,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.36,
+              1.04
+            ],
+            "to": [
+              -59.03,
+              -15.77
+            ],
+            "startMs": 115692,
+            "endMs": 128153,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -667,10 +901,29 @@
       "bars": 8,
       "energy": 0.92,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -59.03,
+          -15.77
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -59.03,
+              -15.77
+            ],
+            "to": [
+              -58.8,
+              -3.81
+            ],
+            "startMs": 128153,
+            "endMs": 137014,
+            "style": "walk",
+            "own": true
+          }
         ]
       },
       "cues": [
@@ -726,7 +979,10 @@
       "bars": 8,
       "energy": 1.0,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.8,
+          -3.81
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
@@ -763,6 +1019,22 @@
             "endMs": 151440,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.8,
+              -3.81
+            ],
+            "to": [
+              -58.0,
+              11.5
+            ],
+            "startMs": 139551,
+            "endMs": 150907,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -819,10 +1091,29 @@
       "bars": 8,
       "energy": 0.79,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.0,
+          11.5
+        ],
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "path": [
+          {
+            "from": [
+              -58.0,
+              11.5
+            ],
+            "to": [
+              -58.72,
+              0.85
+            ],
+            "startMs": 151440,
+            "endMs": 159347,
+            "style": "walk",
+            "own": true
+          }
         ]
       },
       "cues": [
@@ -862,7 +1153,10 @@
       "bars": 8,
       "energy": 0.93,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.72,
+          0.85
+        ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
@@ -899,6 +1193,22 @@
             "endMs": 175194,
             "rate": 1.0,
             "offsetS": 4.458
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.72,
+              0.85
+            ],
+            "to": [
+              -58.35,
+              -13.86
+            ],
+            "startMs": 163189,
+            "endMs": 174089,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -955,13 +1265,38 @@
       "bars": 12,
       "energy": 0.75,
       "performer": {
-        "at": "downstage",
+        "at": [
+          -58.35,
+          -13.86
+        ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Freeze on the last hit."
+        "notes": "Freeze on the last hit.",
+        "path": [
+          {
+            "from": [
+              -58.35,
+              -13.86
+            ],
+            "to": [
+              -58.47,
+              1.26
+            ],
+            "startMs": 175194,
+            "endMs": 186394,
+            "style": "walk",
+            "own": true
+          }
+        ]
       }
     }
-  ]
+  ],
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "scaleAcross": 4.0,
+    "bStage": null
+  },
+  "lips": "A_RobHayes_Lips_CubanThrones"
 }

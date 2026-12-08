@@ -20,6 +20,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hyper_jewellery as hj  # noqa: E402
 import hyper_people as hp  # noqa: E402
+import hyper_face as hf  # noqa: E402
 import hyper_mic as hm  # noqa: E402
 import hyper_watch as hw  # noqa: E402
 
@@ -86,6 +87,7 @@ def prep_rob(raw: Path, out: Path = OUT, moves=True, faces=200000):
         o.select_set(True)
     bpy.context.view_layer.objects.active = mesh
     bpy.ops.object.join()
+    print(f"rob: jaw {hf.add_jaw(arm, mesh)}")  # for lip sync (pipeline/show/lip_sync.py)
     sk = out / "SK_RobHayes_UE4.fbx"
     hp.export_person(arm, mesh, sk, embed=True)
     print(f"rob: {sk}")
@@ -108,9 +110,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prep", type=Path, required=True)
     ap.add_argument("--no-moves", action="store_true")
+    ap.add_argument("--out", type=Path, default=OUT, help="output folder (default the repo's RobHayes folder)")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     a = ap.parse_args(argv)
-    prep_rob(a.prep, moves=not a.no_moves)
+    prep_rob(a.prep, a.out, moves=not a.no_moves)
 
 
 if __name__ == "__main__":

@@ -340,9 +340,26 @@ def set_ease(sec, ease_in_ms, ease_out_ms):
         return False
 
 
-def anim_track(binding, spans):
+def import_lips(folder, prefix, skeleton, dest):
+    """Lip-sync clips (pipeline/show/lip_sync.py: only the jaw moves) -> additive animations {name: AnimSequence}."""
+    out = {}
+    for fbx in sorted(glob.glob(os.path.join(folder, f"{prefix}Lips_*.fbx"))):
+        anim = import_anim(fbx, skeleton, dest)
+        try:
+            anim.set_editor_property("additive_anim_type", unreal.AdditiveAnimationType.AAT_LOCAL_SPACE_BASE)
+            anim.set_editor_property("ref_pose_type", unreal.AdditiveBasePoseType.ABPT_REF_POSE)
+            unreal.EditorAssetLibrary.save_loaded_asset(anim)
+        except Exception as ex:
+            log(f"note: could not make {anim.get_name()} additive ({ex}); skipping lip sync")
+            continue
+        out[os.path.splitext(os.path.basename(fbx))[0]] = anim
+    return out
+
+
+def anim_track(binding, spans, additive=()):
     """spans: [(ms0, ms1, clip, rate[, start_offset_ms])] -> one skeletal animation track. Two different clips back
-    to back crossfade over BLEND_MS (the next one starts a little early on the other row and eases in)."""
+    to back crossfade over BLEND_MS (the next one starts a little early on the other row and eases in).
+    additive: [(ms0, ms1, clip)] laid over the body on row 2 (lip sync: the jaw only)."""
     merged = []
     for s in spans:
         s = tuple(s) + (0,) * (5 - len(s))
@@ -388,6 +405,16 @@ def anim_track(binding, spans):
                     break
                 except Exception:
                     continue
+        sec.set_editor_property("params", params)
+    for s0, s1, clip in additive:
+        sec = st.add_section()
+        sec.set_range(fr(s0).value, fr(s1).value)
+        try:
+            sec.set_row_index(2)
+        except Exception:
+            pass
+        params = sec.get_editor_property("params")
+        params.set_editor_property("animation", clip)
         sec.set_editor_property("params", params)
     return len(merged)
 
@@ -533,6 +560,8 @@ def main():
         return (anchor.x + (x - am["x"]) * 100.0, anchor.y - (y - am["y"]) * 100.0, anchor.z + (z - am["z"]) * 100.0)
 
     def world(mid):
+        if isinstance(mid, (list, tuple)):  # kit metres [x, y] (a path mapped from the artist's own video)
+            return world_pt(mid[0], mid[1], deck_of(mid[0], mid[1])["z"])
         m = marks[mid]
         return world_pt(m["x"], m["y"], m["z"])
 
@@ -689,8 +718,8 @@ def main():
                     lf = lifts[m.group(1)]
                     h = float(m.group(3)) if m.group(3) else (lf.get("travel_m") or [0, 4])[-1]
                     lift_events.append((s0, m.group(1), h if m.group(2) == "up" else 0.0))
-            tr = perf_.get("travel")
-            if not tr:
+            trs = perf_.get("path") or ([perf_["travel"]] if perf_.get("travel") else [])
+            if not trs:
                 if perf_.get("facing") == "around":  # in the round: a quarter turn every 4 bars
                     bar_ms = 4 * beat_ms
                     t = s0 + 4 * bar_ms
@@ -700,67 +729,68 @@ def main():
                 elif s0 >= yaw_keys[-1][0]:
                     turn(s0, s0 + beat_ms, facing_yaw(perf_.get("facing")))
                 continue
-            p0, p1 = world(tr["from"]), world(tr["to"])
-            t0, t1 = off + tr["startMs"], off + tr["endMs"]
-            pauses = [dict(q) for q in sorted(tr.get("pauses", []), key=lambda q: q["atMs"])]
-            style = tr.get("style") or "walk"
-            lo_v, hi_v = PACE.get(style, PACE["walk"])
-            D = math.dist(p0[:2], p1[:2]) / 100.0
-            moving = (t1 - t0) - sum(q["forMs"] for q in pauses)
-            ramps = 600.0 * (len(pauses) + 1)
-            if pauses and D / max((moving - ramps) / 1000.0, 1e-3) > hi_v:
-                # too far to walk at a human pace: shorten the play-to-side pauses (each keeps 2 beats)
-                need = D / hi_v * 1000.0 + ramps
-                spare = sum(q["forMs"] for q in pauses)
-                k = max(0.0, min(1.0, ((t1 - t0) - need) / max(spare, 1)))
-                for q in pauses:
-                    q["forMs"] = max(2 * beat_ms, q["forMs"] * k)
+            for tr in trs:  # one planned travel, or the walks and runs of the artist's own path
+                p0, p1 = world(tr["from"]), world(tr["to"])
+                t0, t1 = off + tr["startMs"], off + tr["endMs"]
+                pauses = [dict(q) for q in sorted(tr.get("pauses", []), key=lambda q: q["atMs"])]
+                style = tr.get("style") or "walk"
+                lo_v, hi_v = PACE.get(style, PACE["walk"])
+                D = math.dist(p0[:2], p1[:2]) / 100.0
                 moving = (t1 - t0) - sum(q["forMs"] for q in pauses)
-            elif not pauses and D / max((t1 - t0 - 600) / 1000.0, 1e-3) < lo_v:
-                # a short walk in a long window: she keeps performing and sets off late enough to arrive
-                # on the planned downbeat at her own pace ("move the start, not the speed")
-                pace = natural_speed(walk_clip(style, 1.0))
-                walk_ms = math.ceil((D / max(min(max(pace, lo_v), hi_v), 0.1) * 1000.0 + 600) / beat_ms) * beat_ms
-                t0 = max(t0, t1 - walk_ms)
-                moving = t1 - t0
-            at_frac = lambda f: tuple(p0[i] + (p1[i] - p0[i]) * f for i in range(3))
-            heading = to_yaw(p1[0] - p0[0], p1[1] - p0[1])
-            key(t0, p0)
-            cur, done = t0, 0.0
-            for q in pauses + [{"atMs": tr["endMs"], "forMs": 0, "action": ""}]:
-                qa = off + q["atMs"]
-                seg = qa - cur
-                f = min(done + seg / max(moving, 1), 1.0)
-                A, B = at_frac(done), at_frac(f)
-                dist = math.dist(A[:2], B[:2]) / 100.0
-                ease = min(600.0, seg / 4)
-                speed = dist / max((seg - ease) / 1000.0, 1e-3)  # cruise speed with the ramps
-                # turn into the walk over the first steps, out of it at the end
-                turn(cur, cur + min(700.0, seg / 3), heading)
-                # ease in / out: accelerate over `ease` ms, cruise, decelerate
-                def along(d_m):
-                    g = d_m / max(dist, 1e-6)
-                    return tuple(A[i] + (B[i] - A[i]) * g for i in range(3))
-                ramp = speed * ease / 1000.0 / 2  # metres covered while accelerating
-                for k, frac in ((0.5, 0.125), (1.0, 0.5)):
-                    key(cur + ease * k, along(ramp * frac / 0.5))
-                    key(qa - ease * k, along(dist - ramp * frac / 0.5))
-                key(qa, B)
-                wc = walk_clip(tr.get("style") or "walk", speed)
-                walk_spans.append((cur, qa, walk_rate(wc, speed), wc))
-                act = (q.get("action") or "").lower()
-                face = a.yaw
-                if "left" in act:
-                    face = to_yaw(math.cos(math.radians(35)), -math.sin(math.radians(35)))
-                elif "right" in act:
-                    face = to_yaw(math.cos(math.radians(35)), math.sin(math.radians(35)))
-                if q["forMs"]:
-                    turn(qa - 300, qa + 400, face)
-                    key(qa + q["forMs"], B)
-                cur, done = qa + q["forMs"], f
-            key(t1, p1)
-            end_face = facing_yaw(perf_.get("facing")) if perf_.get("facing") != "around" else a.yaw
-            turn(t1 - 300, t1 + 500, end_face)
+                ramps = 600.0 * (len(pauses) + 1)
+                if pauses and D / max((moving - ramps) / 1000.0, 1e-3) > hi_v:
+                    # too far to walk at a human pace: shorten the play-to-side pauses (each keeps 2 beats)
+                    need = D / hi_v * 1000.0 + ramps
+                    spare = sum(q["forMs"] for q in pauses)
+                    k = max(0.0, min(1.0, ((t1 - t0) - need) / max(spare, 1)))
+                    for q in pauses:
+                        q["forMs"] = max(2 * beat_ms, q["forMs"] * k)
+                    moving = (t1 - t0) - sum(q["forMs"] for q in pauses)
+                elif not pauses and D / max((t1 - t0 - 600) / 1000.0, 1e-3) < lo_v:
+                    # a short walk in a long window: she keeps performing and sets off late enough to arrive
+                    # on the planned downbeat at her own pace ("move the start, not the speed")
+                    pace = natural_speed(walk_clip(style, 1.0))
+                    walk_ms = math.ceil((D / max(min(max(pace, lo_v), hi_v), 0.1) * 1000.0 + 600) / beat_ms) * beat_ms
+                    t0 = max(t0, t1 - walk_ms)
+                    moving = t1 - t0
+                at_frac = lambda f: tuple(p0[i] + (p1[i] - p0[i]) * f for i in range(3))
+                heading = to_yaw(p1[0] - p0[0], p1[1] - p0[1])
+                key(t0, p0)
+                cur, done = t0, 0.0
+                for q in pauses + [{"atMs": tr["endMs"], "forMs": 0, "action": ""}]:
+                    qa = off + q["atMs"]
+                    seg = qa - cur
+                    f = min(done + seg / max(moving, 1), 1.0)
+                    A, B = at_frac(done), at_frac(f)
+                    dist = math.dist(A[:2], B[:2]) / 100.0
+                    ease = min(600.0, seg / 4)
+                    speed = dist / max((seg - ease) / 1000.0, 1e-3)  # cruise speed with the ramps
+                    # turn into the walk over the first steps, out of it at the end
+                    turn(cur, cur + min(700.0, seg / 3), heading)
+                    # ease in / out: accelerate over `ease` ms, cruise, decelerate
+                    def along(d_m):
+                        g = d_m / max(dist, 1e-6)
+                        return tuple(A[i] + (B[i] - A[i]) * g for i in range(3))
+                    ramp = speed * ease / 1000.0 / 2  # metres covered while accelerating
+                    for k, frac in ((0.5, 0.125), (1.0, 0.5)):
+                        key(cur + ease * k, along(ramp * frac / 0.5))
+                        key(qa - ease * k, along(dist - ramp * frac / 0.5))
+                    key(qa, B)
+                    wc = walk_clip(tr.get("style") or "walk", speed)
+                    walk_spans.append((cur, qa, walk_rate(wc, speed), wc))
+                    act = (q.get("action") or "").lower()
+                    face = a.yaw
+                    if "left" in act:
+                        face = to_yaw(math.cos(math.radians(35)), -math.sin(math.radians(35)))
+                    elif "right" in act:
+                        face = to_yaw(math.cos(math.radians(35)), math.sin(math.radians(35)))
+                    if q["forMs"]:
+                        turn(qa - 300, qa + 400, face)
+                        key(qa + q["forMs"], B)
+                    cur, done = qa + q["forMs"], f
+                key(t1, p1)
+                end_face = facing_yaw(perf_.get("facing")) if perf_.get("facing") != "around" else a.yaw
+                turn(t1 - 300, t1 + 500, end_face)
     key(end_ms, keys[-1][1:])
     keys = dedupe(keys)
     # heights: always the deck she stands on, with a quick step where decks meet
@@ -872,7 +902,15 @@ def main():
         else:  # gap between songs: hold
             prev = spans[-1] if spans else (0, 0, next(iter(clips.values())), 0.01)
             spans.append((b0, b1, prev[2], 0.01))
-    log(f"performer: {len(final)} keys, {len(walk_spans)} walks, {anim_track(binding, spans)} animation sections")
+    # lip sync: the song's jaw clip over the body (Lips/ next to the anims folder)
+    lips_dir = os.path.join(os.path.dirname(os.path.normpath(a.anims)), "Lips")
+    lips = import_lips(lips_dir, f"A_{a.name}_", skeleton, anim_dest) if os.path.isdir(lips_dir) else {}
+    lip_spans = [(off, off + p["sections"][-1]["endMs"], lips[p["lips"]]) for (p, _), off in zip(songs, offsets)
+                 if p.get("lips") in lips]
+    if lips:
+        log(f"lip sync: {len(lip_spans)} of {len(songs)} songs")
+    log(f"performer: {len(final)} keys, {len(walk_spans)} walks, "
+        f"{anim_track(binding, spans, lip_spans)} animation sections")
 
     # ---- dancers ----
     people, zoff, dclips = [], [], clips
