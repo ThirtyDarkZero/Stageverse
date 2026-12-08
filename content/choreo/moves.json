@@ -593,6 +593,25 @@
    ],
    "travel_mps": 0.067
   },
+  "RobHookBlackEden": {
+   "beat0_s": 0.001,
+   "beat_s": 0.4528,
+   "clip": "A_RobHayes_RobHookBlackEden",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 9.933,
+   "source": "Rob Hayes performance video (his own)",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.017
+  },
   "RobHookControl": {
    "beat0_s": 0.153,
    "beat_s": 0.4412,

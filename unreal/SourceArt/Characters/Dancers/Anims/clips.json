@@ -589,6 +589,22 @@
     "speed_mps": 0.069,
     "stride_m": 0.77
   },
+  "A_Dancer_RobHookBlackEden": {
+    "beat0_s": 0.001,
+    "beat_s": 0.4528,
+    "bpm": 132.51,
+    "fps": 30.0,
+    "frames": [
+      1,
+      299
+    ],
+    "kind": "dance",
+    "retarget": "GEM-X video mocap -> rotation (pipeline/mocap)",
+    "seconds": 9.933,
+    "source": "Rob Hayes performance video (his own)",
+    "speed_mps": 0.017,
+    "stride_m": 0.173
+  },
   "A_Dancer_RobHookControl": {
     "beat0_s": 0.153,
     "beat_s": 0.4412,
