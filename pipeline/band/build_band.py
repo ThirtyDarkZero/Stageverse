@@ -193,6 +193,8 @@ def main():
     ap.add_argument("--beat", type=float, default=0.0, help="preview: the moment of the loop to show")
     ap.add_argument("--mode", default="play", help="preview: play, idle or hype (the DJ's crowd work)")
     ap.add_argument("--no-kit", action="store_true", help="keep their own clothes (skip the club kit texture)")
+    ap.add_argument("--led", default="", help="preview --show: LED frame images (centre column, then the rest)")
+    ap.add_argument("--show", action="store_true", help="preview: add Rob and his dancers on the deck (full production)")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     a = ap.parse_args(argv)
     band = json.loads(a.band.read_text())
@@ -372,14 +374,14 @@ def render_preview(a, band):
     for y, h in ((-36, 14), (-27, 20), (-18, 26), (-9, 18), (0, 32), (9, 18), (18, 26), (27, 20), (36, 14)):
         deck.box((-71, y, 2.5 + h / 2), (2, 6 if abs(y) not in (0, 18) else 8, h), "BandBlack", mats={"+x": "ColLED"})
     LOOK["DeckTop"] = ((0.06, 0.06, 0.065), 0.5, 0)
-    LOOK["ColLED"] = ((0.6, 0.2, 0.9), 0.4, 0, 1.2)
+    LOOK["ColLED"] = ((0.6, 0.2, 0.9), 0.4, 0, 1.2) if not a.show else ((0.25, 0.01, 0.01), 0.4, 0, 0.6)
     soup_object("deck", deck)
     w = bpy.data.worlds.new("w")
     sc.world = w
     w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = (0.004, 0.005, 0.012, 1)
     w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
-    LOOK["ColLED"] = ((0.35, 0.1, 0.9), 0.4, 0, 2.0)
+    LOOK["ColLED"] = ((0.35, 0.1, 0.9), 0.4, 0, 2.0) if not a.show else LOOK["ColLED"]
     for pl in band["players"]:  # a key light on each player from the front truss, like a show special
         r = next(q for q in band["risers"] if q["id"] == pl["riser"])
         z = band["deck_z"] + r["h"]
@@ -400,7 +402,11 @@ def render_preview(a, band):
         lo = bpy.data.objects.new("k", L)
         lo.location = loc
         sc.collection.objects.link(lo)
-    cams = {"wide": ((-32, 0, 7.0), (-68, 0, 4.2), 19)}
+    if a.show:
+        sys.path.insert(0, str(REPO / "pipeline/show"))
+        import preview_production
+        preview_production.add(sc, [x for x in a.led.split(",") if x])
+    cams = {"wide": ((-32, 0, 7.0), (-68, 0, 4.2), 19), "front": ((-40, 3.0, 3.6), (-60, 0, 5.5), 22)}
     for pl in band["players"]:  # a close-up of each player from the front, a little to the side and above
         r = next(q for q in band["risers"] if q["id"] == pl["riser"])
         z = band["deck_z"] + r["h"]
