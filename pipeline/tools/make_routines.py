@@ -247,9 +247,11 @@ def main():
                 d.pop("routine", None)
                 fd = first_dance(d.get("moves"), moves, cm, True)
                 if fd:
-                    # the artist's own captured moves are theirs alone: dancers never copy them
+                    # the artist's own captured moves are theirs alone, except on the hooks, where the dancers
+                    # mirror the artist move for move
                     own = any(p["move"] in picker.reserved for p in perf.get("routine", []))
-                    if sec.get("label") in UNISON and perf.get("routine") and not own:
+                    mirror = sec.get("label") in UNISON and (not own or sec.get("label") == "chorus")
+                    if mirror and perf.get("routine"):
                         d["routine"] = [dict(p) for p in perf["routine"]]
                     else:
                         d["routine"] = routine(sec, fd, picker, styles, beat, their_uses,

@@ -330,27 +330,27 @@
             "offsetS": 9.0
           },
           {
-            "move": "Shuffle",
-            "clip": "A_RobHayes_Shuffle",
-            "startMs": 159434,
-            "endMs": 164594,
-            "rate": 0.9816,
-            "offsetS": 0.0
-          },
-          {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
-            "startMs": 164594,
-            "endMs": 169754,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
             "move": "HipHopFootwork",
             "clip": "A_RobHayes_HipHopFootwork",
+            "startMs": 159434,
+            "endMs": 164594,
+            "rate": 0.8266,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
+            "startMs": 164594,
+            "endMs": 169754,
+            "rate": 0.93,
+            "offsetS": 0.0
+          },
+          {
+            "move": "ExcitedHype",
+            "clip": "A_RobHayes_ExcitedHype",
             "startMs": 169754,
             "endMs": 174915,
-            "rate": 0.8266,
+            "rate": 1.0332,
             "offsetS": 0.0
           }
         ]
