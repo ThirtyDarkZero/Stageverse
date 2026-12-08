@@ -381,11 +381,52 @@ def concert_video(a, cut, seq, seq_path, add_track, sub, by_label, kit_pt, end_m
         if f in tracks:
             return resolve({"actor": f, "dz": 1.5}, "kit", ms)
         return t
+    sightlines(a, cut, sub, kit_pt, resolve)
     build_cameras(cut, seq, sub, add_track, {"kit": kit_pt}, resolve, end_frame, focus)
     seq.set_playback_end(end_frame)
     EAL.save_loaded_asset(seq)
     les.save_current_level()
     log(f"video built: {seq_path}, {end_ms / 1000:.1f} s at {fps} fps. Render it with unreal/Scripts/render_video.sh")
+
+
+def sightlines(a, cut, sub, kit_pt, resolve):
+    """No bad shot gets through (Rob 2026-12-08): every shot's line from the lens to its subject is traced about once a
+    second, both ways (the way back catches a lens inside a wall or a riser). A shot blocked for a quarter of its
+    length or more goes into <cut>.retakes.json with its rig; render_concert.sh then re-plans it on another rig
+    (plan_concert.py --retakes) and builds again before anything renders."""
+    world = editor_world()
+    skip = [x for x in sub.get_all_level_actors()
+            if x and (x.get_actor_label() in cut.get("actors", {}) or x.get_actor_label().startswith(("SV_Dancer_", CAM_PREFIX)))]
+    path = os.path.splitext(bs.repo_path(a.cut))[0].replace(".cut", "") + ".retakes.json"
+    retakes = json.load(open(path)) if os.path.exists(path) else {}
+    bad = 0
+    for s in cut["shots"]:
+        keys = [k for k in s["keys"] if "tgt" in k][::4]
+        if not keys:
+            continue
+        blocked, what = 0, set()
+        for k in keys:
+            p = kit_pt(k["pos"])
+            t = resolve(k["tgt"], "kit", k["ms"])
+            d = math.dist(p, t)
+            if d < 100:
+                continue
+            u = [(t[i] - p[i]) / d for i in range(3)]
+            near = tuple(t[i] - u[i] * 60 for i in range(3))  # stop short of her (the mic, her hair)
+            hit = trace(world, p, near, skip) or trace(world, near, p, skip)
+            if hit:
+                blocked += 1
+                what.add(hit[1])
+        if blocked and blocked >= max(1, len(keys) // 4):
+            tried = retakes.setdefault(str(s["t0"]), [])
+            if s["rig"] not in tried:
+                tried.append(s["rig"])
+            bad += 1
+            log(f"video: shot at {s['t0'] / 1000:.1f} s ({s['rig']}) blocked by {', '.join(sorted(what))[:80]}: re-shoot")
+    if bad:
+        json.dump(retakes, open(path, "w"), indent=1)
+    log(f"video: sightlines checked, {bad} shot(s) to re-shoot" + (f" (listed in {path})" if bad else ""))
+    return bad
 
 
 def build_cameras(cut, seq, sub, add_track, to_world, resolve, end_frame, focus_of):

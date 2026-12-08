@@ -276,6 +276,19 @@ def install(performers=("ArizonaRae",)):
         setattr(m, k, getattr_(k))
     global AnimSequence, SkeletalMesh, SoundWave
     AnimSequence, SkeletalMesh, SoundWave = m.AnimSequence, m.SkeletalMesh, m.SoundWave
+    # line traces: nothing in the way, except where a test asks (FAKE_BLOCK_EVERY=n blocks every n-th trace)
+    sl = types.SimpleNamespace(_n=[0])
+
+    def line_trace_single(*a, **kw):
+        sl._n[0] += 1
+        every = int(os.environ.get("FAKE_BLOCK_EVERY", "0") or 0)
+        if every and sl._n[0] % every == 0:
+            return (True, False, 0.0, 0.0, Vector(0, 0, 0), Vector(0, 0, 0), None, None, None,
+                    m.StaticMeshActor("Wall", label="SM_TestWall"))
+        return None
+    sl.line_trace_single = line_trace_single
+    sl.quit_editor = lambda *a, **kw: None
+    m.SystemLibrary = sl
     for p in performers:
         a = m.SkeletalMeshActor(p, label=p)
         EditorActorSubsystem.actors.append(a)

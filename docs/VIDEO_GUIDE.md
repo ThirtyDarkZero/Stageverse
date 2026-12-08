@@ -71,3 +71,12 @@ unreal/Scripts/render_concert.sh final all           # the whole show in one com
 2. `pipeline/video/plan_concert.py` plans the broadcast cut over it (about 600 shots on 24 rigs); the readable shot
    list with the running order and timings is `content/video/obsidian_live.cut.md`.
 3. `build_video.py` plays the concert sequence underneath and keys the cameras; render and mux as above.
+
+### No bad shot gets through
+
+`render_concert.sh final all` re-shoots bad shots by itself. Before rendering, `build_video.py` traces each shot's
+line from the lens to the artist about once a second; a shot blocked for a quarter of its length goes into
+`content/video/obsidian_live.retakes.json` and `plan_concert.py --retakes` moves only that shot to another rig. After
+each 2-minute part, `pipeline/video/qc_frames.py` checks every frame (missing, black, or flat: a lens inside
+something); a bad shot is re-planned, its frames deleted and rendered again (up to 3 rigs, then the best is kept).
+Everything is written to `ObsidianLive_final_qc.txt` next to the repo.

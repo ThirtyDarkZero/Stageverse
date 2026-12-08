@@ -40,7 +40,7 @@ elif [ -n "${CONCERT:-}" ]; then
   # the whole concert (render_concert.sh): build every act into one show sequence, then plan its broadcast cut
   "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
     -script="$LINK/unreal/Scripts/build_concert.py --concert $LINK/$CONCERT --level $LEVEL"
-  python3 pipeline/video/plan_concert.py --concert "$CONCERT" --out "$CUT"
+  python3 pipeline/video/plan_concert.py --concert "$CONCERT" --out "$CUT" --retakes "${CUT%.cut.json}.retakes.json"
 else
   python3 pipeline/video/plan_cut.py --video "${CUT%.cut.json}.json" --out "$CUT"
 fi
@@ -48,6 +48,7 @@ if [ -z "${SKIP_BUILD:-}" ]; then
   "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
     -script="$LINK/unreal/Scripts/build_video.py --level $LEVEL --cut $CUT --name $NAME"
 fi
+[ -n "${BUILD_ONLY:-}" ] && exit 0
 EXTRA=""
 [ -n "$SECONDS_ARG" ] && EXTRA="--seconds $SECONDS_ARG"
 [ -n "${RES:-}" ] && EXTRA="$EXTRA --res $RES"   # e.g. RES=3840x2160 for 4K (final only)

@@ -101,6 +101,8 @@ def main():
     ap.add_argument("--seed", type=int, default=8)
     ap.add_argument("--fps", type=int, default=24, help="frame rate of the film (Rob 2026-12-08: 24)")
     ap.add_argument("--from-ms", type=float, default=0.0, help="only plan from here (a test render of a part)")
+    ap.add_argument("--retakes", type=Path, help="shots that failed the checks (build_video's sightline check, "
+                    "qc_frames.py): {\"<t0 ms>\": [rigs tried]}. Each is re-shot on another rig; every other shot stays")
     a = ap.parse_args()
     rnd = random.Random(a.seed)
     C = json.loads(a.concert.read_text())
@@ -205,6 +207,7 @@ def main():
 
     # ---- shots ----
     shots = []
+    who = {"kind": "dj", "act": None}  # what the rig being planned covers (so a failed shot can be re-shot)
 
     def jit(t_, amp, seed):
         return [amp * (math.sin(t_ * 0.0071 + s_) + 0.5 * math.sin(t_ * 0.0173 + 2 * s_)) for s_ in (seed, seed + 1.3, seed + 2.6)]
@@ -230,7 +233,7 @@ def main():
                 break
             ms = min(ms + KEY_MS, t1)
         shots.append({"t0": round(t0), "t1": round(t1), "rig": rig, "frame": "kit", "note": note, "keys": keys,
-                      "focus": focus})
+                      "focus": focus, "kind": who["kind"], "act": who["act"]})
 
     const = lambda v: (lambda w, ms: v)  # noqa: E731
     lin = lambda a_, b_, f=ease: (lambda w, ms: v_lerp(a_, b_, f(w)) if isinstance(a_, list) else a_ + (b_ - a_) * f(w))  # noqa: E731
@@ -259,6 +262,7 @@ def main():
 
     def performer_rig(name, act, t0, t1, opts=None):
         opts = opts or {}
+        who.update(kind="perf" if act else "crowd", act=act)
         side = rnd.choice((-1, 1))
         crash = opts.get("crash")
         T = tgt_actor(act) if act else None
@@ -344,6 +348,7 @@ def main():
                  focus=act)
 
     def dj_rig(name, t0, t1, opts=None):
+        who.update(kind="dj", act=None)
         side = rnd.choice((-1, 1))
         crash = (opts or {}).get("crash")
         if name == "dj_foh":
@@ -378,6 +383,8 @@ def main():
                  "The master: the whole stage from the FOH tower, the DJ riser lit, the crowd below")
 
     def follow_walk(act, t0, t1, note, behind=2.6, lead=False):
+        who.update(kind="walk", act=act)
+
         def f(w, ms):
             tr = acts[act]
             a_ = tr.at(ms)
@@ -514,6 +521,41 @@ def main():
         cover_from = nxt
 
     shots.sort(key=lambda x: x["t0"])
+    # ---- re-shoots: a shot that failed a check gets another rig, nothing else in the cut moves ----
+    if a.retakes and a.retakes.exists():
+        bad = {int(k): set(v) for k, v in json.loads(a.retakes.read_text()).items()}
+        SAFE = {"perf": ["foh_long", "wide_master", "jib_sweep", "foh_close", "drone_orbit", "pit_low", "face_close"],
+                "walk": ["foh_long", "wide_master"], "crowd": ["drone_crowd", "wide_master"],
+                "dj": ["dj_foh", "wide_master", "dj_drone", "dj_face", "crowd_reverse_dj"]}
+        keep, n_re, n_out = [], 0, 0
+        for x in shots:
+            tried = bad.get(x["t0"])
+            if not tried:
+                keep.append(x)
+                continue
+            alts = [r for r in SAFE.get(x["kind"], SAFE["dj"]) if r not in tried and r != x["rig"]]
+            rnd = random.Random(x["t0"])  # noqa: F841  (the re-shot rig's own randomness, independent of the cut)
+            if not alts:
+                keep.append(x)
+                n_out += 1
+                continue
+            before = len(shots)
+            if x["kind"] in ("perf", "walk"):
+                performer_rig(alts[0], x["act"], x["t0"], x["t1"])
+            elif x["kind"] == "crowd":
+                performer_rig(alts[0], None, x["t0"], x["t1"])
+            else:
+                dj_rig(alts[0], x["t0"], x["t1"])
+            new = shots[before:]
+            del shots[before:]
+            if new:
+                new[0]["note"] = "Re-shot: " + new[0]["note"]
+                keep.append(new[0])
+                n_re += 1
+            else:
+                keep.append(x)
+        shots = sorted(keep, key=lambda x: x["t0"])
+        print(f"re-shoots: {n_re} shots on another rig" + (f", {n_out} with no rig left to try" if n_out else ""))
     # close any hairline gaps (rounding) and check contiguous cover
     for x, y in zip(shots, shots[1:]):
         if 0 < y["t0"] - x["t1"] <= 2:
