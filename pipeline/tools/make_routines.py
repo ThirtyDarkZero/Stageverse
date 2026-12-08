@@ -224,7 +224,8 @@ def main():
         plan = json.loads(path.read_text())
         styles, sig, avoid, *rest = SONGS.get(path.stem, (["pop", "hip hop"], False, []))
         hook_move = rest[0] if rest else None
-        if hook_move in moves:  # the artist's own move captured on this song's hook: every hook dances it
+        hook_move_used = hook_move in moves
+        if hook_move_used:  # the artist's own move captured on this song's hook: every hook dances it
             picker.sig_seq, sig = [hook_move], True
         else:
             picker.sig_seq = base_seq
@@ -246,10 +247,13 @@ def main():
                 d.pop("routine", None)
                 fd = first_dance(d.get("moves"), moves, cm, True)
                 if fd:
-                    if sec.get("label") in UNISON and perf.get("routine"):
+                    # the artist's own captured moves are theirs alone: dancers never copy them
+                    own = any(p["move"] in picker.reserved for p in perf.get("routine", []))
+                    if sec.get("label") in UNISON and perf.get("routine") and not own:
                         d["routine"] = [dict(p) for p in perf["routine"]]
                     else:
-                        d["routine"] = routine(sec, fd, picker, styles, beat, their_uses, sig, True, bar_ms, avoid)
+                        d["routine"] = routine(sec, fd, picker, styles, beat, their_uses,
+                                               sig and not hook_move_used, True, bar_ms, avoid)
             hr = " ".join(p["move"] for p in perf.get("routine", [])) or "-"
             dr = " ".join(p["move"] for p in (d or {}).get("routine", [])) or "-"
             used_all |= {p["move"] for p in perf.get("routine", [])} | {p["move"] for p in (d or {}).get("routine", [])}
