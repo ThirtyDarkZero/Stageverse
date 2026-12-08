@@ -612,6 +612,25 @@
    ],
    "travel_mps": 0.048
   },
+  "RobHookKingmaker": {
+   "beat0_s": 0.59,
+   "beat_s": 0.6502,
+   "clip": "A_RobHayes_RobHookKingmaker",
+   "energy": 4,
+   "kind": "dance",
+   "only": [
+    "rob_hayes"
+   ],
+   "seconds": 10.3,
+   "source": "Rob Hayes performance video (his own)",
+   "style": "hip hop",
+   "tags": [
+    "chorus",
+    "hook",
+    "signature"
+   ],
+   "travel_mps": 0.028
+  },
   "RobHookManXChoice": {
    "beat0_s": 0.032,
    "beat_s": 0.5108,
