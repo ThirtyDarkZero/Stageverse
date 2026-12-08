@@ -21,44 +21,14 @@
       "energy": 0.78,
       "performer": {
         "at": [
-          -57.84,
-          2.82
+          -59.7,
+          0.51
         ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
         "notes": "Still silhouette while the track builds.",
-        "path": [
-          {
-            "from": [
-              -57.84,
-              2.82
-            ],
-            "to": [
-              -58.59,
-              -3.33
-            ],
-            "startMs": 600,
-            "endMs": 5400,
-            "style": "walk",
-            "own": true
-          },
-          {
-            "from": [
-              -58.59,
-              -3.33
-            ],
-            "to": [
-              -59.53,
-              -1.36
-            ],
-            "startMs": 5400,
-            "endMs": 7219,
-            "style": "walk",
-            "own": true
-          }
-        ],
         "routine": [
           {
             "move": "RobShowMeTheMoney01",
@@ -67,6 +37,36 @@
             "endMs": 8010,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -59.7,
+              0.51
+            ],
+            "to": [
+              -57.84,
+              2.82
+            ],
+            "startMs": 0,
+            "endMs": 2471,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.84,
+              2.82
+            ],
+            "to": [
+              -59.53,
+              -1.36
+            ],
+            "startMs": 5400,
+            "endMs": 8100,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -88,6 +88,16 @@
         "facing": "audience",
         "moves": [
           "BodyWave"
+        ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney02",
+            "clip": "A_RobHayes_RobShowMeTheMoney02",
+            "startMs": 8010,
+            "endMs": 27353,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
         ],
         "path": [
           {
@@ -145,16 +155,6 @@
             "endMs": 27000,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney02",
-            "clip": "A_RobHayes_RobShowMeTheMoney02",
-            "startMs": 8010,
-            "endMs": 27353,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -219,6 +219,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney03",
+            "clip": "A_RobHayes_RobShowMeTheMoney03",
+            "startMs": 27353,
+            "endMs": 46556,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -247,16 +257,6 @@
             "endMs": 48200,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney03",
-            "clip": "A_RobHayes_RobShowMeTheMoney03",
-            "startMs": 27353,
-            "endMs": 46556,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -297,6 +297,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney04",
+            "clip": "A_RobHayes_RobShowMeTheMoney04",
+            "startMs": 46556,
+            "endMs": 65758,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -311,16 +321,6 @@
             "endMs": 62219,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney04",
-            "clip": "A_RobHayes_RobShowMeTheMoney04",
-            "startMs": 46556,
-            "endMs": 65758,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -386,6 +386,16 @@
           -59.02,
           2.27
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney05",
+            "clip": "A_RobHayes_RobShowMeTheMoney05",
+            "startMs": 65758,
+            "endMs": 84961,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -400,16 +410,6 @@
             "endMs": 76743,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney05",
-            "clip": "A_RobHayes_RobShowMeTheMoney05",
-            "startMs": 65758,
-            "endMs": 84961,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -450,6 +450,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney06",
+            "clip": "A_RobHayes_RobShowMeTheMoney06",
+            "startMs": 84961,
+            "endMs": 104164,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -464,16 +474,6 @@
             "endMs": 97116,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney06",
-            "clip": "A_RobHayes_RobShowMeTheMoney06",
-            "startMs": 84961,
-            "endMs": 104164,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -514,6 +514,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney07",
+            "clip": "A_RobHayes_RobShowMeTheMoney07",
+            "startMs": 104164,
+            "endMs": 123367,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -528,16 +538,6 @@
             "endMs": 118709,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney07",
-            "clip": "A_RobHayes_RobShowMeTheMoney07",
-            "startMs": 104164,
-            "endMs": 123367,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -602,6 +602,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney08",
+            "clip": "A_RobHayes_RobShowMeTheMoney08",
+            "startMs": 123367,
+            "endMs": 142547,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -616,16 +626,6 @@
             "endMs": 136242,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney08",
-            "clip": "A_RobHayes_RobShowMeTheMoney08",
-            "startMs": 123367,
-            "endMs": 142547,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -667,6 +667,16 @@
           "point",
           "hair"
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney09",
+            "clip": "A_RobHayes_RobShowMeTheMoney09",
+            "startMs": 142547,
+            "endMs": 161935,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -696,16 +706,6 @@
             "style": "walk",
             "own": true
           }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney09",
-            "clip": "A_RobHayes_RobShowMeTheMoney09",
-            "startMs": 142547,
-            "endMs": 161935,
-            "rate": 1.0,
-            "offsetS": 0.0
-          }
         ]
       },
       "cues": [
@@ -728,6 +728,16 @@
           "point",
           "hair"
         ],
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney10",
+            "clip": "A_RobHayes_RobShowMeTheMoney10",
+            "startMs": 161935,
+            "endMs": 181580,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -742,16 +752,6 @@
             "endMs": 174449,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney10",
-            "clip": "A_RobHayes_RobShowMeTheMoney10",
-            "startMs": 161935,
-            "endMs": 181580,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -775,6 +775,16 @@
           "pose"
         ],
         "notes": "Freeze on the last hit.",
+        "routine": [
+          {
+            "move": "RobShowMeTheMoney11",
+            "clip": "A_RobHayes_RobShowMeTheMoney11",
+            "startMs": 181580,
+            "endMs": 201600,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -803,16 +813,6 @@
             "endMs": 195843,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobShowMeTheMoney11",
-            "clip": "A_RobHayes_RobShowMeTheMoney11",
-            "startMs": 181580,
-            "endMs": 201600,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },

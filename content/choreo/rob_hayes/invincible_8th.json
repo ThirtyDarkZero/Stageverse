@@ -21,44 +21,14 @@
       "energy": 0.1,
       "performer": {
         "at": [
-          -57.65,
-          2.35
+          -57.86,
+          15.52
         ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
         "notes": "Still silhouette while the track builds.",
-        "path": [
-          {
-            "from": [
-              -57.65,
-              2.35
-            ],
-            "to": [
-              -58.92,
-              -2.75
-            ],
-            "startMs": 900,
-            "endMs": 5280,
-            "style": "walk",
-            "own": true
-          },
-          {
-            "from": [
-              -58.92,
-              -2.75
-            ],
-            "to": [
-              -58.48,
-              -0.69
-            ],
-            "startMs": 6500,
-            "endMs": 8255,
-            "style": "walk",
-            "own": true
-          }
-        ],
         "routine": [
           {
             "move": "RobInvincible8th01",
@@ -67,6 +37,22 @@
             "endMs": 7360,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -57.86,
+              15.52
+            ],
+            "to": [
+              -57.65,
+              2.35
+            ],
+            "startMs": 0,
+            "endMs": 10976,
+            "style": "walk",
+            "own": true
           }
         ]
       }
@@ -79,8 +65,8 @@
       "energy": 0.55,
       "performer": {
         "at": [
-          -58.48,
-          -0.69
+          -57.65,
+          2.35
         ],
         "facing": "audience",
         "moves": [
@@ -94,6 +80,22 @@
             "endMs": 23080,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -57.65,
+              2.35
+            ],
+            "to": [
+              -58.35,
+              -0.27
+            ],
+            "startMs": 10976,
+            "endMs": 13236,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -135,28 +137,12 @@
       "energy": 1.0,
       "performer": {
         "at": [
-          -58.48,
-          -0.69
+          -58.35,
+          -0.27
         ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
-        ],
-        "path": [
-          {
-            "from": [
-              -58.48,
-              -0.69
-            ],
-            "to": [
-              -58.79,
-              -15.05
-            ],
-            "startMs": 23080,
-            "endMs": 35049,
-            "style": "walk",
-            "own": true
-          }
         ],
         "routine": [
           {
@@ -166,6 +152,22 @@
             "endMs": 38452,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.35,
+              -0.27
+            ],
+            "to": [
+              -58.79,
+              -15.05
+            ],
+            "startMs": 23080,
+            "endMs": 35402,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -206,6 +208,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th04",
+            "clip": "A_RobHayes_RobInvincible8th04",
+            "startMs": 38452,
+            "endMs": 53847,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -220,16 +232,6 @@
             "endMs": 50761,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th04",
-            "clip": "A_RobHayes_RobInvincible8th04",
-            "startMs": 38452,
-            "endMs": 53847,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -295,6 +297,16 @@
           -58.71,
           -0.28
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th05",
+            "clip": "A_RobHayes_RobInvincible8th05",
+            "startMs": 53847,
+            "endMs": 69172,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -323,16 +335,6 @@
             "endMs": 70100,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th05",
-            "clip": "A_RobHayes_RobInvincible8th05",
-            "startMs": 53847,
-            "endMs": 69172,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -373,6 +375,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th06",
+            "clip": "A_RobHayes_RobInvincible8th06",
+            "startMs": 69172,
+            "endMs": 84543,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -387,16 +399,6 @@
             "endMs": 83125,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th06",
-            "clip": "A_RobHayes_RobInvincible8th06",
-            "startMs": 69172,
-            "endMs": 84543,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -461,6 +463,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th07",
+            "clip": "A_RobHayes_RobInvincible8th07",
+            "startMs": 84543,
+            "endMs": 99892,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -475,16 +487,6 @@
             "endMs": 95127,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th07",
-            "clip": "A_RobHayes_RobInvincible8th07",
-            "startMs": 84543,
-            "endMs": 99892,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -525,6 +527,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th08",
+            "clip": "A_RobHayes_RobInvincible8th08",
+            "startMs": 99892,
+            "endMs": 115240,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -539,16 +551,6 @@
             "endMs": 111504,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th08",
-            "clip": "A_RobHayes_RobInvincible8th08",
-            "startMs": 99892,
-            "endMs": 115240,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -613,6 +615,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th09",
+            "clip": "A_RobHayes_RobInvincible8th09",
+            "startMs": 115240,
+            "endMs": 130612,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -641,16 +653,6 @@
             "endMs": 131925,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th09",
-            "clip": "A_RobHayes_RobInvincible8th09",
-            "startMs": 115240,
-            "endMs": 130612,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -691,6 +693,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th10",
+            "clip": "A_RobHayes_RobInvincible8th10",
+            "startMs": 130612,
+            "endMs": 145983,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -705,16 +717,6 @@
             "endMs": 146999,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th10",
-            "clip": "A_RobHayes_RobInvincible8th10",
-            "startMs": 130612,
-            "endMs": 145983,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -779,6 +781,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th11",
+            "clip": "A_RobHayes_RobInvincible8th11",
+            "startMs": 145983,
+            "endMs": 161285,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -807,16 +819,6 @@
             "endMs": 162672,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th11",
-            "clip": "A_RobHayes_RobInvincible8th11",
-            "startMs": 145983,
-            "endMs": 161285,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -857,6 +859,16 @@
         "moves": [
           "HipHopGroove"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th12",
+            "clip": "A_RobHayes_RobInvincible8th12",
+            "startMs": 161285,
+            "endMs": 176703,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -871,16 +883,6 @@
             "endMs": 176160,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th12",
-            "clip": "A_RobHayes_RobInvincible8th12",
-            "startMs": 161285,
-            "endMs": 176703,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -945,6 +947,16 @@
         "moves": [
           "HipHopGroove"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th13",
+            "clip": "A_RobHayes_RobInvincible8th13",
+            "startMs": 176703,
+            "endMs": 192052,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -987,16 +999,6 @@
             "endMs": 192400,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th13",
-            "clip": "A_RobHayes_RobInvincible8th13",
-            "startMs": 176703,
-            "endMs": 192052,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -1062,6 +1064,16 @@
           "point",
           "hair"
         ],
+        "routine": [
+          {
+            "move": "RobInvincible8th14",
+            "clip": "A_RobHayes_RobInvincible8th14",
+            "startMs": 192052,
+            "endMs": 207354,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -1091,16 +1103,6 @@
             "style": "walk",
             "own": true
           }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th14",
-            "clip": "A_RobHayes_RobInvincible8th14",
-            "startMs": 192052,
-            "endMs": 207354,
-            "rate": 1.0,
-            "offsetS": 0.0
-          }
         ]
       },
       "cues": [
@@ -1123,6 +1125,16 @@
           "pose"
         ],
         "notes": "Freeze on the last hit.",
+        "routine": [
+          {
+            "move": "RobInvincible8th15",
+            "clip": "A_RobHayes_RobInvincible8th15",
+            "startMs": 207354,
+            "endMs": 215550,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -1137,16 +1149,6 @@
             "endMs": 220733,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobInvincible8th15",
-            "clip": "A_RobHayes_RobInvincible8th15",
-            "startMs": 207354,
-            "endMs": 215550,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       }

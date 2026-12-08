@@ -21,30 +21,14 @@
       "energy": 0.23,
       "performer": {
         "at": [
-          -57.05,
-          2.67
+          -58.87,
+          14.51
         ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
         "notes": "Still silhouette while the track builds.",
-        "path": [
-          {
-            "from": [
-              -57.05,
-              2.67
-            ],
-            "to": [
-              -59.61,
-              -2.34
-            ],
-            "startMs": 0,
-            "endMs": 4688,
-            "style": "walk",
-            "own": true
-          }
-        ],
         "routine": [
           {
             "move": "RobControl01",
@@ -53,6 +37,22 @@
             "endMs": 7267,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.87,
+              14.51
+            ],
+            "to": [
+              -57.05,
+              2.67
+            ],
+            "startMs": 0,
+            "endMs": 9983,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -68,8 +68,8 @@
       "energy": 0.89,
       "performer": {
         "at": [
-          -59.61,
-          -2.34
+          -57.05,
+          2.67
         ],
         "facing": "audience",
         "moves": [
@@ -83,6 +83,22 @@
             "endMs": 22593,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -57.05,
+              2.67
+            ],
+            "to": [
+              -59.12,
+              0.15
+            ],
+            "startMs": 9983,
+            "endMs": 12700,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -98,28 +114,12 @@
       "energy": 0.48,
       "performer": {
         "at": [
-          -59.61,
-          -2.34
+          -59.12,
+          0.15
         ],
         "facing": "audience",
         "moves": [
           "BodyWave"
-        ],
-        "path": [
-          {
-            "from": [
-              -59.61,
-              -2.34
-            ],
-            "to": [
-              -58.68,
-              -15.4
-            ],
-            "startMs": 22593,
-            "endMs": 33504,
-            "style": "walk",
-            "own": true
-          }
         ],
         "routine": [
           {
@@ -129,6 +129,22 @@
             "endMs": 38034,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -59.12,
+              0.15
+            ],
+            "to": [
+              -58.68,
+              -15.4
+            ],
+            "startMs": 22593,
+            "endMs": 35557,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -177,6 +193,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobControl04",
+            "clip": "A_RobHayes_RobControl04",
+            "startMs": 38034,
+            "endMs": 53405,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -191,16 +217,6 @@
             "endMs": 50488,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobControl04",
-            "clip": "A_RobHayes_RobControl04",
-            "startMs": 38034,
-            "endMs": 53405,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -242,6 +258,16 @@
           -59.05,
           -0.46
         ],
+        "routine": [
+          {
+            "move": "RobControl05",
+            "clip": "A_RobHayes_RobControl05",
+            "startMs": 53405,
+            "endMs": 68800,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -256,16 +282,6 @@
             "endMs": 63678,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobControl05",
-            "clip": "A_RobHayes_RobControl05",
-            "startMs": 53405,
-            "endMs": 68800,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -306,6 +322,16 @@
         "moves": [
           "HipHopGroove"
         ],
+        "routine": [
+          {
+            "move": "RobControl06",
+            "clip": "A_RobHayes_RobControl06",
+            "startMs": 68800,
+            "endMs": 84172,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -320,16 +346,6 @@
             "endMs": 78423,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobControl06",
-            "clip": "A_RobHayes_RobControl06",
-            "startMs": 68800,
-            "endMs": 84172,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -378,6 +394,16 @@
         "moves": [
           "HipHopGroove"
         ],
+        "routine": [
+          {
+            "move": "RobControl07",
+            "clip": "A_RobHayes_RobControl07",
+            "startMs": 84172,
+            "endMs": 99311,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -392,16 +418,6 @@
             "endMs": 96722,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobControl07",
-            "clip": "A_RobHayes_RobControl07",
-            "startMs": 84172,
-            "endMs": 99311,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -466,6 +482,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobControl08",
+            "clip": "A_RobHayes_RobControl08",
+            "startMs": 99311,
+            "endMs": 115031,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -480,16 +506,6 @@
             "endMs": 111811,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobControl08",
-            "clip": "A_RobHayes_RobControl08",
-            "startMs": 99311,
-            "endMs": 115031,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -538,6 +554,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobControl09",
+            "clip": "A_RobHayes_RobControl09",
+            "startMs": 115031,
+            "endMs": 130333,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -566,16 +592,6 @@
             "endMs": 132076,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobControl09",
-            "clip": "A_RobHayes_RobControl09",
-            "startMs": 115031,
-            "endMs": 130333,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -617,6 +633,16 @@
           "pose"
         ],
         "notes": "Freeze on the last hit.",
+        "routine": [
+          {
+            "move": "RobControl10",
+            "clip": "A_RobHayes_RobControl10",
+            "startMs": 130333,
+            "endMs": 141950,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -631,16 +657,6 @@
             "endMs": 144068,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobControl10",
-            "clip": "A_RobHayes_RobControl10",
-            "startMs": 130333,
-            "endMs": 141950,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },

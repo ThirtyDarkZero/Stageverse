@@ -21,30 +21,14 @@
       "energy": 0.1,
       "performer": {
         "at": [
-          -58.72,
-          0.85
+          -58.53,
+          -0.28
         ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
         "notes": "Still silhouette while the track builds.",
-        "path": [
-          {
-            "from": [
-              -58.72,
-              0.85
-            ],
-            "to": [
-              -59.33,
-              -1.77
-            ],
-            "startMs": 6600,
-            "endMs": 8842,
-            "style": "walk",
-            "own": true
-          }
-        ],
         "routine": [
           {
             "move": "RobFirstLoveMe01",
@@ -53,6 +37,22 @@
             "endMs": 21408,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.53,
+              -0.28
+            ],
+            "to": [
+              -59.33,
+              -1.77
+            ],
+            "startMs": 6600,
+            "endMs": 8009,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -75,6 +75,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobFirstLoveMe02",
+            "clip": "A_RobHayes_RobFirstLoveMe02",
+            "startMs": 21408,
+            "endMs": 42747,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -89,16 +99,6 @@
             "endMs": 24072,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobFirstLoveMe02",
-            "clip": "A_RobHayes_RobFirstLoveMe02",
-            "startMs": 21408,
-            "endMs": 42747,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -121,6 +121,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobFirstLoveMe03",
+            "clip": "A_RobHayes_RobFirstLoveMe03",
+            "startMs": 42747,
+            "endMs": 64063,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -135,16 +145,6 @@
             "endMs": 55897,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobFirstLoveMe03",
-            "clip": "A_RobHayes_RobFirstLoveMe03",
-            "startMs": 42747,
-            "endMs": 64063,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -168,6 +168,16 @@
           -58.95,
           -15.66
         ],
+        "routine": [
+          {
+            "move": "RobFirstLoveMe04",
+            "clip": "A_RobHayes_RobFirstLoveMe04",
+            "startMs": 64063,
+            "endMs": 85240,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -182,16 +192,6 @@
             "endMs": 76291,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobFirstLoveMe04",
-            "clip": "A_RobHayes_RobFirstLoveMe04",
-            "startMs": 64063,
-            "endMs": 85240,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -215,6 +215,24 @@
           "pose"
         ],
         "notes": "Freeze on the last hit.",
+        "routine": [
+          {
+            "move": "RobFirstLoveMe05",
+            "clip": "A_RobHayes_RobFirstLoveMe05",
+            "startMs": 85240,
+            "endMs": 103886,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "RobFirstLoveMe06",
+            "clip": "A_RobHayes_RobFirstLoveMe06",
+            "startMs": 103886,
+            "endMs": 128550,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -243,24 +261,6 @@
             "endMs": 128550,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobFirstLoveMe05",
-            "clip": "A_RobHayes_RobFirstLoveMe05",
-            "startMs": 85240,
-            "endMs": 103886,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
-            "move": "RobFirstLoveMe06",
-            "clip": "A_RobHayes_RobFirstLoveMe06",
-            "startMs": 103886,
-            "endMs": 128550,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },

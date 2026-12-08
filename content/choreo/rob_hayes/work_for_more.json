@@ -21,30 +21,14 @@
       "energy": 0.1,
       "performer": {
         "at": [
-          -58.28,
-          1.57
+          -58.84,
+          -3.18
         ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
         "notes": "Still silhouette while the track builds.",
-        "path": [
-          {
-            "from": [
-              -58.28,
-              1.57
-            ],
-            "to": [
-              -58.61,
-              -2.8
-            ],
-            "startMs": 1400,
-            "endMs": 5052,
-            "style": "walk",
-            "own": true
-          }
-        ],
         "routine": [
           {
             "move": "RobWorkForMore01",
@@ -53,6 +37,22 @@
             "endMs": 10147,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.84,
+              -3.18
+            ],
+            "to": [
+              -58.28,
+              1.57
+            ],
+            "startMs": 0,
+            "endMs": 3986,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -68,28 +68,12 @@
       "energy": 0.93,
       "performer": {
         "at": [
-          -58.61,
-          -2.8
+          -58.28,
+          1.57
         ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
-        ],
-        "path": [
-          {
-            "from": [
-              -58.61,
-              -2.8
-            ],
-            "to": [
-              -58.99,
-              0.07
-            ],
-            "startMs": 10147,
-            "endMs": 12673,
-            "style": "walk",
-            "own": true
-          }
         ],
         "routine": [
           {
@@ -99,6 +83,22 @@
             "endMs": 30371,
             "rate": 1.0,
             "offsetS": 0.0
+          }
+        ],
+        "path": [
+          {
+            "from": [
+              -58.28,
+              1.57
+            ],
+            "to": [
+              -58.99,
+              0.07
+            ],
+            "startMs": 10147,
+            "endMs": 12673,
+            "style": "walk",
+            "own": true
           }
         ]
       },
@@ -139,6 +139,16 @@
         "moves": [
           "HipHopGroove"
         ],
+        "routine": [
+          {
+            "move": "RobWorkForMore03",
+            "clip": "A_RobHayes_RobWorkForMore03",
+            "startMs": 30371,
+            "endMs": 50573,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -167,16 +177,6 @@
             "endMs": 49172,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobWorkForMore03",
-            "clip": "A_RobHayes_RobWorkForMore03",
-            "startMs": 30371,
-            "endMs": 50573,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -241,6 +241,16 @@
         "moves": [
           "HipHopGroove"
         ],
+        "routine": [
+          {
+            "move": "RobWorkForMore04",
+            "clip": "A_RobHayes_RobWorkForMore04",
+            "startMs": 50573,
+            "endMs": 70797,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -255,16 +265,6 @@
             "endMs": 63810,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobWorkForMore04",
-            "clip": "A_RobHayes_RobWorkForMore04",
-            "startMs": 50573,
-            "endMs": 70797,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -329,6 +329,16 @@
         "moves": [
           "BodyWave"
         ],
+        "routine": [
+          {
+            "move": "RobWorkForMore05",
+            "clip": "A_RobHayes_RobWorkForMore05",
+            "startMs": 70797,
+            "endMs": 90999,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -343,16 +353,6 @@
             "endMs": 81817,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobWorkForMore05",
-            "clip": "A_RobHayes_RobWorkForMore05",
-            "startMs": 70797,
-            "endMs": 90999,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -418,6 +418,16 @@
           -58.59,
           14.41
         ],
+        "routine": [
+          {
+            "move": "RobWorkForMore06",
+            "clip": "A_RobHayes_RobWorkForMore06",
+            "startMs": 90999,
+            "endMs": 111200,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -432,16 +442,6 @@
             "endMs": 103174,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobWorkForMore06",
-            "clip": "A_RobHayes_RobWorkForMore06",
-            "startMs": 90999,
-            "endMs": 111200,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -482,6 +482,16 @@
         "moves": [
           "HipHopFull"
         ],
+        "routine": [
+          {
+            "move": "RobWorkForMore07",
+            "clip": "A_RobHayes_RobWorkForMore07",
+            "startMs": 111200,
+            "endMs": 131401,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -496,16 +506,6 @@
             "endMs": 123625,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobWorkForMore07",
-            "clip": "A_RobHayes_RobWorkForMore07",
-            "startMs": 111200,
-            "endMs": 131401,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -546,6 +546,16 @@
         "moves": [
           "HipHopGroove"
         ],
+        "routine": [
+          {
+            "move": "RobWorkForMore08",
+            "clip": "A_RobHayes_RobWorkForMore08",
+            "startMs": 131401,
+            "endMs": 151626,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -560,16 +570,6 @@
             "endMs": 143859,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobWorkForMore08",
-            "clip": "A_RobHayes_RobWorkForMore08",
-            "startMs": 131401,
-            "endMs": 151626,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },
@@ -635,6 +635,16 @@
           "pose"
         ],
         "notes": "Freeze on the last hit.",
+        "routine": [
+          {
+            "move": "RobWorkForMore09",
+            "clip": "A_RobHayes_RobWorkForMore09",
+            "startMs": 151626,
+            "endMs": 171800,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ],
         "path": [
           {
             "from": [
@@ -649,16 +659,6 @@
             "endMs": 163887,
             "style": "walk",
             "own": true
-          }
-        ],
-        "routine": [
-          {
-            "move": "RobWorkForMore09",
-            "clip": "A_RobHayes_RobWorkForMore09",
-            "startMs": 151626,
-            "endMs": 171800,
-            "rate": 1.0,
-            "offsetS": 0.0
           }
         ]
       },

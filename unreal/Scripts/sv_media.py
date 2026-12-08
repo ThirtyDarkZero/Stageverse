@@ -76,9 +76,11 @@ def file_source(movie, ident, log):
 def bind(seq, reels_json, repo, songs, offsets, fr, log=print):
     """seq: the show sequence; songs: [(plan, audio)]; offsets: each song's start (ms) in the show; fr(ms) -> frame.
     Marks plans that got a reel ("ledReel") and returns how many songs have one."""
-    idx = json.load(open(reels_json))
-    ident = os.path.basename(os.path.dirname(os.path.abspath(reels_json)))
-    by_title = {v["title"].lower(): v for v in idx["songs"].values()}
+    by_title = {}  # one LED_<Id>.json, or a list of them (a concert: each act's own reels)
+    for rj in ([reels_json] if isinstance(reels_json, str) else reels_json):
+        ident = os.path.basename(os.path.dirname(os.path.abspath(rj)))
+        for v in json.load(open(rj))["songs"].values():
+            by_title[v["title"].lower()] = {**v, "_ident": ident}
     mp, mt = player_and_texture(log)
     for tr in list((getattr(seq, "get_tracks", None) or getattr(seq, "get_master_tracks"))()):
         if isinstance(tr, unreal.MovieSceneMediaTrack):
@@ -99,7 +101,7 @@ def bind(seq, reels_json, repo, songs, offsets, fr, log=print):
         if not os.path.isfile(movie) or os.path.getsize(movie) < 1000:
             log(f"media: {r['video']} missing (git lfs pull?): {plan['song']} keeps the generated looks")
             continue
-        src = file_source(movie, ident, log)
+        src = file_source(movie, r["_ident"], log)
         sec = track.add_section()
         sec.set_range(fr(off).value, fr(off + plan["sections"][-1]["endMs"]).value)
         for k, v in (("media_source", src), ("use_external_media_player", True), ("external_media_player", mp),

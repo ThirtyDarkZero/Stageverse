@@ -101,6 +101,9 @@ def plans(a):
     half = main["d"] / 2 - 3.0
     plan_dir = REPO / "content/choreo" / art["slug"]
     dancer_songs = {Path(s["plan"]).stem for s in art["songs"] if s.get("dancers")}
+    # where he ended the last song (setlist order): the next one starts there, no jump in the gap; the first starts
+    # on the centre mark, where the walk-on from his dressing room lands
+    carry = [marks["center"]["x"], marks["center"]["y"]] if "center" in marks else None
     for sg in art["songs"]:
         stem = Path(sg["plan"]).stem
         tp = a.artist.parent / "travel" / f"{stem}.json"
@@ -148,7 +151,7 @@ def plans(a):
             return [round(x, 2), round(y, 2)]
         runway_top = [round(main["x"] + main["w"] / 2 - 0.5, 2), 0.0]
         cross = crossings(xz)
-        pos = None
+        pos = carry
         n_walk = n_run = 0
         busy = 0.0  # song ms until which he is still on his way somewhere (a long walk runs into the next section)
         beat = 60000.0 / plan["bpm"]
@@ -208,6 +211,7 @@ def plans(a):
             perf["at"] = start_pos
             if path:
                 perf["path"] = path
+        carry = pos
         clips = plan.setdefault("clips", {})
         prefix = f"A_{art['id']}_"
         for style, mv in (("walk", a.walk), ("run", a.run)):

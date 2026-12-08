@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "song": "Lift Me Up",
+  "artist": "Rob Hayes",
+  "audio": "unreal/SourceArt/Audio/RobHayes/LiftMeUp.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 119.42,
+  "showJob": "other",
+  "summary": "DJ set into Arizona Rae (Obsidian Stadium Live, Rob 2026-12-08: no dead air): the DJ closes his warm-up with Lift Me Up (Rob Hayes). Nobody on the deck: the DJ riser is lit, the LED wall carries the DJ look, lasers on the hooks. Arizona's walk-on from her dressing room starts in the outro so she hits her mark on the last downbeat.",
+  "credits": [],
+  "clips": {},
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 7058,
+      "bars": 4,
+      "energy": 0.83,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    },
+    {
+      "label": "verse",
+      "startMs": 7058,
+      "endMs": 23034,
+      "bars": 8,
+      "energy": 0.91,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    },
+    {
+      "label": "verse",
+      "startMs": 23034,
+      "endMs": 39055,
+      "bars": 8,
+      "energy": 0.96,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    },
+    {
+      "label": "verse",
+      "startMs": 39055,
+      "endMs": 55054,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    },
+    {
+      "label": "prechorus",
+      "startMs": 55054,
+      "endMs": 71053,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    },
+    {
+      "label": "chorus",
+      "startMs": 71053,
+      "endMs": 87214,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": [
+        "lasers full"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 87214,
+      "endMs": 103305,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": [
+        "lasers full"
+      ]
+    },
+    {
+      "label": "prechorus",
+      "startMs": 103305,
+      "endMs": 119304,
+      "bars": 8,
+      "energy": 0.98,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    },
+    {
+      "label": "chorus",
+      "startMs": 119304,
+      "endMs": 135558,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": [
+        "lasers full"
+      ]
+    },
+    {
+      "label": "chorus",
+      "startMs": 135558,
+      "endMs": 151765,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": [
+        "lasers full"
+      ]
+    },
+    {
+      "label": "verse",
+      "startMs": 151765,
+      "endMs": 167810,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    },
+    {
+      "label": "outro",
+      "startMs": 167810,
+      "endMs": 176000,
+      "bars": 4,
+      "energy": 0.1,
+      "performer": {
+        "at": "center",
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "hidden": true,
+        "notes": "Stage empty: the DJ has the crowd."
+      },
+      "cues": []
+    }
+  ]
+}

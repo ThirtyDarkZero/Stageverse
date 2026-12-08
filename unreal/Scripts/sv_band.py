@@ -627,6 +627,10 @@ def build(ctx):
                 rate /= 2
             if off > t and idle:
                 spans.append((t, off, idle, 1.0))
+            if p.get("changeover") and role != "DJ" and idle:  # the DJ's changeover: the band stands down
+                spans.append((off, off + dur, idle, 1.0))
+                t = off + dur
+                continue
             db = first_downbeat_ms(p, ppath)
             spans.append((off, off + dur, play, rate, db * rate))
             t = off + dur

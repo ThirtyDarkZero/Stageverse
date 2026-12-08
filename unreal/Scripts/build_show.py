@@ -86,8 +86,17 @@ def args():
     ap.add_argument("--anchor-mark", default="center", help="the mark the performer actor stands on now")
     ap.add_argument("--yaw", type=float, default=-90.0, help="actor yaw that faces the audience")
     ap.add_argument("--dancer-mesh", help="skeletal mesh asset path for the dancers")
+    ap.add_argument("--dancer-dir", help="the artist's own dancers: a folder with SK_<Dancer>_UE4.fbx each and "
+                    "Anims/A_<Dancer>_<Move>.fbx (e.g. unreal/SourceArt/Characters/RobDancers); each dancer plays her "
+                    "own version of a move where she has one, else the performer's")
     ap.add_argument("--dancer-fbx", help="dancer FBX to import onto the performer's skeleton")
     ap.add_argument("--no-dancers", action="store_true")
+    ap.add_argument("--act", help="concert setlist (songs carry \"act\"): build this act only; the other acts' songs "
+                    "and the DJ changeovers are hers offstage. She walks on in the changeover before her first song "
+                    "and walks off after her last (see build_concert.py)")
+    ap.add_argument("--append", action="store_true", help="add to the show sequence an earlier act made")
+    ap.add_argument("--no-extras", action="store_true", help="no band, pyro, lighting or LED reels (a later pass "
+                    "keys them for the whole night)")
     ap.add_argument("--no-realism", action="store_true", help="keep the imported materials on her and the dancers")
     ap.add_argument("--band", help="unreal/SourceArt/Band (pipeline/band/build_band.py): the live band and DJ on their "
                     "risers, playing in time with every song")
@@ -518,6 +527,9 @@ def key_walk_on(pts, speed, t0, key, turn, to_yaw, clip, natural_speed):
     return (t0, t1, speed / natural_speed(clip), clip)
 
 
+CONCERT = {"imag": []}  # carried between the acts' passes of one concert (build_concert.py)
+
+
 def main():
     a = args()
     kit = json.load(open(a.kit))
@@ -530,6 +542,10 @@ def main():
         for (p, _), s in zip(songs, sl["songs"]):
             if s.get("changeover"):  # the DJ's changeover song: nobody on the deck, the artist walks on in its outro
                 p["changeover"] = True
+            if a.act and s.get("act") != a.act:  # another act's song (or the DJ's): she is offstage
+                p["offstage"] = True
+        if a.act and all(p.get("offstage") for p, _ in songs):
+            raise RuntimeError(f"no songs for act {a.act} in {a.setlist}")
         gap = sl.get("gapMs", 3000)
         show_name = sl.get("name", "Show")
     else:
@@ -619,27 +635,47 @@ def main():
         dx, dy, dz = (mk["x"] - sm["at_m"][0], mk["y"] - sm["at_m"][1], mk["z"] - sm["at_m"][2])
         walk_on = [world_pt(x + dx, y + dy, z + dz) for x, y, z in bs["path_m"]]
         walk_ms = walk_on_ms(walk_on, a.walk_on_speed)
-        walk_start = WALK_ON_HOLD_MS
-        if songs[0][0].get("changeover"):  # timed so the artist reaches the mark as the DJ's song ends
-            walk_start = max(WALK_ON_HOLD_MS, songs[0][0]["sections"][-1]["endMs"] - WALK_ON_SETTLE_MS - walk_ms)
-        walk_on_end = walk_start + walk_ms
-        log(f"walk-on: {len(walk_on)} points, {sum(math.dist(p, q) for p, q in zip(walk_on, walk_on[1:])) / 100:.1f} m, "
-            f"{walk_on_end / 1000:.1f} s from the dressing room to {sm['id']}")
 
-    # ---- timeline: songs back to back (after the walk-on) ----
-    offsets, t = [], (walk_on_end + WALK_ON_SETTLE_MS if walk_on and not songs[0][0].get("changeover") else 0)
+    # ---- timeline: songs back to back (after the walk-on; a changeover lasts at least the walk) ----
+    # the same for every act of a concert (it depends only on the songs and the walk), so their passes line up
+    offsets, t = [], (WALK_ON_HOLD_MS + walk_ms + WALK_ON_SETTLE_MS if walk_on and not songs[0][0].get("changeover") else 0)
     for p, _ in songs:
         offsets.append(t)
+        t0_ = t
         t += p["sections"][-1]["endMs"] + gap
         if p.get("changeover") and walk_on:
-            t = max(t, walk_on_end + WALK_ON_SETTLE_MS)
+            t = max(t, t0_ + WALK_ON_HOLD_MS + walk_ms + WALK_ON_SETTLE_MS)
     end_ms = t - gap
+    mine = [i for i, (p, _) in enumerate(songs) if not (p.get("changeover") or p.get("offstage"))]
+    if walk_on:
+        i0 = mine[0]
+        if i0 > 0 and songs[i0 - 1][0].get("changeover"):  # timed so she reaches the mark as the DJ's song ends
+            co = songs[i0 - 1][0]["sections"][-1]["endMs"]
+            walk_start = offsets[i0 - 1] + max(WALK_ON_HOLD_MS, co - WALK_ON_SETTLE_MS - walk_ms)
+        elif i0 > 0:
+            walk_start = max(0, offsets[i0] - WALK_ON_SETTLE_MS - walk_ms)
+        else:
+            walk_start = WALK_ON_HOLD_MS
+        walk_on_end = walk_start + walk_ms
+        log(f"walk-on: {len(walk_on)} points, {sum(math.dist(p, q) for p, q in zip(walk_on, walk_on[1:])) / 100:.1f} m, "
+            f"{walk_ms / 1000:.1f} s from the dressing room to {sm['id']}, on her mark at {walk_on_end / 1000:.1f} s")
+    # concert: after her last song she walks back to the dressing room (unless she closes the night)
+    exit_start = exit_end = None
+    if a.act and walk_on and mine[-1] < len(songs) - 1:
+        exit_start = offsets[mine[-1]] + songs[mine[-1]][0]["sections"][-1]["endMs"] + WALK_ON_SETTLE_MS
     end_frame = fr(end_ms).value
     slug = "".join(c for c in show_name.title() if c.isalnum())
+    if a.act:  # one sequence for the whole concert, in the show's own folder
+        dest = "/Game/Shows/Concerts"
     seq_path = f"{dest}/LS_{slug}"
-    if unreal.EditorAssetLibrary.does_asset_exist(seq_path):
-        unreal.EditorAssetLibrary.delete_asset(seq_path)
-    seq = tools().create_asset(f"LS_{slug}", dest, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())
+    fresh = not (a.append and unreal.EditorAssetLibrary.does_asset_exist(seq_path))
+    if not fresh:
+        seq = unreal.EditorAssetLibrary.load_asset(seq_path)
+        log(f"adding {a.act or a.name} to {seq_path}")
+    else:
+        if unreal.EditorAssetLibrary.does_asset_exist(seq_path):
+            unreal.EditorAssetLibrary.delete_asset(seq_path)
+        seq = tools().create_asset(f"LS_{slug}", dest, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())
     seq.set_display_rate(unreal.FrameRate(FPS, 1))
     try:
         tr = seq.get_tick_resolution()
@@ -650,15 +686,16 @@ def main():
     seq.set_playback_end(end_frame)
 
     add_track = getattr(seq, "add_track", None) or seq.add_master_track
-    at = add_track(unreal.MovieSceneAudioTrack)
-    for (p, au), off in zip(songs, offsets):
-        sound = import_sound(au, f"{dest}/Audio")
-        asec = at.add_section()
-        asec.set_sound(sound)
-        asec.set_range(fr(off).value, fr(off + p["sections"][-1]["endMs"]).value)
-    if a.led_reels:
+    if fresh:
+        at = add_track(unreal.MovieSceneAudioTrack)
+        for (p, au), off in zip(songs, offsets):
+            sound = import_sound(au, f"{dest}/Audio")
+            asec = at.add_section()
+            asec.set_sound(sound)
+            asec.set_range(fr(off).value, fr(off + p["sections"][-1]["endMs"]).value)
+    if a.led_reels and not a.no_extras:
         import sv_media
-        sv_media.bind(seq, repo_path(a.led_reels), REPO, songs, offsets, fr, log)
+        sv_media.bind(seq, [repo_path(r) for r in a.led_reels.split(",")], REPO, songs, offsets, fr, log)
 
     # ---- performer path (global ms) ----
     # Human walking: she turns to face where she is going, eases into and out of each walk, plays the walk
@@ -685,7 +722,7 @@ def main():
         walk_spans.append(key_walk_on(walk_on, a.walk_on_speed, walk_start, key, turn, to_yaw, wc, natural_speed))
         key(walk_on_end + WALK_ON_SETTLE_MS, walk_on[-1])
     for (p, _), off in zip(songs, offsets):
-        if p.get("changeover"):  # the DJ's song: the artist is backstage (or on the walk-on)
+        if p.get("changeover") or p.get("offstage"):  # the DJ's song or another act's: she is backstage
             continue
         cm = p.get("clips", {})
         dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
@@ -804,8 +841,17 @@ def main():
                 key(t1, p1)
                 end_face = facing_yaw(perf_.get("facing")) if perf_.get("facing") != "around" else a.yaw
                 turn(t1 - 300, t1 + 500, end_face)
+    if exit_start is not None:  # back to her dressing room: from where she finished to her mark, then the walk-on path
+        here = keys[-1][1:]
+        back = ([here] if math.dist(here, walk_on[-1]) > 50 else []) + list(reversed(walk_on))
+        key(exit_start, here)
+        wc = walk or next(iter(clips.values()))
+        walk_spans.append(key_walk_on(back, a.walk_on_speed, exit_start, key, turn, to_yaw, wc, natural_speed))
+        exit_end = exit_start + walk_on_ms(back, a.walk_on_speed)
+        log(f"walk-off: {exit_start / 1000:.1f}-{exit_end / 1000:.1f} s, back to the dressing room")
     key(end_ms, keys[-1][1:])
     keys = dedupe(keys)
+    backstage = lambda ms: (walk_on and ms <= walk_on_end) or (exit_start is not None and ms >= exit_start)
     # heights: always the deck she stands on, with a quick step where decks meet
     def kit_of(wx, wy):
         return (am["x"] + (wx - anchor.x) / 100.0, am["y"] - (wy - anchor.y) / 100.0)
@@ -815,7 +861,7 @@ def main():
         if k1 is None:
             break
         z0, z1 = deck_of(*kit_of(k0[1], k0[2]))["z"], deck_of(*kit_of(k1[1], k1[2]))["z"]
-        if abs(z0 - z1) > 0.05 and k1[0] - k0[0] > 300 and k0[0] >= walk_on_end:
+        if abs(z0 - z1) > 0.05 and k1[0] - k0[0] > 300 and not backstage(k0[0]) and not backstage(k1[0]):
             lo, hi = k0[0], k1[0]  # find when she reaches the edge
             for _ in range(30):
                 mid = (lo + hi) / 2
@@ -830,7 +876,7 @@ def main():
     keys = []
     for ms, x, y, z in stepped:
         kx, ky = kit_of(x, y)
-        keys.append((ms, x, y, z if walk_on and ms <= walk_on_end else world_pt(0, 0, deck_of(kx, ky)["z"])[2]))
+        keys.append((ms, x, y, z if backstage(ms) else world_pt(0, 0, deck_of(kx, ky)["z"])[2]))
     keys = dedupe(keys)
 
     # lifts: height over time; she rides one when she stands on it
@@ -895,8 +941,16 @@ def main():
 
     binding = seq.add_possessable(perf)
     transform_track(binding, end_frame, final, dedupe(sorted(yaw_keys)))
+    on0 = (walk_start if walk_on else offsets[mine[0]]) if a.act else 0
+    on1 = (exit_end if exit_end is not None else end_ms + 60000) if a.act else end_ms + 60000
+    if a.act:  # seen only from her walk-on to her walk-off; the other acts have the stage
+        visibility_track(binding, end_frame, [(0, False), (on0, True), (on1, False)])
     cam = sv_imag.find_camera(sub.get_all_level_actors())
-    if cam:  # the IMAG camera from build_production.py follows her, so the screens show her all night
+    if a.act:  # the IMAG camera follows whoever is on: collected over the passes, keyed by the last one
+        CONCERT["imag"] += [k for k in final if on0 <= k[0] <= on1]
+        if cam and not a.no_extras:
+            log(f"IMAG camera: {sv_imag.bind(seq, cam, sorted(CONCERT['imag']), end_frame, FPS)} keys")
+    elif cam:  # the IMAG camera from build_production.py follows her, so the screens show her all night
         log(f"IMAG camera: {sv_imag.bind(seq, cam, final, end_frame, FPS)} keys")
     # animation: walk while travelling (step per beat), the section's clip or a held pose otherwise
     bounds = sorted(set([s[0] for s in states] + [s[1] for s in states] + [w[0] for w in walk_spans] + [w[1] for w in walk_spans]))
@@ -926,18 +980,23 @@ def main():
         f"{anim_track(binding, spans, lip_spans)} animation sections")
 
     # ---- dancers ----
-    people, zoff, dclips = [], [], clips
-    if a.dancer_anims and not a.no_dancers:
+    people, zoff, dclips, per = [], [], clips, []
+    if a.dancer_dir and not a.no_dancers:
+        people, per = dancer_dir(a, skeleton, clips, info, name_of, songs)
+    elif a.dancer_anims and not a.no_dancers:
         people, zoff, dclips = dancer_people(a, clips, info, name_of)
         if people:
             walk = dclips.get(name_of.get(id(walk), ""), walk)
+    dlabel = f"SV_Dancer_{a.act}_" if a.act else "SV_Dancer_"
     for x in acts:
-        if x.get_actor_label().startswith("SV_Dancer_") or (isinstance(x, unreal.LevelSequenceActor) and x.get_actor_label().startswith("SV_Show_")):
+        lb = x.get_actor_label()
+        if (lb.startswith(dlabel) if a.act else lb.startswith("SV_Dancer_")) or (isinstance(x, unreal.LevelSequenceActor) and lb.startswith("SV_Show_")):
             sub.destroy_actor(x)
-    n = 0 if a.no_dancers else min(MAX_DANCERS, max([s.get("dancers", {}).get("count", 0) for p, _ in songs for s in p["sections"]] + [0]))
+    n = 0 if a.no_dancers else min(MAX_DANCERS, max([(s.get("dancers") or {}).get("count", 0) for p, _ in songs
+                                                     if not (p.get("changeover") or p.get("offstage")) for s in p["sections"]] + [0]))
     if n:
         build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, dclips, dest, kit,
-                      marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed, people, zoff)
+                      marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed, people, zoff, per)
 
     # ---- realism pass: skin with subsurface scattering, matte fabric, for her and the dancers ----
     if not a.no_realism:
@@ -948,7 +1007,7 @@ def main():
                 sv_band.person_look(x.get_editor_property("skeletal_mesh_component"), x.get_actor_label(), log)
 
     # ---- the band and DJ on their risers ----
-    if a.band:
+    if a.band and not a.no_extras:
         import sv_band
         sv_band.build({"a": argparse.Namespace(band=repo_path(a.band)), "seq": seq, "sub": sub, "songs": songs,
                        "plan_paths": plan_paths, "offsets": offsets, "end_ms": end_ms, "world_pt": world_pt,
@@ -956,7 +1015,7 @@ def main():
 
     # ---- pyro and CO2 (pipeline/show/sfx.py): units on the stage, keyed on the lighting clock below ----
     fx_keys = {}
-    if a.sfx:
+    if a.sfx and not a.no_extras:
         import sv_sfx
         fx_keys = sv_sfx.build({"a": argparse.Namespace(sfx=repo_path(a.sfx)), "seq": seq, "sub": sub, "songs": songs,
                                 "offsets": offsets, "world_pt": world_pt, "fr": fr, "fps": FPS, "kit": kit,
@@ -964,7 +1023,9 @@ def main():
 
     # ---- lighting: the rig from build_production.py runs the lighting script, locked to these songs ----
     lm = sv_lights.manifest_for(REPO, kit["stageKit"])
-    if lm and unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH):
+    if a.no_extras:
+        pass
+    elif lm and unreal.EditorAssetLibrary.does_asset_exist(sv_lights.MPC_PATH):
         script = os.path.join(os.path.dirname(os.path.abspath(a.setlist or a.plan)), "lighting_script.md")
         sv_lights.bind(seq, lm, [(p, off) for (p, _), off in zip(songs, offsets)], FPS,
                        sv_lights.find_real_lights(sub.get_all_level_actors()), log, script, show_name,
@@ -982,7 +1043,7 @@ def main():
     ps.set_editor_property("auto_play", True)
     lsa.set_editor_property("playback_settings", ps)
     les.save_current_level()
-    log(f"show built: {seq_path}, {len(songs)} song(s), {end_ms / 1000:.1f} s, {n} dancers. Press Play to watch from the front row.")
+    log(f"{'act ' + a.act + ' added' if a.act else 'show built'}: {seq_path}, {len(songs)} song(s), {end_ms / 1000:.1f} s, {n} dancers. Press Play to watch from the front row.")
 
 
 def formation(kind, n, mark, deck, prev):
@@ -1063,10 +1124,43 @@ def dancer_people(a, clips, info, name_of):
     return people, zoff, {**clips, **dclips}
 
 
+def dancer_dir(a, skeleton, clips, info, name_of, songs):
+    """The artist's own dancers (--dancer-dir): their meshes on the performer's skeleton (same UE4 layout, so every
+    clip plays on every body) and, per dancer, the clip map with her own takes in place of the performer's."""
+    folder = repo_path(a.dancer_dir)
+    base = os.path.basename(os.path.normpath(folder))
+    want = {"Walk", "Idle"}
+    for p, _ in songs:  # only the moves the dancers dance (an Intel Mac imports each FBX slowly)
+        for s in p["sections"]:
+            d = s.get("dancers") or {}
+            want |= set(d.get("moves") or []) | {ph["move"] for ph in d.get("routine") or []}
+    side = os.path.join(folder, "Anims", "clips.json")
+    dinfo = json.load(open(side)) if os.path.exists(side) else {}
+    meshes, per = [], []
+    for fbx in sorted(glob.glob(os.path.join(folder, "SK_*_UE4.fbx"))):
+        who = os.path.basename(fbx)[3:-8]
+        meshes.append(import_dancer_fbx(fbx, skeleton, f"/Game/Characters/{base}"))
+        own = {}
+        for f in sorted(glob.glob(os.path.join(folder, "Anims", f"A_{who}_*.fbx"))):
+            mv = os.path.splitext(os.path.basename(f))[0][len(f"A_{who}_"):]
+            if mv in want:
+                c = import_anim(f, skeleton, f"/Game/Characters/{base}/Anims")
+                name_of[id(c)] = f"A_{who}_{mv}"
+                info[f"A_{who}_{mv}"] = dinfo.get(f"A_{who}_{mv}", {})
+                own[mv] = c
+        m = {**clips, **{f"A_{a.name}_{mv}": c for mv, c in own.items()}}
+        m["__walk"], m["__idle"] = own.get("Walk"), own.get("Idle")
+        per.append(m)
+        log(f"dancers: {who}, {len(own)} of her own moves")
+    return meshes, per
+
+
 def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skeleton, clips, dest, kit,
-                  marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed, people=(), zoff=()):
+                  marks, world_pt, to_yaw, deck_of, main_deck, walk, natural_speed, people=(), zoff=(), per=()):
     shadow = None
-    if people:
+    if per:
+        dmesh = people[0]
+    elif people:
         dmesh = people[0]
     elif a.dancer_mesh:
         dmesh = unreal.EditorAssetLibrary.load_asset(a.dancer_mesh)
@@ -1115,21 +1209,29 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
     cur = [None] * n               # (x, y, yaw) in kit metres, None when offstage
     busy = [0.0] * n               # a long crossing can run past its section; the next one starts after it
     for (p, _), off in zip(songs, offsets):
-        if p.get("changeover"):  # the DJ's song: the artist is backstage (or on the walk-on)
+        if p.get("changeover") or p.get("offstage"):  # the DJ's song or another act's: the dancers are off
             continue
         cm = p.get("clips", {})
-        dance = clips.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
-        dwalk = clips.get(cm.get("walk") or "") or walk
-        idle = clips.get(cm.get("idle") or "")
-        groove_b = clips.get(cm.get("groove_b") or "")
-        still, still_rate = (idle, 1.0) if idle else (dance, 0.01)  # standing, waiting, offstage
+
+        def kit_of(cl):  # (dance, walk, idle, groove_b, still, still_rate) from one dancer's clip map
+            dance = cl.get(cm.get("telephone_a") or "") or next(iter(clips.values()))
+            dwalk = cl.get("__walk") or cl.get(cm.get("walk") or "") or walk
+            idle = cl.get(cm.get("idle") or "") or cl.get("__idle")
+            groove_b = cl.get(cm.get("groove_b") or "")
+            still, still_rate = (idle, 1.0) if idle else (dance, 0.01)  # standing, waiting, offstage
+            return dance, dwalk, idle, groove_b, still, still_rate
+        dance, dwalk, idle, groove_b, still, still_rate = kit_of(clips)
         beat = 60000.0 / p["bpm"]
         prev_spots = None
         for s in p["sections"]:
             d = s.get("dancers") or {"count": 0, "formation": "none"}
             s0, s1 = off + s["startMs"], off + s["endMs"]
             cnt = min(n, d.get("count", 0))
-            mark = marks.get(d.get("at") or s["performer"].get("at") or "") or marks.get("center") or next(iter(marks.values()))
+            at = d.get("at") or s["performer"].get("at")
+            if isinstance(at, (list, tuple)):  # a point mapped from the artist's own video: dance around it
+                mark = {"x": at[0], "y": at[1], "z": deck_of(at[0], at[1])["z"]}
+            else:
+                mark = marks.get(at or "") or marks.get("center") or next(iter(marks.values()))
             deck = deck_of(mark["x"], mark["y"])
             keep = prev_spots if prev_spots and len(prev_spots) == cnt else None
             spots = formation(d.get("formation", "line"), cnt, mark, deck, keep) if cnt else []
@@ -1137,6 +1239,10 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
             clip0, rate0, mv = clip_for(d.get("moves"), cm, clips, dance)
             canon = d.get("formation") == "canon"
             for i in range(n):
+                ci = per[i % len(per)] if per else clips
+                if per:  # her own versions of the moves (his takes on her body, her walk, her idle)
+                    dance, dwalk, idle, groove_b, still, still_rate = kit_of(ci)
+                    clip0, rate0, mv = clip_for(d.get("moves"), cm, ci, dance)
                 if i < cnt:
                     x, y, f = spots[i]
                     if f == "out":
@@ -1199,7 +1305,7 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                     cur[i] = None
                 else:
                     if t < s1:
-                        phrases = routine_spans(d.get("routine"), off, clips, lag_ms=start_off if canon else 0.0)
+                        phrases = routine_spans(d.get("routine"), off, ci, lag_ms=start_off if canon else 0.0)
                         if phrases:  # their routine from where they arrive (a phrase cut short keeps its timing)
                             for p0, p1, pc, pr, plag in phrases:
                                 if p1 <= t or p0 >= s1:
@@ -1211,7 +1317,7 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                     cur[i] = tgt
     for i in range(n):
         actor = sub.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, 0, -10000))
-        actor.set_actor_label(f"SV_Dancer_{i + 1:02d}")
+        actor.set_actor_label(f"SV_Dancer_{a.act}_{i + 1:02d}" if a.act else f"SV_Dancer_{i + 1:02d}")
         actor.set_folder_path(f"Show/{kit['stageKit']}/Dancers")
         c = actor.get_editor_property("skeletal_mesh_component")
         mine = people[i % len(people)] if people else dmesh
