@@ -133,19 +133,19 @@
             "offsetS": 0.0
           },
           {
-            "move": "FistPump",
-            "clip": "A_RobHayes_FistPump",
+            "move": "ExcitedHype",
+            "clip": "A_RobHayes_ExcitedHype",
             "startMs": 74652,
             "endMs": 79946,
-            "rate": 1.0,
+            "rate": 1.001,
             "offsetS": 0.0
           },
           {
-            "move": "ExcitedHype",
-            "clip": "A_RobHayes_ExcitedHype",
+            "move": "Shuffle",
+            "clip": "A_RobHayes_Shuffle",
             "startMs": 79946,
             "endMs": 85240,
-            "rate": 1.001,
+            "rate": 0.951,
             "offsetS": 0.0
           }
         ]

@@ -19,6 +19,7 @@
   "songs": [
     {
       "key": "authority_intro",
+      "hookMove": "RobHookAuthorityIntro",
       "title": "Authority intro",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Authority Intro 85 Bpm Written and Produced By RobHayes_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1220.MOV",
@@ -31,6 +32,7 @@
     },
     {
       "key": "man_x_choice",
+      "hookMove": "RobHookManXChoice",
       "title": "Man x choice",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Man X Choice Final Mix RobHayes 116bpm Prod by YoM_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1221.MOV",
@@ -43,6 +45,7 @@
     },
     {
       "key": "cuban_thrones",
+      "hookMove": "RobHookCubanThrones",
       "title": "Cuban Thrones",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_RobHayes Cuban Thrones Produced By Rob Evn 160 Bpm_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1222.MOV",
@@ -55,6 +58,7 @@
     },
     {
       "key": "show_me_the_money",
+      "hookMove": "RobHookShowMeTheMoney",
       "title": "Show me the money",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_show me the money ruff_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1223.MOV",
@@ -66,6 +70,7 @@
     },
     {
       "key": "kingmaker",
+      "hookMove": "RobHookKingmaker",
       "title": "KingMaker",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_KingMaker MIXED Written and Produced By RobHayes 9_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1224.MOV",
@@ -77,6 +82,7 @@
     },
     {
       "key": "first_love_me",
+      "hookMove": "RobHookFirstLoveMe",
       "title": "First Love Me",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_First Love Me Mixed Prod by LegionBeats 90 bpm_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1225.MOV",
@@ -89,6 +95,7 @@
     },
     {
       "key": "invincible_8th",
+      "hookMove": "RobHookInvincible8th",
       "title": "Invincible 8th",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_The Invincible 8th produced by Rob Evn 125 bpm_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1226.MOV",
@@ -101,6 +108,7 @@
     },
     {
       "key": "this_is_it",
+      "hookMove": "RobHookThisIsIt",
       "title": "This is it",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_This Is It final mix RobHayes Produced By Cheap Li_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1227.MOV",
@@ -112,6 +120,7 @@
     },
     {
       "key": "work_for_more",
+      "hookMove": "RobHookWorkForMore",
       "title": "Work For More",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Work For More rough v3_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1228.MOV",
@@ -123,6 +132,7 @@
     },
     {
       "key": "control",
+      "hookMove": "RobHookControl",
       "title": "Control",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Kontrol Robhayes 125bpm Produced by YohMyGod 1_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1230.MOV",
@@ -135,6 +145,7 @@
     },
     {
       "key": "la_nites_2",
+      "hookMove": "RobHookLaNites2",
       "title": "LA Nites 2",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_LA Nites Part 2 Final Mix RobHayes v2_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1231.MOV",
@@ -146,6 +157,7 @@
     },
     {
       "key": "silk_balcony_confessions",
+      "hookMove": "RobHookSilkBalconyConfessions",
       "title": "Silk Balcony Confessions",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Silk Balcony Confessions Written and Produced by R_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1232.MOV",
@@ -157,6 +169,7 @@
     },
     {
       "key": "black_eden",
+      "hookMove": "RobHookBlackEden",
       "title": "Black Eden",
       "audio": "/mnt/project-files/assets/rob-hayes/songs/eMastered_Black Eden Rough 96 Bpm Produced By RobHayes_HD.wav",
       "video": "content/artists/rob_hayes/source/performance videos/IMG_1233.MOV",

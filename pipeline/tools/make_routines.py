@@ -90,12 +90,13 @@ class Picker:
         self.set_uses = {}
         self.sig_at = (0, 0.0)
         self.sig_seq = [x for x in SIGNATURE_SEQ if x in moves]
+        self.reserved = set()  # each song's own captured hook move: only danced on that song's hooks
 
     def pick(self, label, energy, styles, song_uses, last, dancer, avoid=()):
         want = LABEL_TAGS.get(label, ["verse"])
         best, best_s = None, -1e9
         for name, m in self.moves.items():
-            if name == last or name in self.sig_seq or m["style"] in avoid or \
+            if name == last or name in self.sig_seq or name in self.reserved or m["style"] in avoid or \
                     (not dancer and (name in HER_NEVER or name in NOT_PICKED_FOR_HER)):
                 continue
             if m["travel"] > 0.4:  # big travelling moves fight the stage path
@@ -208,17 +209,25 @@ def main():
         prefix, slug = f"A_{art['id']}_", art["slug"]
         SIGNATURE_SEQ = art.get("signature", [])
         SONGS = {Path(sg["plan"]).stem: (sg.get("styles", ["pop", "hip hop"]), sg.get("signature_hooks", False),
-                                         sg.get("avoid", [])) for sg in art.get("songs", []) if sg.get("plan")}
+                                         sg.get("avoid", []), sg.get("hookMove"))
+                 for sg in art.get("songs", []) if sg.get("plan")}
         if a.plans == REPO / "content/choreo/arizona_rae":
             a.plans = REPO / "content/choreo" / slug
     moves = load_library(prefix, slug)
     picker = Picker(moves)
+    base_seq = picker.sig_seq
+    picker.reserved = {v[3] for v in SONGS.values() if len(v) > 3 and v[3] in moves}
     setlist = json.loads((a.plans / "setlist.json").read_text())
     used_all = set()
     for song in setlist["songs"]:
         path = a.plans / song["plan"]
         plan = json.loads(path.read_text())
-        styles, sig, avoid = SONGS.get(path.stem, (["pop", "hip hop"], False, []))
+        styles, sig, avoid, *rest = SONGS.get(path.stem, (["pop", "hip hop"], False, []))
+        hook_move = rest[0] if rest else None
+        if hook_move in moves:  # the artist's own move captured on this song's hook: every hook dances it
+            picker.sig_seq, sig = [hook_move], True
+        else:
+            picker.sig_seq = base_seq
         beat = 60.0 / plan["bpm"]
         bar_ms = 4 * beat * 1000
         her_uses, their_uses = {}, {}
