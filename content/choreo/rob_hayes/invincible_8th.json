@@ -90,19 +90,19 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
             "startMs": 26923,
             "endMs": 30766,
-            "rate": 1.2146,
+            "rate": 1.2493,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
             "startMs": 30766,
             "endMs": 34609,
-            "rate": 1.2493,
+            "rate": 1.2146,
             "offsetS": 0.0
           },
           {
@@ -135,19 +135,19 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
             "startMs": 26923,
             "endMs": 30766,
-            "rate": 1.2146,
+            "rate": 1.2493,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopTravel",
-            "clip": "A_RobHayes_HipHopTravel",
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
             "startMs": 30766,
             "endMs": 34609,
-            "rate": 1.2493,
+            "rate": 1.2146,
             "offsetS": 0.0
           },
           {
@@ -194,19 +194,19 @@
             "offsetS": 3.7
           },
           {
-            "move": "JoyJump",
-            "clip": "A_RobHayes_JoyJump",
+            "move": "HipHopHit",
+            "clip": "A_RobHayes_HipHopHit",
             "startMs": 42301,
             "endMs": 46150,
-            "rate": 1.0,
+            "rate": 0.8675,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopHit",
-            "clip": "A_RobHayes_HipHopHit",
+            "move": "JoyJump",
+            "clip": "A_RobHayes_JoyJump",
             "startMs": 46150,
             "endMs": 49998,
-            "rate": 0.8675,
+            "rate": 1.0,
             "offsetS": 0.0
           },
           {
@@ -353,27 +353,27 @@
             "offsetS": 7.4
           },
           {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
-            "startMs": 73015,
-            "endMs": 76858,
-            "rate": 1.0,
-            "offsetS": 0.0
-          },
-          {
             "move": "HipHopStep",
             "clip": "A_RobHayes_HipHopStep",
-            "startMs": 76858,
-            "endMs": 80700,
+            "startMs": 73015,
+            "endMs": 76858,
             "rate": 1.2493,
             "offsetS": 0.0
           },
           {
             "move": "SlideStep",
             "clip": "A_RobHayes_SlideStep",
+            "startMs": 76858,
+            "endMs": 80700,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopArms",
+            "clip": "A_RobHayes_HipHopArms",
             "startMs": 80700,
             "endMs": 84543,
-            "rate": 1.0,
+            "rate": 0.8675,
             "offsetS": 0.0
           }
         ]
@@ -505,27 +505,27 @@
             "offsetS": 1.233
           },
           {
-            "move": "ArmsWave",
-            "clip": "A_RobHayes_ArmsWave",
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
             "startMs": 103729,
             "endMs": 107566,
             "rate": 1.0,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopArms",
-            "clip": "A_RobHayes_HipHopArms",
+            "move": "HipHopFootwork",
+            "clip": "A_RobHayes_HipHopFootwork",
             "startMs": 107566,
             "endMs": 111403,
-            "rate": 0.8675,
+            "rate": 1.1104,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopFootwork",
-            "clip": "A_RobHayes_HipHopFootwork",
+            "move": "FistPump",
+            "clip": "A_RobHayes_FistPump",
             "startMs": 111403,
             "endMs": 115240,
-            "rate": 1.1104,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
@@ -553,20 +553,20 @@
             "offsetS": 10.999
           },
           {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
-            "startMs": 119083,
-            "endMs": 122926,
-            "rate": 1.2146,
-            "offsetS": 4.667
-          },
-          {
             "move": "HipHopTravel",
             "clip": "A_RobHayes_HipHopTravel",
-            "startMs": 122926,
-            "endMs": 126769,
+            "startMs": 119083,
+            "endMs": 122926,
             "rate": 1.2493,
             "offsetS": 4.8
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
+            "startMs": 122926,
+            "endMs": 126769,
+            "rate": 1.2146,
+            "offsetS": 4.667
           },
           {
             "move": "ArmsWave",
@@ -598,20 +598,20 @@
             "offsetS": 10.999
           },
           {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
-            "startMs": 119083,
-            "endMs": 122926,
-            "rate": 1.2146,
-            "offsetS": 4.667
-          },
-          {
             "move": "HipHopTravel",
             "clip": "A_RobHayes_HipHopTravel",
-            "startMs": 122926,
-            "endMs": 126769,
+            "startMs": 119083,
+            "endMs": 122926,
             "rate": 1.2493,
             "offsetS": 4.8
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
+            "startMs": 122926,
+            "endMs": 126769,
+            "rate": 1.2146,
+            "offsetS": 4.667
           },
           {
             "move": "ArmsWave",
@@ -657,8 +657,8 @@
             "offsetS": 6.167
           },
           {
-            "move": "FistPump",
-            "clip": "A_RobHayes_FistPump",
+            "move": "ExcitedHype",
+            "clip": "A_RobHayes_ExcitedHype",
             "startMs": 134455,
             "endMs": 138298,
             "rate": 1.0,
@@ -673,11 +673,11 @@
             "offsetS": 0.0
           },
           {
-            "move": "ExcitedHype",
-            "clip": "A_RobHayes_ExcitedHype",
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
             "startMs": 142140,
             "endMs": 145983,
-            "rate": 1.0,
+            "rate": 1.2146,
             "offsetS": 0.0
           }
         ]
@@ -713,19 +713,19 @@
             "offsetS": 0.0
           },
           {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
             "startMs": 153634,
             "endMs": 157460,
-            "rate": 1.0,
+            "rate": 0.8675,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
+            "move": "HipHopStep",
+            "clip": "A_RobHayes_HipHopStep",
             "startMs": 157460,
             "endMs": 161285,
-            "rate": 0.8675,
+            "rate": 1.2493,
             "offsetS": 0.0
           }
         ]
@@ -758,19 +758,19 @@
             "offsetS": 0.0
           },
           {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
             "startMs": 153634,
             "endMs": 157460,
-            "rate": 1.0,
+            "rate": 0.8675,
             "offsetS": 0.0
           },
           {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
+            "move": "HipHopStep",
+            "clip": "A_RobHayes_HipHopStep",
             "startMs": 157460,
             "endMs": 161285,
-            "rate": 0.8675,
+            "rate": 1.2493,
             "offsetS": 0.0
           }
         ]
@@ -798,20 +798,20 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
             "startMs": 165140,
             "endMs": 168994,
-            "rate": 0.8675,
+            "rate": 1.0,
             "offsetS": 0.0
           },
           {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
             "startMs": 168994,
             "endMs": 172848,
-            "rate": 1.0,
-            "offsetS": 3.666
+            "rate": 0.8675,
+            "offsetS": 0.0
           },
           {
             "move": "HipHopArms",
@@ -859,12 +859,12 @@
             "offsetS": 0.0
           },
           {
-            "move": "HipHopCombo",
-            "clip": "A_RobHayes_HipHopCombo",
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
             "startMs": 172848,
             "endMs": 176703,
-            "rate": 1.2146,
-            "offsetS": 0.0
+            "rate": 1.0,
+            "offsetS": 3.666
           }
         ]
       }
@@ -891,12 +891,12 @@
             "offsetS": 4.2
           },
           {
-            "move": "HipHopStep",
-            "clip": "A_RobHayes_HipHopStep",
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
             "startMs": 180540,
             "endMs": 184378,
-            "rate": 1.2493,
-            "offsetS": 0.0
+            "rate": 1.0,
+            "offsetS": 3.666
           },
           {
             "move": "SlideStep",
@@ -936,27 +936,27 @@
             "offsetS": 3.7
           },
           {
-            "move": "JoyJump",
-            "clip": "A_RobHayes_JoyJump",
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
             "startMs": 180540,
             "endMs": 184378,
-            "rate": 1.0,
+            "rate": 0.8675,
             "offsetS": 0.0
           },
           {
-            "move": "StepTouch",
-            "clip": "A_RobHayes_StepTouch",
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
             "startMs": 184378,
             "endMs": 188215,
-            "rate": 1.0,
-            "offsetS": 3.666
+            "rate": 1.2493,
+            "offsetS": 0.0
           },
           {
-            "move": "HipHopDance",
-            "clip": "A_RobHayes_HipHopDance",
+            "move": "ArmsWave",
+            "clip": "A_RobHayes_ArmsWave",
             "startMs": 188215,
             "endMs": 192052,
-            "rate": 0.8675,
+            "rate": 1.0,
             "offsetS": 0.0
           }
         ]
