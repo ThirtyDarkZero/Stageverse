@@ -52,3 +52,22 @@ in `content/band/kit/golf/`.
 - The venue's roof and centre board still follow the real stadium's design: restyle them first.
 - Check the Fab / Scanned People pack licences allow use in a published video.
 - The songs are Rob's own masters.
+
+## The concert special (the whole night)
+
+Obsidian Stadium Live: the DJ's Lift Me Up (Arizona Rae walks on from her dressing room in its outro), her four
+songs, the DJ's I Feel It Tonight changeover (she walks off, Rob Hayes walks on in its outro), Rob's thirteen songs.
+About 59 minutes with no dead air.
+
+```
+unreal/Scripts/render_concert.sh preview 1060-1130   # Rob's walk-on and the top of Authority intro at 720p
+unreal/Scripts/render_concert.sh final 1100-1360     # one song at 1080p
+unreal/Scripts/render_concert.sh final               # all of it (several nights on an Intel Mac: render it song by song)
+```
+
+1. `unreal/Scripts/build_concert.py` builds every act into one sequence (`/Game/Shows/Concerts/LS_ObsidianStadiumLive`)
+   from `content/show/obsidian_live.setlist.json`: each artist's walk-on, songs, dancers and walk-off, then the band,
+   pyro, lighting and every act's LED reels over the whole night. Both performer actors must be placed first.
+2. `pipeline/video/plan_concert.py` plans the broadcast cut over it (about 600 shots on 24 rigs); the readable shot
+   list with the running order and timings is `content/video/obsidian_live.cut.md`.
+3. `build_video.py` plays the concert sequence underneath and keys the cameras; render and mux as above.

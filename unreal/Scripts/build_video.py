@@ -155,9 +155,9 @@ def main():
     seats = next((x for x in acts if isinstance(x, unreal.StaticMeshActor) and x.static_mesh_component.get_editor_property("static_mesh")
                   and x.static_mesh_component.get_editor_property("static_mesh").get_name() in
                   ("SM_Stadium_Main_Seats", "SM_Stadium_Main_Bowl", "SM_Stadium_Main_BowlFrame")), None)
-    if not seats:
+    if not seats and any(x["frame"] == "venue" for x in cut["shots"]):
         raise RuntimeError("no stadium in this level: is this the Stadium_Main level?")
-    vloc = seats.get_actor_location()
+    vloc = seats.get_actor_location() if seats else unreal.Vector(0, 0, 0)
 
     def kit_pt(p):
         return (anchor.x + (p[0] - am["x"]) * 100.0, anchor.y - (p[1] - am["y"]) * 100.0, anchor.z + (p[2] - am["z"]) * 100.0)
@@ -180,6 +180,9 @@ def main():
     seq.set_playback_start(0)
     seq.set_playback_end(end_frame)
     add_track = getattr(seq, "add_track", None) or seq.add_master_track
+
+    if cut.get("concert"):  # the whole concert: its show sequence plays underneath, the cameras on top
+        return concert_video(a, cut, seq, seq_path, add_track, sub, by_label, kit_pt, end_ms, end_frame, fps, les)
 
     # ---- the songs ----
     at = add_track(unreal.MovieSceneAudioTrack)
@@ -311,6 +314,81 @@ def main():
             return (base[0], base[1], base[2] + spec.get("dz", 0.0) * 100.0)
         return to_world[frame](spec)
 
+    build_cameras(cut, seq, sub, add_track, to_world, resolve, end_frame,
+                  lambda s, ms, t: (dj_head.x, dj_head.y, dj_head.z + 160) if s.get("focus") == "dj" else
+                  (resolve({"actor": "fan", "dz": 1.55}, "venue", ms) if s.get("focus") == "fan" else t))
+
+    # ---- the show lighting on these songs ----
+    if not a.no_lights:
+        lm = sv_lights.manifest_for(REPO, "stadium_horizon")
+        if lm and EAL.does_asset_exist(sv_lights.MPC_PATH):
+            sv_lights.bind(seq, lm, plans, fps, sv_lights.find_real_lights(sub.get_all_level_actors()), log, None,
+                           cut["title"])
+        else:
+            log("video: no show lighting (run build_production.py --steps lights first); the rig stays as it is")
+    seq.set_playback_end(end_frame)
+    EAL.save_loaded_asset(seq)
+    les.save_current_level()
+
+    log(f"video built: {seq_path}, {end_ms / 1000:.1f} s at {fps} fps. Render it with unreal/Scripts/render_video.sh")
+
+
+def concert_video(a, cut, seq, seq_path, add_track, sub, by_label, kit_pt, end_ms, end_frame, fps, les):
+    """The concert special: the concert's show sequence (build_concert.py) as a sub-sequence, so its songs, artists,
+    dancers, band, lights, pyro and LED reels all play, and the broadcast cameras cut over it."""
+    show = EAL.load_asset(cut["concert"]["sequence"])
+    if not show:
+        raise RuntimeError(f"no {cut['concert']['sequence']}: run build_concert.py first")
+    st = add_track(unreal.MovieSceneSubTrack)
+    sec = st.add_section()
+    sec.set_sequence(show)
+    sec.set_range(0, end_frame)
+    log(f"video: {cut['concert']['sequence']} plays underneath, {end_ms / 60000:.1f} min")
+    dj = by_label.get(cut["dj"]["label"])
+    dj_loc = dj.get_actor_location() if dj else unreal.Vector(*kit_pt((-68.5, -11.5, 4.9)))
+    tracks = {}
+    for act, v in cut.get("actors", {}).items():
+        tracks[act] = [(k[0], kit_pt(k[1:])) for k in v["keys"]]
+
+    def actor_at(act, ms):
+        ks = tracks[act]
+        prev = ks[0]
+        for k in ks:
+            if k[0] > ms:
+                w = (ms - prev[0]) / max(k[0] - prev[0], 1)
+                return tuple(prev[1][i] + (k[1][i] - prev[1][i]) * w for i in range(3))
+            prev = k
+        return prev[1]
+
+    def resolve(spec, frame, ms):
+        if isinstance(spec, dict):
+            if "lerp" in spec:
+                p, q, w = spec["lerp"]
+                p, q = resolve(p, frame, ms), resolve(q, frame, ms)
+                return tuple(p[i] + (q[i] - p[i]) * w for i in range(3))
+            if spec["actor"] == "dj":
+                base = (dj_loc.x, dj_loc.y, dj_loc.z)
+            else:  # her smoothed path, so the operator glides with her
+                ps = [actor_at(spec["actor"], ms + d) for d in (-250, 0, 250)]
+                base = tuple(sum(p[i] for p in ps) / 3 for i in range(3))
+            return (base[0], base[1], base[2] + spec.get("dz", 0.0) * 100.0)
+        return kit_pt(spec)
+
+    def focus(s, ms, t):
+        f = s.get("focus")
+        if f == "dj":
+            return (dj_loc.x, dj_loc.y, dj_loc.z + 160)
+        if f in tracks:
+            return resolve({"actor": f, "dz": 1.5}, "kit", ms)
+        return t
+    build_cameras(cut, seq, sub, add_track, {"kit": kit_pt}, resolve, end_frame, focus)
+    seq.set_playback_end(end_frame)
+    EAL.save_loaded_asset(seq)
+    les.save_current_level()
+    log(f"video built: {seq_path}, {end_ms / 1000:.1f} s at {fps} fps. Render it with unreal/Scripts/render_video.sh")
+
+
+def build_cameras(cut, seq, sub, add_track, to_world, resolve, end_frame, focus_of):
     # ---- cameras: one per rig, keyed shot by shot; the cut track switches between them ----
     for x in sub.get_all_level_actors():  # fresh: `acts` still holds the old SV_Fan destroyed above (None on a rebuild)
         if x and x.get_actor_label().startswith(CAM_PREFIX):
@@ -371,8 +449,7 @@ def main():
                 for i in (6, 7, 8):
                     bs.add_key(ch[i], ms, 1.0)
                 bs.add_key(fch, ms, focal_mm(k["fov"]))
-                focus = (dj_head.x, dj_head.y, dj_head.z + 160) if s.get("focus") == "dj" else \
-                    (resolve({"actor": "fan", "dz": 1.55}, "venue", ms) if s.get("focus") == "fan" else t)
+                focus = focus_of(s, ms, t)
                 bs.add_key(foch, ms, max(50.0, math.dist(p, focus)))
         cam_bind[rig] = b
     for s in cut["shots"]:
@@ -385,20 +462,6 @@ def main():
             bid = seq.get_binding_id(b)
         sec.set_camera_binding_id(bid)
     log(f"video: {len(cut['shots'])} shots on {len(rigs)} camera rigs")
-
-    # ---- the show lighting on these songs ----
-    if not a.no_lights:
-        lm = sv_lights.manifest_for(REPO, "stadium_horizon")
-        if lm and EAL.does_asset_exist(sv_lights.MPC_PATH):
-            sv_lights.bind(seq, lm, plans, fps, sv_lights.find_real_lights(sub.get_all_level_actors()), log, None,
-                           cut["title"])
-        else:
-            log("video: no show lighting (run build_production.py --steps lights first); the rig stays as it is")
-    seq.set_playback_end(end_frame)
-    EAL.save_loaded_asset(seq)
-    les.save_current_level()
-
-    log(f"video built: {seq_path}, {end_ms / 1000:.1f} s at {fps} fps. Render it with unreal/Scripts/render_video.sh")
 
 
 main()

@@ -34,7 +34,14 @@ if [ -f "$EDIT_MODE" ]; then
   fi
   python3 "$EDIT_MODE" --mode full --project "$(dirname "$PROJECT")"
 fi
-python3 pipeline/video/plan_cut.py --video "${CUT%.cut.json}.json" --out "$CUT"
+if [ -n "${CONCERT:-}" ]; then
+  # the whole concert (render_concert.sh): build every act into one show sequence, then plan its broadcast cut
+  "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
+    -script="$LINK/unreal/Scripts/build_concert.py --concert $LINK/$CONCERT --level $LEVEL"
+  python3 pipeline/video/plan_concert.py --concert "$CONCERT" --out "$CUT"
+else
+  python3 pipeline/video/plan_cut.py --video "${CUT%.cut.json}.json" --out "$CUT"
+fi
 "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
   -script="$LINK/unreal/Scripts/build_video.py --level $LEVEL --cut $CUT --name $NAME"
 EXTRA=""
