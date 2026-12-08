@@ -109,7 +109,8 @@ def export_sk(arm, mesh, path):
     bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, apply_unit_scale=True,
                              apply_scale_options="FBX_SCALE_ALL", object_types={"ARMATURE", "MESH"},
                              add_leaf_bones=False, bake_anim=False, path_mode="STRIP", embed_textures=False,
-                             primary_bone_axis="Y", secondary_bone_axis="X")
+                             primary_bone_axis="Y", secondary_bone_axis="X",
+                             mesh_smooth_type="FACE")  # smoothing groups: a headless Unreal import crashes without
 
 
 def render(a, png, frames):
