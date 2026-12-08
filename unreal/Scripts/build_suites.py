@@ -72,7 +72,7 @@ FINISHES = {
 GLOWS = {"CeilingLight": ((1.0, 0.93, 0.82), 6.0), "Screen": ((0.10, 0.22, 0.45), 0.6),
          "CoveLight": ((1.0, 0.78, 0.50), 8.0)}
 PROP_COLLISION = {"SM_Suite_TV": False}   # everything else you can bump into
-SHOW_FEED = "/Game/Production/LED/RT_IMAG"   # the show's camera feed (build_production.py makes it and films into it)
+SHOW_REEL = "/Game/Show/Media/MT_ShowLED"   # the show's produced video (build_show.py --led-reels makes it)
 
 
 def log(m):
@@ -275,15 +275,16 @@ def glass_material():
 
 
 def feed_material():
-    """The show playing on stage, on a screen: the show camera's picture, glowing. None until build_production.py
-    has made the feed (the screens then keep their plain glow; run this again after it)."""
-    if not EAL.does_asset_exist(SHOW_FEED):
-        log("screens: no show feed yet (build_production.py makes it): the TVs keep their plain glow")
+    """The show on a screen: the show's produced multi-camera video (its LED reel), glowing. Not the live IMAG
+    camera: filming the stadium a second time every frame is more than a Mac can draw. None until build_show.py
+    --led-reels has made the reel (the screens then keep their plain glow; run this again after it)."""
+    if not EAL.does_asset_exist(SHOW_REEL):
+        log("screens: no show video yet (build_show.py --led-reels makes it): the TVs keep their plain glow")
         return None
     mat = fresh(f"{MAT}/M_Suite_ShowFeed", unreal.Material, unreal.MaterialFactoryNew())
     setp(mat, "used_with_instanced_static_meshes", True)
     t = MEL.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -600, 0)
-    setp(t, "texture", EAL.load_asset(SHOW_FEED))
+    setp(t, "texture", EAL.load_asset(SHOW_REEL))
     setp(t, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
     k = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -600, 250)
     setp(k, "r", 1.6)
@@ -299,7 +300,7 @@ def feed_material():
     MEL.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
     MEL.recompile_material(mat)
     EAL.save_loaded_asset(mat)
-    log("screens: the TVs show the show's camera feed (the show playing on stage)")
+    log("screens: the TVs play the show's video (MT_ShowLED)")
     return mat
 
 
