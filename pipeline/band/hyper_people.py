@@ -398,7 +398,10 @@ def export_person(arm, mesh, path, embed=False):
     bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, apply_unit_scale=True,
                              apply_scale_options="FBX_SCALE_ALL", object_types={"ARMATURE", "MESH"},
                              add_leaf_bones=False, bake_anim=False, path_mode="COPY" if embed else "STRIP",
-                             embed_textures=embed, primary_bone_axis="Y", secondary_bone_axis="X")
+                             embed_textures=embed, primary_bone_axis="Y", secondary_bone_axis="X",
+                             # smoothing groups: without them Unreal warns on import, and a headless import
+                             # (UnrealEditor-Cmd, place_performer.py) crashes opening the Message Log for the warning
+                             mesh_smooth_type="FACE")
 
 
 def prep_band(raw: Path, out: Path = PEOPLE_SRC, only=(), faces=60000):
