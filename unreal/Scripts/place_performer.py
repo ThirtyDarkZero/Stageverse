@@ -131,15 +131,16 @@ def main():
     actor = sub().spawn_actor_from_class(unreal.SkeletalMeshActor, loc, unreal.Rotator(0, 0, a.yaw))
     comp = actor.get_editor_property("skeletal_mesh_component")
     comp.set_skeletal_mesh_asset(mesh) if hasattr(comp, "set_skeletal_mesh_asset") else comp.set_skeletal_mesh(mesh)
-    # stand her feet on the deck: lift by however far the mesh reaches below its pivot
-    o, e = actor.get_actor_bounds(False)
-    lift = loc.z - (o.z - e.z)
+    # stand her feet on the deck: lift by however far the mesh reaches below its pivot. Measured on the mesh, not the
+    # actor: an actor's bounds follow its physics asset, and one left from an older import (Arizona, 2026-12-08) gave
+    # 54 m bounds that put her 26 m above the deck (build_show.py anchors the whole performance on this actor).
+    b = mesh.get_bounds()
+    lift = -(b.origin.z - b.box_extent.z)  # yaw-only rotation and scale 1: the mesh's z is the actor's z
     if abs(lift) > 1.0:
         actor.set_actor_location(unreal.Vector(loc.x, loc.y, loc.z + lift), False, False)
     actor.set_actor_label(a.name)
     actor.set_folder_path(folder)
-    o, e = actor.get_actor_bounds(False)
-    log(f"{a.name} on mark '{a.mark}' at {actor.get_actor_location()}, height {e.z * 2 / 100.0:.2f} m")
+    log(f"{a.name} on mark '{a.mark}' at {actor.get_actor_location()}, height {b.box_extent.z * 2 / 100.0:.2f} m")
     les.save_current_level()
     log("performer placed")
 
