@@ -1,12 +1,12 @@
 Venue and crowd build report from the Mac
 
-venue_build_log.txt: UnrealEditor-Cmd exit 1 (all 7 steps ran; 1 error: T_Circ_CaseStencil could not be loaded, in circulation)
 crowd_build_log.txt: UnrealEditor-Cmd exit 0
+venue_build_log.txt: UnrealEditor-Cmd exit 0
 
 == venue build report (venue_build_log.txt) ==
 [StageVerse] ===== venue build report =====
-[StageVerse] done    suites (50 s)
-[StageVerse]   suites: screens: the TVs show the show's camera feed (the show playing on stage)
+[StageVerse] done    suites (48 s)
+[StageVerse]   suites: screens: no show video yet (build_show.py --led-reels makes it): the TVs keep their plain glow
 [StageVerse]   suites: bowl: facade cut, lined up with the original within 0 cm
 [StageVerse]   suites: SM_Suite_Shell_L4: 94,566 triangles, 211 x 234 m
 [StageVerse]   suites: SM_Suite_Shell_L5: 94,566 triangles, 211 x 234 m
@@ -14,7 +14,7 @@ crowd_build_log.txt: UnrealEditor-Cmd exit 0
 [StageVerse]   suites: lights: 188 warm ceiling lights, one per suite
 [StageVerse]   suites: player start: suite P4E-35 (Prime, view 91.8), at the glass, facing the stage
 [StageVerse]   suites: suites built: 188 Patio suites on Levels 4 and 5 (48 Sideline, 64 Prime, 76 Corner), 4,028 guests. Press Play: you start in a suite.
-[StageVerse] done    obsidian (40 s)
+[StageVerse] done    obsidian (39 s)
 [StageVerse]   obsidian: rebuilding: 53 old Obsidian actors removed
 [StageVerse]   obsidian: car: captured V8 finish (paint, glass, rims, lamps) from 3 textures
 [StageVerse]   obsidian: car: body, glass and cabin, 6 finishes ['CarCapture', 'CarGlass', 'V8_Bronze', 'V8_Interior', 'V8_Leather', 'V8_Screen']
@@ -30,10 +30,12 @@ crowd_build_log.txt: UnrealEditor-Cmd exit 0
 [StageVerse]   concourse: materials: 55 (8 textures)
 [StageVerse]   concourse: fit-out: 36 meshes, 313 placed: 14 concession stands, 4 bars, 4 restrooms, 29 carts, 28 wayfinding signs, 33 poster totems
 [StageVerse]   concourse: lights: 286 point lights, no shadows
-[StageVerse]   concourse: people: 652 fans on the concourses, from 22 of the crowd's people (they move with the crowd)
+[StageVerse]   concourse: people: 652 fans on the concourses, from 20 of the crowd's people (they move with the crowd)
 [StageVerse]   concourse: concourse built: press Play
-[StageVerse] done    circulation (32 s)
+[StageVerse] done    circulation (22 s)
 [StageVerse]   circulation: SM_Circ_Towers: 17,460 triangles, 148 x 255 m, solid
+[StageVerse]   circulation: texture T_Circ_CaseStencil: the import of T_Prod_BrandCase.png made no asset (845,404 bytes on disk)
+[StageVerse]   circulation: road cases: stencil taken from the show floor's copy of the sheet
 [StageVerse]   circulation: SM_Circ_Backstage: 107,342 triangles, 32 x 57 m, solid
 [StageVerse]   circulation: SM_Stadium_Main_Glass2: cut copy in place (8 faces opened), original hidden
 [StageVerse]   circulation: SM_Stadium_Main_BowlFrame: cut copy in place (8 faces opened), original hidden
@@ -72,9 +74,10 @@ crowd_build_log.txt: UnrealEditor-Cmd exit 0
 [StageVerse]   production: SM_Prod_RibbonFrame: cabinet frames round the screens (8,400 triangles)
 [StageVerse]   production: SM_Prod_SkyBoardFrame: cabinet frames round the screens (4,512 triangles)
 [StageVerse]   production: LED screens renewed: ribbon boards, sky board, stage screens and their cabinet frames.
-[StageVerse] done    walkable (48 s)
+[StageVerse]   production: IMAG camera: switched off (--imag video): the screens play the show's video, not a live picture
+[StageVerse] done    walkable (47 s)
 [StageVerse]   walkable: seat SM_Prod_StadiumSeat: box left as it is (not the shape of our seat)
-[StageVerse]   walkable: collision: 487 solid parts (171 meshes), 127,171 seats with a box each, 160 non-solid (beams, fog, crowd, roof)
+[StageVerse]   walkable: collision: 487 solid parts (171 meshes), 127,171 seats with a box each, 154 non-solid (beams, fog, crowd, roof)
 [StageVerse]   walkable: guards: 976 m of invisible wall along open edges and 102 m2 of solid floor under finishes that had none
 [StageVerse]   walkable: bowl: 128,316 seat treads, 9,784 aisle rows with 8,020 extra steps (17,804 solid blocks), 1,626 flight blocks
 [StageVerse]   walkable: bowl exits: aisle breaks over 1.5 m 17, front entries built 9, front entries level 10, front entries none 212, front rail blocks 3084, top exits built 61, top exits level 147, top exits none 99
@@ -103,15 +106,34 @@ crowd_build_log.txt: UnrealEditor-Cmd exit 0
 [StageVerse]   look:   r.Mobile.ShadingPath = 0
 [StageVerse]   look:   quality levels: not saved yet (the editor is on its defaults)
 [StageVerse]   look: look pass done: press Play
-[StageVerse]   look: the editor now opens on /Game/Venues/Stadium_Main/Stadium_Main_Blockout (it opened on /Game/VProdProject/Maps/Main.Main)
 [StageVerse] warning in obsidian: car: clear coat is not reachable from Python here; using a single gloss layer
-[StageVerse] warning in circulation: road cases: no StageVerse stencil (unreal/SourceArt/Production/Textures/T_Prod_BrandCase.png): the cases are left plain
-[StageVerse] warning in circulation: towers: no finish for BrandCase: run build_suites.py first, then this again
-[StageVerse] venue built: 7 step(s), 3 warning(s). Press Play.
-
-== Error / Traceback lines in venue_build_log.txt ==
-[2026.12.07-22.57.15:049][  0]LogEditorAssetSubsystem: Error: LoadAsset failed: The AssetData '/Game/Venues/Stadium_Main/Circulation/Textures/T_Circ_CaseStencil.T_Circ_CaseStencil' could not be found in the Asset Registry.
-[2026.12.07-22.59.17:108][  0]LogInit: Display: LogEditorAssetSubsystem: Error: LoadAsset failed: The AssetData '/Game/Venues/Stadium_Main/Circulation/Textures/T_Circ_CaseStencil.T_Circ_CaseStencil' could not be found in the Asset Registry.
+[StageVerse] venue built: 7 step(s), 1 warning(s). Press Play.
 
 == Error / Traceback lines in crowd_build_log.txt ==
 (none)
+
+== Error / Traceback lines in venue_build_log.txt ==
+(none)
+
+== venue_build_log.txt lines mentioning CaseStencil or BrandCase ==
+[2026.12.08-02.48.20:821][  0]LogInterchangeEngine: Display: Interchange start importing source [/tmp/stageverse_repo.../Production/Textures/T_Prod_BrandCase.png]
+[2026.12.08-02.48.29:221][  0]LogInterchangeEngine: Display: Interchange start importing source [/tmp/stageverse_repo.../Production/Textures/T_Prod_BrandCase.png]
+[2026.12.08-02.48.20:821][  0]LogInterchangeEngine: Display: Interchange start importing source [/tmp/stageverse_repo.../Production/Textures/T_Prod_BrandCase.png]
+/Game/Venues/Stadium_Main/Circulation/Textures/T_Prod_BrandCase
+[2026.12.08-02.48.21:034][  0]LogSavePackage: Moving output files for package: /Game/Venues/Stadium_Main/Circulation/Textures/T_Prod_BrandCase
+[2026.12.08-02.48.21:035][  0]LogSavePackage: Moving '../../../../../../thirtydarkzero/Documents/Unreal Projects/MyProject2/Saved/T_Prod_BrandCase4BD95BFAAF4E52D605F7D79C620A3F3D.tmp' to '../../../../../../thirtydarkzero/Documents/Unreal Projects/MyProject2/Content/Venues/Stadium_Main/Circulation/Textures/T_Prod_BrandCase.uasset'
+/Game/Venues/Stadium_Main/Circulation/Textures/T_Prod_BrandCase
+[2026.12.08-02.48.21:036][  0]LogPython: [StageVerse] texture T_Circ_CaseStencil: the import of T_Prod_BrandCase.png made no asset (845,404 bytes on disk)
+	Asset Name: /Game/Venues/Stadium_Main/Circulation/Materials/M_Circ_CaseStencil.M_Circ_CaseStencil
+/Game/Venues/Stadium_Main/Circulation/Materials/M_Circ_CaseStencil
+[2026.12.08-02.48.21:638][  0]LogSavePackage: Moving output files for package: /Game/Venues/Stadium_Main/Circulation/Materials/M_Circ_CaseStencil
+[2026.12.08-02.48.21:638][  0]LogSavePackage: Moving '../../../../../../thirtydarkzero/Documents/Unreal Projects/MyProject2/Saved/M_Circ_CaseStencil77898C0CB14C2D85B58EA3ACB4293990.tmp' to '../../../../../../thirtydarkzero/Documents/Unreal Projects/MyProject2/Content/Venues/Stadium_Main/Circulation/Materials/M_Circ_CaseStencil.uasset'
+/Game/Venues/Stadium_Main/Circulation/Materials/M_Circ_CaseStencil
+[2026.12.08-02.48.29:221][  0]LogInterchangeEngine: Display: Interchange start importing source [/tmp/stageverse_repo.../Production/Textures/T_Prod_BrandCase.png]
+/Game/Production/Textures/T_Prod_BrandCase
+[2026.12.08-02.48.29:426][  0]LogSavePackage: Moving output files for package: /Game/Production/Textures/T_Prod_BrandCase
+[2026.12.08-02.48.29:427][  0]LogSavePackage: Moving '../../../../../../thirtydarkzero/Documents/Unreal Projects/MyProject2/Saved/T_Prod_BrandCase6D13A24C56426AE48F59DFB6E17EA3B8.tmp' to '../../../../../../thirtydarkzero/Documents/Unreal Projects/MyProject2/Content/Production/Textures/T_Prod_BrandCase.uasset'
+/Game/Production/Textures/T_Prod_BrandCase
+[2026.12.08-02.48.29:821][  0]LogPython: [StageVerse] special finishes: BrandBanner, BrandCase, BrandScrim, BrandSigns, BrandVIP, EdgeLight, FloodLight, Screen, WorkLight
+[2026.12.08-02.50.22:685][  0]LogPython: [StageVerse]   circulation: texture T_Circ_CaseStencil: the import of T_Prod_BrandCase.png made no asset (845,404 bytes on disk)
+[2026.12.08-02.50.22:685][  0]LogPython: [StageVerse]   production: special finishes: BrandBanner, BrandCase, BrandScrim, BrandSigns, BrandVIP, EdgeLight, FloodLight, Screen, WorkLight
