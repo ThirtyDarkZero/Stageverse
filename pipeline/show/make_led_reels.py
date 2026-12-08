@@ -175,14 +175,17 @@ def main():
                 packs[vis["brand"]] = load_pack(a.visuals / vis["brand"], a.work, W, H)
                 print(f"{vis['brand']} (brand): {len(packs[vis['brand']])} clips")
             brand = packs[vis["brand"]]
+            # rotate the graphics per song too, so every song doesn't open on the same one
+            brand = brand[k % len(brand):] + brand[:k % len(brand)]
             at = brand_shots(plan, shots, (vis.get("brandEvery") or {}).get(s["key"], 0))
         log = make_reel(s["key"], shots, clips, a.work, out, brand, at)
         index["songs"][s["key"]] = {"title": s["title"], "video": str(out.relative_to(REPO)), "package": pack,
                                     "lengthMs": end_ms, "shots": log}
         print(f"{s['title']}: {len(shots)} shots from {pack} -> {out.relative_to(REPO)} "
               f"({out.stat().st_size / 1e6:.0f} MB)", flush=True)
-    index_path.parent.mkdir(parents=True, exist_ok=True)
-    index_path.write_text(json.dumps(index, indent=1) + "\n")
+        # write after every song so a stopped run keeps what it finished
+        index_path.parent.mkdir(parents=True, exist_ok=True)
+        index_path.write_text(json.dumps(index, indent=1) + "\n")
 
 
 if __name__ == "__main__":
