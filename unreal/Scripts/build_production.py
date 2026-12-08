@@ -112,7 +112,7 @@ LEDS = {
     "SkyBoard": {"Pitch": 40.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},
     # 10 mm touring panels: the reel is one picture across all the columns (reel_canvas adds the size of that canvas)
     "Stage":    {"Pitch": 100.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},
-    "Vip":      {"Pitch": 256.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},  # 3.9 mm, all camera picture
+    "Vip":      {"Pitch": 256.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},  # 3.9 mm, one whole picture (camera or video)
     # the band and DJ riser faces (M_Prod_LEDWorld: the same picture, laid out from where the face stands); the reel
     # runs across them in line with the wall behind, a band through its middle
     "Riser":    {"Pitch": 100.0, "Bright": 0.85, "FeedOn": 0.0, "PictureH": 2.4,    # the tallest riser = one whole picture
@@ -181,9 +181,9 @@ float3 A = (prv < 0.5) ? L0 : ((prv < 1.5) ? L1 : ((prv < 2.5) ? L2 : L3));
 float3 B = (cur < 0.5) ? L0 : ((cur < 1.5) ? L1 : ((cur < 2.5) ? L2 : L3));
 float3 col = lerp(A, B, saturate(frac(beat / 32.0) * 32.0));
 //REEL//
-// live camera picture inside a camera window
+// the picture inside a camera window: the live camera (--imag live), or the show's video, whole, while a reel plays
 if (FeedOn > 0.5 && UV2.x >= 0.0 && UV2.x <= 1.0 && UV2.y >= 0.0 && UV2.y <= 1.0) {
-    col = Feed * FeedGain;
+    col = lerp(col, Feed * FeedGain, saturate(FeedMix));
 }
 // LED pixels: square dies (60% of the pitch) on a black faceplate; when a pixel is smaller than a screen pixel the
 // grid is averaged out so distant screens never shimmer
@@ -714,7 +714,8 @@ LED_ZERO_CM = 0.0   # set by main(): the top of the stage deck, where the riser 
 
 
 def led_master(rt, mpc=None):
-    """M_Prod_LED: graphics + live camera picture, shown through an LED pixel grid (see LED_HLSL). With the show's
+    """M_Prod_LED: graphics + the picture in the camera windows (the live camera with --imag live, else the show's
+    video while a reel plays), shown through an LED pixel grid (see LED_HLSL). With the show's
     MPC_ShowLights it runs on the show clock and the lighting script picks its look and level (LedLook, LedBright).
     M_Prod_LEDWorld is the same wall for faces that carry no LED UVs (the band and DJ risers): it lays the picture
     out from where the face stands. -> {role: material instance}"""
@@ -886,8 +887,21 @@ def led_material(name, rt, mpc, world, reel=None):
         mel.connect_material_expressions(ruv, "", rs, "UVs")
         ins.update({"Reel": (rs, "RGB"), "ReelOn": (cp("ReelOn", 2300), ""), "ReelGain": (scalar("ReelGain", 1.0, 2200), ""),
                     "ReelLevel": (scalar("ReelLevel", REEL_LEVEL, 2400), "")})
+    # what a camera window shows. Live: the IMAG camera's picture. Video (the default: the camera does not film, so
+    # its picture would stand still or black): the show's video filling the window while a reel plays, and the
+    # screen's own graphics the rest of the time.
+    code = LED_HLSL.replace("//REEL//\n", REEL_MIX_HLSL if "Reel" in ins else "")
+    mix = expr(unreal.MaterialExpressionConstant, -900, -150)
+    setp(mix, "r", 1.0 if IMAG_LIVE else 0.0)
+    ins["FeedMix"] = (mix, "")
+    if not IMAG_LIVE and "Reel" in ins:
+        setp(feed, "texture", reel)
+        if kind is not None:
+            setp(feed, "sampler_type", kind)
+        ins["FeedMix"] = ins["ReelOn"]
+        code = code.replace("Feed * FeedGain", "Feed * ReelLevel")
     led = expr(unreal.MaterialExpressionCustom, -500, 300)
-    setp(led, "code", LED_HLSL.replace("//REEL//\n", REEL_MIX_HLSL if "Reel" in ins else ""))
+    setp(led, "code", code)
     setp(led, "output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     setp(led, "description", "LED wall")
     cins = []

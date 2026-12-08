@@ -284,8 +284,19 @@ def feed_material():
     mat = fresh(f"{MAT}/M_Suite_ShowFeed", unreal.Material, unreal.MaterialFactoryNew())
     setp(mat, "used_with_instanced_static_meshes", True)
     t = MEL.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -600, 0)
-    setp(t, "texture", EAL.load_asset(SHOW_REEL))
-    setp(t, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+    reel = EAL.load_asset(SHOW_REEL)
+    setp(t, "texture", reel)
+    # a Media Texture is sampled as "External" (as "Linear Color" if it was made with its new-style output); with
+    # the wrong type the material does not compile and the TVs show the engine's default checker
+    kind = "SAMPLERTYPE_EXTERNAL"
+    try:
+        if reel.get_editor_property("new_style_output"):
+            kind = "SAMPLERTYPE_LINEAR_COLOR"
+    except Exception:
+        pass
+    kind = getattr(unreal.MaterialSamplerType, kind, None)
+    if kind is not None:
+        setp(t, "sampler_type", kind)
     k = MEL.create_material_expression(mat, unreal.MaterialExpressionConstant, -600, 250)
     setp(k, "r", 1.6)
     mul = MEL.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 100)
