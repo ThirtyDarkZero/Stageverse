@@ -1,7 +1,7 @@
 {
 "schema": "stageverse-video-cut.v1",
 "title": "Obsidian Stadium Live",
-"fps": 30,
+"fps": 24,
 "endMs": 3530619,
 "resolution": [
 1920,

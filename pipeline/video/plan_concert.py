@@ -99,6 +99,7 @@ def main():
     ap.add_argument("--dj", type=Path, default=REPO / "content/video/preshow_dj.json", help="where the DJ stands")
     ap.add_argument("--out", type=Path, default=REPO / "content/video/obsidian_live.cut.json")
     ap.add_argument("--seed", type=int, default=8)
+    ap.add_argument("--fps", type=int, default=24, help="frame rate of the film (Rob 2026-12-08: 24)")
     ap.add_argument("--from-ms", type=float, default=0.0, help="only plan from here (a test render of a part)")
     a = ap.parse_args()
     rnd = random.Random(a.seed)
@@ -523,7 +524,7 @@ def main():
             raise SystemExit(f"gap/overlap in the cut at {x['t1']} ({x['rig']}) -> {y['t0']} ({y['rig']})")
     if a.from_ms:
         shots = [x for x in shots if x["t1"] > a.from_ms]
-    cut = {"schema": "stageverse-video-cut.v1", "title": C["name"], "fps": 30, "endMs": round(end_ms),
+    cut = {"schema": "stageverse-video-cut.v1", "title": C["name"], "fps": a.fps, "endMs": round(end_ms),
            "resolution": [1920, 1080], "concert": {"setlist": str(a.concert.resolve().relative_to(REPO)),
                                                    "sequence": "/Game/Shows/Concerts/LS_" + "".join(c for c in C["name"].title() if c.isalnum())},
            "songs": [{"title": s["title"], "audio": s["audio"], "plan": s["planPath"], "offsetMs": round(s["offsetMs"]),
