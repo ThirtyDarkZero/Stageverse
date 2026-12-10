@@ -558,6 +558,42 @@ def first_downbeat_ms(plan, plan_path):
         return 0.0
 
 
+def body_blocker(sub, pa, comp, mesh, folder, log):
+    """The player blocks a line (a camera's sightline, someone walking) where the player is, and nowhere else.
+    The physics asset Unreal makes on import at import_uniform_scale 100 comes out about 100x too big: the bassist's
+    collision reached some 30 m off the riser, and build_video.py's sightline check sent 410 of 487 shots to re-shoot
+    as 'blocked by SV_Band_Bass' (Rob 2026-12-09). So the skeletal mesh does not collide, and an invisible cylinder the
+    size of the player's mesh stands in for the body (label SV_Band_<role>_Body, rebuilt with the band)."""
+    try:
+        comp.set_collision_profile_name("NoCollision")
+        comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    except Exception as e:
+        log(f"band: could not turn off {pa.get_actor_label()}'s physics-asset collision ({e})")
+    cyl = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cylinder")  # 100 cm across and tall, pivot centred
+    if not cyl:
+        log(f"band: no /Engine/BasicShapes/Cylinder: {pa.get_actor_label()} has no collision")
+        return
+    b = mesh.get_bounds()
+    loc = pa.get_actor_location()
+    across = max(30.0, min(60.0, 2 * min(b.box_extent.x, b.box_extent.y)))  # the torso, not the arms or the bass neck
+    tall = 2 * b.box_extent.z
+    ba = sub.spawn_actor_from_class(unreal.StaticMeshActor,
+                                    unreal.Vector(loc.x + b.origin.x, loc.y + b.origin.y, loc.z + b.origin.z),
+                                    pa.get_actor_rotation())
+    ba.set_actor_label(f"{pa.get_actor_label()}_Body")
+    ba.set_folder_path(folder)
+    c = ba.static_mesh_component
+    c.set_mobility(unreal.ComponentMobility.MOVABLE)
+    c.set_static_mesh(cyl)
+    ba.set_actor_scale3d(unreal.Vector(across / 100.0, across / 100.0, tall / 100.0))
+    c.set_collision_profile_name("BlockAll")
+    c.set_editor_property("cast_shadow", False)
+    c.set_visibility(False)
+    ba.set_actor_hidden_in_game(True)
+    ba.attach_to_actor(pa, "", unreal.AttachmentRule.KEEP_WORLD, unreal.AttachmentRule.KEEP_WORLD,
+                       unreal.AttachmentRule.KEEP_WORLD, False)
+
+
 def build(ctx):
     """ctx: dict with a, seq, sub, songs, plan_paths, offsets, end_ms, fr, world_pt, to_yaw, anim_track, log."""
     a, log, sub = ctx["a"], ctx["log"], ctx["sub"]
@@ -606,6 +642,7 @@ def build(ctx):
             comp.set_skeletal_mesh_asset(mesh)
         except Exception:
             comp.set_editor_property("skeletal_mesh", mesh)
+        body_blocker(sub, pa, comp, mesh, folder, log)
         mats = mesh.get_editor_property("materials")
         for i, m in enumerate(mats):
             slot = str(m.get_editor_property("material_slot_name")).split(".")[0]
