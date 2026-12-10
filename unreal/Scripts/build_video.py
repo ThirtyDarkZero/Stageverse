@@ -40,6 +40,9 @@ FILM_W, FILM_H = 36.0, 20.25  # 16:9 full-frame filmback: lens fields of view re
 DANCER_ANIMS = os.path.join(REPO, "unreal/SourceArt/Characters/Dancers/Anims")
 BAND_SRC = os.path.join(REPO, "unreal/SourceArt/Band")
 CAM_PREFIX = "SV_VidCam_"
+CLOSE_RIGS = {"face_close", "push_in", "dj_face", "dj_hands", "dj_ots", "walk_follow", "walk_lead", "pit_low",
+              "wing_low", "steadicam_arc", "runway_track"}
+FACE_PULL_CM = 12.0
 KIT = os.path.join(REPO, "content/stages/stadium/stadium_horizon.json")
 log = bs.log
 
@@ -451,7 +454,10 @@ def build_cameras(cut, seq, sub, add_track, to_world, resolve, end_frame, focus_
         fs = cc.get_editor_property("focus_settings")
         fs.set_editor_property("focus_method", unreal.CameraFocusMethod.MANUAL)
         cc.set_editor_property("focus_settings", fs)
-        cc.set_editor_property("current_aperture", 5.6 if rig.startswith("drone") or rig == "overhead" else 2.8)
+        # Broadcast concert cameras (2/3" box lenses) hold a face, the hands and the mic all sharp. At f/2.8 on this
+        # full-frame filmback a close-up 2 m away kept about 14 cm sharp, and Rob's render of 2026-12-09 lost the
+        # DJ's whole face to blur. Close rigs stop down to f/11, the rest to f/5.6 (the long lenses still soften the bowl).
+        cc.set_editor_property("current_aperture", 11.0 if rig in CLOSE_RIGS else 5.6)
         b = seq.add_possessable(cam)
         cb = seq.add_possessable(cc)
         try:
@@ -491,7 +497,8 @@ def build_cameras(cut, seq, sub, add_track, to_world, resolve, end_frame, focus_
                     bs.add_key(ch[i], ms, 1.0)
                 bs.add_key(fch, ms, focal_mm(k["fov"]))
                 focus = focus_of(s, ms, t)
-                bs.add_key(foch, ms, max(50.0, math.dist(p, focus)))
+                # the focus point is the head's middle; the face (and a performer leaning in) is nearer the lens
+                bs.add_key(foch, ms, max(50.0, math.dist(p, focus) - FACE_PULL_CM))
         cam_bind[rig] = b
     for s in cut["shots"]:
         sec = cut_track.add_section()

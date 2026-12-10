@@ -92,6 +92,11 @@ class Obj:
         return 0.0
     __mul__ = __rmul__ = __add__ = __radd__ = __sub__ = __rsub__ = __truediv__ = __rtruediv__ = _num
 
+    def _cmp(self, o):  # comparing unknown engine values (min/max of extents): equal
+        return False
+    __lt__ = __gt__ = _cmp
+    __le__ = __ge__ = lambda self, o: True
+
     def __len__(self):
         return 0
 

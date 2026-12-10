@@ -906,6 +906,22 @@ def main():
     if lift_events:
         log(f"lift cues: {[(round(t / 1000, 1), l, h) for t, l, h in sorted(lift_events)]}")
 
+    # the lift columns' faces are LED: they play the show's own video like the band risers (each act's visuals in
+    # its own set), not the kit's fixed Riot Red emissive, which read pink. Rob, 2026-12-09: "the b stage when it
+    # lifts up the leds need to match my set production it shouldnt be pink like with Arizona".
+    led_mi = "/Game/Production/Materials/MI_Prod_LED_Riser"
+    if lifts and unreal.EditorAssetLibrary.does_asset_exist(led_mi):
+        mi = unreal.EditorAssetLibrary.load_asset(led_mi)
+        for lid in lifts:
+            la = next((x for x in acts if x.get_actor_label() == f"{kit['stageKit']}_{lid}"), None)
+            if la:
+                smc = la.get_editor_property("static_mesh_component")
+                for i in range(max(1, smc.get_num_materials())):
+                    smc.set_material(i, mi)
+                log(f"lift {lid}: LED faces play the show visuals ({led_mi})")
+    elif lifts:
+        log("lift LEDs: run build_production.py --steps led first (MI_Prod_LED_Riser); the lift keeps the kit colour")
+
     # the lift columns themselves: grow from the floor so the riser carries her up (no gap underneath)
     for lid, ks in lift_keys.items():
         if len(ks) < 2:

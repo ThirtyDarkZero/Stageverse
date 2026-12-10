@@ -161,17 +161,39 @@ def stick_soup(p: Poser, side, length=0.41):
     return s, b_
 
 
-def headphones_soup(p: Poser):
-    """DJ headphones round the neck... worn on the head with one cup off: band over the top, cups at the ears."""
+def head_fit(p: Poser):
+    """(half width at the ears, top of the skull, ear height) of this person's head at rest, read off the mesh
+    (p.mesh_points, world metres, set by build_band). Without a mesh: an average head."""
     hd = p.rest_head("head")
-    top = Vector((hd.x, hd.y + 0.01, hd.z + 0.2))
+    pts = getattr(p, "mesh_points", None)
+    if pts is None or not len(pts):
+        return 0.085, hd.z + 0.2, hd.z + 0.07
+    d = pts - np.array(hd[:])
+    near = d[(np.abs(d[:, 0]) < 0.16) & (np.abs(d[:, 1]) < 0.16) & (d[:, 2] > -0.05) & (d[:, 2] < 0.32)]
+    if len(near) < 50:
+        return 0.085, hd.z + 0.2, hd.z + 0.07
+    top = float(np.percentile(near[:, 2], 99.5))
+    # the ears: a band 3 to 10 cm above the head joint, around the middle of the skull front to back
+    ear_z = 0.065
+    band = near[(np.abs(near[:, 2] - ear_z) < 0.035) & (np.abs(near[:, 1] - np.median(near[:, 1])) < 0.05)]
+    half = float(np.percentile(np.abs(band[:, 0]), 97)) if len(band) > 20 else 0.085
+    return min(max(half, 0.065), 0.11), hd.z + top, hd.z + ear_z
+
+
+def headphones_soup(p: Poser):
+    """DJ headphones worn on the head: band over the top, padded cups sitting on the ears. Fitted to the head mesh:
+    Rob's render of 2026-12-09 showed the cups floating a few cm off a head narrower than the old fixed guess."""
+    hd = p.rest_head("head")
+    half, top, ez = head_fit(p)
     s = Soup()
-    ears = [Vector((hd.x + 0.085 * k, hd.y + 0.005, hd.z + 0.07)) for k in (1, -1)]
-    arc = [Vector((hd.x + 0.09 * math.cos(a), hd.y + 0.01, hd.z + 0.07 + 0.14 * math.sin(a)))
-           for a in np.linspace(0, math.pi, 9)]
-    s.path([tuple(q) for q in arc], 0.011, "Headphones")
-    for e, k in zip(ears, (1, -1)):
-        s.cyl(tuple(e + Vector((0.005 * k, 0, 0))), 0.045, 0.03, "Headphones", axis=(k, 0, 0), seg=18)
+    r = half + 0.008                                   # the band rides just off the hair at the sides
+    rise = max(top + 0.012 - ez, 0.08)
+    arc = [Vector((hd.x + r * math.cos(a), hd.y + 0.005, ez + rise * math.sin(a))) for a in np.linspace(0, math.pi, 11)]
+    s.path([tuple(q) for q in arc], 0.009, "Headphones")
+    for k in (1, -1):
+        pad = Vector((hd.x + (half - 0.003) * k, hd.y + 0.005, ez))       # cushion pressed onto the ear
+        s.cyl(tuple(pad), 0.038, 0.014, "Headphones", axis=(k, 0, 0), seg=18)
+        s.cyl(tuple(pad + Vector((0.017 * k, 0, 0))), 0.042, 0.022, "Headphones", axis=(k, 0, 0), seg=18)
     return s
 
 

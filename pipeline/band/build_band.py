@@ -242,6 +242,7 @@ def main():
                                      kit_png, number=pl.get("number", "85"))
             person_texture(pl["person"], meshes, kit_png)
         p = Poser(arm)
+        p.mesh_points = rest_points(meshes)     # head-worn parts (DJ headphones) are fitted to the real head
         b = roles.Body(p)
         role = roles.ROLES[pl["role"]](p, b, pts)
         role.setup()
@@ -341,6 +342,20 @@ def export_person(arm, meshes, path):
 
 
 # ---------------------------------------------------------------- preview
+def rest_points(meshes):
+    """World positions (metres) of every vertex of the person's meshes as modelled (rest pose)."""
+    out = []
+    for o in meshes:
+        if o.type != "MESH":
+            continue
+        co = np.empty(len(o.data.vertices) * 3, np.float32)
+        o.data.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        mw = np.array(o.matrix_world)
+        out.append(co @ mw[:3, :3].T + mw[:3, 3])
+    return np.concatenate(out) if out else np.zeros((0, 3))
+
+
 def snapshot(a, p, role, arm, roots, gob, held, M, beats, name):
     """Copy the posed person (mesh + held) at each beat into the scene at its stage place, side by side in time."""
     deps = bpy.context.evaluated_depsgraph_get()

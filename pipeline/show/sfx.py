@@ -45,10 +45,12 @@ PACKAGES = {
     "stadium_horizon": {
         "flame_front_a": {"kind": "flame", "height": 7.0, "units": [(-54.6, y, 2.5) for y in (-24, -12, 6, 18)]},
         "flame_front_b": {"kind": "flame", "height": 7.0, "units": [(-54.6, y, 2.5) for y in (-18, -6, 12, 24)]},
-        "flame_runway": {"kind": "flame", "height": 6.0, "units": [(-27.0, 3.0, 2.0), (-27.0, -3.0, 2.0)]},
+        # the runway is 4 m wide (edges at y +-2): its units stand 0.4 m in from each edge, on the deck. Before
+        # 2026-12-09 they sat at y +-3 and +-2.6, beside the runway over the pit: Rob saw the boxes floating there.
+        "flame_runway": {"kind": "flame", "height": 6.0, "units": [(-27.0, 1.6, 2.0), (-27.0, -1.6, 2.0)]},
         "co2_front": {"kind": "co2", "height": 8.0, "units": [(-54.6, y, 2.5) for y in (-27, -15, -4, 4, 15, 27)]},
         "co2_runway": {"kind": "co2", "height": 7.0,
-                       "units": [(-42.0, 2.6, 2.0), (-42.0, -2.6, 2.0), (-14.0, 2.6, 2.0), (-14.0, -2.6, 2.0)]},
+                       "units": [(-42.0, 1.6, 2.0), (-42.0, -1.6, 2.0), (-14.0, 1.6, 2.0), (-14.0, -1.6, 2.0)]},
         "co2_bstage": {"kind": "co2", "height": 7.0,
                        "units": [(8 + 5.5 * math.cos(a), 5.5 * math.sin(a), 2.0) for a in
                                  (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)]},
@@ -151,10 +153,30 @@ def song_cues(s, plan, beats, first=False, last=False):
     return out
 
 
+def check_on_decks(kit: str, pkg: dict):
+    """Every unit box (0.5 m square) must stand on a deck of the kit, at the deck's height: nothing floats."""
+    path = REPO / "content/stages/stadium" / f"{kit}.json"
+    if not path.exists():
+        return
+    decks = [e for e in json.loads(path.read_text())["elements"] if e.get("kind") == "deck"]
+
+    def on(x, y, z, e, m=0.25):
+        if abs(z - e["z"]) > 0.05:
+            return False
+        if e.get("shape") == "disc":
+            return math.hypot(x - e["x"], y - e["y"]) <= e["r"] - m
+        return abs(x - e["x"]) <= e["w"] / 2 - m and abs(y - e["y"]) <= e["d"] / 2 - m
+    bad = [(g, u) for g, p in pkg.items() if p["kind"] in ("flame", "co2", "gerb", "confetti")
+           for u in p["units"] if not any(on(*u, e) for e in decks)]
+    if bad:
+        raise SystemExit("sfx units off the decks (they would float): " + ", ".join(f"{g} {u}" for g, u in bad))
+
+
 def build(artist: Path, kit: str):
     art = json.loads(artist.read_text())
     slug = art["slug"]
     pkg = PACKAGES[kit]
+    check_on_decks(kit, pkg)
     songs = art["songs"]
     out = {"artist": art["name"], "stageKit": kit, "package": pkg, "envelope": ENVELOPE, "sounds": SOUNDS, "songs": []}
     sheet = [f"# {art['name']}: pyro and CO2 cue sheet", "",
