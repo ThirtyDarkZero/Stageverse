@@ -696,22 +696,10 @@
      "why": "flame chase on the hook"
     },
     {
-     "ms": 132957,
-     "group": "flame_runway",
-     "hold": null,
-     "why": "runway flames join the last hook"
-    },
-    {
      "ms": 137740,
      "group": "flame_front_b",
      "hold": null,
      "why": "flame chase on the hook"
-    },
-    {
-     "ms": 137740,
-     "group": "flame_runway",
-     "hold": null,
-     "why": "runway flames join the last hook"
     }
    ]
   },
@@ -1182,22 +1170,10 @@
      "why": "flame chase on the hook"
     },
     {
-     "ms": 114102,
-     "group": "flame_runway",
-     "hold": null,
-     "why": "runway flames join the last hook"
-    },
-    {
      "ms": 118862,
      "group": "flame_front_b",
      "hold": null,
      "why": "flame chase on the hook"
-    },
-    {
-     "ms": 118862,
-     "group": "flame_runway",
-     "hold": null,
-     "why": "runway flames join the last hook"
     }
    ]
   },

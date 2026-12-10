@@ -120,7 +120,7 @@ def apply_words(L, led, words):
         except (ValueError, IndexError):
             pass
         L["follow"] = _lvl(0.0)
-    if "picks her up" in w:
+    if "picks her up" in w or "picks him up" in w or "follow spot on" in w:
         L["follow"] = _lvl(1.0, 1.0)
     if "no lasers" in w:  # the artist keeps the lasers for other songs
         L["lasers"] = _lvl(0.0)

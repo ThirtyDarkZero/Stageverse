@@ -84,11 +84,30 @@ def song_cues(s, plan, beats, first=False, last=False):
     peak = max(secs, key=lambda x: x.get("energy", 0))
     dancers, lasers = bool(s.get("dancers")), bool(s.get("laserShow"))
 
-    def on_runway(t):
+    legs = sorted((l for x in secs for l in (x.get("performer", {}).get("path") or [])), key=lambda l: l["startMs"])
+
+    def where(t):
+        """His point on the stage at song ms t (kit metres), from the plan's path; None without one."""
+        p = next((x["performer"].get("at") for x in secs if isinstance(x.get("performer", {}).get("at"), list)), None)
+        for l in legs:
+            if t < l["startMs"]:
+                break
+            if t < l["endMs"]:
+                k = (t - l["startMs"]) / max(l["endMs"] - l["startMs"], 1)
+                return [l["from"][j] + (l["to"][j] - l["from"][j]) * k for j in (0, 1)]
+            p = l["to"]
+        return p
+
+    def on_runway(t, pad_ms=2500):
+        """Is he on (or within a couple of seconds of) the runway: no runway flames or jets go off round him."""
+        for tt in (t - pad_ms, t, t + pad_ms):
+            p = where(tt)
+            if isinstance(p, list) and -54.5 < p[0] < 0.5:
+                return True
         for x in secs:
             if x["startMs"] <= t < x["endMs"]:
-                p = x.get("performer", {})
-                return "runway" in str(p.get("at", "")) or "runway" in json.dumps(p.get("travel", {}))
+                pf = x.get("performer", {})
+                return "runway" in str(pf.get("at", "")) or "runway" in json.dumps(pf.get("travel", {}))
         return False
 
     for hi, h in enumerate(hooks):
@@ -99,7 +118,7 @@ def song_cues(s, plan, beats, first=False, last=False):
         if lasers:
             cues.append((downs[0], "co2_front", None, "hook lands: CO2 through the laser haze"))
             for k in (2, 4):
-                if k < len(downs):
+                if k < len(downs) and not on_runway(downs[k]):
                     cues.append((downs[k], "co2_runway", None, "CO2 chases down the runway"))
                     cues.append((downs[k], "co2_bstage", None, "and answers from the B-stage"))
         if dancers and (not lasers or final):
@@ -140,6 +159,8 @@ def song_cues(s, plan, beats, first=False, last=False):
         if (ms, g) in seen:
             continue
         kind = g.split("_")[0]
+        if g in ("flame_runway", "co2_runway") and on_runway(ms):  # he is out there: nothing fires round him
+            continue
         if kind == "co2":
             if co2 >= CO2_MAX and "finale" not in why:
                 continue

@@ -5,8 +5,8 @@
   "audio": "eMastered_First Love Me Mixed Prod by LegionBeats 90 bpm_HD.wav",
   "stageKit": "stadium_horizon",
   "bpm": 90.1,
-  "showJob": "set",
-  "summary": "First-draft plan from the song's analysis (pipeline/artist/auto_plan.py): pose intro, grooves on verses, hooks on the signature routine, downstage from the second hook, dancers from the first prechorus. Edit freely.",
+  "showJob": "bstage",
+  "summary": "Still on the B stage: the most intimate song of the set. On the long outro he walks back up the whole runway to the main stage, playing to both sides of the floor on the way, and arrives as Invincible 8th starts.",
   "credits": [],
   "clips": {
     "walk": "A_RobHayes_RobWalk",
@@ -21,14 +21,14 @@
       "energy": 0.1,
       "performer": {
         "at": [
-          -58.53,
-          -0.28
+          8.13,
+          -0.22
         ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Still silhouette while the track builds.",
+        "notes": "B stage: Intro, still, one spot.",
         "routine": [
           {
             "move": "RobFirstLoveMe01",
@@ -38,27 +38,13 @@
             "rate": 1.0,
             "offsetS": 0.0
           }
-        ],
-        "path": [
-          {
-            "from": [
-              -58.53,
-              -0.28
-            ],
-            "to": [
-              -59.33,
-              -1.77
-            ],
-            "startMs": 6600,
-            "endMs": 8009,
-            "style": "walk",
-            "own": true
-          }
         ]
       },
       "cues": [
-        "no lasers"
-      ]
+        "no lasers",
+        "single follow spot only"
+      ],
+      "camera": "Wide from FOH."
     },
     {
       "label": "chorus",
@@ -68,13 +54,14 @@
       "energy": 1.0,
       "performer": {
         "at": [
-          -59.33,
-          -1.77
+          8.13,
+          -0.22
         ],
         "facing": "audience",
         "moves": [
           "HipHopFull"
         ],
+        "notes": "B stage: Hook in the round.",
         "routine": [
           {
             "move": "RobFirstLoveMe02",
@@ -84,27 +71,12 @@
             "rate": 1.0,
             "offsetS": 0.0
           }
-        ],
-        "path": [
-          {
-            "from": [
-              -59.33,
-              -1.77
-            ],
-            "to": [
-              -59.02,
-              0.12
-            ],
-            "startMs": 21408,
-            "endMs": 24072,
-            "style": "walk",
-            "own": true
-          }
         ]
       },
       "cues": [
         "no lasers"
-      ]
+      ],
+      "camera": "Orbit."
     },
     {
       "label": "prechorus",
@@ -114,13 +86,14 @@
       "energy": 0.63,
       "performer": {
         "at": [
-          -59.02,
-          0.12
+          8.13,
+          -0.22
         ],
         "facing": "audience",
         "moves": [
           "BodyWave"
         ],
+        "notes": "B stage: Pre-chorus to the far side of the floor.",
         "routine": [
           {
             "move": "RobFirstLoveMe03",
@@ -130,27 +103,12 @@
             "rate": 1.0,
             "offsetS": 0.0
           }
-        ],
-        "path": [
-          {
-            "from": [
-              -59.02,
-              0.12
-            ],
-            "to": [
-              -58.95,
-              -15.66
-            ],
-            "startMs": 42747,
-            "endMs": 55897,
-            "style": "walk",
-            "own": true
-          }
         ]
       },
       "cues": [
         "no lasers"
-      ]
+      ],
+      "camera": "Crowd reverse."
     },
     {
       "label": "chorus",
@@ -163,10 +121,54 @@
         "moves": [
           "HipHopFull"
         ],
-        "notes": "Struts to the downstage edge on the hook.",
+        "notes": "B stage: Last hook.",
         "at": [
-          -58.95,
-          -15.66
+          8.13,
+          -0.22
+        ],
+        "path": [
+          {
+            "from": [
+              8.13,
+              -0.22
+            ],
+            "to": [
+              1.5,
+              0.0
+            ],
+            "startMs": 67161,
+            "endMs": 72689,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 72689,
+            "endMs": 119355,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -58.81,
+              1.08
+            ],
+            "startMs": 119355,
+            "endMs": 123058,
+            "style": "walk",
+            "own": true
+          }
         ],
         "routine": [
           {
@@ -177,27 +179,12 @@
             "rate": 1.0,
             "offsetS": 0.0
           }
-        ],
-        "path": [
-          {
-            "from": [
-              -58.95,
-              -15.66
-            ],
-            "to": [
-              -57.69,
-              -1.04
-            ],
-            "startMs": 64063,
-            "endMs": 76291,
-            "style": "walk",
-            "own": true
-          }
         ]
       },
       "cues": [
         "no lasers"
-      ]
+      ],
+      "camera": "IMAG close-up."
     },
     {
       "label": "outro",
@@ -207,14 +194,30 @@
       "energy": 0.42,
       "performer": {
         "at": [
-          -57.69,
-          -1.04
+          -58.81,
+          1.08
         ],
         "facing": "audience",
         "moves": [
           "pose"
         ],
-        "notes": "Freeze on the last hit.",
+        "notes": "centre: Outro: the walk back up the runway to the main stage, slapping hands down the barricade line.",
+        "path": [
+          {
+            "from": [
+              -58.81,
+              1.08
+            ],
+            "to": [
+              -58.53,
+              -0.6
+            ],
+            "startMs": 126300,
+            "endMs": 127400,
+            "style": "walk",
+            "own": true
+          }
+        ],
         "routine": [
           {
             "move": "RobFirstLoveMe05",
@@ -232,47 +235,28 @@
             "rate": 1.0,
             "offsetS": 0.0
           }
-        ],
-        "path": [
-          {
-            "from": [
-              -57.69,
-              -1.04
-            ],
-            "to": [
-              -58.81,
-              13.94
-            ],
-            "startMs": 85240,
-            "endMs": 97758,
-            "style": "walk",
-            "own": true
-          },
-          {
-            "from": [
-              -58.81,
-              13.94
-            ],
-            "to": [
-              -57.86,
-              15.52
-            ],
-            "startMs": 127400,
-            "endMs": 128550,
-            "style": "walk",
-            "own": true
-          }
         ]
       },
       "cues": [
-        "no lasers"
-      ]
+        "no lasers",
+        "runway edge lights chase toward the main stage"
+      ],
+      "camera": "Runway track ahead of him."
     }
   ],
   "lips": "A_RobHayes_Lips_FirstLoveMe",
   "stagePath": {
     "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "areas": [
+      "B",
+      "B",
+      "B",
+      "B",
+      "C"
+    ],
+    "showMap": true,
     "scaleAcross": 4.0,
     "bStage": null
-  }
+  },
+  "photoMoment": "First hook: Rob on the B stage in one white spot."
 }

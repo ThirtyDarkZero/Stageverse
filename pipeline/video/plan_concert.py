@@ -409,6 +409,24 @@ def main():
     DJ_POOL = {"chorus": ["dj_foh", "crowd_reverse_dj", "dj_drone", "drone_crowd", "dj_ots"],
                "verse": ["dj_hands", "dj_face", "dj_ots", "wide_master", "dj_drone"]}
 
+    MAP_RIGS = [("runway track", "runway_track"), ("drone pull", "drone_pullback"), ("orbit", "drone_orbit"),
+                ("drone", "drone_orbit"), ("overhead", "overhead"), ("push in", "push_in"), ("jib", "jib_sweep"),
+                ("steadicam", "steadicam_arc"), ("crowd reverse", "crowd_reverse"), ("low angle", "pit_low"),
+                ("pit", "pit_low"), ("close-up", "face_close"), ("long lens", "foh_long"),
+                ("wide master", "wide_master"), ("wide", "wide_master")]
+
+    def map_rig(words, act, ms, e):
+        """The rig a section's camera note asks for (the show map's "camera"), where it fits where she is."""
+        w = (words or "").lower()
+        for key, rig in MAP_RIGS:
+            if key in w:
+                if rig == "runway_track" and not (on_runway(act, ms) or on_runway(act, e)):
+                    continue
+                if rig == "drone_pullback" and not on_b(act, ms):
+                    return "drone_orbit"
+                return rig
+        return None
+
     def bar_ms_of(s):
         return 240000.0 / s["bpm"]
 
@@ -499,6 +517,10 @@ def main():
                     name = "drone_crowd" if rnd.random() < 0.5 else "crowd_reverse"
                 elif k_song == 0:  # the song opens wide
                     name = "wide_master" if lab == "intro" else rnd.choice(("jib_sweep", "wide_master"))
+                elif k == 0 and map_rig(sec.get("camera"), act, ms, e):  # the show map's camera for the section
+                    name = map_rig(sec.get("camera"), act, ms, e)
+                    if lab in ("chorus", "drop") and name in ("pit_low", "foh_long"):
+                        opts = {"crash": True}
                 elif on_runway(act, ms) and on_runway(act, e) and rnd.random() < 0.7:
                     name = "runway_track"
                 elif on_b(act, ms) and lab in ("chorus", "verse") and rnd.random() < 0.45:
