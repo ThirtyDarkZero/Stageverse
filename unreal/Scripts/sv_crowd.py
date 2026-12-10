@@ -58,7 +58,10 @@ PALETTE = {
                (0.80, 0.02, 0.22), (0.012, 0.012, 0.014)],
 }
 # how matt each role is (the rest use the material's 0.75): leather, satin, patent and sequins catch the light
-ROUGH = {"wtop": 0.5, "wbottom": 0.38, "wouter": 0.42, "wshoes": 0.35, "shoes": 0.45, "top": 0.62}
+# cloth is matte: at 0.5 the women's fitted tops shone like latex and read as paint on skin. Leather trousers, minis
+# and boots keep their sheen.
+ROUGH = {"wtop": 0.84, "wdenim": 0.88, "wbottom": 0.55, "wouter": 0.6, "wshoes": 0.35, "shoes": 0.45, "top": 0.82,
+         "outer": 0.8, "bottom": 0.78}
 SHADE = 0.72          # how far a fan's colour falls away from the shoulders down (0 = not at all)
 GLOW = 0.5            # screen light on what faces the stage, at the stage (nits per unit of colour, at LedBright 1)
 GLOW_REACH_M = 60.0   # ... and the distance at which it has halved

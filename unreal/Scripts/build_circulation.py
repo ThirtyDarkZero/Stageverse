@@ -43,6 +43,7 @@ SUITE_MAT = "/Game/Venues/Stadium_Main/Suites/Materials"      # the finishes bui
 MERCH_MAT = "/Game/Venues/Stadium_Main/Merch/Materials/M_Merch_Garment"   # build_merch.py's, if the stores are built
 MERCH_SHEET = os.path.join(REPO, "unreal/SourceArt/Merch/T_Merch_Garments.png")
 CASE_SHEET = os.path.join(REPO, "unreal/SourceArt/Production/Textures/T_Prod_BrandCase.png")
+PROD_CASE_TEX = "/Game/Production/Textures/T_Prod_BrandCase"   # build_production.py imports the same sheet here
 FOLDER = "Venue/Circulation"
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
@@ -181,7 +182,19 @@ def import_texture(png, name):
                  ("replace_existing", True), ("automated", True), ("save", True)):
         setp(task, k, v)
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
-    return EAL.load_asset(f"{DEST}/Textures/{name}")
+    path = f"{DEST}/Textures/{name}"
+    # (asking first: loading a missing asset logs an Error and fails the run)
+    if not EAL.does_asset_exist(path):
+        # Unreal 5.3's importer can ignore the name asked for and name the asset after the file (seen on the Mac,
+        # 2026-12-07: T_Prod_BrandCase.png arrived as .../Textures/T_Prod_BrandCase): use it where it landed
+        landed = f"{DEST}/Textures/{os.path.splitext(os.path.basename(png))[0]}"
+        if EAL.does_asset_exist(landed):
+            return EAL.load_asset(landed)
+    if not EAL.does_asset_exist(path):
+        size = os.path.getsize(png) if os.path.exists(png) else -1
+        log(f"texture {name}: the import of {os.path.basename(png)} made no asset ({size:,} bytes on disk)")
+        return None
+    return EAL.load_asset(path)
 
 
 def cutout_material(name, tex, tiling=1.0, colour=None, rough=0.85):
@@ -245,10 +258,13 @@ def special_materials(slots):
     if "GlassClear" in slots and EAL.does_asset_exist(glass):
         out["GlassClear"] = EAL.load_asset(glass)
     if "BrandCase" in slots:   # the tour's StageVerse stencil on the road cases
-        if os.path.exists(CASE_SHEET):     # its own material: the production build renews its prints when it runs
-            tex = import_texture(CASE_SHEET, "T_Circ_CaseStencil")
-            if tex:
-                out["BrandCase"] = print_material("M_Circ_CaseStencil", tex)
+        # its own material: the production build renews its prints when it runs
+        tex = import_texture(CASE_SHEET, "T_Circ_CaseStencil") if os.path.exists(CASE_SHEET) else None
+        if not tex and EAL.does_asset_exist(PROD_CASE_TEX):   # the show floor's copy of the same sheet
+            tex = EAL.load_asset(PROD_CASE_TEX)
+            log("road cases: stencil taken from the show floor's copy of the sheet")
+        if tex:
+            out["BrandCase"] = print_material("M_Circ_CaseStencil", tex)
         if "BrandCase" not in out:
             warn("road cases: no StageVerse stencil (unreal/SourceArt/Production/Textures/T_Prod_BrandCase.png): "
                  "the cases are left plain")

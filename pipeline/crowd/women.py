@@ -80,7 +80,143 @@ def load_figure(bc, path: Path, head_z: float):
     bc.bind(body, arm)
     body.data.materials.clear()
     bc.decimate(body, PRE)
+    reskin(arm, body)
     return arm, body
+
+
+CORE = ("root", "ik_", "pelvis", "spine_", "thigh_", "calf_", "foot_", "ball_")
+
+
+def _step(t):
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def reskin(arm, body):
+    """Give the hips, legs and trunk their own skin weights.
+
+    The dancers' models come auto-rigged, and that rig hangs a fifth of the body (crotch, hips, the inside of the
+    thighs, knees, waist, part of the bust) on its root and IK helper bones. Nothing moves those, so that skin stays
+    where it stood while the dancer moves: hips drag, thighs smear, and in a big move the trunk tears. Here every
+    vertex keeps what it has on the arms, shoulders, neck and head, and its share of everything else is dealt out
+    again from where it sits: up the spine by height, to a thigh below the crease of the hip, past the knee to the
+    calf, past the ankle to the foot."""
+    me = body.data
+    names = [g.name for g in body.vertex_groups]
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    nz = np.empty(n * 3)
+    me.vertex_normals.foreach_get("vector", nz)
+    nz = nz.reshape(-1, 3)[:, 2]
+    core = [i for i, g in enumerate(names) if g.startswith(CORE)]
+    share = np.zeros(n)
+    for v in me.vertices:
+        for g in v.groups:
+            if g.group in core:
+                share[v.index] += g.weight
+    b = lambda name: np.array(_bone(arm, name)[:])   # noqa: E731
+    P, S1, S2, S3 = b("pelvis"), b("spine_01"), b("spine_02"), b("spine_03")
+    H = {s: b(f"thigh_{s}") for s in "lr"}
+    K = {s: b(f"calf_{s}") for s in "lr"}
+    A = {s: b(f"foot_{s}") for s in "lr"}
+    B = {s: b(f"ball_{s}") for s in "lr"}
+    cx, hz = (H["l"][0] + H["r"][0]) / 2, (H["l"][2] + H["r"][2]) / 2
+    x, y, z = co[:, 0] - cx, co[:, 1], co[:, 2]
+    ax = np.abs(x)
+    trunk = share > 0.5
+    # the crotch: the highest downward-facing skin on the centre line
+    strip = trunk & (ax < 0.025) & (z > hz - 0.16) & (z < hz - 0.02) & (nz < -0.6)
+    zc = float(z[strip].max()) if strip.any() else hz - 0.085
+    band = trunk & (np.abs(z - hz) < 0.05)
+    hw = float(ax[band].max()) if band.any() else 0.19
+    # the crease of the hip: from the crotch up and out to the hip bone in front, nearly level under the seat behind
+    back = _step((y - (P[1] - 0.03)) / 0.06)
+    rise = (hz + 0.07 - zc) * (1.0 - back) + 0.05 * back
+    line = zc + np.clip(ax / hw, 0.0, 1.0) * rise
+    leg = _step((line + 0.04 - z) / 0.10)
+    out = {}
+    for s, sign in (("l", 1.0), ("r", -1.0)):
+        mine = leg * ((x * sign * (1.0 if H["l"][0] > H["r"][0] else -1.0)) >= 0)
+        d1, d2 = K[s] - H[s], A[s] - K[s]
+        d1, d2 = d1 / np.linalg.norm(d1), d2 / np.linalg.norm(d2)
+        kn = d1 + d2
+        kn /= np.linalg.norm(kn)
+        knee = _step(((co - K[s]) @ kn + 0.05) / 0.10)
+        ankle = _step(((co - A[s]) @ d2 + 0.03) / 0.06)
+        fw = B[s] - A[s]
+        fw[2] = 0.0
+        fw /= max(np.linalg.norm(fw), 1e-6)
+        toe = _step(((co - B[s]) @ fw + 0.02) / 0.04)
+        out[f"thigh_{s}"] = mine * (1 - knee)
+        out[f"calf_{s}"] = mine * knee * (1 - ankle)
+        out[f"foot_{s}"] = mine * knee * ankle * (1 - toe)
+        out[f"ball_{s}"] = mine * knee * ankle * toe
+    c1 = _step((z - (S1[2] - 0.04)) / 0.08)
+    c2 = _step((z - (S2[2] - 0.04)) / 0.08)
+    c3 = _step((z - (S3[2] - 0.04)) / 0.08)
+    up = 1.0 - leg
+    out["pelvis"] = up * (1 - c1)
+    out["spine_01"] = up * c1 * (1 - c2)
+    out["spine_02"] = up * c2 * (1 - c3)
+    out["spine_03"] = up * c3
+    every = list(range(n))
+    for i in core:
+        body.vertex_groups[i].remove(every)
+    for name, w in out.items():
+        w = w * share
+        vg = body.vertex_groups.get(name) or body.vertex_groups.new(name=name)
+        for i in np.nonzero(w > 1e-4)[0]:
+            vg.add([int(i)], float(w[i]), "REPLACE")
+    moved = _elbows(arm, body, co)
+    print(f"  reskin: {int((share > 0.01).sum())} of {n} vertices re-weighted (crotch {zc:.2f}, hips {hw * 200:.0f} cm wide), "
+          f"{moved} round the elbows")
+
+
+def _elbows(arm, body, co):
+    """The auto-rig hands the upper arm over to the forearm a hand's width above the elbow, so a bent arm folds
+    there and pinches shut. Put the hand-over on the joint. Returns how many vertices changed."""
+    me = body.data
+    n = len(me.vertices)
+    moved = 0
+    for s in "lr":
+        ups = [g for g in (f"upperarm_{s}", f"upperarm_twist_01_{s}") if body.vertex_groups.get(g)]
+        los = [g for g in (f"lowerarm_{s}", f"lowerarm_twist_01_{s}") if body.vertex_groups.get(g)]
+        if not ups or not los:
+            continue
+        at = {body.vertex_groups[g].index: k for k, g in enumerate(ups + los)}
+        w = np.zeros((n, len(at)))
+        for v in me.vertices:
+            for g in v.groups:
+                k = at.get(g.group)
+                if k is not None:
+                    w[v.index, k] = g.weight
+        S, E, Wr = (np.array(_bone(arm, f"{b}_{s}")[:]) for b in ("upperarm", "lowerarm", "hand"))
+        d1, d2 = E - S, Wr - E
+        d1, d2 = d1 / np.linalg.norm(d1), d2 / np.linalg.norm(d2)
+        mid = d1 + d2
+        mid /= np.linalg.norm(mid)
+        low = _step(((co - E) @ mid + 0.035) / 0.07)          # 0 above the elbow, 1 below it
+        wu, wl = w[:, :len(ups)], w[:, len(ups):]
+        tu, tl = wu.sum(1), wl.sum(1)
+        tot = tu + tl
+        on = (tot > 0.01) & ((co - S) @ d1 > 0.08)             # the arm proper, clear of the shoulder
+        new = np.zeros_like(w)
+        first = np.zeros(len(ups)); first[0] = 1.0
+        new[:, :len(ups)] = np.where(tu[:, None] > 1e-4, wu / np.maximum(tu, 1e-9)[:, None], first) * (tot * (1 - low))[:, None]
+        first = np.zeros(len(los)); first[0] = 1.0
+        new[:, len(ups):] = np.where(tl[:, None] > 1e-4, wl / np.maximum(tl, 1e-9)[:, None], first) * (tot * low)[:, None]
+        change = on & (np.abs(new - w).max(1) > 0.01)
+        for k, g in enumerate(ups + los):
+            vg = body.vertex_groups[g]
+            for i in np.nonzero(change)[0]:
+                if new[i, k] > 1e-4:
+                    vg.add([int(i)], float(new[i, k]), "REPLACE")
+                elif w[i, k] > 0:
+                    vg.remove([int(i)])
+        moved += int(change.sum())
+    return moved
 
 
 def bpy_scale(s):
@@ -225,7 +361,8 @@ def _cut(bm, co, no, pick):
         bmesh.ops.bisect_plane(bm, geom=list(geom), dist=1e-5, plane_co=co, plane_no=no, clear_inner=False, clear_outer=False)
 
 
-def cut_hems(fig: Figure, bm, dl):
+def cut_hems(fig: Figure, bm, dl, jacket=None):
+    """jacket: the hem key of the outfit's jacket, if it has one (its hem and front edges are cut in too)."""
     def arm_w(f, side=None):
         w = 0.0
         for v in f.verts:
@@ -247,6 +384,16 @@ def cut_hems(fig: Figure, bm, dl):
     for sg in (-1, 1):   # the V of a V neck: z = zv + m * |x|
         _cut(bm, (fig.cx, 0, fig.zb - 0.02), Vector((-sg * V_SLOPE, 0, 1)).normalized(),
              lambda f: upper(f) and f.calc_center_median().y < fig.pelvis.y)
+    if jacket:   # its hem, and the two edges of its open front (straight up to the bust, then opening to the collar)
+        lo = fig.z[jacket] - JACKET_DROP
+        _cut(bm, (0, 0, lo), (0, 0, 1), body)
+        chest = lambda f: body(f) and f.calc_center_median().y < fig.pelvis.y + 0.02   # noqa: E731
+        _cut(bm, (0, 0, fig.zb), (0, 0, 1), lambda f: chest(f) and abs(f.calc_center_median().x - fig.cx) < 0.12)
+        for sg in (-1, 1):
+            edge = (fig.cx + sg * JACKET_GAP, 0, fig.zb)
+            _cut(bm, edge, (1, 0, 0), lambda f: chest(f) and lo - 0.02 < f.calc_center_median().z < fig.zb)
+            _cut(bm, edge, Vector((sg, 0, -JACKET_OPEN)).normalized(),
+                 lambda f: chest(f) and f.calc_center_median().z > fig.zb)
     for side in "lr":
         S, E, Wr = fig.S[side], fig.E[side], fig.Wr[side]
         ap, no = fig.armpit(side)
@@ -278,7 +425,7 @@ def garment_mask(fig: Figure, g):
             m &= ~(fig.front & (z > fig.zb - 0.02 + V_SLOPE * ax))
         return m
     if kind == "shorts":
-        return body & (z < Z["waist"]) & (z > fig.z_leg(0.16))
+        return body & (z < Z["waist"]) & (z > fig.z_leg(SHORTS_HEM))
     if kind == "pants":
         return body & (z < Z["waist"]) & (z > fig.z_leg(1.9))
     if kind == "skirt":      # the body under the skirt (the shell is added after)
@@ -363,10 +510,18 @@ def add_skirt(fig: Figure, bm, dl, slot_index, hem_t, flare, seg=28):
         for g, x in v[dl].items():
             w[dl][g] = x
         lip.append(w)
+    edge = []  # the lip's own copy of the hem ring: a crisp hem, not one shaded round like a bubble skirt
+    for v in rings[-1]:
+        w = bm.verts.new(v.co)
+        for g, x in v[dl].items():
+            w[dl][g] = x
+        edge.append(w)
     made = []
     uvl = bm.loops.layers.uv.verify()     # a real UV map (round the skirt, down it): Unreal warns on faces without one
     rows = rings + [lip]
     for r, (a, b) in enumerate(zip(rows, rows[1:])):
+        if b is lip:
+            a = edge
         for j in range(seg):
             f = bm.faces.new((a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]))
             f.material_index = slot_index
@@ -381,22 +536,180 @@ def add_skirt(fig: Figure, bm, dl, slot_index, hem_t, flare, seg=28):
         bmesh.ops.reverse_faces(bm, faces=made)
 
 
+def _turn_under(bm, dl, faces, slot, drop):
+    """Close a cloth layer's open edges: a strip from each boundary edge of `faces` back toward the skin, to
+    drop(vertex). Returns how many faces it made."""
+    uvl = bm.loops.layers.uv.verify()
+    lips, tops, made = {}, {}, 0
+
+    def twin(v, p):
+        w = bm.verts.new(p)
+        for g, x in v[dl].items():
+            w[dl][g] = x
+        return w
+    for f in faces:
+        for lp in f.loops:
+            if not lp.edge.is_boundary:
+                continue
+            a, b = lp.vert, lp.link_loop_next.vert
+            for v in (a, b):
+                if v not in lips:
+                    lips[v] = twin(v, drop(v))
+                    tops[v] = twin(v, v.co)   # its own vertices: the hem is a crisp edge, not shaded round
+            nf = bm.faces.new((tops[b], tops[a], lips[a], lips[b]))
+            nf.material_index = slot
+            nf.smooth = True
+            ua, ub = lp[uvl].uv.copy(), lp.link_loop_next[uvl].uv.copy()
+            for l2, uv in zip(nf.loops, (ub, ua, ua + Vector((0.0, -0.004)), ub + Vector((0.0, -0.004)))):
+                l2[uvl].uv = uv
+            made += 1
+    return made
+
+
 def add_jacket(fig: Figure, bm, dl, slot_index, lo_key):
-    """A short open jacket: the upper body and sleeves again, 11 mm proud, open down the front."""
+    """A short open jacket: the upper body and sleeves again, standing proud of the top, open down the front, its
+    edges turned under. Returns the body faces it hides (all but a band inside its edges), for the caller to drop:
+    thinned for the crowd, an arm inside a sleeve would poke through it."""
     c, ax, z = fig.c, fig.ax, fig.c[:, 2]
     body = ~fig.on_arm
-    lo = fig.z[lo_key] - 0.03
-    gap = 0.035 + 0.30 * np.clip(z - fig.zb, 0, 1)
+    lo = fig.z[lo_key] - JACKET_DROP
+    gap = JACKET_GAP + JACKET_OPEN * np.clip(z - fig.zb, 0, 1)
     m = (body & (z > lo) & (z < fig.z["collar"]) & ~(fig.front & (ax < gap))) | (fig.on_arm & (fig.ta < 1.9))
     faces = [f for f, k in zip(fig.face_list, m) if k and f.is_valid]
+    inside = set(faces)
     bm.normal_update()
-    geom = bmesh.ops.duplicate(bm, geom=faces)["geom"]
-    nv = [e for e in geom if isinstance(e, bmesh.types.BMVert)]
-    nf = [e for e in geom if isinstance(e, bmesh.types.BMFace)]
-    for v in nv:
-        v.co += v.normal * 0.011
+    rim = {v for f in faces for e in f.edges if e.is_boundary or any(o not in inside for o in e.link_faces)
+           for v in e.verts}
+    band = rim | {e.other_vert(v) for v in rim for e in v.link_edges}
+    ret = bmesh.ops.duplicate(bm, geom=faces)
+    nf = [ret["face_map"][f] for f in faces]
+    off = {}
+    for v in {v for f in nf for v in f.verts}:
+        off[v] = v.normal.copy()
+        v.co += v.normal * JACKET_OFF
     for f in nf:
         f.material_index = slot_index
+    _turn_under(bm, dl, nf, slot_index, lambda v: v.co - off[v] * (JACKET_OFF - 0.003))
+    for v in band - rim:              # what stays under the jacket's edges drops away from it
+        if all(f in inside for f in v.link_faces):
+            v.co -= v.normal * TUCK
+    return [f for f in faces if not any(v in band for v in f.verts)]
+
+
+# How each garment sits: cloth thickness off the skin (m), and whether the cloth spans the body's hollows (between
+# the breasts, under the bust, the small of the back, the crotch and seat) the way stretched fabric does, instead of
+# following them like paint.
+CLOTH = {"tube": (0.004, True), "tank": (0.004, True), "crew": (0.004, True), "vneck": (0.004, True),
+         "shorts": (0.006, True), "pants": (0.005, True), "skirt": (0.002, False), "boots": (0.006, False),
+         "pumps": (0.003, False)}
+SPAN = 0.03           # the deepest hollow cloth bridges
+JACKET_OFF = 0.014    # a jacket's standoff: clear of the top under it
+TUCK = 0.012          # how far the skin drops away just inside a hem
+SHORTS_HEM = 0.34     # where a pair of shorts ends, as a share of the thigh: a short leg, clear of the crotch
+JACKET_DROP = 0.03    # a jacket ends this far below its hem key
+JACKET_GAP = 0.035    # half the width of its open front below the bust
+JACKET_OPEN = 0.30    # how fast the front opens above the bust (m of half width per m of height)
+
+
+def tailor(fig: Figure, bm, dl, outfit, garment, shell):
+    """Turn the garments from regions of the body's own surface into cloth lying on it.
+
+    garment: {face: index into outfit} for every face a garment covers; shell: faces of skirts and jackets (left
+    alone). Each run of garment faces in one material becomes a layer of its own: lifted off the skin by the
+    fabric's thickness, pulled taut across the hollows it covers, hanging free at a cropped hem, at the leg of a
+    pair of shorts and down a straight jean leg, and turned under at every edge. The skin carries on a finger's
+    width under each hem, so nothing shows through where a hem stands off."""
+    has_jacket = any(g[0] == "jacket" for g in outfit)
+    jacket_lo = next((fig.z[g[2]] - JACKET_DROP for g in outfit if g[0] == "jacket"), None)
+    bm.normal_update()
+    todo = {f for f in garment if f.is_valid and f not in shell}
+    pieces = []
+    while todo:                                   # runs of faces joined edge to edge in one material
+        first = todo.pop()
+        run, grow = [first], [first]
+        while grow:
+            f = grow.pop()
+            for e in f.edges:
+                for o in e.link_faces:
+                    if o in todo and o.material_index == first.material_index:
+                        todo.discard(o)
+                        run.append(o)
+                        grow.append(o)
+        pieces.append(run)
+    arm_w = lambda v: sum(w for g, w in v[dl].items() if g in fig.arm_g)   # noqa: E731
+    K, A = fig.K, fig.A
+    made = 0
+    for run in pieces:
+        inside = set(run)
+        slot = run[0].material_index
+        edge_v = {v for f in run for e in f.edges if any(o not in inside for o in e.link_faces) or e.is_boundary
+                  for v in e.verts}
+        under = [f for f in run if any(v in edge_v for v in f.verts)]      # stays, as skin under the hem
+        ret = bmesh.ops.duplicate(bm, geom=run)
+        fmap = ret["face_map"]
+        sewn = [fmap[f] for f in run]              # the cloth copy (the map also lists the faces it was made from)
+        kinds = {}                                 # cloth vertex -> the garments it belongs to
+        for f in run:
+            g = outfit[garment[f]]
+            for v in fmap[f].verts:
+                kinds.setdefault(v, []).append(g)
+        for f in under:
+            f.material_index = 0
+        for v in {v for f in under for v in f.verts} - edge_v:   # the skin dives away under the cloth: thinned
+            v.co -= v.normal * TUCK                               # for the crowd, it must not poke back through
+        deep = [f for f in run if f not in set(under)]
+        if deep:
+            bmesh.ops.delete(bm, geom=deep, context="FACES")
+        cloth = list(kinds)
+        at = {v: i for i, v in enumerate(cloth)}
+        P0 = np.array([v.co[:] for v in cloth])
+        N = np.array([v.normal[:] for v in cloth])
+        pairs = np.array([(at[e.verts[0]], at[e.verts[1]]) for e in {e for v in cloth for e in v.link_edges}
+                          if e.verts[0] in at and e.verts[1] in at], int).reshape(-1, 2)
+        deg = np.zeros(len(cloth))
+        np.add.at(deg, pairs[:, 0], 1)
+        np.add.at(deg, pairs[:, 1], 1)
+        thick = np.array([max(CLOTH[g[0]][0] for g in kinds[v]) for v in cloth])
+        taut = np.array([all(CLOTH[g[0]][1] for g in kinds[v]) and arm_w(v) < 0.2 for v in cloth], float)
+        span = np.full(len(cloth), SPAN)
+        for i, v in enumerate(cloth):
+            for g in kinds[v]:
+                if g[0] in ("shorts", "pants") and P0[i, 2] < fig.zc + 0.01:
+                    taut[i] = 0.0                  # each leg is its own tube: nothing spans from thigh to thigh
+                if jacket_lo is not None and P0[i, 2] > jacket_lo - 0.02:
+                    span[i] = max(0.0, JACKET_OFF - CLOTH[g[0]][0] - 0.004)   # stays inside the jacket over it
+        lift = np.zeros(len(cloth))
+        for _ in range(18):                        # only ever outward: cloth spans a hollow, it never sinks into one
+            P = P0 + N * lift[:, None]
+            acc = np.zeros_like(P)
+            np.add.at(acc, pairs[:, 0], P[pairs[:, 1]])
+            np.add.at(acc, pairs[:, 1], P[pairs[:, 0]])
+            d = ((acc / np.maximum(deg, 1)[:, None] - P) * N).sum(1)
+            lift = np.clip(lift + 0.6 * np.maximum(d, 0.0) * taut, 0.0, span)
+        hang = np.zeros(len(cloth))
+        for i, v in enumerate(cloth):
+            z = P0[i, 2]
+            for g in kinds[v]:
+                if g[0] in ("tube", "tank", "crew", "vneck") and g[2] == "crop" and not has_jacket and taut[i]:
+                    lo = fig.z["crop"]             # a cropped top hangs off the bust, clear of the ribs
+                    hang[i] = max(hang[i], 0.010 * float(_step((fig.zb - 0.02 - z) / max(fig.zb - 0.02 - lo, 0.03))))
+                elif g[0] == "shorts":             # the leg of a pair of shorts stands off the thigh
+                    hang[i] = max(hang[i], 0.007 * float(_step((fig.z_leg(SHORTS_HEM) + 0.06 - z) / 0.06)))
+                elif g[0] == "pants" and g[1] == "W_denim" and z < K.z:    # jeans fall straight from the knee
+                    hang[i] = max(hang[i], 0.026 * min(1.0, (K.z - z) / max(K.z - A.z, 1e-6) / 0.9))
+        total = lift + thick + hang
+        for i, v in enumerate(cloth):              # a leg's cloth stays on its own side of the body's middle
+            if any(g[0] in ("shorts", "pants") for g in kinds[v]) and P0[i, 2] < fig.zc + 0.02:
+                sx = 1.0 if P0[i, 0] >= fig.cx else -1.0
+                inward = -N[i, 0] * sx
+                if inward > 0.05:
+                    total[i] = min(total[i], max(0.0015, (abs(P0[i, 0] - fig.cx) - 0.003) / inward))
+        for i, v in enumerate(cloth):
+            v.co = Vector(P0[i] + N[i] * total[i])
+        # every edge turned under, back to the skin
+        made += _turn_under(bm, dl, sewn, slot, lambda v: Vector(P0[at[v]] - N[at[v]] * 0.0015))
+    bm.normal_update()
+    print(f"  tailored {len(pieces)} pieces of cloth, {made} hem faces turned under")
 
 
 def dress(bc, fig: Figure, body, outfit):
@@ -428,24 +741,36 @@ def dress(bc, fig: Figure, body, outfit):
     for _ in range(5):
         bmesh.ops.smooth_vert(bm, verts=soft, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     fig.measure(bm, dl)
-    cut_hems(fig, bm, dl)
+    cut_hems(fig, bm, dl, next((g[2] for g in outfit if g[0] == "jacket"), None))
     bm.faces.ensure_lookup_table()
     bm.normal_update()
     fig.faces(bm, dl)
     slots = [SKIN]
     index = np.zeros(len(bm.faces), np.int32)
-    for g in outfit:
+    which = np.full(len(bm.faces), -1, np.int32)
+    for gi, g in enumerate(outfit):
         if g[1] not in slots:
             slots.append(g[1])
-        index[garment_mask(fig, g)] = slots.index(g[1])
-    for f, k in zip(bm.faces, index):
+        m = garment_mask(fig, g)
+        index[m] = slots.index(g[1])
+        which[m] = gi
+    garment = {}
+    for f, k, gi in zip(bm.faces, index, which):
         f.material_index = int(k)
         f.smooth = True
+        if gi >= 0:
+            garment[f] = int(gi)
+    before = set(bm.faces)
+    hidden = []
     for g in outfit:   # shells, once the body under them is coloured
         if g[0] == "skirt":
             add_skirt(fig, bm, dl, slots.index(g[1]), g[2], g[3])
         elif g[0] == "jacket":
-            add_jacket(fig, bm, dl, slots.index(g[1]), g[2])
+            hidden += add_jacket(fig, bm, dl, slots.index(g[1]), g[2])
+    shell = set(bm.faces) - before
+    if hidden:
+        bmesh.ops.delete(bm, geom=hidden, context="FACES")
+    tailor(fig, bm, dl, outfit, garment, shell)
     # part the garments from the skin along their hems: thinning the mesh for the crowd keeps open edges where
     # they are, so the hems stay clean lines instead of fraying into the skin
     bmesh.ops.split_edges(bm, edges=[e for e in bm.edges if len({f.material_index for f in e.link_faces}) > 1])

@@ -72,15 +72,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F01_LOD0.fbx",
-     "vertices": 3534
+     "vertices": 3593
     },
     {
      "file": "SM_Crowd_F01_LOD1.fbx",
-     "vertices": 1111
+     "vertices": 1117
     },
     {
      "file": "SM_Crowd_F01_LOD2.fbx",
-     "vertices": 364
+     "vertices": 361
     }
    ],
    "pos": "T_Crowd_F01_Pos.exr",
@@ -112,13 +112,13 @@
    "boundsUE_cm": [
     [
      -46.2,
-     -17.5,
-     0.0
+     -18.2,
+     -0.5
     ],
     [
-     46.1,
-     17.6,
-     168.1
+     46.2,
+     17.9,
+     168.2
     ]
    ],
    "skinRGB": [
@@ -141,15 +141,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F02_LOD0.fbx",
-     "vertices": 3548
+     "vertices": 3604
     },
     {
      "file": "SM_Crowd_F02_LOD1.fbx",
-     "vertices": 1131
+     "vertices": 1118
     },
     {
      "file": "SM_Crowd_F02_LOD2.fbx",
-     "vertices": 360
+     "vertices": 362
     }
    ],
    "pos": "T_Crowd_F02_Pos.exr",
@@ -178,12 +178,12 @@
     [
      -52.3,
      -12.3,
-     -0.0
+     -0.5
     ],
     [
      52.2,
-     13.7,
-     172.8
+     14.2,
+     172.7
     ]
    ],
    "skinRGB": [
@@ -206,15 +206,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F03_LOD0.fbx",
-     "vertices": 3748
+     "vertices": 3568
     },
     {
      "file": "SM_Crowd_F03_LOD1.fbx",
-     "vertices": 1102
+     "vertices": 1106
     },
     {
      "file": "SM_Crowd_F03_LOD2.fbx",
-     "vertices": 355
+     "vertices": 373
     }
    ],
    "pos": "T_Crowd_F03_Pos.exr",
@@ -245,13 +245,13 @@
    ],
    "boundsUE_cm": [
     [
-     -45.5,
-     -17.3,
-     0.0
+     -45.6,
+     -17.9,
+     -0.5
     ],
     [
-     45.5,
-     17.3,
+     45.6,
+     17.7,
      167.1
     ]
    ],
@@ -261,7 +261,7 @@
     0.117
    ],
    "skinExact": true,
-   "maxOffset_cm": 120.8,
+   "maxOffset_cm": 121.0,
    "figure": "d1",
    "outfit": [
     "vneck",
@@ -275,15 +275,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F04_LOD0.fbx",
-     "vertices": 3529
+     "vertices": 3584
     },
     {
      "file": "SM_Crowd_F04_LOD1.fbx",
-     "vertices": 1113
+     "vertices": 1117
     },
     {
      "file": "SM_Crowd_F04_LOD2.fbx",
-     "vertices": 359
+     "vertices": 363
     }
    ],
    "pos": "T_Crowd_F04_Pos.exr",
@@ -316,11 +316,11 @@
     [
      -51.6,
      -12.7,
-     -0.0
+     -0.2
     ],
     [
      51.5,
-     13.6,
+     14.0,
      170.0
     ]
    ],
@@ -344,7 +344,7 @@
    "lods": [
     {
      "file": "SM_Crowd_F05_LOD0.fbx",
-     "vertices": 3520
+     "vertices": 3546
     },
     {
      "file": "SM_Crowd_F05_LOD1.fbx",
@@ -352,7 +352,7 @@
     },
     {
      "file": "SM_Crowd_F05_LOD2.fbx",
-     "vertices": 359
+     "vertices": 367
     }
    ],
    "pos": "T_Crowd_F05_Pos.exr",
@@ -379,13 +379,13 @@
    ],
    "boundsUE_cm": [
     [
-     -46.7,
-     -17.8,
-     0.0
+     -46.8,
+     -18.3,
+     -0.3
     ],
     [
-     46.7,
-     17.8,
+     46.8,
+     18.2,
      170.9
     ]
    ],
@@ -409,15 +409,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F06_LOD0.fbx",
-     "vertices": 3554
+     "vertices": 3626
     },
     {
      "file": "SM_Crowd_F06_LOD1.fbx",
-     "vertices": 1128
+     "vertices": 1125
     },
     {
      "file": "SM_Crowd_F06_LOD2.fbx",
-     "vertices": 356
+     "vertices": 363
     }
    ],
    "pos": "T_Crowd_F06_Pos.exr",
@@ -454,11 +454,11 @@
     [
      -50.9,
      -13.7,
-     -0.0
+     -0.6
     ],
     [
      50.9,
-     14.5,
+     14.8,
      168.9
     ]
    ],
@@ -468,7 +468,7 @@
     0.117
    ],
    "skinExact": true,
-   "maxOffset_cm": 117.8,
+   "maxOffset_cm": 117.9,
    "figure": "d2",
    "outfit": [
     "tank",
@@ -483,15 +483,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F07_LOD0.fbx",
-     "vertices": 3542
+     "vertices": 3604
     },
     {
      "file": "SM_Crowd_F07_LOD1.fbx",
-     "vertices": 1121
+     "vertices": 1118
     },
     {
      "file": "SM_Crowd_F07_LOD2.fbx",
-     "vertices": 359
+     "vertices": 362
     }
    ],
    "pos": "T_Crowd_F07_Pos.exr",
@@ -524,12 +524,12 @@
     [
      -46.2,
      -19.2,
-     0.0
+     -0.5
     ],
     [
-     46.1,
-     17.6,
-     168.1
+     46.2,
+     17.9,
+     168.2
     ]
    ],
    "skinRGB": [
@@ -552,15 +552,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F08_LOD0.fbx",
-     "vertices": 3779
+     "vertices": 3574
     },
     {
      "file": "SM_Crowd_F08_LOD1.fbx",
-     "vertices": 1109
+     "vertices": 1125
     },
     {
      "file": "SM_Crowd_F08_LOD2.fbx",
-     "vertices": 359
+     "vertices": 372
     }
    ],
    "pos": "T_Crowd_F08_Pos.exr",
@@ -592,13 +592,13 @@
    "boundsUE_cm": [
     [
      -52.3,
-     -11.4,
-     -0.0
+     -12.0,
+     -0.5
     ],
     [
      52.2,
-     13.7,
-     172.8
+     14.2,
+     172.7
     ]
    ],
    "skinRGB": [
@@ -621,15 +621,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F09_LOD0.fbx",
-     "vertices": 3534
+     "vertices": 3561
     },
     {
      "file": "SM_Crowd_F09_LOD1.fbx",
-     "vertices": 1102
+     "vertices": 1103
     },
     {
      "file": "SM_Crowd_F09_LOD2.fbx",
-     "vertices": 351
+     "vertices": 361
     }
    ],
    "pos": "T_Crowd_F09_Pos.exr",
@@ -658,11 +658,11 @@
     [
      -45.6,
      -18.3,
-     0.0
+     -0.3
     ],
     [
-     45.5,
-     17.3,
+     45.6,
+     17.7,
      167.1
     ]
    ],
@@ -686,15 +686,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F10_LOD0.fbx",
-     "vertices": 3545
+     "vertices": 3620
     },
     {
      "file": "SM_Crowd_F10_LOD1.fbx",
-     "vertices": 1121
+     "vertices": 1122
     },
     {
      "file": "SM_Crowd_F10_LOD2.fbx",
-     "vertices": 359
+     "vertices": 363
     }
    ],
    "pos": "T_Crowd_F10_Pos.exr",
@@ -731,11 +731,11 @@
     [
      -51.6,
      -12.7,
-     -0.0
+     -0.3
     ],
     [
      51.5,
-     14.7,
+     15.0,
      170.0
     ]
    ],
@@ -745,7 +745,7 @@
     0.0999
    ],
    "skinExact": true,
-   "maxOffset_cm": 119.3,
+   "maxOffset_cm": 119.5,
    "figure": "d2",
    "outfit": [
     "tank",
@@ -760,15 +760,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F11_LOD0.fbx",
-     "vertices": 3537
+     "vertices": 3625
     },
     {
      "file": "SM_Crowd_F11_LOD1.fbx",
-     "vertices": 1110
+     "vertices": 1121
     },
     {
      "file": "SM_Crowd_F11_LOD2.fbx",
-     "vertices": 356
+     "vertices": 365
     }
    ],
    "pos": "T_Crowd_F11_Pos.exr",
@@ -804,12 +804,12 @@
    "boundsUE_cm": [
     [
      -46.8,
-     -17.9,
-     0.0
+     -18.4,
+     -0.5
     ],
     [
      46.8,
-     18.9,
+     19.2,
      170.9
     ]
    ],
@@ -834,15 +834,15 @@
    "lods": [
     {
      "file": "SM_Crowd_F12_LOD0.fbx",
-     "vertices": 3527
+     "vertices": 3569
     },
     {
      "file": "SM_Crowd_F12_LOD1.fbx",
-     "vertices": 1109
+     "vertices": 1111
     },
     {
      "file": "SM_Crowd_F12_LOD2.fbx",
-     "vertices": 349
+     "vertices": 361
     }
    ],
    "pos": "T_Crowd_F12_Pos.exr",
@@ -870,12 +870,12 @@
    "boundsUE_cm": [
     [
      -50.9,
-     -11.5,
-     -0.0
+     -11.6,
+     -0.2
     ],
     [
-     50.8,
-     13.4,
+     50.9,
+     13.8,
      168.9
     ]
    ],

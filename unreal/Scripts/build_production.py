@@ -21,6 +21,9 @@ Step "bowl" (pipeline/production/build_bowl_assets.py):
   - LED faces on every ribbon board round the bowl, both faces of the centre-hung sky board (a camera window at each
     end and side, inside and out) and the stage columns and IMAG towers (their greybox boxes become black cabinets);
   - the IMAG camera (Prod_IMAG_Camera -> RT_IMAG) keyed into the built show to follow the performer all night.
+    It films only with --imag live: it draws the whole stadium a second time every frame, which a Mac cannot keep
+    up with. The default, --imag video, leaves it on the riser switched off and the screens play the show's
+    produced video (the reel, below) instead. --imag is applied to the camera in the level on every run.
 Step "led" renews every screen without touching the seats, adds the screen at the VIP riser (the whole camera
   picture) and puts the wall's picture on the band's riser fronts and the DJ booth (M_Prod_LEDWorld).
   Once build_show.py --led-reels has made the show's reel texture (/Game/Show/Media/MT_ShowLED), run this step again:
@@ -109,7 +112,7 @@ LEDS = {
     "SkyBoard": {"Pitch": 40.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},
     # 10 mm touring panels: the reel is one picture across all the columns (reel_canvas adds the size of that canvas)
     "Stage":    {"Pitch": 100.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},
-    "Vip":      {"Pitch": 256.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},  # 3.9 mm, all camera picture
+    "Vip":      {"Pitch": 256.0, "Bright": 1.0, "FeedGain": 0.45, "ReelGain": 1.0},  # 3.9 mm, one whole picture (camera or video)
     # the band and DJ riser faces (M_Prod_LEDWorld: the same picture, laid out from where the face stands); the reel
     # runs across them in line with the wall behind, a band through its middle
     "Riser":    {"Pitch": 100.0, "Bright": 0.85, "FeedOn": 0.0, "PictureH": 2.4,    # the tallest riser = one whole picture
@@ -178,9 +181,9 @@ float3 A = (prv < 0.5) ? L0 : ((prv < 1.5) ? L1 : ((prv < 2.5) ? L2 : L3));
 float3 B = (cur < 0.5) ? L0 : ((cur < 1.5) ? L1 : ((cur < 2.5) ? L2 : L3));
 float3 col = lerp(A, B, saturate(frac(beat / 32.0) * 32.0));
 //REEL//
-// live camera picture inside a camera window
+// the picture inside a camera window: the live camera (--imag live), or the show's video, whole, while a reel plays
 if (FeedOn > 0.5 && UV2.x >= 0.0 && UV2.x <= 1.0 && UV2.y >= 0.0 && UV2.y <= 1.0) {
-    col = Feed * FeedGain;
+    col = lerp(col, Feed * FeedGain, saturate(FeedMix));
 }
 // LED pixels: square dies (60% of the pitch) on a black faceplate; when a pixel is smaller than a screen pixel the
 // grid is averaged out so distant screens never shimmer
@@ -235,6 +238,9 @@ def args():
     ap.add_argument("--still", action="store_true", help="moving lights hold their positions (no pan sweep)")
     ap.add_argument("--bpm", type=float, default=120.0, help="tempo the moving lights and strobes run at")
     ap.add_argument("--seat-shadows", action="store_true")
+    ap.add_argument("--imag", choices=("video", "live"), default="video",
+                    help="video (default): the IMAG camera does not film and the screens play the show's reel; "
+                         "live: it films the stage every frame into RT_IMAG (a second full render: too heavy for a Mac)")
     ap.add_argument("--setlist", default=os.path.join(REPO, "content/choreo/arizona_rae/setlist.json"),
                     help="the show the lighting script is written for (lights step)")
     return ap.parse_args(argv)
@@ -708,7 +714,8 @@ LED_ZERO_CM = 0.0   # set by main(): the top of the stage deck, where the riser 
 
 
 def led_master(rt, mpc=None):
-    """M_Prod_LED: graphics + live camera picture, shown through an LED pixel grid (see LED_HLSL). With the show's
+    """M_Prod_LED: graphics + the picture in the camera windows (the live camera with --imag live, else the show's
+    video while a reel plays), shown through an LED pixel grid (see LED_HLSL). With the show's
     MPC_ShowLights it runs on the show clock and the lighting script picks its look and level (LedLook, LedBright).
     M_Prod_LEDWorld is the same wall for faces that carry no LED UVs (the band and DJ risers): it lays the picture
     out from where the face stands. -> {role: material instance}"""
@@ -880,8 +887,21 @@ def led_material(name, rt, mpc, world, reel=None):
         mel.connect_material_expressions(ruv, "", rs, "UVs")
         ins.update({"Reel": (rs, "RGB"), "ReelOn": (cp("ReelOn", 2300), ""), "ReelGain": (scalar("ReelGain", 1.0, 2200), ""),
                     "ReelLevel": (scalar("ReelLevel", REEL_LEVEL, 2400), "")})
+    # what a camera window shows. Live: the IMAG camera's picture. Video (the default: the camera does not film, so
+    # its picture would stand still or black): the show's video filling the window while a reel plays, and the
+    # screen's own graphics the rest of the time.
+    code = LED_HLSL.replace("//REEL//\n", REEL_MIX_HLSL if "Reel" in ins else "")
+    mix = expr(unreal.MaterialExpressionConstant, -900, -150)
+    setp(mix, "r", 1.0 if IMAG_LIVE else 0.0)
+    ins["FeedMix"] = (mix, "")
+    if not IMAG_LIVE and "Reel" in ins:
+        setp(feed, "texture", reel)
+        if kind is not None:
+            setp(feed, "sampler_type", kind)
+        ins["FeedMix"] = ins["ReelOn"]
+        code = code.replace("Feed * FeedGain", "Feed * ReelLevel")
     led = expr(unreal.MaterialExpressionCustom, -500, 300)
-    setp(led, "code", LED_HLSL.replace("//REEL//\n", REEL_MIX_HLSL if "Reel" in ins else ""))
+    setp(led, "code", code)
     setp(led, "output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     setp(led, "description", "LED wall")
     cins = []
@@ -917,6 +937,26 @@ def full_precision_uvs(mesh):
         warn(f"{mesh.get_name()}: could not switch on full-precision UVs ({exc})")
 
 
+IMAG_LIVE = False   # --imag live sets it (main)
+
+
+def imag_filming(cam, live):
+    """The IMAG camera films every frame only when live: a second full render of the stadium each frame."""
+    cc = cam.get_editor_property("capture_component2d")
+    setp(cc, "capture_every_frame", live)
+    setp(cc, "capture_on_movement", live)
+
+
+def apply_imag_mode():
+    """--imag on the IMAG camera already in the level (the bowl step makes it; other steps leave it standing)."""
+    cam = sv_imag.find_camera(actors())
+    if cam is None:
+        return
+    imag_filming(cam, IMAG_LIVE)
+    log("IMAG camera: live, filming the stage every frame into RT_IMAG" if IMAG_LIVE else
+        "IMAG camera: switched off (--imag video): the screens play the show's video, not a live picture")
+
+
 def imag_camera(folder, floor_z_cm, kit_path, rt):
     """The long-lens camera on the front-of-house riser; keyed into the built show to follow the performer."""
     plan = json.load(open(os.path.splitext(kit_path)[0] + ".floor.json"))
@@ -930,8 +970,7 @@ def imag_camera(folder, floor_z_cm, kit_path, rt):
     setp(cc, "texture_target", rt)
     setp(cc, "capture_source", unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR)
     setp(cc, "fov_angle", sv_imag.FOV_DEG)
-    setp(cc, "capture_every_frame", True)
-    setp(cc, "capture_on_movement", True)
+    imag_filming(cam, IMAG_LIVE)
     cam.set_actor_rotation(unreal.Rotator(0, -2, 180), False)  # down the room toward the stage until the show moves it
     shows = [x for x in actors() if isinstance(x, unreal.LevelSequenceActor) and x.get_actor_label().startswith("SV_Show_")]
     if not shows:
@@ -1722,8 +1761,9 @@ def deck_top_m(kit):
 
 
 def main():
-    global STEEL_MANIFEST, LED_ZERO_CM
+    global STEEL_MANIFEST, LED_ZERO_CM, IMAG_LIVE
     a = args()
+    IMAG_LIVE = a.imag == "live"
     steps = {x.strip() for x in a.steps.split(",") if x.strip()}
     kit = json.load(open(a.kit))
     src = os.path.join(REPO, "unreal/SourceArt/Production", kit["stageKit"])
@@ -1821,7 +1861,10 @@ def main():
         clear_sub(f"{folder}/IMAG")
         n = bowl_step(a, kit, src, folder, venue_loc, floor_z_cm, mats)
         les.save_current_level()
-        log(f"bowl built: {n:,} seats, ribbon boards, sky board and stage LED with the live IMAG feed. Press Play.")
+        log(f"bowl built: {n:,} seats, ribbon boards, sky board and stage LED. Press Play.")
+
+    apply_imag_mode()
+    les.save_current_level()
 
 
 main()

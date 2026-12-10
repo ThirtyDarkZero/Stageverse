@@ -1,23 +1,37 @@
 == git rev-parse HEAD
-ccf45626862c81fdf29e003d5f95140f115dd3af
+bf61ff369b9f272494c5941f3c30f48fb1647cfc
 
 == [StageVerse] lines in crowd_build_log.txt
 [StageVerse] MPC_ShowLights: 7 scalars, 45 vectors
 [StageVerse] crowd: moves wired to World Position Offset (through the engine template's WPO link)
-[StageVerse] crowd fan F01: 3,534 / 1,113 / 375 vertices, 5 materials
-[StageVerse] crowd fan F02: 3,549 / 1,133 / 364 vertices, 4 materials
-[StageVerse] crowd fan F03: 3,749 / 1,103 / 359 vertices, 5 materials
-[StageVerse] crowd fan F04: 3,529 / 1,115 / 367 vertices, 5 materials
-[StageVerse] crowd fan F05: 3,521 / 1,111 / 366 vertices, 4 materials
-[StageVerse] crowd fan F06: 3,555 / 1,130 / 362 vertices, 6 materials
-[StageVerse] crowd fan F07: 3,543 / 1,123 / 371 vertices, 5 materials
-[StageVerse] crowd fan F08: 3,529 / 1,110 / 368 vertices, 5 materials
+[StageVerse] crowd fan F01: 3,593 / 1,117 / 361 vertices, 5 materials
+[StageVerse] crowd fan F02: 3,604 / 1,118 / 362 vertices, 4 materials
+[StageVerse] crowd fan F03: 3,568 / 1,106 / 373 vertices, 5 materials
+[StageVerse] crowd fan F04: 3,584 / 1,117 / 363 vertices, 5 materials
+[StageVerse] crowd fan F05: 3,546 / 1,107 / 367 vertices, 4 materials
+[StageVerse] crowd fan F06: 3,626 / 1,125 / 363 vertices, 6 materials
+[StageVerse] crowd fan F07: 3,604 / 1,118 / 362 vertices, 5 materials
+[StageVerse] crowd fan F08: 3,574 / 1,125 / 372 vertices, 5 materials
+[StageVerse] crowd fan F09: 3,561 / 1,103 / 361 vertices, 4 materials
+[StageVerse] crowd fan F10: 3,620 / 1,122 / 363 vertices, 6 materials
+[StageVerse] crowd fan F11: 3,625 / 1,121 / 365 vertices, 6 materials
+[StageVerse] crowd fan F12: 3,569 / 1,111 / 361 vertices, 4 materials
+[StageVerse] crowd fan M01: 3,715 / 1,163 / 354 vertices, 7 materials
+[StageVerse] crowd fan M02: 3,586 / 1,137 / 365 vertices, 6 materials
+[StageVerse] crowd fan M03: 3,602 / 1,148 / 375 vertices, 7 materials
+[StageVerse] crowd fan M04: 3,730 / 1,153 / 367 vertices, 6 materials
+[StageVerse] crowd fan M05: 3,712 / 1,158 / 362 vertices, 6 materials
+[StageVerse] crowd fan M06: 3,605 / 1,140 / 369 vertices, 7 materials
+[StageVerse] crowd fan M07: 3,730 / 1,142 / 375 vertices, 7 materials
+[StageVerse] crowd fan M08: 3,697 / 1,147 / 363 vertices, 6 materials
+[StageVerse] crowd: 82,390 fans in the bowl, 11,308 on the floor (93,698), 20 different fans, 8 moves driven by CrowdEnergy / CrowdHit on the show clock, 7,575 phone lights
+[StageVerse] crowd built: 93,698 fans. Re-run build_show.py (or the lights step) so the show keys the crowd's energy.
+[StageVerse] IMAG camera: switched off (--imag video): the screens play the show's video, not a live picture
 
 == [StageVerse] lines in venue_build_log.txt
 [StageVerse] car: clear coat is not reachable from Python here; using a single gloss layer
-[StageVerse] towers: no finish for GlassClear: run build_suites.py first, then this again
 [StageVerse] ===== suites: build_suites.py =====
-[StageVerse] screens: the TVs show the show's camera feed (the show playing on stage)
+[StageVerse] screens: no show video yet (build_show.py --led-reels makes it): the TVs keep their plain glow
 [StageVerse] bowl: facade cut, lined up with the original within 0 cm
 [StageVerse] SM_Suite_Shell_L4: 94,566 triangles, 211 x 234 m
 [StageVerse] SM_Suite_Shell_L5: 94,566 triangles, 211 x 234 m
@@ -41,11 +55,13 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse] materials: 55 (8 textures)
 [StageVerse] fit-out: 36 meshes, 313 placed: 14 concession stands, 4 bars, 4 restrooms, 29 carts, 28 wayfinding signs, 33 poster totems
 [StageVerse] lights: 286 point lights, no shadows
-[StageVerse] people: 652 fans on the concourses, from 22 of the crowd's people (they move with the crowd)
+[StageVerse] people: 652 fans on the concourses, from 20 of the crowd's people (they move with the crowd)
 [StageVerse] concourse built: press Play
 [StageVerse] ===== circulation: build_circulation.py =====
 [StageVerse] SM_Circ_Towers: 17,460 triangles, 148 x 255 m, solid
-[StageVerse] SM_Circ_Backstage: 107,230 triangles, 32 x 57 m, solid
+[StageVerse] texture T_Circ_CaseStencil: the import of T_Prod_BrandCase.png made no asset (845,404 bytes on disk)
+[StageVerse] road cases: stencil taken from the show floor's copy of the sheet
+[StageVerse] SM_Circ_Backstage: 107,342 triangles, 32 x 57 m, solid
 [StageVerse] SM_Stadium_Main_Glass2: cut copy in place (8 faces opened), original hidden
 [StageVerse] SM_Stadium_Main_BowlFrame: cut copy in place (8 faces opened), original hidden
 [StageVerse] SM_Stadium_Main_InteriorGlass: cut copy in place (38 faces opened), original hidden
@@ -54,9 +70,39 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse] backstage: 5 rooms under the stand behind the stage; the artist starts in the dressing room (SV_Artist_Start) and walks 45 m to the stage's center mark
 [StageVerse] elevators: 2 (W2-EL, E2-EL), each calling at 6 levels (Lower Bowl & Floor, 200 Level, Suite Level 4, Suite Level 5, Main Concourse, 300 Level); a round trip takes 83 s, doors stand open 4 s at each level
 [StageVerse] circulation built: 6 stair towers (200 concourse, suite levels 4 and 5, main concourse, 300 level), 2 of them down to the lower bowl by tunnel; 2 elevators; 214 signs; backstage and the way to the stage; 3 venue parts opened for their doors. Now run make_walkable.py.
+[StageVerse] ===== production: build_production.py =====
+[StageVerse] special finishes: BrandBanner, BrandCase, BrandScrim, BrandSigns, BrandVIP, EdgeLight, FloodLight, Screen, WorkLight
+[StageVerse] floor: turf-protection panels on the sub-floor
+[StageVerse] SM_Prod_FloorChairs: 868,200 triangles placed (floor frame)
+[StageVerse] SM_Prod_Barricade: 19,968 triangles placed (floor frame)
+[StageVerse] SM_Prod_FOH: 25,810 triangles placed (floor frame)
+[StageVerse] SM_Prod_CamRiser: 372 triangles placed (floor frame)
+[StageVerse] SM_Prod_VIP: 22,510 triangles placed (floor frame)
+[StageVerse] SM_Prod_ADA: 384 triangles placed (floor frame)
+[StageVerse] SM_Prod_KillDrape: 80,815 triangles placed (venue frame)
+[StageVerse] floor built: 7,235 floor chairs, 4,470 GA, 43,460 killed seats draped; show capacity 96,647.
+[StageVerse] SM_Prod_Steel: 239,288 triangles placed
+[StageVerse] SM_Prod_PA: 9,696 triangles placed
+[StageVerse] SM_Prod_Deck: 23,300 triangles placed
+[StageVerse] hid 13 greybox LED / truss boxes; 1,145 seats are out where the steel stands
+[StageVerse] steel built: LED backbones and rakers, IMAG towers, PA wings and hangs, delay towers, deck skirts.
+[StageVerse] SM_Prod_ExtGates: 73,596 triangles placed
+[StageVerse] SM_Prod_ExtVendors: 43,870 triangles placed
+[StageVerse] SM_Prod_ExtTrucks: 15,662 triangles placed
+[StageVerse] exterior: 3 parts on the plaza, 17 floodlights
+[StageVerse] exterior built: entry gates A to F, merch and food rows, the tour's truck compound, 17 floodlights.
+[StageVerse] SM_Prod_RibbonLED: 2,252 triangles of LED (Ribbon)
+[StageVerse] SM_Prod_SkyBoardLED: 2,710 triangles of LED (SkyBoard)
+[StageVerse] SM_Prod_StageLED: 260 triangles of LED (Stage)
+[StageVerse] SM_Prod_VIPScreenLED: 8 triangles of LED (Vip)
+[StageVerse] band risers and DJ booth: 4 LED faces now play the show visuals with the wall
+[StageVerse] SM_Prod_RibbonFrame: cabinet frames round the screens (8,400 triangles)
+[StageVerse] SM_Prod_SkyBoardFrame: cabinet frames round the screens (4,512 triangles)
+[StageVerse] LED screens renewed: ribbon boards, sky board, stage screens and their cabinet frames.
+[StageVerse] IMAG camera: switched off (--imag video): the screens play the show's video, not a live picture
 [StageVerse] ===== walkable: make_walkable.py =====
 [StageVerse] seat SM_Prod_StadiumSeat: box left as it is (not the shape of our seat)
-[StageVerse] collision: 483 solid parts (167 meshes), 127,171 seats with a box each, 160 non-solid (beams, fog, crowd, roof)
+[StageVerse] collision: 487 solid parts (171 meshes), 127,171 seats with a box each, 154 non-solid (beams, fog, crowd, roof)
 [StageVerse] guards: 976 m of invisible wall along open edges and 102 m2 of solid floor under finishes that had none
 [StageVerse] bowl: 128,316 seat treads, 9,784 aisle rows with 8,020 extra steps (17,804 solid blocks), 1,626 flight blocks
 [StageVerse] bowl exits: aisle breaks over 1.5 m 17, front entries built 9, front entries level 10, front entries none 212, front rail blocks 3084, top exits built 61, top exits level 147, top exits none 99
@@ -72,7 +118,7 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse] walkable: press Play to walk the building (the editor camera itself always flies through walls)
 [StageVerse] ===== look: build_look.py =====
 [StageVerse] M_Prod_Surface: detail with bump
-[StageVerse] surface detail: 80 finishes (10 brushed, 1 carpet, 4 concrete, 8 fabric, 2 leather, 4 marble, 8 plaster, 29 plastic, 8 polished, 3 tile, 3 wood)
+[StageVerse] surface detail: 83 finishes (10 brushed, 2 carpet, 4 concrete, 8 fabric, 3 leather, 4 marble, 8 plaster, 29 plastic, 9 polished, 3 tile, 3 wood)
 [StageVerse] left plain: 25 (MI_CCHedge, MI_CCSoil, MI_CarBadge, MI_CarBrakeDisc, MI_CarBronze, MI_CarCaliper, MI_CarCarbon, MI_CarGold, MI_CarIntake, MI_CarInterior, MI_CarLeather, MI_CarPaint, ...)
 [StageVerse] shell: 33 surfaces of the stadium itself given 14 finishes
 [StageVerse] lens: 9 of 9 settings on SV_LookPost (contact shading, reflections, grain, fringe, contrast)
@@ -86,8 +132,8 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse]   quality levels: not saved yet (the editor is on its defaults)
 [StageVerse] look pass done: press Play
 [StageVerse] ===== venue build report =====
-[StageVerse] done    suites (85 s)
-[StageVerse]   suites: screens: the TVs show the show's camera feed (the show playing on stage)
+[StageVerse] done    suites (48 s)
+[StageVerse]   suites: screens: no show video yet (build_show.py --led-reels makes it): the TVs keep their plain glow
 [StageVerse]   suites: bowl: facade cut, lined up with the original within 0 cm
 [StageVerse]   suites: SM_Suite_Shell_L4: 94,566 triangles, 211 x 234 m
 [StageVerse]   suites: SM_Suite_Shell_L5: 94,566 triangles, 211 x 234 m
@@ -95,7 +141,7 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse]   suites: lights: 188 warm ceiling lights, one per suite
 [StageVerse]   suites: player start: suite P4E-35 (Prime, view 91.8), at the glass, facing the stage
 [StageVerse]   suites: suites built: 188 Patio suites on Levels 4 and 5 (48 Sideline, 64 Prime, 76 Corner), 4,028 guests. Press Play: you start in a suite.
-[StageVerse] done    obsidian (53 s)
+[StageVerse] done    obsidian (39 s)
 [StageVerse]   obsidian: rebuilding: 53 old Obsidian actors removed
 [StageVerse]   obsidian: car: captured V8 finish (paint, glass, rims, lamps) from 3 textures
 [StageVerse]   obsidian: car: body, glass and cabin, 6 finishes ['CarCapture', 'CarGlass', 'V8_Bronze', 'V8_Interior', 'V8_Leather', 'V8_Screen']
@@ -106,16 +152,18 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse]   obsidian: branding: 5 parts: 2,977 m of ribbon boards, the centre-board ring, the roof, 6 plaza monuments, 33 concourse banners
 [StageVerse]   obsidian: player start: on the concourse, facing the Obsidian Showroom, Level 6 East
 [StageVerse]   obsidian: Obsidian built: press Play
-[StageVerse] done    concourse (50 s)
+[StageVerse] done    concourse (42 s)
 [StageVerse]   concourse: rebuilding: 606 old concourse actors removed
 [StageVerse]   concourse: materials: 55 (8 textures)
 [StageVerse]   concourse: fit-out: 36 meshes, 313 placed: 14 concession stands, 4 bars, 4 restrooms, 29 carts, 28 wayfinding signs, 33 poster totems
 [StageVerse]   concourse: lights: 286 point lights, no shadows
-[StageVerse]   concourse: people: 652 fans on the concourses, from 22 of the crowd's people (they move with the crowd)
+[StageVerse]   concourse: people: 652 fans on the concourses, from 20 of the crowd's people (they move with the crowd)
 [StageVerse]   concourse: concourse built: press Play
-[StageVerse] done    circulation (28 s)
+[StageVerse] done    circulation (22 s)
 [StageVerse]   circulation: SM_Circ_Towers: 17,460 triangles, 148 x 255 m, solid
-[StageVerse]   circulation: SM_Circ_Backstage: 107,230 triangles, 32 x 57 m, solid
+[StageVerse]   circulation: texture T_Circ_CaseStencil: the import of T_Prod_BrandCase.png made no asset (845,404 bytes on disk)
+[StageVerse]   circulation: road cases: stencil taken from the show floor's copy of the sheet
+[StageVerse]   circulation: SM_Circ_Backstage: 107,342 triangles, 32 x 57 m, solid
 [StageVerse]   circulation: SM_Stadium_Main_Glass2: cut copy in place (8 faces opened), original hidden
 [StageVerse]   circulation: SM_Stadium_Main_BowlFrame: cut copy in place (8 faces opened), original hidden
 [StageVerse]   circulation: SM_Stadium_Main_InteriorGlass: cut copy in place (38 faces opened), original hidden
@@ -124,9 +172,39 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse]   circulation: backstage: 5 rooms under the stand behind the stage; the artist starts in the dressing room (SV_Artist_Start) and walks 45 m to the stage's center mark
 [StageVerse]   circulation: elevators: 2 (W2-EL, E2-EL), each calling at 6 levels (Lower Bowl & Floor, 200 Level, Suite Level 4, Suite Level 5, Main Concourse, 300 Level); a round trip takes 83 s, doors stand open 4 s at each level
 [StageVerse]   circulation: circulation built: 6 stair towers (200 concourse, suite levels 4 and 5, main concourse, 300 level), 2 of them down to the lower bowl by tunnel; 2 elevators; 214 signs; backstage and the way to the stage; 3 venue parts opened for their doors. Now run make_walkable.py.
-[StageVerse] done    walkable (59 s)
+[StageVerse] done    production (64 s)
+[StageVerse]   production: special finishes: BrandBanner, BrandCase, BrandScrim, BrandSigns, BrandVIP, EdgeLight, FloodLight, Screen, WorkLight
+[StageVerse]   production: floor: turf-protection panels on the sub-floor
+[StageVerse]   production: SM_Prod_FloorChairs: 868,200 triangles placed (floor frame)
+[StageVerse]   production: SM_Prod_Barricade: 19,968 triangles placed (floor frame)
+[StageVerse]   production: SM_Prod_FOH: 25,810 triangles placed (floor frame)
+[StageVerse]   production: SM_Prod_CamRiser: 372 triangles placed (floor frame)
+[StageVerse]   production: SM_Prod_VIP: 22,510 triangles placed (floor frame)
+[StageVerse]   production: SM_Prod_ADA: 384 triangles placed (floor frame)
+[StageVerse]   production: SM_Prod_KillDrape: 80,815 triangles placed (venue frame)
+[StageVerse]   production: floor built: 7,235 floor chairs, 4,470 GA, 43,460 killed seats draped; show capacity 96,647.
+[StageVerse]   production: SM_Prod_Steel: 239,288 triangles placed
+[StageVerse]   production: SM_Prod_PA: 9,696 triangles placed
+[StageVerse]   production: SM_Prod_Deck: 23,300 triangles placed
+[StageVerse]   production: hid 13 greybox LED / truss boxes; 1,145 seats are out where the steel stands
+[StageVerse]   production: steel built: LED backbones and rakers, IMAG towers, PA wings and hangs, delay towers, deck skirts.
+[StageVerse]   production: SM_Prod_ExtGates: 73,596 triangles placed
+[StageVerse]   production: SM_Prod_ExtVendors: 43,870 triangles placed
+[StageVerse]   production: SM_Prod_ExtTrucks: 15,662 triangles placed
+[StageVerse]   production: exterior: 3 parts on the plaza, 17 floodlights
+[StageVerse]   production: exterior built: entry gates A to F, merch and food rows, the tour's truck compound, 17 floodlights.
+[StageVerse]   production: SM_Prod_RibbonLED: 2,252 triangles of LED (Ribbon)
+[StageVerse]   production: SM_Prod_SkyBoardLED: 2,710 triangles of LED (SkyBoard)
+[StageVerse]   production: SM_Prod_StageLED: 260 triangles of LED (Stage)
+[StageVerse]   production: SM_Prod_VIPScreenLED: 8 triangles of LED (Vip)
+[StageVerse]   production: band risers and DJ booth: 4 LED faces now play the show visuals with the wall
+[StageVerse]   production: SM_Prod_RibbonFrame: cabinet frames round the screens (8,400 triangles)
+[StageVerse]   production: SM_Prod_SkyBoardFrame: cabinet frames round the screens (4,512 triangles)
+[StageVerse]   production: LED screens renewed: ribbon boards, sky board, stage screens and their cabinet frames.
+[StageVerse]   production: IMAG camera: switched off (--imag video): the screens play the show's video, not a live picture
+[StageVerse] done    walkable (47 s)
 [StageVerse]   walkable: seat SM_Prod_StadiumSeat: box left as it is (not the shape of our seat)
-[StageVerse]   walkable: collision: 483 solid parts (167 meshes), 127,171 seats with a box each, 160 non-solid (beams, fog, crowd, roof)
+[StageVerse]   walkable: collision: 487 solid parts (171 meshes), 127,171 seats with a box each, 154 non-solid (beams, fog, crowd, roof)
 [StageVerse]   walkable: guards: 976 m of invisible wall along open edges and 102 m2 of solid floor under finishes that had none
 [StageVerse]   walkable: bowl: 128,316 seat treads, 9,784 aisle rows with 8,020 extra steps (17,804 solid blocks), 1,626 flight blocks
 [StageVerse]   walkable: bowl exits: aisle breaks over 1.5 m 17, front entries built 9, front entries level 10, front entries none 212, front rail blocks 3084, top exits built 61, top exits level 147, top exits none 99
@@ -142,7 +220,7 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse]   walkable: walkable: press Play to walk the building (the editor camera itself always flies through walls)
 [StageVerse] done    look (4 s)
 [StageVerse]   look: M_Prod_Surface: detail with bump
-[StageVerse]   look: surface detail: 80 finishes (10 brushed, 1 carpet, 4 concrete, 8 fabric, 2 leather, 4 marble, 8 plaster, 29 plastic, 8 polished, 3 tile, 3 wood)
+[StageVerse]   look: surface detail: 83 finishes (10 brushed, 2 carpet, 4 concrete, 8 fabric, 3 leather, 4 marble, 8 plaster, 29 plastic, 9 polished, 3 tile, 3 wood)
 [StageVerse]   look: left plain: 25 (MI_CCHedge, MI_CCSoil, MI_CarBadge, MI_CarBrakeDisc, MI_CarBronze, MI_CarCaliper, MI_CarCarbon, MI_CarGold, MI_CarIntake, MI_CarInterior, MI_CarLeather, MI_CarPaint, ...)
 [StageVerse]   look: shell: 33 surfaces of the stadium itself given 14 finishes
 [StageVerse]   look: lens: 9 of 9 settings on SV_LookPost (contact shading, reflections, grain, fringe, contrast)
@@ -156,17 +234,8 @@ ccf45626862c81fdf29e003d5f95140f115dd3af
 [StageVerse]   look:   quality levels: not saved yet (the editor is on its defaults)
 [StageVerse]   look: look pass done: press Play
 [StageVerse] warning in obsidian: car: clear coat is not reachable from Python here; using a single gloss layer
-[StageVerse] warning in circulation: towers: no finish for GlassClear: run build_suites.py first, then this again
-[StageVerse] venue built: 6 step(s), 2 warning(s). Press Play.
+[StageVerse] venue built: 7 step(s), 1 warning(s). Press Play.
 
 == python3 unreal/Scripts/edit_mode.py --mode status
 [StageVerse] edit mode: full  (/Users/thirtydarkzero/Documents/Unreal Projects/MyProject2/Config/DefaultEngine.ini)
 (exit 0)
-
-== DefaultEngine.ini maps
-GameDefaultMap=/Game/VProdProject/Maps/Ndisplay.Ndisplay
-EditorStartupMap=/Game/VProdProject/Maps/Main.Main
-
-== .umap files under MyProject2/Content changed in the last 3 days
-Content/Venues/Stadium_Main/Stadium_Main_Blockout.umap  59.7 MB  2026-12-07 14:34:17
-Content/CitySampleCrowd/Maps/CitySampleCrowd_LVL.umap  11.8 MB  2026-12-06 17:48:59
