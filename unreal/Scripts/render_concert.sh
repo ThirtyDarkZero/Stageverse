@@ -3,6 +3,8 @@
 #
 #   unreal/Scripts/render_concert.sh final all            # THE WHOLE SHOW, one command, one MP4 (runs for days)
 #   RES=3840x2160 unreal/Scripts/render_concert.sh final all   # the same in 4K (about 4x the time and disk)
+#   SAMPLES=1 unreal/Scripts/render_concert.sh final all       # 1080p, one sample a frame: about 1/30 of the 4K time
+#                                     (on the 2013 Mac Pro: 4K at 8 samples measured ~76 days, this ~3 days)
 #   unreal/Scripts/render_concert.sh preview 1060-1130    # a minute of it at 720p (Rob's walk-on), to check
 #   unreal/Scripts/render_concert.sh final 1100-1360      # one song at 1080p
 #
@@ -21,7 +23,7 @@
 set -euo pipefail
 export CONCERT="${CONCERT:-content/show/obsidian_live.setlist.json}"
 export CUT="${CUT:-content/video/obsidian_live.cut.json}"
-export NAME="${NAME:-ObsidianLive${RES:+_$RES}}"
+export NAME="${NAME:-ObsidianLive${RES:+_$RES}${SAMPLES:+_s$SAMPLES}}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 QUALITY="${1:-preview}"

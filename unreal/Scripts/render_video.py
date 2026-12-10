@@ -36,6 +36,8 @@ def args():
     ap.add_argument("--name", default="PreshowDJ")
     ap.add_argument("--quality", choices=("preview", "final"), default="preview")
     ap.add_argument("--seconds", help="a part only, e.g. 0-60")
+    ap.add_argument("--samples", type=int, help="temporal samples per frame for final (default 8; 1 = 8x faster, "
+                    "motion blur from the post-process instead)")
     ap.add_argument("--res", help="final resolution, e.g. 3840x2160 for 4K (default: the cut's, 1920x1080)")
     ap.add_argument("--no-quit", action="store_true")
     return ap.parse_known_args(argv)[0]
@@ -79,7 +81,7 @@ def main():
     cfg.find_or_add_setting_by_class(unreal.MoviePipelineImageSequenceOutput_JPG)
     aa = cfg.find_or_add_setting_by_class(unreal.MoviePipelineAntiAliasingSetting)
     aa.spatial_sample_count = 1
-    aa.temporal_sample_count = 8 if final else 1
+    aa.temporal_sample_count = (a.samples or 8) if final else 1
     aa.override_anti_aliasing = True
     aa.anti_aliasing_method = unreal.AntiAliasingMethod.AAM_TEMPORAL_AA
     aa.engine_warm_up_count = 32
