@@ -111,8 +111,83 @@ def fcurves(act):
     return list(act.fcurves)
 
 
-def retarget(rig: Rig, src_path, trim=None, in_place=True) -> Clip:
-    """src_path: an FBX path, or an animated armature object already in the scene (e.g. from pipeline/mocap)."""
+def mic_frame(rig: Rig, side="r"):
+    """(grille point and mic axis in the hand bone's rest frame, mouth point in the head bone's rest frame), all
+    armature space, for a mic held as pipeline/band/hyper_mic.hold puts it: axis pinky -> index knuckle, grille
+    about 11 cm past the grip, the grip a little into the palm."""
+    ix = {n: i for i, n in enumerate(rig.names)}
+    need = [f"hand_{side}", "head", "foot_l", "ball_l"] + [f"{f}_01_{side}" for f in ("index", "middle", "ring", "pinky")]
+    if any(n not in ix for n in need):
+        return None
+    pw = rig.arm.matrix_world
+    W = lambda n: pw @ rig.rest[ix[n]].translation  # noqa: E731
+    kn = [W(f"{f}_01_{side}") for f in ("index", "middle", "ring", "pinky")]
+    km = sum(kn, Vector()) / 4
+    hand = W(f"hand_{side}")
+    across = (kn[0] - kn[3]).normalized()
+    centre = km + (hand - km) * 0.25
+    grille = centre + across * 0.11
+    fwd = W("ball_l") - W("foot_l")
+    fwd.z = 0
+    fwd.normalize()
+    mouth = W("head") + fwd * 0.10 + Vector((0, 0, 0.035))
+    inv = pw.inverted()
+    Hi = rig.rest[ix[f"hand_{side}"]].inverted()
+    Ki = rig.rest[ix["head"]].inverted()
+    return {"hand": ix[f"hand_{side}"], "head": ix["head"], "centre": Hi @ (inv @ centre),
+            "grille": Hi @ (inv @ grille), "mouth": Ki @ (inv @ mouth)}
+
+
+def aim_mic(rig: Rig, quat, hands, parents, heads, mf, fps, near=0.32, full=0.14, max_deg=75.0):
+    """When the mic comes up to his face (grille within `near` m of the mouth), turn the hand about the grip so the
+    grille points into the mouth, fully by `full` m. GEM-X reads the wrist's roll poorly: Rob's own video shows a
+    fist under the mouth with the mic rising out of it into his lips; the retarget had it sticking out sideways
+    past his cheek (Rob, 2026-12-09: "hes also holding the mic wrong"). The weight is smoothed over time."""
+    pw = rig.arm.matrix_world
+    w3 = pw.to_3x3().normalized()
+    w3i = w3.inverted()
+    F = len(hands)
+    wts, deltas = np.zeros(F), [None] * F
+    for f in range(F):
+        H, K = hands[f], heads[f]
+        c, g, m = pw @ (H @ mf["centre"]), pw @ (H @ mf["grille"]), pw @ (K @ mf["mouth"])
+        d = (g - m).length
+        t = min(1.0, max(0.0, (near - d) / (near - full)))
+        wts[f] = t * t * (3 - 2 * t)
+        q = (g - c).rotation_difference(m - c)
+        if math.degrees(q.angle) > max_deg:
+            q = Quaternion(q.axis, math.radians(max_deg))
+        deltas[f] = q
+    r = max(1, int(round(0.08 * fps)))
+    k = np.exp(-0.5 * (np.arange(-2 * r, 2 * r + 1) / r) ** 2)
+    k /= k.sum()
+    wts = np.convolve(np.pad(wts, 2 * r, mode="edge"), k, mode="valid")
+    hi = mf["hand"]
+    n = 0
+    for f in range(F):
+        if wts[f] < 1e-3:
+            continue
+        H = hands[f]
+        c_arm = H @ mf["centre"]
+        dq = Quaternion().slerp(deltas[f], float(wts[f]))
+        Rw = dq.to_matrix()
+        Ra = (w3i @ Rw @ w3).to_4x4()
+        T = Matrix.Translation(c_arm) @ Ra @ Matrix.Translation(-c_arm)
+        Hn = T @ H
+        basis = parents[f].inverted() @ Hn
+        q = basis.to_quaternion()
+        if np.dot(q[:], quat[f, hi]) < 0:
+            q = -q
+        quat[f, hi] = (q.w, q.x, q.y, q.z)
+        n += 1
+    return n
+
+
+def retarget(rig: Rig, src_path, trim=None, in_place=True, planted=False, mic=None) -> Clip:
+    """src_path: an FBX path, or an animated armature object already in the scene (e.g. from pipeline/mocap).
+    planted: the performer's feet never leave the floor (Rob's own captures): every frame the lower foot (ankle or
+    ball, against its rest height) is set on the floor, so different proportions can never lift him off it.
+    mic: "r" or "l", the hand holding a mic (hyper_mic): it is aimed into the mouth when he sings (aim_mic)."""
     new = import_fbx(src_path) if isinstance(src_path, (str, Path)) else [src_path]
     sarm = next(o for o in new if o.type == "ARMATURE")
     for o in new:
@@ -182,6 +257,8 @@ def retarget(rig: Rig, src_path, trim=None, in_place=True) -> Clip:
     t_foot0 = thead("foot_l").z
     t_hips0 = thead("pelvis")
     Rinv = rig.world3.inverted()
+    t_rest_z = {n: thead(n).z for n in ("foot_l", "ball_l", "foot_r", "ball_r") if n in tidx}
+    planted = planted and len(t_rest_z) == 4
 
     F = f1 - f0 + 1
     B = len(rig.names)
@@ -189,6 +266,8 @@ def retarget(rig: Rig, src_path, trim=None, in_place=True) -> Clip:
     loc = np.zeros((F, 3))
     hips_w = np.zeros((F, 3))
     order = list(range(B))  # bones are stored parents-first by Blender
+    mf = mic_frame(rig, mic) if mic else None
+    mic_hands, mic_parents, mic_heads = [], [], []
     spb = sarm.pose.bones
     for fi, f in enumerate(range(f0, f1 + 1)):
         scn.frame_set(f)
@@ -214,12 +293,23 @@ def retarget(rig: Rig, src_path, trim=None, in_place=True) -> Clip:
             basis = (parent_pose @ rig.rel[i]).inverted() @ m
             q = basis.to_quaternion()
             quat[fi, i] = (q.w, q.x, q.y, q.z)
+        if mf:
+            hi, hp_ = mf["hand"], rig.parent[mf["hand"]]
+            mic_hands.append(pose[hi].copy())
+            mic_parents.append(pose[hp_] @ rig.rel[hi])
+            mic_heads.append(pose[mf["head"]].copy())
         # feet: her lower ankle at the same height above her rest ankle as the source's (scaled), so she neither
         # floats nor sinks when her proportions bend the legs differently
         pw = rig.arm.matrix_world
         t_ank = min((pw @ pose[tidx[n]].translation).z for n in ("foot_l", "foot_r"))
         t_pel = (pw @ pose[tidx["pelvis"]].translation).z
         hips_w[fi, 2] = (t_foot0 + k * (s_ank - s_foot0)) - t_ank + t_pel  # FK above ran with the pelvis at rest
+        if planted:
+            t_low = min(min((pw @ pose[tidx[n]].translation).z - t_rest_z[n] for n in pair)
+                        for pair in (("foot_l", "ball_l"), ("foot_r", "ball_r")))
+            hips_w[fi, 2] = t_pel - t_low
+    if mf:
+        print(f"mic: aimed into the mouth on {aim_mic(rig, quat, mic_hands, mic_parents, mic_heads, mf, fps)} frames")
     # hemisphere-continuous quaternions
     for i in range(B):
         for fi in range(1, F):

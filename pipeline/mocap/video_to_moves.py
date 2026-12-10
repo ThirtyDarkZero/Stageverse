@@ -129,6 +129,8 @@ def main() -> None:
             cmd += ["--trim", "1", str(int(round(a.keep * 30)) + 1)]  # GEM-X output is 30 fps
         if a.grip and prefix == main_prefix:
             cmd += ["--grip", a.grip]
+        if a.artist:  # an artist's own performance: feet on the floor, body stood up straight (soma_source)
+            cmd += ["--planted"]
         run(cmd + (["--keep-travel"] if a.keep_travel else []))
         c = np.load(cache)
         F, fps = len(c["quat"]), float(c["fps"])

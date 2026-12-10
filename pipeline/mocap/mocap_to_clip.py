@@ -7,6 +7,7 @@ Unreal animation FBX plus the npz cache that make_routines / preview_routine rea
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -31,6 +32,7 @@ def main() -> None:
     ap.add_argument("--grip", type=Path, help="grip.json from the avatar build (e.g. Rob's hand on his mic)")
     ap.add_argument("--loop", type=int, metavar="N", help="walk/run cycles: blend the last N frames into the first "
                     "pose so the clip loops without a pop")
+    ap.add_argument("--planted", action="store_true", help="feet stay on the floor every frame (Rob's performances)")
     ap.add_argument("--src-fbx", type=Path, help="also write the raw SOMA skeleton animation (debugging)")
     a = ap.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -41,7 +43,8 @@ def main() -> None:
             o.select_set(o is src)
         bpy.ops.export_scene.fbx(filepath=str(a.src_fbx), use_selection=True, object_types={"ARMATURE"},
                                  add_leaf_bones=False, bake_anim=True)
-    clip = rr.retarget(rig, src, a.trim, not a.keep_travel)
+    clip = rr.retarget(rig, src, a.trim, not a.keep_travel, planted=a.planted,
+                       mic=(json.loads(a.grip.read_text()).get("side", "r") if a.grip and a.grip.exists() else None))
     if a.loop:
         import numpy as np
         q, n = clip.quat, min(a.loop, len(clip.quat) - 1)
@@ -60,7 +63,7 @@ def main() -> None:
     if a.out:
         grip = None
         if a.grip and a.grip.exists():
-            import json
+
             grip = {b: tuple(q) for b, q in json.loads(a.grip.read_text())["quats"].items()}
         rr.write_fbx(rig, clip, a.out, a.out.stem, grip=grip)
         print(f"FBX -> {a.out}")

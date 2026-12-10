@@ -58,7 +58,7 @@ def main():
             if clip in clips and (out / f"{clip}.fbx").exists() and not a.force:
                 continue
             subprocess.run([a.blender_python, str(REPO / "pipeline/mocap/mocap_to_clip.py"), "--npz", str(npz),
-                            "--rig", str(rig), "--out", str(out / f"{clip}.fbx"), "--cache", f"/tmp/{clip}.npz"],
+                            "--rig", str(rig), "--out", str(out / f"{clip}.fbx"), "--cache", f"/tmp/{clip}.npz", "--planted"],
                            check=True, stdout=subprocess.DEVNULL)
             src = main_clips.get(f"A_{art['id']}_{t}", {})
             clips[clip] = {**{k: v for k, v in src.items() if k != "source"},

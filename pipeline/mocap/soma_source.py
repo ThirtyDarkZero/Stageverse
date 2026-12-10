@@ -6,6 +6,7 @@ its rest (so bone roll does not matter) and the SOMA joint position.
 """
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import bpy  # type: ignore
@@ -53,11 +54,76 @@ def face_audience(world: np.ndarray, names: list) -> np.ndarray:
     return out
 
 
+def _rolling_median(x: np.ndarray, n: int) -> np.ndarray:
+    """Median over a centred window of n frames, per column (edges use the frames there are)."""
+    h = n // 2
+    return np.stack([np.median(x[max(0, i - h):i + h + 1], 0) for i in range(len(x))])
+
+
+def _gauss(x: np.ndarray, sigma: float) -> np.ndarray:
+    if sigma <= 0:
+        return x
+    r = int(3 * sigma)
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+    k /= k.sum()
+    pad = np.pad(x, [(r, r)] + [(0, 0)] * (x.ndim - 1), mode="edge")
+    return np.stack([np.tensordot(k, pad[i:i + 2 * r + 1], axes=(0, 0)) for i in range(len(x))])
+
+
+def level_and_ground(world: np.ndarray, rest: np.ndarray, names: list, fps: float,
+                     window_s: float = 2.5, max_deg: float = 15.0, sigma: float = 1.5) -> np.ndarray:
+    """Stand the capture up straight and put the feet on the floor (SOMA Y-up).
+
+    GEM-X guesses gravity and the floor from one fixed phone camera, and on Rob's garage videos it guessed both
+    wrong, differently in every take: whole bodies tipped 5 to 12 degrees toward the camera (legs and all, when only
+    his upper body leans and his legs sit in a squat) and feet 7 to 60 cm off the floor. Rob, 2026-12-09: "my whole
+    body is not leaning forward my upper body is my lower body is in a squat stance ... im levitating off of the
+    ground but my feet are actually planted solid".
+    - level: over a rolling window the hips sit over the feet (a planted stance is balanced), so the slow part of
+      the mid-ankle -> mid-hip line's tilt is camera error: it is turned back to vertical about the feet (at most
+      max_deg). Quick leans and lunges inside the window are his and stay.
+    - ground: every frame, the lowest point of either foot (ankle, ball or toe, less its height in the standing
+      rest pose) goes to the floor, lightly smoothed. His feet are planted in these performances."""
+    ix = {n: i for i, n in enumerate(names)}
+    feet = [ix[n] for n in names if n.endswith(("Foot", "ToeBase", "ToeEnd")) and not n.startswith("Root")]
+    if not feet or "LeftLeg" not in ix:
+        return world
+    out = world.copy()
+    F = len(world)
+    P = world[:, :, :3, 3]
+    ank = (P[:, ix["LeftFoot"]] + P[:, ix["RightFoot"]]) / 2
+    hip = (P[:, ix["LeftLeg"]] + P[:, ix["RightLeg"]]) / 2
+    v = _rolling_median(hip - ank, max(3, int(window_s * fps)))
+    up = np.array([0.0, 1.0, 0.0])
+    lim = math.radians(max_deg)
+    for f in range(F):
+        a = v[f] / max(np.linalg.norm(v[f]), 1e-9)
+        axis = np.cross(a, up)
+        sn = np.linalg.norm(axis)
+        ang = math.atan2(sn, float(a @ up))
+        if sn < 1e-9 or ang < 1e-4:
+            continue
+        ang = min(ang, lim)
+        k = axis / sn
+        K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+        R = np.eye(3) + math.sin(ang) * K + (1 - math.cos(ang)) * K @ K
+        piv = ank[f]
+        out[f, :, :3, :3] = np.einsum("ij,kjl->kil", R, world[f, :, :3, :3])
+        out[f, :, :3, 3] = (world[f, :, :3, 3] - piv) @ R.T + piv
+    rest_h = rest[:, 1, 3]
+    floor0 = min(rest_h[j] for j in feet)
+    lift = np.array([rest_h[j] - floor0 for j in feet])
+    low = (out[:, feet, 1, 3] - lift[None, :]).min(1)
+    out[:, :, 1, 3] -= _gauss(low, sigma * fps / 30.0)[:, None]
+    return out
+
+
 def build(npz: Path, name="SOMA_src"):
     """Create the animated armature in the current scene; returns the armature object."""
     names, parents, fps, world, rest = load(npz)
     F, J = world.shape[:2]
     world = face_audience(world, names)
+    world = level_and_ground(world, rest, names, fps)
     keep = [j for j in range(J) if names[j] != "Root"]
     bname = {j: RENAME.get(names[j], "soma_" + names[j]) for j in keep}
     children = {j: [k for k in keep if parents[k] == j and k != j] for j in keep}
