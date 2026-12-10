@@ -28,6 +28,7 @@ import argparse
 import bisect
 import json
 import math
+import re
 import random
 from pathlib import Path
 
@@ -188,6 +189,38 @@ def main():
                 for lg in legs:
                     tr.add(off + lg["startMs"], pt(lg["from"]))
                     tr.add(off + lg["endMs"], pt(lg["to"]))
+        # the B-stage lift: he rides it while he stands on it (build_show.py keys him the same way), so the cameras
+        # aim at him 4 m up, not at the deck under him
+        lifts = {e["id"]: e for e in kit["elements"] if e["kind"] == "lift"}
+        ev = []
+        for i in mine:
+            for sec in songs[i]["plan"]["sections"]:
+                for c in sec.get("cues", []):
+                    m_ = re.match(r"lift (\S+) (up|down)(?: ([\d.]+) ?m)?", c)
+                    if m_ and m_.group(1) in lifts:
+                        lf = lifts[m_.group(1)]
+                        h = float(m_.group(3) or (lf.get("travel_m") or [0, 2])[-1])
+                        ev.append((songs[i]["offsetMs"] + sec["startMs"], m_.group(1), h if m_.group(2) == "up" else 0.0))
+        if ev:
+            lk = {lid: [(0, 0.0)] for lid in lifts}
+            for ms, lid, h in sorted(ev):
+                lk[lid] += [(ms, lk[lid][-1][1]), (ms + 4000, h)]
+            def lift_h(lid, ms):
+                ks = lk[lid]
+                for (t0_, h0), (t1_, h1) in zip(ks, ks[1:]):
+                    if t0_ <= ms < t1_:
+                        return h0 + (h1 - h0) * (ms - t0_) / max(t1_ - t0_, 1)
+                return ks[-1][1]
+            times = sorted({t_ for t_, _ in tr.k} | {t_ for ks in lk.values() for t_, _ in ks})
+            base = Track()
+            base.k = list(tr.k)
+            tr = Track()
+            for t_ in times:
+                q = base.at(t_)
+                for lid, lf in lifts.items():
+                    if math.hypot(q[0] - lf["x"], q[1] - lf["y"]) <= lf["r"]:
+                        q[2] += lift_h(lid, t_)
+                tr.add(t_, q)
         last = songs[mine[-1]]
         walk_out = None
         if mine[-1] < len(songs) - 1:

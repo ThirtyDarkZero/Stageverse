@@ -937,11 +937,27 @@ def main():
         base, s3 = la.get_actor_location(), la.get_actor_scale3d()
         _, ext = la.get_actor_bounds(False)
         h_cm = max(2 * ext.z, 1.0)
-        lb = seq.add_possessable(la)
-        lt = lb.add_track(unreal.MovieScene3DTransformTrack)
-        ls = lt.add_section()
-        ls.set_range(0, end_frame)
-        lc = ls.get_all_channels()
+        # one binding for the lift in the whole concert: a second act's pass adds its keys to the first act's track.
+        # Two bindings each with their own transform track fought, and the first act's (lift down) won, so Rob
+        # floated 4 m over a lift that never rose (Black Eden, 2026-12-10 preview frames)
+        lc = None
+        try:
+            for bd in seq.get_bindings():
+                if str(bd.get_display_name()) == la.get_actor_label():
+                    trs = bd.find_tracks_by_type(unreal.MovieScene3DTransformTrack)
+                    if trs and trs[0].get_sections():
+                        lc = trs[0].get_sections()[0].get_all_channels()
+                        trs[0].get_sections()[0].set_range(0, end_frame)
+                        log(f"lift {lid}: adding to the earlier act's lift track")
+                        break
+        except Exception as e:
+            log(f"lift {lid}: could not look for an earlier lift track ({e})")
+        if lc is None:
+            lb = seq.add_possessable(la)
+            lt = lb.add_track(unreal.MovieScene3DTransformTrack)
+            ls = lt.add_section()
+            ls.set_range(0, end_frame)
+            lc = ls.get_all_channels()
         add_key(lc[0], 0, base.x)
         add_key(lc[1], 0, base.y)
         r = la.get_actor_rotation()
@@ -1006,7 +1022,13 @@ def main():
     dlabel = f"SV_Dancer_{a.act}_" if a.act else "SV_Dancer_"
     for x in acts:
         lb = x.get_actor_label()
-        if (lb.startswith(dlabel) if a.act else lb.startswith("SV_Dancer_")) or (isinstance(x, unreal.LevelSequenceActor) and lb.startswith("SV_Show_")):
+        # an act's pass clears its own dancers; the first pass of a concert (no --append) and every standalone build
+        # clear every dancer, and old standalone-build dancers (SV_Dancer_NN, no act) always go: left in the level
+        # with no sequence driving them they stood on the stage in their bind pose, arms out, through the whole
+        # concert (the "warped characters" in the 2026-12-10 preview frames)
+        stale = re.match(r"SV_Dancer_\d+$", lb) is not None
+        mine = lb.startswith(dlabel) if (a.act and getattr(a, "append", False)) else lb.startswith("SV_Dancer_")
+        if stale or mine or (isinstance(x, unreal.LevelSequenceActor) and lb.startswith("SV_Show_")):
             sub.destroy_actor(x)
     n = 0 if a.no_dancers else min(MAX_DANCERS, max([(s.get("dancers") or {}).get("count", 0) for p, _ in songs
                                                      if not (p.get("changeover") or p.get("offstage")) for s in p["sections"]] + [0]))
@@ -1224,8 +1246,43 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
     anim = [[] for _ in range(n)]  # (ms0, ms1, clip, rate, offset_ms)
     cur = [None] * n               # (x, y, yaw) in kit metres, None when offstage
     busy = [0.0] * n               # a long crossing can run past its section; the next one starts after it
+    last_walk = [walk] * n         # each dancer's own walk clip, for walking off after the act's last song
+
+    def send_off(t0, i):
+        """Walk dancer i off to the nearer wing from wherever they stand, then hide them. Without this a dancer
+        still on stage when the act's set ends stood there in her bind pose (arms out) through the DJ changeover
+        and the next act's set (Rob 2026-12-09: "warped characters"; seen in the 2026-12-10 preview frames)."""
+        src = cur[i]
+        tgt = (*way_off(src, i), a.yaw)
+        pts = route(src, tgt, i)
+        lens = [math.hypot(q[0] - p_[0], q[1] - p_[1]) for p_, q in zip(pts, pts[1:])]
+        dist = sum(lens)
+        move = max(dist / WALK_MS * 1000.0, 500.0)
+        t = max(t0, busy[i]) + (i % 4) * 300
+        loc[i].append((t, world_pt(src[0], src[1], z_of(*src[:2]))))
+        m0 = t
+        for (p_, q), L in zip(zip(pts, pts[1:]), lens):
+            if L < 1e-3:
+                continue
+            dt = move * L / dist
+            ws, we = world_pt(p_[0], p_[1], 0), world_pt(q[0], q[1], 0)
+            hy = to_yaw(we[0] - ws[0], we[1] - ws[1])
+            yaw[i].append((t + min(250, dt / 3), hy))
+            t += dt
+            loc[i].append((t, world_pt(q[0], q[1], z_of(*q))))
+        anim[i].append((m0, t, last_walk[i], dist / max(move / 1000.0, 1e-3) / natural_speed(last_walk[i]), 0))
+        vis[i].append((t, False))
+        loc[i].append((t + 40, world_pt(tgt[0], tgt[1], -100.0)))  # parked under the deck as well as hidden
+        busy[i] = t + 40
+        cur[i] = None
+
     for (p, _), off in zip(songs, offsets):
         if p.get("changeover") or p.get("offstage"):  # the DJ's song or another act's: the dancers are off
+            gone = [i for i in range(n) if cur[i] is not None]
+            for i in gone:
+                send_off(off, i)
+            if gone:
+                log(f"dancers: {len(gone)} walk off as {p.get('song', 'the next song')} starts ({off / 1000:.0f} s)")
             continue
         cm = p.get("clips", {})
 
@@ -1259,6 +1316,7 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                 if per:  # her own versions of the moves (his takes on her body, her walk, her idle)
                     dance, dwalk, idle, groove_b, still, still_rate = kit_of(ci)
                     clip0, rate0, mv = clip_for(d.get("moves"), cm, ci, dance)
+                last_walk[i] = dwalk or last_walk[i]
                 if i < cnt:
                     x, y, f = spots[i]
                     if f == "out":
@@ -1331,6 +1389,13 @@ def build_dancers(a, n, songs, offsets, end_ms, end_frame, seq, sub, mesh, skele
                         else:
                             anim[i].append((t, s1, clip, rate, start_off))
                     cur[i] = tgt
+    act_end = max((off + q["sections"][-1]["endMs"] for (q, _), off in zip(songs, offsets)
+                   if not (q.get("changeover") or q.get("offstage")) and q.get("sections")), default=0)
+    gone = [i for i in range(n) if cur[i] is not None]
+    for i in gone:  # the act's last song is over: off they go
+        send_off(act_end, i)
+    if gone:
+        log(f"dancers: {len(gone)} walk off after the act's last song ({act_end / 1000:.0f} s)")
     for i in range(n):
         actor = sub.spawn_actor_from_class(unreal.SkeletalMeshActor, unreal.Vector(0, 0, -10000))
         actor.set_actor_label(f"SV_Dancer_{a.act}_{i + 1:02d}" if a.act else f"SV_Dancer_{i + 1:02d}")

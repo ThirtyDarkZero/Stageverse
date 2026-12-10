@@ -757,6 +757,9 @@ def show_reel(mpc):
     the screens when a reel plays (its scalar ReelOn: added here if the lighting build has not yet). -> texture or
     None (the screens are then built as before: generated looks and the camera picture)."""
     eal = unreal.EditorAssetLibrary
+    if os.environ.get("SV_NO_REEL"):  # a test: the screens' own graphics only, the reel texture left out
+        log("LED screens: SV_NO_REEL set, the show's reel is not wired (generated looks only)")
+        return None
     if mpc is None or not eal.does_asset_exist(REEL_TEX):
         return None
     try:
