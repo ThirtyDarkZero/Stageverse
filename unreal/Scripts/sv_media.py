@@ -11,6 +11,11 @@ song's length) and lists them in LED_<Id>.json. This puts them in the show:
   playing the sequence keeps picture and music locked
 - the plans of songs with a reel get "ledReel": true, which the lighting desk (sv_lights.py) turns into ReelOn keys
 
+Image sequences (2026-12-11): an MP4 on a Media track does not render in Movie Render Queue (every screen showed the
+engine's grey checkerboard). pipeline/show/reels_to_frames.py turns each reel into JPG frames under
+Content/Movies/StageVerse/<Id>/<reel>/; when they are there each song plays an Img Media Source (IMS_<Song>), the
+frame-accurate source for rendering, with two seconds of pre-roll; else the MP4 as before.
+
 Songs with no reel keep the generated looks. The reels carry no sound (the song is on the audio track).
 """
 from __future__ import annotations
@@ -49,6 +54,13 @@ def player_and_texture(log=print):
     unreal.EditorAssetLibrary.save_loaded_asset(mp)
     mt = _asset(TEXTURE, unreal.MediaTexture, unreal.MediaTextureFactoryNew(), log)
     mt.set_editor_property("media_player", mp)
+    # new-style output: the Media Texture is an ordinary texture the screens sample as Linear Color, not an
+    # "External" texture (the old style: a material sampling it the wrong way fails to compile and Unreal draws the
+    # surface with its grey checker grid)
+    try:
+        mt.set_editor_property("new_style_output", True)
+    except Exception as exc:
+        log(f"media: new-style output not available ({exc}); the screens sample it as External")
     try:
         mt.set_editor_property("auto_clear", True)
         mt.set_editor_property("clear_color", unreal.LinearColor(0, 0, 0, 1))
@@ -56,6 +68,41 @@ def player_and_texture(log=print):
         pass
     unreal.EditorAssetLibrary.save_loaded_asset(mt)
     return mp, mt
+
+
+def img_source(movie, ident, log, fps=24):
+    """An Img Media Source on the reel's JPG frames (pipeline/show/reels_to_frames.py), or None if not made yet."""
+    name = os.path.splitext(os.path.basename(movie))[0]
+    frames = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()),
+                          "Movies", "StageVerse", ident, name)
+    if not os.path.isfile(os.path.join(frames, "f_000001.jpg")):
+        return None
+    path = f"{FOLDER}/{ident}/IMS_{name[4:] if name.startswith('LED_') else name}"
+    src = None
+    for factory in ("ImgMediaSourceFactoryNew",):
+        f = getattr(unreal, factory, None)
+        if f is not None:
+            try:
+                src = _asset(path, unreal.ImgMediaSource, f(), log)
+            except Exception:
+                src = None
+    if src is None:
+        try:
+            if unreal.EditorAssetLibrary.does_asset_exist(path):
+                src = unreal.EditorAssetLibrary.load_asset(path)
+            else:
+                folder, nm = path.rsplit("/", 1)
+                src = _tools().create_asset(nm, folder, unreal.ImgMediaSource, None)
+        except Exception as exc:
+            log(f"media: could not make an Img Media Source for {name} ({exc}); the MP4 plays instead")
+            return None
+    src.set_sequence_path(frames)
+    try:
+        src.set_editor_property("frame_rate_override", unreal.FrameRate(fps, 1))
+    except Exception:
+        pass
+    unreal.EditorAssetLibrary.save_loaded_asset(src)
+    return src
 
 
 def file_source(movie, ident, log):
@@ -101,7 +148,10 @@ def bind(seq, reels_json, repo, songs, offsets, fr, log=print):
         if not os.path.isfile(movie) or os.path.getsize(movie) < 1000:
             log(f"media: {r['video']} missing (git lfs pull?): {plan['song']} keeps the generated looks")
             continue
-        src = file_source(movie, r["_ident"], log)
+        src = img_source(movie, r["_ident"], log)
+        kind = "image sequence"
+        if src is None:
+            src, kind = file_source(movie, r["_ident"], log), "MP4 (run pipeline/show/reels_to_frames.py to render it)"
         sec = track.add_section()
         sec.set_range(fr(off).value, fr(off + plan["sections"][-1]["endMs"]).value)
         for k, v in (("media_source", src), ("use_external_media_player", True), ("external_media_player", mp),
@@ -111,9 +161,13 @@ def bind(seq, reels_json, repo, songs, offsets, fr, log=print):
             except Exception as exc:  # property names moved between engine versions
                 if k in ("media_source", "external_media_player"):
                     log(f"media: {plan['song']}: could not set {k} ({exc})")
+        try:  # load the first frames before the song starts
+            sec.set_pre_roll_frames(fr(2000).value)
+        except Exception:
+            pass
         plan["ledReel"] = True
         n += 1
-        log(f"media: {plan['song']} -> {r['video']} ({len(r.get('shots', []))} shots, {r.get('package', '')})")
+        log(f"media: {plan['song']} -> {r['video']} as {kind} ({len(r.get('shots', []))} shots, {r.get('package', '')})")
     unreal.EditorAssetLibrary.save_loaded_asset(seq)
     log(f"media: {n} of {len(songs)} songs play their LED reel on {TEXTURE}")
     return n

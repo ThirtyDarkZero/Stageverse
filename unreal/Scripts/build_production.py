@@ -772,6 +772,13 @@ def show_reel(mpc):
             eal.save_loaded_asset(mpc)
             log("MPC_ShowLights: added ReelOn (0 until a song's reel plays)")
         tex = eal.load_asset(REEL_TEX)
+        try:  # an ordinary texture, sampled as Linear Color (sv_media.py makes it so too)
+            if tex is not None and not tex.get_editor_property("new_style_output"):
+                tex.set_editor_property("new_style_output", True)
+                eal.save_loaded_asset(tex)
+                log("MT_ShowLED: switched to new-style output (sampled as Linear Color)")
+        except Exception as exc:
+            warn(f"MT_ShowLED: could not switch to new-style output ({exc}); sampled as External")
     except Exception as exc:
         warn(f"LED reels not wired ({exc}): the screens keep their generated looks")
         return None

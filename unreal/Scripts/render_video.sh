@@ -38,6 +38,8 @@ if [ -n "${SKIP_BUILD:-}" ]; then
   : # render_concert.sh all: built once before the first part
 elif [ -n "${CONCERT:-}" ]; then
   # the whole concert (render_concert.sh): build every act into one show sequence, then plan its broadcast cut
+  # the screens' song videos as image frames (an MP4 does not render on the LED screens; done once, then skipped)
+  python3 pipeline/show/reels_to_frames.py --project "$(dirname "$PROJECT")"
   "$UE_CMD" "$PROJECT" -run=pythonscript -unattended -nosplash \
     -script="$LINK/unreal/Scripts/build_concert.py --concert $LINK/$CONCERT --level $LEVEL"
   python3 pipeline/video/plan_concert.py --concert "$CONCERT" --out "$CUT" --retakes "${CUT%.cut.json}.retakes.json"
