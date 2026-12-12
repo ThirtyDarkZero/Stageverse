@@ -54,7 +54,7 @@ def player_and_texture(log=print):
     unreal.EditorAssetLibrary.save_loaded_asset(mp)
     mt = _asset(TEXTURE, unreal.MediaTexture, unreal.MediaTextureFactoryNew(), log)
     mt.set_editor_property("media_player", mp)
-    # new-style output: the Media Texture is an ordinary texture the screens sample as Linear Color, not an
+    # new-style output: the Media Texture is an ordinary (sRGB) texture the screens sample as Color, not an
     # "External" texture (the old style: a material sampling it the wrong way fails to compile and Unreal draws the
     # surface with its grey checker grid)
     try:
@@ -96,12 +96,16 @@ def img_source(movie, ident, log, fps=24):
         except Exception as exc:
             log(f"media: could not make an Img Media Source for {name} ({exc}); the MP4 plays instead")
             return None
-    src.set_sequence_path(frames)
+    # the path of the sequence's first image, not its folder: UE 5.3 takes the folder of whatever it is given, so a
+    # folder pointed one level up ("RobHayes/ does not contain any image files", 2026-12-11) and the screens stayed black
+    src.set_sequence_path(os.path.join(frames, "f_000001.jpg"))
     try:
         src.set_editor_property("frame_rate_override", unreal.FrameRate(fps, 1))
     except Exception:
         pass
-    unreal.EditorAssetLibrary.save_loaded_asset(src)
+    # only_if_is_dirty=False: a path set from Python does not mark the asset changed, so the default save skipped it and
+    # the render (a fresh editor) loaded the old path ("RobHayes/ does not contain any image files", 2026-12-11)
+    unreal.EditorAssetLibrary.save_loaded_asset(src, False)
     return src
 
 

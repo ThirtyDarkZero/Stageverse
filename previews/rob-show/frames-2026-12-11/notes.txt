@@ -1,0 +1,97 @@
+Rob show test frames, 2026-12-11 (preview quality, 1080p 24 fps)
+Level: /Game/Venues/Stadium_Main/Stadium_Main_Blockout
+Clips: render_concert.sh preview 1100-1130 (Authority Intro) and 3430-3480 (Black Eden, B-stage lift).
+Frames: tNNNNs.jpg = one frame every 5 s of show time (film frame = seconds x 24).
+
+SV_NO_REEL: NOT used. The grey checkerboard was gone after the sampler fix, so the reel stayed on.
+
+== Step 2/4: LED build ([StageVerse] lines, last full build before the clips) ==
+[StageVerse] lift bstage_lift: LED faces play the show visuals (/Game/Production/Materials/MI_Prod_LED_Riser)
+[StageVerse] media: no LED reel for Lift Me Up (generated looks)
+[StageVerse] media: no LED reel for I Feel It Tonight (generated looks)
+[StageVerse] media: 17 of 19 songs play their LED reel on /Game/Show/Media/MT_ShowLED
+[StageVerse] band: BandLED -> /Game/Production/Materials/MI_Prod_LED_Riser
+[StageVerse] band: BoothFacade -> /Game/Production/Materials/MI_Prod_LED_Riser
+[StageVerse] LED screens: the show's reel (MT_ShowLED) takes over from the generated looks while a song's reel plays
+[StageVerse] SM_Prod_RibbonLED: 2,252 triangles of LED (Ribbon)
+[StageVerse] SM_Prod_SkyBoardLED: 2,710 triangles of LED (SkyBoard)
+[StageVerse] SM_Prod_StageLED: 260 triangles of LED (Stage)
+[StageVerse] SM_Prod_VIPScreenLED: 8 triangles of LED (Vip)
+[StageVerse] band risers and DJ booth: 4 LED faces now play the show visuals with the wall
+[StageVerse] LED screens renewed: ribbon boards, sky board, stage screens and their cabinet frames.
+
+== LED error lines found (M_Prod_LED / M_Prod_LEDWorld / MT_ShowLED) ==
+The LED build log and MyProject2.log of the build itself were clean: the errors only appear when a
+render loads the level. Found in the render sessions' MyProject2.log before the fixes:
+  Failed to compile Material for platform SF_METAL_SM5, Default Material will be used in game.
+  [SM5] Sampler type is Linear Color, should be Color for /Game/Show/Media/MT_ShowLED.MT_ShowLED
+    (M_Prod_LED and M_Prod_LEDWorld: this is the grey checkerboard)
+  Also in the same renders (not LED, fixed too):
+  [SM5] Sampler type is Grayscale, should be Linear Grayscale for /Game/Production/Textures/T_Prod_FloorPanel_Roughness
+  M_SFX_confetti: HLSL "out" used as a variable name (modifiers must appear before type)
+  LogImgMedia: Error ... RobHayes/ does not contain any image files (wrong media path)
+After the fixes: no "Failed to compile", "Default Material", LogImgMedia or other errors in the
+build or in either clip's render log; no crash reports.
+
+== Why the song videos still didn't show after the checkerboard was fixed ==
+The level's own show player (SV_Show_ObsidianStadiumLive, auto play) also ran inside the render and
+played the show from 0 s, while the render played the cut at the real time. Both wrote MPC_ShowLights,
+so the LEDs got ReelOn 0.5 / LedBright 0.85 / LedLook 0.5 instead of the keyed 1 / 1 / -1, and the
+lighting and crowd were blended too. render_video.py now removes that player from the render's world
+(the saved level keeps it). Measured afterwards: ReelOn 1.0, LedBright 1.0, LedLook -1.0.
+Render log: "render: removed the level's own show player LevelSequenceActor_0 (LS_ObsidianStadiumLive)".
+
+== Sync check ==
+Authority Intro reel cuts from black (reel frame 915) to the white studio shot (frame 916) at show time
+1144.494 s = film frame 27467.9. The render's towers change on film frame 27467/27468: on the frame.
+Reel lengths match the songs within 42 ms.
+
+== Step 6: list_stage_actors.py ([StageVerse] lines) ==
+[StageVerse] lift actor: stadium_horizon_bstage_lift at kit (8.0, -0.0, 1.1)
+[StageVerse] LED surface CC_L6_LED slot 0: /Game/Venues/Stadium_Main/Concourse/Materials/MI_CCBlack.MI_CCBlack
+[StageVerse] LED surface CC_L6_LED slot 1: /Game/Venues/Stadium_Main/Concourse/Materials/M_CCLedRibbon.M_CCLedRibbon
+[StageVerse] LED surface CC_L6_LED slot 2: /Game/Venues/Stadium_Main/Concourse/Materials/M_CCLedColumn.M_CCLedColumn
+[StageVerse] lift actor: Circ_Lift_W2-EL_Cab at kit (24.9, -121.5, 9.9)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door0A at kit (23.6, -121.1, 9.9)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door0B at kit (23.6, -121.9, 9.9)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door1A at kit (24.2, -119.8, 22.9)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door1B at kit (25.0, -119.8, 22.9)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door2A at kit (24.2, -119.8, 25.9)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door2B at kit (25.0, -119.8, 25.9)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door3A at kit (24.2, -119.8, 30.8)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door3B at kit (25.0, -119.8, 30.8)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door4A at kit (24.2, -123.1, 33.1)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door4B at kit (25.0, -123.1, 33.1)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door5A at kit (24.2, -123.1, 38.7)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Door5B at kit (25.0, -123.1, 38.7)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Cab at kit (24.5, 118.7, 38.7)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door0A at kit (23.2, 118.3, 9.9)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door0B at kit (23.2, 119.1, 9.9)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door1A at kit (24.6, 117.1, 22.9)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door1B at kit (23.8, 117.1, 22.9)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door2A at kit (24.6, 117.1, 25.9)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door2B at kit (23.8, 117.1, 25.9)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door3A at kit (24.6, 117.1, 30.8)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door3B at kit (23.8, 117.1, 30.8)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door4A at kit (24.6, 120.4, 33.1)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door4B at kit (23.8, 120.4, 33.1)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door5A at kit (24.6, 120.4, 38.7)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Door5B at kit (23.8, 120.4, 38.7)
+[StageVerse] character on stage: ArizonaRae folder=Show/stadium_horizon/Performers mesh=SK_ArizonaRae at kit (-60.0, -0.0, 2.6)
+[StageVerse] character on stage: RobHayes folder=Show/stadium_horizon/Performers mesh=SK_RobHayes at kit (-60.0, -0.0, 2.6)
+[StageVerse] character on stage: SV_Band_DJ folder=Show/stadium_horizon/Band mesh=SK_Band_DJ at kit (-68.5, -11.5, 5.0)
+[StageVerse] character on stage: SV_Band_Keys folder=Show/stadium_horizon/Band mesh=SK_Band_Keys at kit (-68.2, -16.5, 4.2)
+[StageVerse] character on stage: SV_Band_Guitar folder=Show/stadium_horizon/Band mesh=SK_Band_Guitar at kit (-67.4, -21.5, 3.4)
+[StageVerse] character on stage: SV_Band_Drums folder=Show/stadium_horizon/Band mesh=SK_Band_Drums at kit (-68.6, 11.5, 5.0)
+[StageVerse] character on stage: SV_Band_Bass folder=Show/stadium_horizon/Band mesh=SK_Band_Bass at kit (-67.6, 16.5, 4.2)
+[StageVerse] character on stage: SV_Band_Lead folder=Show/stadium_horizon/Band mesh=SK_Band_Lead at kit (-67.4, 21.5, 3.4)
+[StageVerse] lift actor: Circ_Lifts_Sequence at kit (0.0, -0.0, 0.0)
+[StageVerse] lift actor: Circ_Lift_W2-EL_Light at kit (24.9, -121.5, 12.6)
+[StageVerse] lift actor: Circ_Lift_E2-EL_Light at kit (24.5, 118.7, 41.4)
+[StageVerse] 8 characters on or near the stage
+
+== Other fixes in this commit ==
+- render_video.py: quit 8 s after the render so song streaming finishes (crash on quit:
+  "Assertion failed: NumberOfLoadsInFlight.GetValue() == 0", AudioStreamingCache.cpp).
+- sv_media.py: image-sequence path given as the first frame; asset saved even when not marked dirty.
+- 1100-1130 s: Authority Intro opens dark (LedBright 0.35, reel nearly black), so dark towers there are the show, not a fault.

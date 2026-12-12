@@ -100,8 +100,65 @@ def main():
     def done(ex, ok):
         log(f"render {'finished' if ok else 'FAILED'}: {out.output_directory.path}")
         if not a.no_quit:
-            unreal.SystemLibrary.quit_editor()
+            quit_when_settled()
+
+    def quit_when_settled(wait_s=8.0):
+        """Quit a few seconds after the render, not at once: quitting while the songs were still streaming in crashed
+        the editor on the way out (UE 5.3, 2026-12-11: "Assertion failed: NumberOfLoadsInFlight.GetValue() == 0",
+        AudioStreamingCache.cpp): the editor waits for the loads in flight to finish."""
+        left = [wait_s]
+
+        def tick(dt):
+            left[0] -= dt
+            if left[0] <= 0:
+                unreal.unregister_slate_post_tick_callback(handle[0])
+                unreal.SystemLibrary.quit_editor()
+        handle = [unreal.register_slate_post_tick_callback(tick)]
+        _KEEP.append(tick)
     executor.on_executor_finished_delegate.add_callable_unique(done)
+
+    # The level's show player (SV_Show_*, auto-play so Play in the editor runs the show) also started in the render's
+    # world and played the night from 0 s while Movie Render Queue evaluated the cut at the frame being rendered: both
+    # wrote MPC_ShowLights, and the screens got a mix of the two (2026-12-11: ReelOn 0.5 instead of 1 at 1147 s, so the
+    # LED screens kept their generated looks and never showed the song's video; the lighting and crowd were mixed too).
+    # Remove every auto-playing show player from the render's world as soon as it exists; Movie Render Queue plays its own.
+    stopped = set()
+
+    def stop_show_players(dt):
+        try:
+            w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+            if w is None:
+                return
+            for x in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.LevelSequenceActor):
+                sq = x.get_sequence()
+                if sq is None or not sq.get_path_name().startswith("/Game/Shows/"):
+                    continue
+                if not x.get_editor_property("playback_settings").get_editor_property("auto_play"):
+                    continue
+                name = x.get_name()
+                x.destroy_actor()   # the render's copy of the world only; the saved level keeps its player
+                if name not in stopped:
+                    stopped.add(name)
+                    log(f"render: removed the level's own show player {name} ({sq.get_name()}) from the render's "
+                        "world; the render plays the cut")
+        except Exception as exc:
+            unreal.log_error(f"[StageVerse] render: Error: could not remove the level's show player ({exc}); the "
+                             "lighting would be a mix of two show clocks")
+    _KEEP.extend([stop_show_players, unreal.register_slate_post_tick_callback(stop_show_players)])
+    if os.environ.get("SV_DEBUG_MPC"):  # a check: what the screens' parameters read in the render's world, every tick
+        mpc_dbg = unreal.EditorAssetLibrary.load_asset("/Game/Production/Lights/MPC_ShowLights")
+
+        def dbg(dt):
+            try:
+                w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+                if w is None:
+                    return
+                v = {n: round((getattr(unreal, "KismetMaterialLibrary", None) or unreal.MaterialLibrary).get_scalar_parameter_value(w, mpc_dbg, n), 4)
+                     for n in ("ReelOn", "LedBright", "LedLook", "Beat")}
+                log(f"mpc {v}")
+            except Exception as exc:
+                log(f"mpc read failed: {exc}")
+        _KEEP.extend([mpc_dbg, dbg, unreal.register_slate_post_tick_callback(dbg)])
     _KEEP.extend([executor, done, subsys])
     log(f"rendering {seq_path} ({a.quality}, {w}x{h}{', ' + a.seconds + ' s' if a.seconds else ''}) "
         f"to {out.output_directory.path}")

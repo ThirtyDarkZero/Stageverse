@@ -79,15 +79,16 @@ return c * s * m * S;
 """
 # confetti: LP is the corner of a 4 cm square at the origin, UV1 two random numbers, UV2.x a third. P = the burst's
 # phase (0 -> 1 over 14 s, 0 = parked). Returns the World Position Offset in cm.
+# (no variable may be called "out": a reserved word in HLSL/Metal; the shader failed to compile, 2026-12-11)
 CONFETTI_WPO = r"""
 float s = P * 14.0;
 float on = step(0.0001, P) * step(P, 0.9999);
 float ang = R1.x * 6.2832;
 float spread = 0.15 + 0.85 * R1.y;
-float up = Hgt * 100.0 * (0.6 + 0.4 * R2) * (1.0 - exp(-s * 3.2)) - 120.0 * max(0.0, s - 0.8) * (0.7 + 0.6 * R1.x);
-float out = 1300.0 * spread * (1.0 - exp(-s * 2.4)) + 60.0 * s;
-float3 p = float3(cos(ang) * out + 40.0 * s, sin(ang) * out, max(up, -Ground * 100.0 + 2.0));
-float sp = s * (4.0 + 6.0 * R2) + R1.y * 6.2832;
+float up = Hgt * 100.0 * (0.6 + 0.4 * R2.x) * (1.0 - exp(-s * 3.2)) - 120.0 * max(0.0, s - 0.8) * (0.7 + 0.6 * R1.x);
+float reach = 1300.0 * spread * (1.0 - exp(-s * 2.4)) + 60.0 * s;
+float3 p = float3(cos(ang) * reach + 40.0 * s, sin(ang) * reach, max(up, -Ground * 100.0 + 2.0));
+float sp = s * (4.0 + 6.0 * R2.x) + R1.y * 6.2832;
 float3 c = float3(LP.x * cos(sp), LP.y, LP.x * sin(sp));
 return (p + c - LP) * on + (-LP) * (1.0 - on);
 """

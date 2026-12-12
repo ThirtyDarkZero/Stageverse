@@ -512,7 +512,9 @@ def floor_material():
     mel.connect_material_expressions(mask, "", div, "A")
     rows = (("BaseColor", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR, "RGB", unreal.MaterialProperty.MP_BASE_COLOR),
             ("Normal", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL, "RGB", unreal.MaterialProperty.MP_NORMAL),
-            ("Roughness", unreal.MaterialSamplerType.SAMPLERTYPE_GRAYSCALE, "R", unreal.MaterialProperty.MP_ROUGHNESS))
+            ("Roughness", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE, "R", unreal.MaterialProperty.MP_ROUGHNESS))
+    # Linear Grayscale: the roughness map is imported without sRGB; "Grayscale" failed to compile on Metal (2026-12-11)
+    # and the floor panels drew the grey checker
     for i, (key, st, pin, prop) in enumerate(rows):
         ts = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -600, i * 260)
         setp(ts, "texture", tex[key])
@@ -772,11 +774,11 @@ def show_reel(mpc):
             eal.save_loaded_asset(mpc)
             log("MPC_ShowLights: added ReelOn (0 until a song's reel plays)")
         tex = eal.load_asset(REEL_TEX)
-        try:  # an ordinary texture, sampled as Linear Color (sv_media.py makes it so too)
+        try:  # an ordinary (sRGB) texture, sampled as Color (sv_media.py makes it so too)
             if tex is not None and not tex.get_editor_property("new_style_output"):
                 tex.set_editor_property("new_style_output", True)
                 eal.save_loaded_asset(tex)
-                log("MT_ShowLED: switched to new-style output (sampled as Linear Color)")
+                log("MT_ShowLED: switched to new-style output (sampled as Color)")
         except Exception as exc:
             warn(f"MT_ShowLED: could not switch to new-style output ({exc}); sampled as External")
     except Exception as exc:
@@ -884,11 +886,13 @@ def led_material(name, rt, mpc, world, reel=None):
                       "Stretch": (scalar("ReelStretch", 1.0, 2120), "")}, -1200, 1900, "Where this point sits in the reel")
         rs = expr(unreal.MaterialExpressionTextureSample, -900, 1900)
         setp(rs, "texture", reel)
-        # a Media Texture is sampled as "External" (as "Linear Color" if it was made with its new-style output)
+        # a Media Texture is sampled as "External"; made with its new-style output it is an sRGB texture, sampled
+        # as "Color" (UE 5.3 on Metal, 2026-12-11: "Sampler type is Linear Color, should be Color for MT_ShowLED",
+        # the screens' materials failed to compile and every LED surface drew the grey checker)
         kind = "SAMPLERTYPE_EXTERNAL"
         try:
             if reel.get_editor_property("new_style_output"):
-                kind = "SAMPLERTYPE_LINEAR_COLOR"
+                kind = "SAMPLERTYPE_COLOR"
         except Exception:
             pass
         kind = getattr(unreal.MaterialSamplerType, kind, None)
