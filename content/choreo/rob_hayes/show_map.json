@@ -1,0 +1,1132 @@
+{
+ "artist": "Rob Hayes",
+ "about": "Rob's set mapped section by section (areas: C centre, D downstage, L/R stage left/right, DL/DR downstage corners, WL/WR far ends, RW mid-runway, B B stage, BL B-stage lift). pipeline/show/stage_path.py places his own room moves round each section's area; pipeline/show/apply_show_map.py writes the map into the plans.",
+ "songs": {
+  "authority_intro": {
+   "job": "opener",
+   "summary": "The statement. He lands on centre from the dressing-room walk-on and does not move for the first words: the LED wall and the bowl do the work. The first hook takes the downstage edge, then he carries each verse to one side of the house (stage left, then the far stage right) and comes home to centre for every pre-chorus. The double hook at the end is all downstage centre, and he buttons it on centre in one spot. Main stage only: the runway is saved for song 4.",
+   "photoMoment": "First hook: Rob on the downstage edge, mic up, AUTHORITY graphics full across the wall behind him.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Lands on centre from the walk-on. Holds. Withhold: let the wall and the crowd roar build.",
+     "camera": "Wide from FOH: a single figure against the LED wall.",
+     "cues": [
+      "backlight only until the first vocal"
+     ]
+    },
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "First words from centre, his own groove from the garage take; plants his feet, no travel.",
+     "camera": "IMAG close-up from the first vocal line.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "Arrives on the downstage edge on the hook downbeat; full energy, his own hook moves.",
+     "camera": "Wide on the hook, cut to the face on the last line.",
+     "cues": [
+      "follow spot on him"
+     ]
+    },
+    {
+     "area": "L",
+     "dancers": null,
+     "note": "Takes the verse to stage left: plays to that side of the bowl, points to the upper deck.",
+     "camera": "Low angle from the pit, crowd reverse on stage left.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Back to centre to gather for the hook.",
+     "camera": "Push in on IMAG.",
+     "cues": []
+    },
+    {
+     "area": "DR",
+     "dancers": null,
+     "note": "Hook to the stage-right downstage corner: that side of the floor gets him up close.",
+     "camera": "Jib sweep across the front.",
+     "cues": []
+    },
+    {
+     "area": "WR",
+     "dancers": null,
+     "note": "Verse to the far stage-right end of the deck: the people behind the side stacks see him.",
+     "camera": "Steadicam from the wing.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Home to centre; the pre-chorus builds.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "The big hook: downstage centre, everything on.",
+     "camera": "Wide master, then the face.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "Second hook, same spot, biggest version: he works the front row.",
+     "camera": "Crowd reverse from behind him into the bowl.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Back to centre for the outro; button pose on the last downbeat, blackout.",
+     "camera": "Wide from FOH, hold through the blackout.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "man_x_choice": {
+   "job": "dancer_intro",
+   "summary": "The dancers' first song. They appear as an upstage line of silhouettes on the intro and hit the first hook in a V behind him, mirroring his own hook moves. Verses split the work: he plays the sides while they groove in two staggered rows; on each breakdown they break to the wings (first) and into a diamond (second) while he holds centre. Main stage.",
+   "photoMoment": "First hook: Rob at the point of the V, four dancers mirroring his exact moves.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Holds centre; dancers walk on to an upstage line behind him, backlit.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Straight into the hook downstage; dancers in a V behind him mirror his own moves.",
+     "camera": "Wide on the V, then his face.",
+     "cues": [
+      "follow spot on him"
+     ]
+    },
+    {
+     "area": "L",
+     "dancers": "stagger",
+     "note": "Verse to stage left; dancers groove in two staggered rows on their own library moves.",
+     "camera": "IMAG close-up, cut to the dancers on the turnarounds.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Back to centre; dancers close in either side of him for the build.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage, V behind him, unison.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "split_wings",
+     "note": "Breakdown: dancers break out to the wings, he holds centre alone.",
+     "camera": "Overhead.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Verse to stage right; dancers back in rows.",
+     "camera": "Low angle from the pit.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "diamond",
+     "note": "Second breakdown: diamond behind him, the dancers' moment.",
+     "camera": "Wide on the formation.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Last hook downstage, the V.",
+     "camera": "Jib sweep.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Back to centre, dancers in a line behind; button on the last beat.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "cuban_thrones": {
+   "job": "laser_show",
+   "summary": "The laser showpiece at 160 BPM. He stays in the middle of the laser fans: centre for every pre-chorus and breakdown, the downstage edge for every hook, so the beams frame him from above. Verses go left and right on alternate passes. The dancers hold a V on every hook (mirroring him), groove in rows on verses, freeze in silhouette on the first breakdown and break to the wings on the second.",
+   "photoMoment": "Any hook: Rob on the downstage edge inside the full laser fan, dancers in a V behind.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Silhouette at centre while the lasers fan in the haze.",
+     "camera": "Wide from FOH, lasers over the crowd.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "First words at centre, dancers either side.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook on the downstage edge; V mirrors him.",
+     "camera": "Wide on the lasers, then the face.",
+     "cues": []
+    },
+    {
+     "area": "L",
+     "dancers": "stagger",
+     "note": "To stage left for the pre-chorus.",
+     "camera": "Crowd reverse stage left.",
+     "cues": []
+    },
+    {
+     "area": "DL",
+     "dancers": "v",
+     "note": "Hook at the stage-left downstage corner.",
+     "camera": "Jib sweep.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "none",
+     "note": "Breakdown at centre; dancers freeze in silhouette; lasers carry it.",
+     "camera": "Overhead.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Verse to stage right.",
+     "camera": "Low angle from the pit.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Gather at centre.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "split_wings",
+     "note": "Second breakdown: dancers to the wings, he holds centre.",
+     "camera": "Drone orbit.",
+     "cues": []
+    },
+    {
+     "area": "L",
+     "dancers": "stagger",
+     "note": "Verse stage left.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "diamond",
+     "note": "Diamond behind him for the build.",
+     "camera": "Wide on the formation.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "The biggest hook: downstage centre, everything on.",
+     "camera": "Wide, then the face.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "One more trip to stage right.",
+     "camera": "Steadicam from the wing.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Last hook downstage.",
+     "camera": "Jib sweep.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Back to centre; freeze on the last hit, blackout.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "show_me_the_money": {
+   "job": "runway_song",
+   "summary": "First runway trip of the night. The hooks live downstage with the dancers in a V; after the last hook he walks out alone to the middle of the runway on the breakdown while the dancers hold the main stage in the wings, and finishes the song in the middle of the floor crowd. He stays out there into KingMaker.",
+   "photoMoment": "Breakdown: Rob alone at the middle of the runway, the whole floor around him.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Opens on centre, dancers behind in a line.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Pre-chorus at centre, dancers close.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage, V mirrors him.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "DL",
+     "dancers": "stagger",
+     "note": "Pre-chorus to the stage-left downstage corner.",
+     "camera": "Crowd reverse stage left.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage centre.",
+     "camera": "Jib sweep.",
+     "cues": []
+    },
+    {
+     "area": "DR",
+     "dancers": "stagger",
+     "note": "Second hook in a row taken to the stage-right corner.",
+     "camera": "Low angle from the pit.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Gather at centre.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Last hook downstage, biggest version.",
+     "camera": "Wide, then the face.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "RW",
+     "dancers": "split_wings",
+     "note": "Walks down the runway (27 m, a confident walk) to the middle of the floor; dancers hold the wings.",
+     "camera": "Runway track behind him, the floor crowd both sides.",
+     "cues": [
+      "runway edge lights chase toward the B-stage"
+     ]
+    },
+    {
+     "area": "RW",
+     "dancers": "none",
+     "note": "Alone mid-runway, quiet section: plays to both sides of the floor.",
+     "camera": "Overhead on the runway.",
+     "cues": []
+    },
+    {
+     "area": "RW",
+     "dancers": "none",
+     "note": "Outro mid-runway; button facing the main stage crowd.",
+     "camera": "Wide from the B stage looking back.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "kingmaker": {
+   "job": "bstage_intimate",
+   "summary": "Long Term Thing. The intimate mid-show B-stage set begins: from mid-runway he walks out to the B stage on the intro and stays there the whole song, playing to every side of the round. No dancers.",
+   "photoMoment": "Second hook: Rob on the round B stage in the middle of the stadium, the whole bowl around him.",
+   "sections": [
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Walks the rest of the runway to the B stage on the intro.",
+     "camera": "Low angle tracking him down the runway.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Verse on the B stage, facing the main stage end.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Builds; turns to the far end of the stadium.",
+     "camera": "Drone pull-back.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Hook in the round.",
+     "camera": "Orbit round the B stage.",
+     "cues": [
+      "follow spot on him"
+     ]
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Verse to the sides of the floor.",
+     "camera": "Crowd reverse.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Build.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Hook, biggest version.",
+     "camera": "Wide from FOH: one figure in the middle of the crowd.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Second hook in a row; plays to every side.",
+     "camera": "Orbit.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Last verse, close to the edge, front row of the floor.",
+     "camera": "Low angle from the floor.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Outro, still; button on the last beat.",
+     "camera": "Overhead.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "first_love_me": {
+   "job": "bstage_intimate",
+   "summary": "Still on the B stage: the most intimate song of the set. On the long outro he walks back up the whole runway to the main stage, playing to both sides of the floor on the way, and arrives as Invincible 8th starts.",
+   "photoMoment": "First hook: Rob on the B stage in one white spot.",
+   "sections": [
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Intro, still, one spot.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "single follow spot only"
+     ]
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Hook in the round.",
+     "camera": "Orbit.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Pre-chorus to the far side of the floor.",
+     "camera": "Crowd reverse.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Last hook.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Outro: the walk back up the runway to the main stage, slapping hands down the barricade line.",
+     "camera": "Runway track ahead of him.",
+     "cues": [
+      "runway edge lights chase toward the main stage"
+     ]
+    }
+   ]
+  },
+  "invincible_8th": {
+   "job": "peak",
+   "summary": "The first-half peak, lasers full. The dancers hold the stage on the intro while he arrives from the runway; then hooks downstage with the V, pre-choruses taken left, centre, right, centre in turn, and two verses late in the song split across the stage. Breakdown: everyone freezes, lasers only.",
+   "photoMoment": "Any hook: Rob on the downstage edge, lasers full, dancers in a V.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Arrives on centre from the runway; dancers already in a line.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Pre-chorus at centre.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "L",
+     "dancers": "stagger",
+     "note": "Pre-chorus stage left.",
+     "camera": "Crowd reverse stage left.",
+     "cues": []
+    },
+    {
+     "area": "DL",
+     "dancers": "v",
+     "note": "Hook stage-left downstage corner.",
+     "camera": "Jib sweep.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "diamond",
+     "note": "Pre-chorus centre, diamond behind.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage.",
+     "camera": "Wide, then the face.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Pre-chorus stage right.",
+     "camera": "Low angle from the pit.",
+     "cues": []
+    },
+    {
+     "area": "DR",
+     "dancers": "v",
+     "note": "Hook stage-right downstage corner.",
+     "camera": "Steadicam.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Pre-chorus centre.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage, biggest.",
+     "camera": "Wide master.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "L",
+     "dancers": "split_wings",
+     "note": "Verse stage left; dancers to the wings.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Verse stage right.",
+     "camera": "Low angle.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "none",
+     "note": "Breakdown: freeze at centre, lasers only.",
+     "camera": "Overhead.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Button at centre.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "this_is_it": {
+   "job": "runway_song",
+   "summary": "The crowd song, no dancers. Verse one downstage, then out along the runway on the second verse; the double hook is mid-runway, in the middle of the floor. He runs out to the B stage for both breakdowns, comes back to mid-runway for the last hook, and walks home to the main stage on the outro.",
+   "photoMoment": "First hook: Rob mid-runway, the floor crowd on both sides with their phones up.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Opens on centre.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "First verse on the downstage edge.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "RW",
+     "dancers": null,
+     "note": "Walks out along the runway on the second verse, playing to both sides.",
+     "camera": "Runway track behind him.",
+     "cues": []
+    },
+    {
+     "area": "RW",
+     "dancers": null,
+     "note": "Pre-chorus mid-runway.",
+     "camera": "Low angle from the floor.",
+     "cues": []
+    },
+    {
+     "area": "RW",
+     "dancers": null,
+     "note": "Hook mid-runway.",
+     "camera": "Overhead on the runway.",
+     "cues": [
+      "follow spot on him"
+     ]
+    },
+    {
+     "area": "RW",
+     "dancers": null,
+     "note": "Second hook, same spot, turning to each side.",
+     "camera": "Crowd reverse.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Runs out to the B stage for the breakdown.",
+     "camera": "Drone pull-back.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Second breakdown in the round.",
+     "camera": "Orbit.",
+     "cues": []
+    },
+    {
+     "area": "RW",
+     "dancers": null,
+     "note": "Runs back up the runway to its middle for the last hook.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "Runs home up the runway on the outro; button downstage centre on the last beat.",
+     "camera": "Runway track ahead of him.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "work_for_more": {
+   "job": "dance_song",
+   "summary": "Back on the main stage with the dancers. The hook opens the song (V downstage), verses go to each side with the dancers in rows, and on the third hook he stands at centre while the dancers take a diamond around him.",
+   "photoMoment": "Third hook: Rob at centre inside the dancers' diamond.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Centre, dancers in a line behind.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook straight away, downstage, V mirrors him.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "L",
+     "dancers": "stagger",
+     "note": "Verse stage left.",
+     "camera": "Crowd reverse stage left.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Verse stage right.",
+     "camera": "Low angle.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Gather at centre.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage.",
+     "camera": "Wide, then the face.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "diamond",
+     "note": "Hook at centre inside the diamond.",
+     "camera": "Overhead.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "DL",
+     "dancers": "split_wings",
+     "note": "Last verse at the stage-left corner; dancers to the wings.",
+     "camera": "Jib sweep.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Button at centre.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "control": {
+   "job": "dance_song",
+   "summary": "The dancers' showcase. He keeps centre and the downstage edge so the dancers can travel round him: rows on verses, V on the hooks, a diamond on the second hook and the wings for the quiet verse, where he takes the stage alone.",
+   "photoMoment": "Second hook: Rob downstage with the dancers' diamond behind him.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Centre, dancers in a line.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "stagger",
+     "note": "Verse at centre, dancers in rows.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Pre-chorus, dancers close in.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage, V.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "diamond",
+     "note": "Second hook, diamond behind.",
+     "camera": "Overhead.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "C",
+     "dancers": "split_wings",
+     "note": "Quiet verse: dancers to the wings, he holds centre.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Verse stage right.",
+     "camera": "Low angle.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Gather.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Last hook.",
+     "camera": "Jib sweep.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Button at centre.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "la_nites_2": {
+   "job": "laser_show",
+   "summary": "Lasers full again. Two hooks back to back open the song downstage. After the last hook he walks out to mid-runway for the two late verses while the dancers hold the main stage, then walks home on the long outro.",
+   "photoMoment": "Late verse: Rob mid-runway under the laser fans.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Centre, lasers fan in.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "DL",
+     "dancers": "stagger",
+     "note": "Second hook at the stage-left corner.",
+     "camera": "Jib sweep.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "none",
+     "note": "Breakdown at centre, dancers freeze, lasers only.",
+     "camera": "Overhead.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Verse stage right.",
+     "camera": "Low angle.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "flank",
+     "note": "Gather.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Last hook downstage.",
+     "camera": "Wide, then the face.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "RW",
+     "dancers": "split_wings",
+     "note": "Walks out to mid-runway for the verse; dancers hold the wings.",
+     "camera": "Runway track behind him.",
+     "cues": []
+    },
+    {
+     "area": "RW",
+     "dancers": "stagger",
+     "note": "Second verse mid-runway.",
+     "camera": "Crowd reverse.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Walks home on the outro; button at centre.",
+     "camera": "Runway track ahead of him.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "silk_balcony_confessions": {
+   "job": "slow_burn",
+   "summary": "The slow burn: five verses kept close to the front. He works the downstage edge and the sides at a walk while the dancers move slowly behind (flank, rows, wings), and only the two hooks bring the V.",
+   "photoMoment": "First hook: Rob downstage, dancers in a V, the bowl lit warm.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Centre, still.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "flank",
+     "note": "First verse on the downstage edge, dancers close.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "L",
+     "dancers": "stagger",
+     "note": "Verse stage left.",
+     "camera": "Crowd reverse stage left.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "split_wings",
+     "note": "Quiet verse at centre, dancers in the wings.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": "stagger",
+     "note": "Verse stage right.",
+     "camera": "Low angle.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "flank",
+     "note": "Verse downstage.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": "diamond",
+     "note": "Build at centre.",
+     "camera": "Wide on the formation.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Hook downstage.",
+     "camera": "Wide master.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": "v",
+     "note": "Second hook, biggest.",
+     "camera": "Jib sweep.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "C",
+     "dancers": "line",
+     "note": "Short last hook at centre; button.",
+     "camera": "Wide from FOH.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  },
+  "black_eden": {
+   "job": "closer",
+   "summary": "The closer, everything on. Verses on the main stage, the first double hook downstage; he walks out on the second hook and reaches the B stage for the breakdown. On the third hook he stands on the lift and it raises him 4 m above the floor; it comes down on the fourth. He runs back up the runway on the last verse and buttons the night downstage centre under the confetti.",
+   "photoMoment": "Third hook: Rob raised 4 m on the B-stage lift in the middle of the stadium.",
+   "sections": [
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Long intro, still at centre.",
+     "camera": "Wide from FOH.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "Verse on the downstage edge.",
+     "camera": "IMAG close-up.",
+     "cues": []
+    },
+    {
+     "area": "R",
+     "dancers": null,
+     "note": "Verse to stage right.",
+     "camera": "Low angle.",
+     "cues": []
+    },
+    {
+     "area": "C",
+     "dancers": null,
+     "note": "Gather at centre.",
+     "camera": "Push in.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "Hook downstage.",
+     "camera": "Wide master.",
+     "cues": [
+      "blinders on the downbeat"
+     ]
+    },
+    {
+     "area": "RW",
+     "dancers": null,
+     "note": "Second hook: walks out along the runway, playing to both sides.",
+     "camera": "Runway track behind him.",
+     "cues": []
+    },
+    {
+     "area": "B",
+     "dancers": null,
+     "note": "Runs to the B stage for the breakdown.",
+     "camera": "Drone pull-back.",
+     "cues": []
+    },
+    {
+     "area": "BL",
+     "dancers": null,
+     "note": "Third hook on the lift, rising 4 m above the floor.",
+     "camera": "Wide from FOH: one figure raised over the crowd.",
+     "cues": [
+      "lift bstage_lift up 4 m",
+      "follow spot on him"
+     ]
+    },
+    {
+     "area": "BL",
+     "dancers": null,
+     "note": "Fourth hook: the lift comes down as the hook starts; plays to every side.",
+     "camera": "Orbit.",
+     "cues": [
+      "lift bstage_lift down"
+     ]
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "Runs back up the runway for the last verse.",
+     "camera": "Runway track ahead of him.",
+     "cues": []
+    },
+    {
+     "area": "D",
+     "dancers": null,
+     "note": "Outro downstage centre under the confetti; button on the last beat.",
+     "camera": "Wide master, hold through the blackout.",
+     "cues": [
+      "blackout on the last beat"
+     ]
+    }
+   ]
+  }
+ }
+}

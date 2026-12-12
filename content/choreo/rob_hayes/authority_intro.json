@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "song": "Authority intro",
+  "artist": "Rob Hayes",
+  "audio": "eMastered_Authority Intro 85 Bpm Written and Produced By RobHayes_HD.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 85.42,
+  "showJob": "opener",
+  "summary": "The statement. He lands on centre from the dressing-room walk-on and does not move for the first words: the LED wall and the bowl do the work. The first hook takes the downstage edge, then he carries each verse to one side of the house (stage left, then the far stage right) and comes home to centre for every pre-chorus. The double hook at the end is all downstage centre, and he buttons it on centre in one spot. Main stage only: the runway is saved for song 4.",
+  "credits": [],
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 10031,
+      "bars": 4,
+      "energy": 0.1,
+      "performer": {
+        "at": [
+          -60.0,
+          0
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Lands on centre from the walk-on. Holds. Withhold: let the wall and the crowd roar build.",
+        "path": [
+          {
+            "from": [
+              -60.0,
+              0
+            ],
+            "to": [
+              -58.32,
+              1.76
+            ],
+            "startMs": 0,
+            "endMs": 2810,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro01",
+            "clip": "A_RobHayes_RobAuthorityIntro01",
+            "startMs": 0,
+            "endMs": 10031,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "backlight only until the first vocal"
+      ],
+      "camera": "Wide from FOH: a single figure against the LED wall."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 10031,
+      "endMs": 32531,
+      "bars": 8,
+      "energy": 0.48,
+      "performer": {
+        "at": [
+          -58.32,
+          1.76
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: First words from centre, his own groove from the garage take; plants his feet, no travel.",
+        "path": [
+          {
+            "from": [
+              -58.32,
+              1.76
+            ],
+            "to": [
+              -58.71,
+              0.07
+            ],
+            "startMs": 10031,
+            "endMs": 12841,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro02",
+            "clip": "A_RobHayes_RobAuthorityIntro02",
+            "startMs": 10031,
+            "endMs": 32531,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "IMAG close-up from the first vocal line."
+    },
+    {
+      "label": "chorus",
+      "startMs": 32531,
+      "endMs": 55077,
+      "bars": 8,
+      "energy": 0.98,
+      "performer": {
+        "at": [
+          -58.71,
+          0.07
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Arrives on the downstage edge on the hook downbeat; full energy, his own hook moves.",
+        "path": [
+          {
+            "from": [
+              -58.71,
+              0.07
+            ],
+            "to": [
+              -57.48,
+              -3.94
+            ],
+            "startMs": 32700,
+            "endMs": 35200,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.48,
+              -3.94
+            ],
+            "to": [
+              -57.09,
+              2.94
+            ],
+            "startMs": 35200,
+            "endMs": 39300,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.09,
+              2.94
+            ],
+            "to": [
+              -56.69,
+              -2.25
+            ],
+            "startMs": 39300,
+            "endMs": 42400,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.69,
+              -2.25
+            ],
+            "to": [
+              -57.54,
+              -0.39
+            ],
+            "startMs": 42400,
+            "endMs": 44104,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.54,
+              -0.39
+            ],
+            "to": [
+              -56.74,
+              2.87
+            ],
+            "startMs": 47400,
+            "endMs": 50100,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.74,
+              2.87
+            ],
+            "to": [
+              -56.38,
+              -0.47
+            ],
+            "startMs": 50100,
+            "endMs": 52100,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro03",
+            "clip": "A_RobHayes_RobAuthorityIntro03",
+            "startMs": 32531,
+            "endMs": 55077,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "follow spot on him"
+      ],
+      "camera": "Wide on the hook, cut to the face on the last line."
+    },
+    {
+      "label": "verse",
+      "startMs": 55077,
+      "endMs": 77670,
+      "bars": 8,
+      "energy": 0.92,
+      "performer": {
+        "at": [
+          -56.38,
+          -0.47
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "stage left: Takes the verse to stage left: plays to that side of the bowl, points to the upper deck.",
+        "path": [
+          {
+            "from": [
+              -56.38,
+              -0.47
+            ],
+            "to": [
+              -59.41,
+              16.19
+            ],
+            "startMs": 55077,
+            "endMs": 69188,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.41,
+              16.19
+            ],
+            "to": [
+              -58.68,
+              11.88
+            ],
+            "startMs": 73000,
+            "endMs": 75600,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.68,
+              11.88
+            ],
+            "to": [
+              -58.44,
+              15.35
+            ],
+            "startMs": 75600,
+            "endMs": 77670,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro04",
+            "clip": "A_RobHayes_RobAuthorityIntro04",
+            "startMs": 55077,
+            "endMs": 77670,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Low angle from the pit, crowd reverse on stage left."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 77670,
+      "endMs": 100286,
+      "bars": 8,
+      "energy": 0.92,
+      "performer": {
+        "at": [
+          -58.44,
+          15.35
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: Back to centre to gather for the hook.",
+        "path": [
+          {
+            "from": [
+              -58.44,
+              15.35
+            ],
+            "to": [
+              -58.78,
+              0.62
+            ],
+            "startMs": 77670,
+            "endMs": 89948,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro05",
+            "clip": "A_RobHayes_RobAuthorityIntro05",
+            "startMs": 77670,
+            "endMs": 100286,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Push in on IMAG."
+    },
+    {
+      "label": "chorus",
+      "startMs": 100286,
+      "endMs": 122554,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage right: Hook to the stage-right downstage corner: that side of the floor gets him up close.",
+        "at": [
+          -58.78,
+          0.62
+        ],
+        "path": [
+          {
+            "from": [
+              -58.78,
+              0.62
+            ],
+            "to": [
+              -55.94,
+              -12.51
+            ],
+            "startMs": 100286,
+            "endMs": 111481,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -55.94,
+              -12.51
+            ],
+            "to": [
+              -56.8,
+              -9.14
+            ],
+            "startMs": 115500,
+            "endMs": 118398,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.8,
+              -9.14
+            ],
+            "to": [
+              -57.18,
+              -13.56
+            ],
+            "startMs": 119200,
+            "endMs": 122554,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro06",
+            "clip": "A_RobHayes_RobAuthorityIntro06",
+            "startMs": 100286,
+            "endMs": 122554,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Jib sweep across the front."
+    },
+    {
+      "label": "verse",
+      "startMs": 122554,
+      "endMs": 144753,
+      "bars": 8,
+      "energy": 0.94,
+      "performer": {
+        "at": [
+          -57.18,
+          -13.56
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "far stage right: Verse to the far stage-right end of the deck: the people behind the side stacks see him.",
+        "path": [
+          {
+            "from": [
+              -57.18,
+              -13.56
+            ],
+            "to": [
+              -59.37,
+              -22.96
+            ],
+            "startMs": 122554,
+            "endMs": 130597,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.37,
+              -22.96
+            ],
+            "to": [
+              -57.61,
+              -19.89
+            ],
+            "startMs": 133000,
+            "endMs": 135949,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.61,
+              -19.89
+            ],
+            "to": [
+              -57.54,
+              -22.21
+            ],
+            "startMs": 139800,
+            "endMs": 141734,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.54,
+              -22.21
+            ],
+            "to": [
+              -58.2,
+              -19.51
+            ],
+            "startMs": 143100,
+            "endMs": 144753,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro07",
+            "clip": "A_RobHayes_RobAuthorityIntro07",
+            "startMs": 122554,
+            "endMs": 144753,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Steadicam from the wing."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 144753,
+      "endMs": 167346,
+      "bars": 8,
+      "energy": 0.91,
+      "performer": {
+        "at": [
+          -58.2,
+          -19.51
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: Home to centre; the pre-chorus builds.",
+        "path": [
+          {
+            "from": [
+              -58.2,
+              -19.51
+            ],
+            "to": [
+              -58.79,
+              -2.8
+            ],
+            "startMs": 144753,
+            "endMs": 158687,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro08",
+            "clip": "A_RobHayes_RobAuthorityIntro08",
+            "startMs": 144753,
+            "endMs": 167346,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Push in."
+    },
+    {
+      "label": "chorus",
+      "startMs": 167346,
+      "endMs": 189939,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          -58.79,
+          -2.8
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: The big hook: downstage centre, everything on.",
+        "path": [
+          {
+            "from": [
+              -58.79,
+              -2.8
+            ],
+            "to": [
+              -56.3,
+              -0.1
+            ],
+            "startMs": 167346,
+            "endMs": 170407,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro09",
+            "clip": "A_RobHayes_RobAuthorityIntro09",
+            "startMs": 167346,
+            "endMs": 189939,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blinders on the downbeat"
+      ],
+      "camera": "Wide master, then the face."
+    },
+    {
+      "label": "chorus",
+      "startMs": 189939,
+      "endMs": 212509,
+      "bars": 8,
+      "energy": 0.94,
+      "performer": {
+        "at": [
+          -56.3,
+          -0.1
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Second hook, same spot, biggest version: he works the front row.",
+        "path": [
+          {
+            "from": [
+              -56.3,
+              -0.1
+            ],
+            "to": [
+              -57.36,
+              2.19
+            ],
+            "startMs": 210800,
+            "endMs": 212509,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro10",
+            "clip": "A_RobHayes_RobAuthorityIntro10",
+            "startMs": 189939,
+            "endMs": 212509,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Crowd reverse from behind him into the bowl."
+    },
+    {
+      "label": "outro",
+      "startMs": 212509,
+      "endMs": 251300,
+      "bars": 14,
+      "energy": 0.45,
+      "performer": {
+        "at": [
+          -57.36,
+          2.19
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Back to centre for the outro; button pose on the last downbeat, blackout.",
+        "path": [
+          {
+            "from": [
+              -57.36,
+              2.19
+            ],
+            "to": [
+              -59.23,
+              -1.61
+            ],
+            "startMs": 212509,
+            "endMs": 216038,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.23,
+              -1.61
+            ],
+            "to": [
+              -58.12,
+              -2.85
+            ],
+            "startMs": 230000,
+            "endMs": 231387,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.12,
+              -2.85
+            ],
+            "to": [
+              -59.3,
+              0.07
+            ],
+            "startMs": 232300,
+            "endMs": 234400,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.3,
+              0.07
+            ],
+            "to": [
+              -58.26,
+              -4.22
+            ],
+            "startMs": 234400,
+            "endMs": 237500,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.26,
+              -4.22
+            ],
+            "to": [
+              -57.7,
+              2.02
+            ],
+            "startMs": 237500,
+            "endMs": 242721,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobAuthorityIntro11",
+            "clip": "A_RobHayes_RobAuthorityIntro11",
+            "startMs": 212509,
+            "endMs": 232177,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "RobAuthorityIntro12",
+            "clip": "A_RobHayes_RobAuthorityIntro12",
+            "startMs": 232177,
+            "endMs": 251300,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blackout on the last beat"
+      ],
+      "camera": "Wide from FOH, hold through the blackout."
+    }
+  ],
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "areas": [
+      "C",
+      "C",
+      "D",
+      "L",
+      "C",
+      "DR",
+      "WR",
+      "C",
+      "D",
+      "D",
+      "C"
+    ],
+    "showMap": true,
+    "scaleAcross": 4.0,
+    "bStage": null
+  },
+  "lips": "A_RobHayes_Lips_AuthorityIntro",
+  "photoMoment": "First hook: Rob on the downstage edge, mic up, AUTHORITY graphics full across the wall behind him."
+}

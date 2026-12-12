@@ -1,0 +1,173 @@
+{
+  "name": "Obsidian Stadium Live",
+  "stageKit": "stadium_horizon",
+  "gapMs": 3000,
+  "notes": "The whole night as one show (content/show/obsidian_live.json): the DJ's Lift Me Up with Arizona's walk-on in its outro, Arizona Rae's set, the DJ's I Feel It Tonight changeover (Arizona walks off, Rob walks on in the outro), Rob Hayes' set. Built by unreal/Scripts/build_concert.py: one build_show pass per act (--act) into one sequence, then the band, pyro, lighting and LED reels over the whole night.",
+  "acts": {
+    "ArizonaRae": {
+      "artist": "Arizona Rae",
+      "anims": "unreal/SourceArt/Characters/ArizonaRae/Anims",
+      "dancerAnims": "unreal/SourceArt/Characters/Dancers/Anims",
+      "ledReels": "unreal/SourceArt/Media/ArizonaRae/LED_ArizonaRae.json"
+    },
+    "RobHayes": {
+      "artist": "Rob Hayes",
+      "anims": "unreal/SourceArt/Characters/RobHayes/Anims",
+      "dancerDir": "unreal/SourceArt/Characters/RobDancers",
+      "ledReels": "unreal/SourceArt/Media/RobHayes/LED_RobHayes.json",
+      "sfx": "content/choreo/rob_hayes/sfx_cues.json"
+    }
+  },
+  "songs": [
+    {
+      "plan": "../video/changeover_dj/lift_me_up.plan.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/LiftMeUp.wav",
+      "job": "changeover",
+      "changeover": true,
+      "what": "the DJ's last warm-up song; Arizona walks on in its outro"
+    },
+    {
+      "plan": "../choreo/arizona_rae/digital_halo.json",
+      "audio": "unreal/SourceArt/Audio/ArizonaRae/DigitalHalo.wav",
+      "job": "opener",
+      "starts": "center",
+      "ends": "center",
+      "act": "ArizonaRae"
+    },
+    {
+      "plan": "../choreo/arizona_rae/heaven_in_high_heels.json",
+      "audio": "unreal/SourceArt/Audio/ArizonaRae/HeavenInHighHeels.wav",
+      "job": "runway",
+      "starts": "center",
+      "ends": "bstage (lift up 4 m)",
+      "act": "ArizonaRae"
+    },
+    {
+      "plan": "../choreo/arizona_rae/velvet_electricity.json",
+      "audio": "unreal/SourceArt/Audio/ArizonaRae/VelvetElectricity.wav",
+      "job": "dance_break",
+      "starts": "bstage (lift comes down)",
+      "ends": "runway_mid",
+      "act": "ArizonaRae"
+    },
+    {
+      "plan": "../choreo/arizona_rae/cathedral_heart.json",
+      "audio": "unreal/SourceArt/Audio/ArizonaRae/CathedralHeart.wav",
+      "job": "closer",
+      "starts": "runway_mid",
+      "ends": "downstage",
+      "act": "ArizonaRae"
+    },
+    {
+      "plan": "../video/changeover_dj/i_feel_it_tonight.plan.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/IFeelItTonight.wav",
+      "job": "changeover",
+      "changeover": true,
+      "what": "the DJ turns the stage over; Arizona walks off in its first bars, Rob walks on in its outro"
+    },
+    {
+      "plan": "../choreo/rob_hayes/authority_intro.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/AuthorityIntro.wav",
+      "job": "intro",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/man_x_choice.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/ManXChoice.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/cuban_thrones.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/CubanThrones.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/show_me_the_money.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/ShowMeTheMoney.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/kingmaker.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/KingMaker.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/first_love_me.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/FirstLoveMe.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/invincible_8th.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/Invincible8th.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/this_is_it.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/ThisIsIt.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/work_for_more.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/WorkForMore.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/control.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/Control.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/la_nites_2.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/LANites2.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/silk_balcony_confessions.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/SilkBalconyConfessions.wav",
+      "job": "set",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    },
+    {
+      "plan": "../choreo/rob_hayes/black_eden.json",
+      "audio": "unreal/SourceArt/Audio/RobHayes/BlackEden.wav",
+      "job": "closer",
+      "starts": "center",
+      "ends": "center",
+      "act": "RobHayes"
+    }
+  ]
+}

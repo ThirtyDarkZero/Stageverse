@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "song": "Black Eden",
+  "artist": "Rob Hayes",
+  "audio": "eMastered_Black Eden Rough 96 Bpm Produced By RobHayes_HD.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 96.17,
+  "showJob": "closer",
+  "summary": "The closer, everything on. Verses on the main stage, the first double hook downstage; he walks out on the second hook and reaches the B stage for the breakdown. On the third hook he stands on the lift and it raises him 4 m above the floor; it comes down on the fourth. He runs back up the runway on the last verse and buttons the night downstage centre under the confetti.",
+  "credits": [],
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 16973,
+      "bars": 7,
+      "energy": 0.1,
+      "performer": {
+        "at": [
+          -58.32,
+          3.83
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Long intro, still at centre.",
+        "path": [
+          {
+            "from": [
+              -58.32,
+              3.83
+            ],
+            "to": [
+              -59.18,
+              -1.96
+            ],
+            "startMs": 400,
+            "endMs": 5278,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden01",
+            "clip": "A_RobHayes_RobBlackEden01",
+            "startMs": 0,
+            "endMs": 16973,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Wide from FOH."
+    },
+    {
+      "label": "verse",
+      "startMs": 16973,
+      "endMs": 36896,
+      "bars": 8,
+      "energy": 0.79,
+      "performer": {
+        "at": [
+          -59.18,
+          -1.96
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "downstage centre: Verse on the downstage edge.",
+        "path": [
+          {
+            "from": [
+              -59.18,
+              -1.96
+            ],
+            "to": [
+              -56.69,
+              -0.09
+            ],
+            "startMs": 16973,
+            "endMs": 19568,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden02",
+            "clip": "A_RobHayes_RobBlackEden02",
+            "startMs": 16973,
+            "endMs": 36896,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "IMAG close-up."
+    },
+    {
+      "label": "verse",
+      "startMs": 36896,
+      "endMs": 57074,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": [
+          -56.69,
+          -0.09
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "stage right: Verse to stage right.",
+        "path": [
+          {
+            "from": [
+              -56.69,
+              -0.09
+            ],
+            "to": [
+              -58.56,
+              -14.65
+            ],
+            "startMs": 36896,
+            "endMs": 49129,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden03",
+            "clip": "A_RobHayes_RobBlackEden03",
+            "startMs": 36896,
+            "endMs": 57074,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Low angle."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 57074,
+      "endMs": 77252,
+      "bars": 8,
+      "energy": 0.93,
+      "performer": {
+        "at": [
+          -58.56,
+          -14.65
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: Gather at centre.",
+        "path": [
+          {
+            "from": [
+              -58.56,
+              -14.65
+            ],
+            "to": [
+              -58.81,
+              -0.65
+            ],
+            "startMs": 57074,
+            "endMs": 68743,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden04",
+            "clip": "A_RobHayes_RobBlackEden04",
+            "startMs": 57074,
+            "endMs": 77252,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Push in."
+    },
+    {
+      "label": "chorus",
+      "startMs": 77252,
+      "endMs": 97338,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          -58.81,
+          -0.65
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Hook downstage.",
+        "path": [
+          {
+            "from": [
+              -58.81,
+              -0.65
+            ],
+            "to": [
+              -56.4,
+              -0.21
+            ],
+            "startMs": 77252,
+            "endMs": 79748,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.4,
+              -0.21
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 89684,
+            "endMs": 91277,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -27.35,
+              0.15
+            ],
+            "startMs": 91277,
+            "endMs": 113902,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden05",
+            "clip": "A_RobHayes_RobBlackEden05",
+            "startMs": 77252,
+            "endMs": 97338,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blinders on the downbeat"
+      ],
+      "camera": "Wide master."
+    },
+    {
+      "label": "chorus",
+      "startMs": 97338,
+      "endMs": 117121,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "mid-runway: Second hook: walks out along the runway, playing to both sides.",
+        "at": [
+          -27.35,
+          0.15
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden06",
+            "clip": "A_RobHayes_RobBlackEden06",
+            "startMs": 97338,
+            "endMs": 117121,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Runway track behind him."
+    },
+    {
+      "label": "breakdown",
+      "startMs": 117121,
+      "endMs": 137253,
+      "bars": 8,
+      "energy": 0.93,
+      "performer": {
+        "at": [
+          -27.35,
+          0.15
+        ],
+        "facing": "audience",
+        "moves": [
+          "point",
+          "hair"
+        ],
+        "notes": "B stage: Runs to the B stage for the breakdown.",
+        "path": [
+          {
+            "from": [
+              -27.35,
+              0.15
+            ],
+            "to": [
+              1.5,
+              0.0
+            ],
+            "startMs": 117121,
+            "endMs": 128217,
+            "style": "run",
+            "own": true
+          },
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              8.19,
+              -0.04
+            ],
+            "startMs": 128217,
+            "endMs": 133792,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden07",
+            "clip": "A_RobHayes_RobBlackEden07",
+            "startMs": 117121,
+            "endMs": 137253,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Drone pull-back."
+    },
+    {
+      "label": "chorus",
+      "startMs": 137253,
+      "endMs": 156966,
+      "bars": 8,
+      "energy": 0.98,
+      "performer": {
+        "at": [
+          8.19,
+          -0.04
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "on the B-stage lift: Third hook on the lift, rising 4 m above the floor.",
+        "routine": [
+          {
+            "move": "RobBlackEden08",
+            "clip": "A_RobHayes_RobBlackEden08",
+            "startMs": 137253,
+            "endMs": 156966,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "lift bstage_lift up 4 m",
+        "follow spot on him"
+      ],
+      "camera": "Wide from FOH: one figure raised over the crowd."
+    },
+    {
+      "label": "chorus",
+      "startMs": 156966,
+      "endMs": 176912,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          8.19,
+          -0.04
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "on the B-stage lift: Fourth hook: the lift comes down as the hook starts; plays to every side.",
+        "path": [
+          {
+            "from": [
+              8.19,
+              -0.04
+            ],
+            "to": [
+              1.5,
+              0.0
+            ],
+            "startMs": 168941,
+            "endMs": 174517,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 174517,
+            "endMs": 196055,
+            "style": "run",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -56.92,
+              0.4
+            ],
+            "startMs": 196055,
+            "endMs": 198099,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobBlackEden09",
+            "clip": "A_RobHayes_RobBlackEden09",
+            "startMs": 156966,
+            "endMs": 176912,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "lift bstage_lift down"
+      ],
+      "camera": "Orbit."
+    },
+    {
+      "label": "verse",
+      "startMs": 176912,
+      "endMs": 196626,
+      "bars": 8,
+      "energy": 0.94,
+      "performer": {
+        "at": [
+          -56.92,
+          0.4
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "downstage centre: Runs back up the runway for the last verse.",
+        "routine": [
+          {
+            "move": "RobBlackEden10",
+            "clip": "A_RobHayes_RobBlackEden10",
+            "startMs": 176912,
+            "endMs": 196626,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Runway track ahead of him."
+    },
+    {
+      "label": "outro",
+      "startMs": 196626,
+      "endMs": 220000,
+      "bars": 9,
+      "energy": 0.94,
+      "performer": {
+        "at": [
+          -56.92,
+          0.4
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "downstage centre: Outro downstage centre under the confetti; button on the last beat.",
+        "routine": [
+          {
+            "move": "RobBlackEden11",
+            "clip": "A_RobHayes_RobBlackEden11",
+            "startMs": 196626,
+            "endMs": 220000,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blackout on the last beat"
+      ],
+      "camera": "Wide master, hold through the blackout."
+    }
+  ],
+  "lips": "A_RobHayes_Lips_BlackEden",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "areas": [
+      "C",
+      "D",
+      "R",
+      "C",
+      "D",
+      "RW",
+      "B",
+      "BL",
+      "BL",
+      "D",
+      "D"
+    ],
+    "showMap": true,
+    "scaleAcross": 4.0,
+    "bStage": null
+  },
+  "photoMoment": "Third hook: Rob raised 4 m on the B-stage lift in the middle of the stadium."
+}

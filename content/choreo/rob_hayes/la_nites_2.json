@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "song": "LA Nites 2",
+  "artist": "Rob Hayes",
+  "audio": "eMastered_LA Nites Part 2 Final Mix RobHayes v2_HD.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 101.0,
+  "showJob": "other",
+  "summary": "Lasers full again. Two hooks back to back open the song downstage. After the last hook he walks out to mid-runway for the two late verses while the dancers hold the main stage, then walks home on the long outro.",
+  "credits": [],
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 9543,
+      "bars": 4,
+      "energy": 0.1,
+      "performer": {
+        "at": [
+          -59.31,
+          -2.73
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Centre, lasers fan in.",
+        "path": [
+          {
+            "from": [
+              -59.31,
+              -2.73
+            ],
+            "to": [
+              -57.99,
+              2.67
+            ],
+            "startMs": 0,
+            "endMs": 4632,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites201",
+            "clip": "A_RobHayes_RobLANites201",
+            "startMs": 0,
+            "endMs": 9543,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide from FOH.",
+      "cues": [],
+      "dancers": {
+        "count": 4,
+        "moves": [
+          "HipHopFull"
+        ],
+        "formation": "line",
+        "at": [
+          -57.99,
+          2.67
+        ],
+        "notes": "Upstage line.",
+        "routine": [
+          {
+            "move": "HipHopFull",
+            "clip": "A_RobHayes_HipHopFull",
+            "startMs": 0,
+            "endMs": 9543,
+            "rate": 1.2344,
+            "offsetS": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "label": "chorus",
+      "startMs": 9543,
+      "endMs": 28560,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": [
+          -57.99,
+          2.67
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Hook downstage.",
+        "path": [
+          {
+            "from": [
+              -57.99,
+              2.67
+            ],
+            "to": [
+              -56.88,
+              -5.03
+            ],
+            "startMs": 9543,
+            "endMs": 16026,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.88,
+              -5.03
+            ],
+            "to": [
+              -56.76,
+              -1.07
+            ],
+            "startMs": 26200,
+            "endMs": 28560,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites202",
+            "clip": "A_RobHayes_RobLANites202",
+            "startMs": 9543,
+            "endMs": 28560,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": [
+          -56.88,
+          -5.03
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "V behind him, mirroring his moves.",
+        "routine": [
+          {
+            "move": "RobLANites202",
+            "clip": "A_RobHayes_RobLANites202",
+            "startMs": 9543,
+            "endMs": 28560,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide master."
+    },
+    {
+      "label": "chorus",
+      "startMs": 28560,
+      "endMs": 47577,
+      "bars": 8,
+      "energy": 0.88,
+      "performer": {
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage left: Second hook at the stage-left corner.",
+        "at": [
+          -56.76,
+          -1.07
+        ],
+        "path": [
+          {
+            "from": [
+              -56.76,
+              -1.07
+            ],
+            "to": [
+              -56.52,
+              14.97
+            ],
+            "startMs": 28560,
+            "endMs": 41928,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites203",
+            "clip": "A_RobHayes_RobLANites203",
+            "startMs": 28560,
+            "endMs": 47577,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "stagger",
+        "at": [
+          -56.52,
+          14.97
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "Two staggered rows, their own grooves.",
+        "routine": [
+          {
+            "move": "RobLANites203",
+            "clip": "A_RobHayes_RobLANites203",
+            "startMs": 28560,
+            "endMs": 47577,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Jib sweep."
+    },
+    {
+      "label": "breakdown",
+      "startMs": 47577,
+      "endMs": 66594,
+      "bars": 8,
+      "energy": 0.81,
+      "performer": {
+        "at": [
+          -56.52,
+          14.97
+        ],
+        "facing": "audience",
+        "moves": [
+          "point",
+          "hair"
+        ],
+        "notes": "centre: Breakdown at centre, dancers freeze, lasers only.",
+        "path": [
+          {
+            "from": [
+              -56.52,
+              14.97
+            ],
+            "to": [
+              -58.71,
+              -1.03
+            ],
+            "startMs": 47577,
+            "endMs": 61035,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.71,
+              -1.03
+            ],
+            "to": [
+              -59.25,
+              0.6
+            ],
+            "startMs": 64200,
+            "endMs": 65631,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites204",
+            "clip": "A_RobHayes_RobLANites204",
+            "startMs": 47577,
+            "endMs": 66594,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "camera": "Overhead.",
+      "dancers": {
+        "count": 4,
+        "moves": [
+          "HipHopFull"
+        ],
+        "formation": "none",
+        "at": [
+          -58.71,
+          -1.03
+        ],
+        "notes": "Freeze where they are.",
+        "routine": [
+          {
+            "move": "HipHopFull",
+            "clip": "A_RobHayes_HipHopFull",
+            "startMs": 47577,
+            "endMs": 52331,
+            "rate": 1.2344,
+            "offsetS": 5.866
+          },
+          {
+            "move": "ArmsWave",
+            "clip": "A_RobHayes_ArmsWave",
+            "startMs": 52331,
+            "endMs": 57086,
+            "rate": 1.1223,
+            "offsetS": 0.0
+          },
+          {
+            "move": "ExcitedHype",
+            "clip": "A_RobHayes_ExcitedHype",
+            "startMs": 57086,
+            "endMs": 61840,
+            "rate": 1.1221,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Shuffle",
+            "clip": "A_RobHayes_Shuffle",
+            "startMs": 61840,
+            "endMs": 66594,
+            "rate": 1.0661,
+            "offsetS": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "label": "verse",
+      "startMs": 66594,
+      "endMs": 85588,
+      "bars": 8,
+      "energy": 0.82,
+      "performer": {
+        "at": [
+          -59.25,
+          0.6
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "stage right: Verse stage right.",
+        "path": [
+          {
+            "from": [
+              -59.25,
+              0.6
+            ],
+            "to": [
+              -59.31,
+              -14.47
+            ],
+            "startMs": 66594,
+            "endMs": 79152,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.31,
+              -14.47
+            ],
+            "to": [
+              -57.91,
+              -11.84
+            ],
+            "startMs": 81500,
+            "endMs": 83983,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites205",
+            "clip": "A_RobHayes_RobLANites205",
+            "startMs": 66594,
+            "endMs": 85588,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "stagger",
+        "at": [
+          -59.31,
+          -14.47
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Two staggered rows, their own grooves.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 66594,
+            "endMs": 71342,
+            "rate": 1.038,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopGroove",
+            "clip": "A_RobHayes_HipHopGroove",
+            "startMs": 71342,
+            "endMs": 76091,
+            "rate": 1.01,
+            "offsetS": 0.0
+          },
+          {
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
+            "startMs": 76091,
+            "endMs": 80840,
+            "rate": 1.1221,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
+            "startMs": 80840,
+            "endMs": 85588,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Low angle."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 85588,
+      "endMs": 104582,
+      "bars": 8,
+      "energy": 0.86,
+      "performer": {
+        "at": [
+          -57.91,
+          -11.84
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: Gather.",
+        "path": [
+          {
+            "from": [
+              -57.91,
+              -11.84
+            ],
+            "to": [
+              -58.22,
+              4.36
+            ],
+            "startMs": 85588,
+            "endMs": 99090,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites206",
+            "clip": "A_RobHayes_RobLANites206",
+            "startMs": 85588,
+            "endMs": 104582,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "flank",
+        "at": [
+          -58.22,
+          4.36
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Close in either side of him.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 85588,
+            "endMs": 90336,
+            "rate": 1.038,
+            "offsetS": 3.7
+          },
+          {
+            "move": "HipHopStep",
+            "clip": "A_RobHayes_HipHopStep",
+            "startMs": 90336,
+            "endMs": 95085,
+            "rate": 1.01,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
+            "startMs": 95085,
+            "endMs": 99834,
+            "rate": 0.982,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopHit",
+            "clip": "A_RobHayes_HipHopHit",
+            "startMs": 99834,
+            "endMs": 104582,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Push in."
+    },
+    {
+      "label": "chorus",
+      "startMs": 104582,
+      "endMs": 123623,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          -58.22,
+          4.36
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Last hook downstage.",
+        "path": [
+          {
+            "from": [
+              -58.22,
+              4.36
+            ],
+            "to": [
+              -57.36,
+              -1.93
+            ],
+            "startMs": 104582,
+            "endMs": 109872,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.36,
+              -1.93
+            ],
+            "to": [
+              -55.68,
+              -1.52
+            ],
+            "startMs": 110100,
+            "endMs": 111541,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -55.68,
+              -1.52
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 113732,
+            "endMs": 115336,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -25.32,
+              -0.73
+            ],
+            "startMs": 115336,
+            "endMs": 139660,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites207",
+            "clip": "A_RobHayes_RobLANites207",
+            "startMs": 104582,
+            "endMs": 123623,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full",
+        "blinders on the downbeat"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": [
+          -57.36,
+          -1.93
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "V behind him, mirroring his moves.",
+        "routine": [
+          {
+            "move": "RobLANites207",
+            "clip": "A_RobHayes_RobLANites207",
+            "startMs": 104582,
+            "endMs": 123623,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide, then the face."
+    },
+    {
+      "label": "verse",
+      "startMs": 123623,
+      "endMs": 142616,
+      "bars": 8,
+      "energy": 0.86,
+      "performer": {
+        "at": [
+          -25.32,
+          -0.73
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "mid-runway: Walks out to mid-runway for the verse; dancers hold the wings.",
+        "path": [
+          {
+            "from": [
+              -25.32,
+              -0.73
+            ],
+            "to": [
+              -27.74,
+              0.34
+            ],
+            "startMs": 139660,
+            "endMs": 142036,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites208",
+            "clip": "A_RobHayes_RobLANites208",
+            "startMs": 123623,
+            "endMs": 142616,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "split_wings",
+        "at": "center",
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Out to the wings.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 123623,
+            "endMs": 128371,
+            "rate": 1.038,
+            "offsetS": 1.233
+          },
+          {
+            "move": "HipHopArms",
+            "clip": "A_RobHayes_HipHopArms",
+            "startMs": 128371,
+            "endMs": 133120,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFootwork",
+            "clip": "A_RobHayes_HipHopFootwork",
+            "startMs": 133120,
+            "endMs": 137868,
+            "rate": 0.8977,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
+            "startMs": 137868,
+            "endMs": 142616,
+            "rate": 1.01,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Runway track behind him."
+    },
+    {
+      "label": "verse",
+      "startMs": 142616,
+      "endMs": 161634,
+      "bars": 8,
+      "energy": 0.83,
+      "performer": {
+        "at": [
+          -27.74,
+          0.34
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "mid-runway: Second verse mid-runway.",
+        "path": [
+          {
+            "from": [
+              -27.74,
+              0.34
+            ],
+            "to": [
+              -25.24,
+              0.06
+            ],
+            "startMs": 144400,
+            "endMs": 146496,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -25.24,
+              0.06
+            ],
+            "to": [
+              -27.61,
+              -0.57
+            ],
+            "startMs": 150000,
+            "endMs": 152044,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -27.61,
+              -0.57
+            ],
+            "to": [
+              -25.38,
+              0.57
+            ],
+            "startMs": 155000,
+            "endMs": 157087,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -25.38,
+              0.57
+            ],
+            "to": [
+              -27.07,
+              1.04
+            ],
+            "startMs": 157300,
+            "endMs": 158700,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -27.07,
+              1.04
+            ],
+            "to": [
+              -25.95,
+              -0.81
+            ],
+            "startMs": 158700,
+            "endMs": 160502,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites209",
+            "clip": "A_RobHayes_RobLANites209",
+            "startMs": 142616,
+            "endMs": 161634,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "stagger",
+        "at": "center",
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Two staggered rows, their own grooves.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 142616,
+            "endMs": 147370,
+            "rate": 1.038,
+            "offsetS": 6.167
+          },
+          {
+            "move": "SlideStep",
+            "clip": "A_RobHayes_SlideStep",
+            "startMs": 147370,
+            "endMs": 152125,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "FistPump",
+            "clip": "A_RobHayes_FistPump",
+            "startMs": 152125,
+            "endMs": 156880,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopGroove",
+            "clip": "A_RobHayes_HipHopGroove",
+            "startMs": 156880,
+            "endMs": 161634,
+            "rate": 1.01,
+            "offsetS": 4.8
+          }
+        ]
+      },
+      "camera": "Crowd reverse."
+    },
+    {
+      "label": "outro",
+      "startMs": 161634,
+      "endMs": 190100,
+      "bars": 12,
+      "energy": 0.64,
+      "performer": {
+        "at": [
+          -25.95,
+          -0.81
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Walks home on the outro; button at centre.",
+        "path": [
+          {
+            "from": [
+              -25.95,
+              -0.81
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 161634,
+            "endMs": 185435,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -58.17,
+              -2.19
+            ],
+            "startMs": 185435,
+            "endMs": 188997,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobLANites210",
+            "clip": "A_RobHayes_RobLANites210",
+            "startMs": 161634,
+            "endMs": 180644,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "RobLANites211",
+            "clip": "A_RobHayes_RobLANites211",
+            "startMs": 180644,
+            "endMs": 190100,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Runway track ahead of him.",
+      "cues": [
+        "blackout on the last beat"
+      ],
+      "dancers": {
+        "count": 4,
+        "moves": [
+          "HipHopFull"
+        ],
+        "formation": "line",
+        "at": "center",
+        "notes": "Upstage line.",
+        "routine": [
+          {
+            "move": "HipHopFull",
+            "clip": "A_RobHayes_HipHopFull",
+            "startMs": 161634,
+            "endMs": 171123,
+            "rate": 1.2344,
+            "offsetS": 2.933
+          },
+          {
+            "move": "HappyBounce",
+            "clip": "A_RobHayes_HappyBounce",
+            "startMs": 171123,
+            "endMs": 180611,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "JoyJump",
+            "clip": "A_RobHayes_JoyJump",
+            "startMs": 180611,
+            "endMs": 190100,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "lips": "A_RobHayes_Lips_LaNites2",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "areas": [
+      "C",
+      "D",
+      "DL",
+      "C",
+      "R",
+      "C",
+      "D",
+      "RW",
+      "RW",
+      "C"
+    ],
+    "showMap": true,
+    "scaleAcross": 4.0,
+    "bStage": null
+  },
+  "photoMoment": "Late verse: Rob mid-runway under the laser fans."
+}

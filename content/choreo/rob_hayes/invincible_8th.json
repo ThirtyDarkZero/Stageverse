@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": 1,
+  "song": "Invincible 8th",
+  "artist": "Rob Hayes",
+  "audio": "eMastered_The Invincible 8th produced by Rob Evn 125 bpm_HD.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 124.93,
+  "showJob": "other",
+  "summary": "The first-half peak, lasers full. The dancers hold the stage on the intro while he arrives from the runway; then hooks downstage with the V, pre-choruses taken left, centre, right, centre in turn, and two verses late in the song split across the stage. Breakdown: everyone freezes, lasers only.",
+  "credits": [],
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 7360,
+      "bars": 4,
+      "energy": 0.1,
+      "performer": {
+        "at": [
+          -58.53,
+          -0.6
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Arrives on centre from the runway; dancers already in a line.",
+        "path": [
+          {
+            "from": [
+              -58.53,
+              -0.6
+            ],
+            "to": [
+              -57.65,
+              2.35
+            ],
+            "startMs": 0,
+            "endMs": 2565,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th01",
+            "clip": "A_RobHayes_RobInvincible8th01",
+            "startMs": 0,
+            "endMs": 7360,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide from FOH.",
+      "cues": [],
+      "dancers": {
+        "count": 4,
+        "moves": [
+          "HipHopBounce"
+        ],
+        "formation": "line",
+        "at": [
+          -57.65,
+          2.35
+        ],
+        "notes": "Upstage line.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 0,
+            "endMs": 7360,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "label": "prechorus",
+      "startMs": 7360,
+      "endMs": 23080,
+      "bars": 8,
+      "energy": 0.55,
+      "performer": {
+        "at": [
+          -57.65,
+          2.35
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: Pre-chorus at centre.",
+        "path": [
+          {
+            "from": [
+              -57.65,
+              2.35
+            ],
+            "to": [
+              -59.39,
+              -1.45
+            ],
+            "startMs": 7360,
+            "endMs": 10843,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -59.39,
+              -1.45
+            ],
+            "to": [
+              -59.19,
+              0.24
+            ],
+            "startMs": 11000,
+            "endMs": 12418,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th02",
+            "clip": "A_RobHayes_RobInvincible8th02",
+            "startMs": 7360,
+            "endMs": 23080,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "laser fan through the haze"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "flank",
+        "at": [
+          -59.39,
+          -1.45
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Close in either side of him.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 7360,
+            "endMs": 15220,
+            "rate": 1.0,
+            "offsetS": 2.467
+          },
+          {
+            "move": "HipHopStep",
+            "clip": "A_RobHayes_HipHopStep",
+            "startMs": 15220,
+            "endMs": 23080,
+            "rate": 1.2493,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "IMAG close-up."
+    },
+    {
+      "label": "chorus",
+      "startMs": 23080,
+      "endMs": 38452,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": [
+          -59.19,
+          0.24
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Hook downstage.",
+        "path": [
+          {
+            "from": [
+              -59.19,
+              0.24
+            ],
+            "to": [
+              -56.79,
+              -0.2
+            ],
+            "startMs": 23080,
+            "endMs": 25113,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th03",
+            "clip": "A_RobHayes_RobInvincible8th03",
+            "startMs": 23080,
+            "endMs": 38452,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": [
+          -56.79,
+          -0.2
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "V behind him, mirroring his moves.",
+        "routine": [
+          {
+            "move": "RobInvincible8th03",
+            "clip": "A_RobHayes_RobInvincible8th03",
+            "startMs": 23080,
+            "endMs": 38452,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide master."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 38452,
+      "endMs": 53847,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": [
+          -56.79,
+          -0.2
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "stage left: Pre-chorus stage left.",
+        "path": [
+          {
+            "from": [
+              -56.79,
+              -0.2
+            ],
+            "to": [
+              -58.71,
+              14.57
+            ],
+            "startMs": 38452,
+            "endMs": 50864,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th04",
+            "clip": "A_RobHayes_RobInvincible8th04",
+            "startMs": 38452,
+            "endMs": 53847,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "stagger",
+        "at": [
+          -58.71,
+          14.57
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Two staggered rows, their own grooves.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 38452,
+            "endMs": 42301,
+            "rate": 1.0,
+            "offsetS": 7.4
+          },
+          {
+            "move": "HipHopCombo",
+            "clip": "A_RobHayes_HipHopCombo",
+            "startMs": 42301,
+            "endMs": 46150,
+            "rate": 1.2146,
+            "offsetS": 0.0
+          },
+          {
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
+            "startMs": 46150,
+            "endMs": 49998,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFootwork",
+            "clip": "A_RobHayes_HipHopFootwork",
+            "startMs": 49998,
+            "endMs": 53847,
+            "rate": 1.1104,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Crowd reverse stage left."
+    },
+    {
+      "label": "chorus",
+      "startMs": 53847,
+      "endMs": 69172,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage left: Hook stage-left downstage corner.",
+        "at": [
+          -58.71,
+          14.57
+        ],
+        "path": [
+          {
+            "from": [
+              -58.71,
+              14.57
+            ],
+            "to": [
+              -56.06,
+              12.56
+            ],
+            "startMs": 53847,
+            "endMs": 56619,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.06,
+              12.56
+            ],
+            "to": [
+              -57.1,
+              14.09
+            ],
+            "startMs": 64300,
+            "endMs": 65400,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.1,
+              14.09
+            ],
+            "to": [
+              -56.06,
+              11.1
+            ],
+            "startMs": 65400,
+            "endMs": 68038,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th05",
+            "clip": "A_RobHayes_RobInvincible8th05",
+            "startMs": 53847,
+            "endMs": 69172,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": [
+          -56.06,
+          12.56
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "V behind him, mirroring his moves.",
+        "routine": [
+          {
+            "move": "RobInvincible8th05",
+            "clip": "A_RobHayes_RobInvincible8th05",
+            "startMs": 53847,
+            "endMs": 69172,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Jib sweep."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 69172,
+      "endMs": 84543,
+      "bars": 8,
+      "energy": 0.91,
+      "performer": {
+        "at": [
+          -56.06,
+          11.1
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: Pre-chorus centre, diamond behind.",
+        "path": [
+          {
+            "from": [
+              -56.06,
+              11.1
+            ],
+            "to": [
+              -59.04,
+              -1.84
+            ],
+            "startMs": 69172,
+            "endMs": 80238,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th06",
+            "clip": "A_RobHayes_RobInvincible8th06",
+            "startMs": 69172,
+            "endMs": 84543,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "diamond",
+        "at": [
+          -59.04,
+          -1.84
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Diamond behind him.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 69172,
+            "endMs": 73015,
+            "rate": 1.0,
+            "offsetS": 1.233
+          },
+          {
+            "move": "HipHopTravel",
+            "clip": "A_RobHayes_HipHopTravel",
+            "startMs": 73015,
+            "endMs": 76858,
+            "rate": 1.2493,
+            "offsetS": 0.0
+          },
+          {
+            "move": "SlideStep",
+            "clip": "A_RobHayes_SlideStep",
+            "startMs": 76858,
+            "endMs": 80700,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopHit",
+            "clip": "A_RobHayes_HipHopHit",
+            "startMs": 80700,
+            "endMs": 84543,
+            "rate": 0.8675,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Push in."
+    },
+    {
+      "label": "chorus",
+      "startMs": 84543,
+      "endMs": 99892,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": [
+          -59.04,
+          -1.84
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Hook downstage.",
+        "path": [
+          {
+            "from": [
+              -59.04,
+              -1.84
+            ],
+            "to": [
+              -57.0,
+              -0.47
+            ],
+            "startMs": 84543,
+            "endMs": 86591,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th07",
+            "clip": "A_RobHayes_RobInvincible8th07",
+            "startMs": 84543,
+            "endMs": 99892,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": [
+          -57.0,
+          -0.47
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "V behind him, mirroring his moves.",
+        "routine": [
+          {
+            "move": "RobInvincible8th07",
+            "clip": "A_RobHayes_RobInvincible8th07",
+            "startMs": 84543,
+            "endMs": 99892,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide, then the face."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 99892,
+      "endMs": 115240,
+      "bars": 8,
+      "energy": 0.96,
+      "performer": {
+        "at": [
+          -57.0,
+          -0.47
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "stage right: Pre-chorus stage right.",
+        "path": [
+          {
+            "from": [
+              -57.0,
+              -0.47
+            ],
+            "to": [
+              -58.36,
+              -16.25
+            ],
+            "startMs": 99892,
+            "endMs": 113091,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th08",
+            "clip": "A_RobHayes_RobInvincible8th08",
+            "startMs": 99892,
+            "endMs": 115240,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "stagger",
+        "at": [
+          -58.36,
+          -16.25
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Two staggered rows, their own grooves.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 99892,
+            "endMs": 103729,
+            "rate": 1.0,
+            "offsetS": 4.933
+          },
+          {
+            "move": "HipHopArms",
+            "clip": "A_RobHayes_HipHopArms",
+            "startMs": 103729,
+            "endMs": 107566,
+            "rate": 0.8675,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopFull",
+            "clip": "A_RobHayes_HipHopFull",
+            "startMs": 107566,
+            "endMs": 111403,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "JoyJump",
+            "clip": "A_RobHayes_JoyJump",
+            "startMs": 111403,
+            "endMs": 115240,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Low angle from the pit."
+    },
+    {
+      "label": "chorus",
+      "startMs": 115240,
+      "endMs": 130612,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": [
+          -58.36,
+          -16.25
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage right: Hook stage-right downstage corner.",
+        "path": [
+          {
+            "from": [
+              -58.36,
+              -16.25
+            ],
+            "to": [
+              -57.0,
+              -12.39
+            ],
+            "startMs": 115240,
+            "endMs": 118650,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.0,
+              -12.39
+            ],
+            "to": [
+              -55.2,
+              -11.78
+            ],
+            "startMs": 126600,
+            "endMs": 128184,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -55.2,
+              -11.78
+            ],
+            "to": [
+              -55.2,
+              -13.8
+            ],
+            "startMs": 128200,
+            "endMs": 129400,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -55.2,
+              -13.8
+            ],
+            "to": [
+              -55.99,
+              -11.92
+            ],
+            "startMs": 129400,
+            "endMs": 130612,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th09",
+            "clip": "A_RobHayes_RobInvincible8th09",
+            "startMs": 115240,
+            "endMs": 130612,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": [
+          -57.0,
+          -12.39
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "V behind him, mirroring his moves.",
+        "routine": [
+          {
+            "move": "RobInvincible8th09",
+            "clip": "A_RobHayes_RobInvincible8th09",
+            "startMs": 115240,
+            "endMs": 130612,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Steadicam."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 130612,
+      "endMs": 145983,
+      "bars": 8,
+      "energy": 0.98,
+      "performer": {
+        "at": [
+          -55.99,
+          -11.92
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "centre: Pre-chorus centre.",
+        "path": [
+          {
+            "from": [
+              -55.99,
+              -11.92
+            ],
+            "to": [
+              -58.59,
+              -3.38
+            ],
+            "startMs": 130612,
+            "endMs": 138051,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th10",
+            "clip": "A_RobHayes_RobInvincible8th10",
+            "startMs": 130612,
+            "endMs": 145983,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "flank",
+        "at": [
+          -58.59,
+          -3.38
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Close in either side of him.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 130612,
+            "endMs": 134455,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "ExcitedHype",
+            "clip": "A_RobHayes_ExcitedHype",
+            "startMs": 134455,
+            "endMs": 138298,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "Shuffle",
+            "clip": "A_RobHayes_Shuffle",
+            "startMs": 138298,
+            "endMs": 142140,
+            "rate": 1.0,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopStep",
+            "clip": "A_RobHayes_HipHopStep",
+            "startMs": 142140,
+            "endMs": 145983,
+            "rate": 1.2493,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Push in."
+    },
+    {
+      "label": "chorus",
+      "startMs": 145983,
+      "endMs": 161285,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          -58.59,
+          -3.38
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "downstage centre: Hook downstage, biggest.",
+        "path": [
+          {
+            "from": [
+              -58.59,
+              -3.38
+            ],
+            "to": [
+              -57.33,
+              0.09
+            ],
+            "startMs": 145983,
+            "endMs": 149059,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.33,
+              0.09
+            ],
+            "to": [
+              -56.05,
+              -2.07
+            ],
+            "startMs": 149200,
+            "endMs": 150900,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.05,
+              -2.07
+            ],
+            "to": [
+              -56.55,
+              1.23
+            ],
+            "startMs": 150900,
+            "endMs": 153681,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.55,
+              1.23
+            ],
+            "to": [
+              -55.74,
+              -1.57
+            ],
+            "startMs": 156200,
+            "endMs": 158629,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -55.74,
+              -1.57
+            ],
+            "to": [
+              -56.52,
+              1.18
+            ],
+            "startMs": 158700,
+            "endMs": 160400,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th11",
+            "clip": "A_RobHayes_RobInvincible8th11",
+            "startMs": 145983,
+            "endMs": 161285,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full",
+        "blinders on the downbeat"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "v",
+        "at": [
+          -57.33,
+          0.09
+        ],
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "V behind him, mirroring his moves.",
+        "routine": [
+          {
+            "move": "RobInvincible8th11",
+            "clip": "A_RobHayes_RobInvincible8th11",
+            "startMs": 145983,
+            "endMs": 161285,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide master."
+    },
+    {
+      "label": "verse",
+      "startMs": 161285,
+      "endMs": 176703,
+      "bars": 8,
+      "energy": 0.96,
+      "performer": {
+        "at": [
+          -56.52,
+          1.18
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "stage left: Verse stage left; dancers to the wings.",
+        "path": [
+          {
+            "from": [
+              -56.52,
+              1.18
+            ],
+            "to": [
+              -59.23,
+              15.31
+            ],
+            "startMs": 161285,
+            "endMs": 173275,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th12",
+            "clip": "A_RobHayes_RobInvincible8th12",
+            "startMs": 161285,
+            "endMs": 176703,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "split_wings",
+        "at": [
+          -59.23,
+          15.31
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Out to the wings.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 161285,
+            "endMs": 165140,
+            "rate": 1.0,
+            "offsetS": 3.7
+          },
+          {
+            "move": "HipHopGroove",
+            "clip": "A_RobHayes_HipHopGroove",
+            "startMs": 165140,
+            "endMs": 168994,
+            "rate": 1.2493,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
+            "startMs": 168994,
+            "endMs": 172848,
+            "rate": 0.8675,
+            "offsetS": 0.0
+          },
+          {
+            "move": "HipHopGroove",
+            "clip": "A_RobHayes_HipHopGroove",
+            "startMs": 172848,
+            "endMs": 176703,
+            "rate": 1.2493,
+            "offsetS": 4.8
+          }
+        ]
+      },
+      "camera": "IMAG close-up."
+    },
+    {
+      "label": "verse",
+      "startMs": 176703,
+      "endMs": 192052,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          -59.23,
+          15.31
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "stage right: Verse stage right.",
+        "path": [
+          {
+            "from": [
+              -59.23,
+              15.31
+            ],
+            "to": [
+              -58.67,
+              -16.05
+            ],
+            "startMs": 176703,
+            "endMs": 202840,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th13",
+            "clip": "A_RobHayes_RobInvincible8th13",
+            "startMs": 176703,
+            "endMs": 192052,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "lasers full"
+      ],
+      "dancers": {
+        "count": 4,
+        "formation": "stagger",
+        "at": [
+          -58.67,
+          -16.05
+        ],
+        "moves": [
+          "HipHopBounce"
+        ],
+        "notes": "Two staggered rows, their own grooves.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 176703,
+            "endMs": 180540,
+            "rate": 1.0,
+            "offsetS": 7.4
+          },
+          {
+            "move": "HipHopDance",
+            "clip": "A_RobHayes_HipHopDance",
+            "startMs": 180540,
+            "endMs": 184378,
+            "rate": 0.8675,
+            "offsetS": 0.0
+          },
+          {
+            "move": "StepTouch",
+            "clip": "A_RobHayes_StepTouch",
+            "startMs": 184378,
+            "endMs": 188215,
+            "rate": 1.0,
+            "offsetS": 3.666
+          },
+          {
+            "move": "HipHopArms",
+            "clip": "A_RobHayes_HipHopArms",
+            "startMs": 188215,
+            "endMs": 192052,
+            "rate": 0.8675,
+            "offsetS": 0.833
+          }
+        ]
+      },
+      "camera": "Low angle."
+    },
+    {
+      "label": "breakdown",
+      "startMs": 192052,
+      "endMs": 207354,
+      "bars": 8,
+      "energy": 0.49,
+      "performer": {
+        "at": [
+          -58.67,
+          -16.05
+        ],
+        "facing": "audience",
+        "moves": [
+          "point",
+          "hair"
+        ],
+        "notes": "centre: Breakdown: freeze at centre, lasers only.",
+        "path": [
+          {
+            "from": [
+              -58.67,
+              -16.05
+            ],
+            "to": [
+              -59.56,
+              2.77
+            ],
+            "startMs": 202840,
+            "endMs": 218541,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobInvincible8th14",
+            "clip": "A_RobHayes_RobInvincible8th14",
+            "startMs": 192052,
+            "endMs": 207354,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "laser fan through the haze"
+      ],
+      "camera": "Overhead.",
+      "dancers": {
+        "count": 4,
+        "moves": [
+          "HipHopBounce"
+        ],
+        "formation": "none",
+        "at": [
+          -59.56,
+          2.77
+        ],
+        "notes": "Freeze where they are.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 192052,
+            "endMs": 199703,
+            "rate": 1.0,
+            "offsetS": 1.233
+          },
+          {
+            "move": "ArmsWave",
+            "clip": "A_RobHayes_ArmsWave",
+            "startMs": 199703,
+            "endMs": 207354,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "label": "outro",
+      "startMs": 207354,
+      "endMs": 215550,
+      "bars": 4,
+      "energy": 0.68,
+      "performer": {
+        "at": [
+          -59.56,
+          2.77
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Button at centre.",
+        "routine": [
+          {
+            "move": "RobInvincible8th15",
+            "clip": "A_RobHayes_RobInvincible8th15",
+            "startMs": 207354,
+            "endMs": 215550,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "camera": "Wide from FOH.",
+      "cues": [
+        "blackout on the last beat"
+      ],
+      "dancers": {
+        "count": 4,
+        "moves": [
+          "HipHopBounce"
+        ],
+        "formation": "line",
+        "at": [
+          -59.56,
+          2.77
+        ],
+        "notes": "Upstage line.",
+        "routine": [
+          {
+            "move": "HipHopBounce",
+            "clip": "A_RobHayes_HipHopBounce",
+            "startMs": 207354,
+            "endMs": 215550,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "lips": "A_RobHayes_Lips_Invincible8Th",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "areas": [
+      "C",
+      "C",
+      "D",
+      "L",
+      "DL",
+      "C",
+      "D",
+      "R",
+      "DR",
+      "C",
+      "D",
+      "L",
+      "R",
+      "C",
+      "C"
+    ],
+    "showMap": true,
+    "scaleAcross": 4.0,
+    "bStage": null
+  },
+  "photoMoment": "Any hook: Rob on the downstage edge, lasers full, dancers in a V."
+}

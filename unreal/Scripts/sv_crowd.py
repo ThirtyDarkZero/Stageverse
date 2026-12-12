@@ -415,6 +415,7 @@ def master(h, bake, mpc, defaults, stage_cm=(-7000.0, 0.0, 1200.0)):
     # colour
     photo = ex(unreal.MaterialExpressionTextureSampleParameter2D, -1700, 1300)
     h.setp(photo, "parameter_name", "Photo")
+    h.setp(photo, "sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)   # the copies are plain sRGB colour
     if defaults.get("Photo"):
         h.setp(photo, "texture", defaults["Photo"])
     uv0 = ex(unreal.MaterialExpressionTextureCoordinate, -1900, 1300)
@@ -559,6 +560,44 @@ def scan_textures():
     return out
 
 
+def photo_copies(h, photos):
+    """Our own copy of each scanned face photo, set up the way the crowd material samples it: a plain colour texture
+    (sRGB, default compression, not virtual-textured). Rob's render of 2026-12-09 showed grey, faceless heads and
+    "headless" men: a photo whose settings do not match the material's sampler makes Unreal draw that fan's head with
+    its default grey material, which does not move with the fan. Copies leave the pack itself untouched."""
+    unreal = h.unreal
+    eal = unreal.EditorAssetLibrary
+    out = {}
+    for key, asset in photos.items():
+        src = eal.load_asset(asset) if asset else None
+        if not src:
+            h.warn(f"crowd photo {key}: {asset} is missing; that face gets a flat skin colour")
+            continue
+        try:
+            info = (f"srgb {src.get_editor_property('srgb')}, compression {src.get_editor_property('compression_settings')}, "
+                    f"virtual {src.get_editor_property('virtual_texture_streaming')}")
+        except Exception:
+            info = "settings unreadable"
+        dst = f"{DEST}/Photos/T_CrowdPhoto_{key}"[:120]
+        if eal.does_asset_exist(dst):
+            eal.delete_asset(dst)
+        tex = eal.duplicate_asset(asset, dst)
+        if not tex:
+            h.warn(f"crowd photo {key}: could not copy it ({info}); using the pack's own")
+            out[key] = asset
+            continue
+        for k, val in (("srgb", True), ("compression_settings", unreal.TextureCompressionSettings.TC_DEFAULT),
+                       ("virtual_texture_streaming", False)):
+            try:
+                h.setp(tex, k, val)
+            except Exception as exc:
+                h.warn(f"crowd photo {key}: {k} not set ({exc})")
+        eal.save_loaded_asset(tex)
+        h.log(f"crowd photo {key}: copied from the pack ({info}) as a plain colour texture")
+        out[key] = dst
+    return out
+
+
 def fan_materials(h, mat, v, pos, nrm, ax, photos):
     """One material instance per slot of one fan."""
     unreal = h.unreal
@@ -683,7 +722,9 @@ def build(h, a, kit, folder, venue_loc, floor_z_cm, mpc, tread_m, kills):
     if not os.path.exists(bake_path):
         raise RuntimeError(f"no crowd bake at {bake_path}")
     bake = json.load(open(bake_path))
-    photos = scan_textures()
+    bake_ = json.load(open(bake_path))
+    used = {s["name"].replace("_mat", "") for v in bake_["variants"] for s in v["slots"] if s["role"] == "scan"}
+    photos = photo_copies(h, {k: p for k, p in scan_textures().items() if k in used})
     vats = {}
     for v in bake["variants"]:
         vats[v["id"]] = (import_texture(h, os.path.join(SRC, "Baked", v["pos"]), f"T_Crowd_{v['id']}_Pos", True),

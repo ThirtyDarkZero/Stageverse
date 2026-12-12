@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "song": "KingMaker",
+  "artist": "Rob Hayes",
+  "audio": "eMastered_KingMaker MIXED Written and Produced By RobHayes 9_HD.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 93.0,
+  "showJob": "bstage",
+  "summary": "Long Term Thing. The intimate mid-show B-stage set begins: from mid-runway he walks out to the B stage on the intro and stays there the whole song, playing to every side of the round. No dancers.",
+  "credits": [],
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 9705,
+      "bars": 4,
+      "energy": 0.2,
+      "performer": {
+        "at": [
+          1.5,
+          0.0
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "B stage: Walks the rest of the runway to the B stage on the intro.",
+        "path": [
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              8.39,
+              -1.9
+            ],
+            "startMs": 400,
+            "endMs": 6356,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobKingMaker01",
+            "clip": "A_RobHayes_RobKingMaker01",
+            "startMs": 0,
+            "endMs": 9705,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Low angle tracking him down the runway."
+    },
+    {
+      "label": "verse",
+      "startMs": 9705,
+      "endMs": 30371,
+      "bars": 8,
+      "energy": 0.6,
+      "performer": {
+        "at": [
+          8.39,
+          -1.9
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "B stage: Verse on the B stage, facing the main stage end.",
+        "routine": [
+          {
+            "move": "RobKingMaker02",
+            "clip": "A_RobHayes_RobKingMaker02",
+            "startMs": 9705,
+            "endMs": 30371,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "IMAG close-up."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 30371,
+      "endMs": 51014,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": [
+          8.39,
+          -1.9
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "B stage: Builds; turns to the far end of the stadium.",
+        "routine": [
+          {
+            "move": "RobKingMaker03",
+            "clip": "A_RobHayes_RobKingMaker03",
+            "startMs": 30371,
+            "endMs": 51014,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Drone pull-back."
+    },
+    {
+      "label": "chorus",
+      "startMs": 51014,
+      "endMs": 71842,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          8.39,
+          -1.9
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "B stage: Hook in the round.",
+        "routine": [
+          {
+            "move": "RobKingMaker04",
+            "clip": "A_RobHayes_RobKingMaker04",
+            "startMs": 51014,
+            "endMs": 71842,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "follow spot on him"
+      ],
+      "camera": "Orbit round the B stage."
+    },
+    {
+      "label": "verse",
+      "startMs": 71842,
+      "endMs": 92322,
+      "bars": 8,
+      "energy": 0.94,
+      "performer": {
+        "at": [
+          8.39,
+          -1.9
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "B stage: Verse to the sides of the floor.",
+        "path": [
+          {
+            "from": [
+              8.39,
+              -1.9
+            ],
+            "to": [
+              7.35,
+              -0.19
+            ],
+            "startMs": 79200,
+            "endMs": 80868,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobKingMaker05",
+            "clip": "A_RobHayes_RobKingMaker05",
+            "startMs": 71842,
+            "endMs": 92322,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Crowd reverse."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 92322,
+      "endMs": 112965,
+      "bars": 8,
+      "energy": 0.96,
+      "performer": {
+        "at": [
+          7.35,
+          -0.19
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "B stage: Build.",
+        "routine": [
+          {
+            "move": "RobKingMaker06",
+            "clip": "A_RobHayes_RobKingMaker06",
+            "startMs": 92322,
+            "endMs": 112965,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Push in."
+    },
+    {
+      "label": "chorus",
+      "startMs": 112965,
+      "endMs": 133607,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "B stage: Hook, biggest version.",
+        "at": [
+          7.35,
+          -0.19
+        ],
+        "path": [
+          {
+            "from": [
+              7.35,
+              -0.19
+            ],
+            "to": [
+              8.34,
+              1.62
+            ],
+            "startMs": 126900,
+            "endMs": 128500,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.34,
+              1.62
+            ],
+            "to": [
+              7.71,
+              -1.88
+            ],
+            "startMs": 128500,
+            "endMs": 131464,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              7.71,
+              -1.88
+            ],
+            "to": [
+              8.48,
+              0.22
+            ],
+            "startMs": 132200,
+            "endMs": 133607,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobKingMaker07",
+            "clip": "A_RobHayes_RobKingMaker07",
+            "startMs": 112965,
+            "endMs": 133607,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blinders on the downbeat"
+      ],
+      "camera": "Wide from FOH: one figure in the middle of the crowd."
+    },
+    {
+      "label": "chorus",
+      "startMs": 133607,
+      "endMs": 154273,
+      "bars": 8,
+      "energy": 0.97,
+      "performer": {
+        "at": [
+          8.48,
+          0.22
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "B stage: Second hook in a row; plays to every side.",
+        "path": [
+          {
+            "from": [
+              8.48,
+              0.22
+            ],
+            "to": [
+              9.09,
+              2.05
+            ],
+            "startMs": 151400,
+            "endMs": 153007,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobKingMaker08",
+            "clip": "A_RobHayes_RobKingMaker08",
+            "startMs": 133607,
+            "endMs": 154273,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Orbit."
+    },
+    {
+      "label": "verse",
+      "startMs": 154273,
+      "endMs": 174915,
+      "bars": 8,
+      "energy": 0.87,
+      "performer": {
+        "at": [
+          9.09,
+          2.05
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "B stage: Last verse, close to the edge, front row of the floor.",
+        "path": [
+          {
+            "from": [
+              9.09,
+              2.05
+            ],
+            "to": [
+              7.36,
+              -0.39
+            ],
+            "startMs": 162900,
+            "endMs": 165393,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobKingMaker09",
+            "clip": "A_RobHayes_RobKingMaker09",
+            "startMs": 154273,
+            "endMs": 174915,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Low angle from the floor."
+    },
+    {
+      "label": "outro",
+      "startMs": 174915,
+      "endMs": 196200,
+      "bars": 8,
+      "energy": 0.1,
+      "performer": {
+        "at": [
+          7.36,
+          -0.39
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "B stage: Outro, still; button on the last beat.",
+        "path": [
+          {
+            "from": [
+              7.36,
+              -0.39
+            ],
+            "to": [
+              8.46,
+              -1.46
+            ],
+            "startMs": 184800,
+            "endMs": 186079,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.46,
+              -1.46
+            ],
+            "to": [
+              7.16,
+              0.79
+            ],
+            "startMs": 187100,
+            "endMs": 189265,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              7.16,
+              0.79
+            ],
+            "to": [
+              8.31,
+              1.82
+            ],
+            "startMs": 190300,
+            "endMs": 191587,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.31,
+              1.82
+            ],
+            "to": [
+              8.13,
+              -0.22
+            ],
+            "startMs": 194500,
+            "endMs": 196200,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobKingMaker10",
+            "clip": "A_RobHayes_RobKingMaker10",
+            "startMs": 174915,
+            "endMs": 196200,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blackout on the last beat"
+      ],
+      "camera": "Overhead."
+    }
+  ],
+  "lips": "A_RobHayes_Lips_Kingmaker",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "areas": [
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B"
+    ],
+    "showMap": true,
+    "scaleAcross": 4.0,
+    "bStage": null
+  },
+  "photoMoment": "Second hook: Rob on the round B stage in the middle of the stadium, the whole bowl around him."
+}

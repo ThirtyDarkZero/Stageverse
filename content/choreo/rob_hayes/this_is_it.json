@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "song": "This is it",
+  "artist": "Rob Hayes",
+  "audio": "eMastered_This Is It final mix RobHayes Produced By Cheap Li_HD.wav",
+  "stageKit": "stadium_horizon",
+  "bpm": 99.77,
+  "showJob": "runway",
+  "summary": "The crowd song, no dancers. Verse one downstage, then out along the runway on the second verse; the double hook is mid-runway, in the middle of the floor. He runs out to the B stage for both breakdowns, comes back to mid-runway for the last hook, and walks home to the main stage on the outro.",
+  "credits": [],
+  "clips": {
+    "walk": "A_RobHayes_RobWalk",
+    "run": "A_RobHayes_RobRun"
+  },
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 0,
+      "endMs": 8452,
+      "bars": 4,
+      "energy": 0.87,
+      "performer": {
+        "at": [
+          -59.56,
+          2.77
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "centre: Opens on centre.",
+        "path": [
+          {
+            "from": [
+              -59.56,
+              2.77
+            ],
+            "to": [
+              -57.88,
+              2.59
+            ],
+            "startMs": 0,
+            "endMs": 2406,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.88,
+              2.59
+            ],
+            "to": [
+              -58.44,
+              0.11
+            ],
+            "startMs": 3700,
+            "endMs": 5800,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -58.44,
+              0.11
+            ],
+            "to": [
+              -58.94,
+              2.69
+            ],
+            "startMs": 5800,
+            "endMs": 7990,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt01",
+            "clip": "A_RobHayes_RobThisIsIt01",
+            "startMs": 0,
+            "endMs": 8452,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Wide from FOH."
+    },
+    {
+      "label": "verse",
+      "startMs": 8452,
+      "endMs": 27562,
+      "bars": 8,
+      "energy": 0.92,
+      "performer": {
+        "at": [
+          -58.94,
+          2.69
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "downstage centre: First verse on the downstage edge.",
+        "path": [
+          {
+            "from": [
+              -58.94,
+              2.69
+            ],
+            "to": [
+              -57.9,
+              -2.25
+            ],
+            "startMs": 8452,
+            "endMs": 12659,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -57.9,
+              -2.25
+            ],
+            "to": [
+              -56.37,
+              -2.05
+            ],
+            "startMs": 14000,
+            "endMs": 15286,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -56.37,
+              -2.05
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 16958,
+            "endMs": 19270,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -26.38,
+              -0.94
+            ],
+            "startMs": 19270,
+            "endMs": 42716,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt02",
+            "clip": "A_RobHayes_RobThisIsIt02",
+            "startMs": 8452,
+            "endMs": 27562,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "IMAG close-up."
+    },
+    {
+      "label": "verse",
+      "startMs": 27562,
+      "endMs": 46857,
+      "bars": 8,
+      "energy": 0.95,
+      "performer": {
+        "at": [
+          -26.38,
+          -0.94
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopGroove"
+        ],
+        "notes": "mid-runway: Walks out along the runway on the second verse, playing to both sides.",
+        "path": [
+          {
+            "from": [
+              -26.38,
+              -0.94
+            ],
+            "to": [
+              -27.42,
+              0.72
+            ],
+            "startMs": 42716,
+            "endMs": 45122,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt03",
+            "clip": "A_RobHayes_RobThisIsIt03",
+            "startMs": 27562,
+            "endMs": 46857,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Runway track behind him."
+    },
+    {
+      "label": "prechorus",
+      "startMs": 46857,
+      "endMs": 65805,
+      "bars": 8,
+      "energy": 0.9,
+      "performer": {
+        "at": [
+          -27.42,
+          0.72
+        ],
+        "facing": "audience",
+        "moves": [
+          "BodyWave"
+        ],
+        "notes": "mid-runway: Pre-chorus mid-runway.",
+        "routine": [
+          {
+            "move": "RobThisIsIt04",
+            "clip": "A_RobHayes_RobThisIsIt04",
+            "startMs": 46857,
+            "endMs": 65805,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Low angle from the floor."
+    },
+    {
+      "label": "chorus",
+      "startMs": 65805,
+      "endMs": 85031,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "at": [
+          -27.42,
+          0.72
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "mid-runway: Hook mid-runway.",
+        "path": [
+          {
+            "from": [
+              -27.42,
+              0.72
+            ],
+            "to": [
+              -26.62,
+              -0.83
+            ],
+            "startMs": 69000,
+            "endMs": 70454,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              -26.62,
+              -0.83
+            ],
+            "to": [
+              -26.77,
+              0.99
+            ],
+            "startMs": 78500,
+            "endMs": 80022,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt05",
+            "clip": "A_RobHayes_RobThisIsIt05",
+            "startMs": 65805,
+            "endMs": 85031,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "follow spot on him"
+      ],
+      "camera": "Overhead on the runway."
+    },
+    {
+      "label": "chorus",
+      "startMs": 85031,
+      "endMs": 104071,
+      "bars": 8,
+      "energy": 0.99,
+      "performer": {
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "mid-runway: Second hook, same spot, turning to each side.",
+        "at": [
+          -26.77,
+          0.99
+        ],
+        "path": [
+          {
+            "from": [
+              -26.77,
+              0.99
+            ],
+            "to": [
+              -27.34,
+              -0.82
+            ],
+            "startMs": 87400,
+            "endMs": 88981,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt06",
+            "clip": "A_RobHayes_RobThisIsIt06",
+            "startMs": 85031,
+            "endMs": 104071,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Crowd reverse."
+    },
+    {
+      "label": "breakdown",
+      "startMs": 104071,
+      "endMs": 123924,
+      "bars": 8,
+      "energy": 0.79,
+      "performer": {
+        "at": [
+          -27.34,
+          -0.82
+        ],
+        "facing": "audience",
+        "moves": [
+          "point",
+          "hair"
+        ],
+        "notes": "B stage: Runs out to the B stage for the breakdown.",
+        "path": [
+          {
+            "from": [
+              -27.34,
+              -0.82
+            ],
+            "to": [
+              1.5,
+              0.0
+            ],
+            "startMs": 104071,
+            "endMs": 115168,
+            "style": "run",
+            "own": true
+          },
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              7.84,
+              0.06
+            ],
+            "startMs": 115168,
+            "endMs": 120451,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt07",
+            "clip": "A_RobHayes_RobThisIsIt07",
+            "startMs": 104071,
+            "endMs": 123924,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Drone pull-back."
+    },
+    {
+      "label": "breakdown",
+      "startMs": 123924,
+      "endMs": 143197,
+      "bars": 8,
+      "energy": 0.7,
+      "performer": {
+        "at": [
+          7.84,
+          0.06
+        ],
+        "facing": "audience",
+        "moves": [
+          "point",
+          "hair"
+        ],
+        "notes": "B stage: Second breakdown in the round.",
+        "path": [
+          {
+            "from": [
+              7.84,
+              0.06
+            ],
+            "to": [
+              8.02,
+              2.15
+            ],
+            "startMs": 125600,
+            "endMs": 127348,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.02,
+              2.15
+            ],
+            "to": [
+              8.11,
+              -4.19
+            ],
+            "startMs": 129300,
+            "endMs": 134584,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.11,
+              -4.19
+            ],
+            "to": [
+              8.06,
+              -0.63
+            ],
+            "startMs": 134700,
+            "endMs": 137667,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              8.06,
+              -0.63
+            ],
+            "to": [
+              7.82,
+              2.9
+            ],
+            "startMs": 138600,
+            "endMs": 141548,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt08",
+            "clip": "A_RobHayes_RobThisIsIt08",
+            "startMs": 123924,
+            "endMs": 143197,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers"
+      ],
+      "camera": "Orbit."
+    },
+    {
+      "label": "chorus",
+      "startMs": 143197,
+      "endMs": 162400,
+      "bars": 8,
+      "energy": 1.0,
+      "performer": {
+        "at": [
+          7.82,
+          2.9
+        ],
+        "facing": "audience",
+        "moves": [
+          "HipHopFull"
+        ],
+        "notes": "mid-runway: Runs back up the runway to its middle for the last hook.",
+        "path": [
+          {
+            "from": [
+              7.82,
+              2.9
+            ],
+            "to": [
+              1.5,
+              0.0
+            ],
+            "startMs": 143197,
+            "endMs": 148992,
+            "style": "walk",
+            "own": true
+          },
+          {
+            "from": [
+              1.5,
+              0.0
+            ],
+            "to": [
+              -27.41,
+              1.2
+            ],
+            "startMs": 148992,
+            "endMs": 160120,
+            "style": "run",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt09",
+            "clip": "A_RobHayes_RobThisIsIt09",
+            "startMs": 143197,
+            "endMs": 162400,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blinders on the downbeat"
+      ],
+      "camera": "Wide from FOH."
+    },
+    {
+      "label": "outro",
+      "startMs": 162400,
+      "endMs": 180000,
+      "bars": 7,
+      "energy": 0.1,
+      "performer": {
+        "at": [
+          -27.41,
+          1.2
+        ],
+        "facing": "audience",
+        "moves": [
+          "pose"
+        ],
+        "notes": "downstage centre: Runs home up the runway on the outro; button downstage centre on the last beat.",
+        "path": [
+          {
+            "from": [
+              -27.41,
+              1.2
+            ],
+            "to": [
+              -54.5,
+              0.0
+            ],
+            "startMs": 162400,
+            "endMs": 172829,
+            "style": "run",
+            "own": true
+          },
+          {
+            "from": [
+              -54.5,
+              0.0
+            ],
+            "to": [
+              -56.57,
+              3.55
+            ],
+            "startMs": 172829,
+            "endMs": 176254,
+            "style": "walk",
+            "own": true
+          }
+        ],
+        "routine": [
+          {
+            "move": "RobThisIsIt10",
+            "clip": "A_RobHayes_RobThisIsIt10",
+            "startMs": 162400,
+            "endMs": 180000,
+            "rate": 1.0,
+            "offsetS": 0.0
+          }
+        ]
+      },
+      "cues": [
+        "no lasers",
+        "blackout on the last beat"
+      ],
+      "camera": "Runway track ahead of him."
+    }
+  ],
+  "lips": "A_RobHayes_Lips_ThisIsIt",
+  "stagePath": {
+    "source": "Rob Hayes's own performance video (room path, GEM-X)",
+    "areas": [
+      "C",
+      "D",
+      "RW",
+      "RW",
+      "RW",
+      "RW",
+      "B",
+      "B",
+      "RW",
+      "D"
+    ],
+    "showMap": true,
+    "scaleAcross": 4.0,
+    "bStage": null
+  },
+  "photoMoment": "First hook: Rob mid-runway, the floor crowd on both sides with their phones up."
+}

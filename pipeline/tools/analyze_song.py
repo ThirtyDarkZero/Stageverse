@@ -18,13 +18,16 @@ import librosa
 import numpy as np
 
 
-def analyse(path: Path, sr: int = 22050) -> dict:
+def analyse(path: Path, sr: int = 22050, hint: float | None = None) -> dict:
     y, sr = librosa.load(str(path), sr=sr, mono=True)
     dur = len(y) / sr
     onset = librosa.onset.onset_strength(y=y, sr=sr)
     tempo, beat_frames = librosa.beat.beat_track(onset_envelope=onset, sr=sr, tightness=120)
     tempo = float(np.atleast_1d(tempo)[0])
-    if tempo < 80:  # pop/dance records: count the faster pulse
+    if hint:  # the producer's own tempo (often in the file name): track the beat near it
+        tempo2, beat_frames = librosa.beat.beat_track(onset_envelope=onset, sr=sr, bpm=hint, tightness=400)
+        tempo = hint
+    elif tempo < 80:  # pop/dance records: count the faster pulse
         tempo *= 2
         tempo2, beat_frames = librosa.beat.beat_track(onset_envelope=onset, sr=sr, bpm=tempo, tightness=200)
     beat_t = librosa.frames_to_time(beat_frames, sr=sr)
@@ -124,8 +127,9 @@ def main() -> None:
     ap.add_argument("--audio", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--report", type=Path)
+    ap.add_argument("--bpm", type=float, help="the song's known tempo, when the estimate lands on a wrong multiple")
     a = ap.parse_args()
-    doc = analyse(a.audio)
+    doc = analyse(a.audio, hint=a.bpm)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(doc) + "\n")
     rep = report(doc)

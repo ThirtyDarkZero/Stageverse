@@ -1,0 +1,872 @@
+{
+ "artist": "Arizona Rae",
+ "size": "1280x720",
+ "songs": {
+  "digital_halo": {
+   "title": "Digital Halo",
+   "video": "unreal/SourceArt/Media/ArizonaRae/LED_DigitalHalo.mp4",
+   "package": "Arizona_Rae_HOT_BED",
+   "lengthMs": 181800,
+   "shots": [
+    {
+     "startMs": 0,
+     "endMs": 3715,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 3715,
+     "endMs": 13421,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 13421,
+     "endMs": 23127,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 23127,
+     "endMs": 32809,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 32809,
+     "endMs": 37662,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 37662,
+     "endMs": 42538,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 42538,
+     "endMs": 47368,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 47368,
+     "endMs": 52221,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 52221,
+     "endMs": 57051,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 57051,
+     "endMs": 61904,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 61904,
+     "endMs": 71610,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 71610,
+     "endMs": 81293,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 81293,
+     "endMs": 90999,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 90999,
+     "endMs": 100728,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 100728,
+     "endMs": 105557,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 105557,
+     "endMs": 110387,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 0.69
+    },
+    {
+     "startMs": 110387,
+     "endMs": 115240,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 115240,
+     "endMs": 120093,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 120093,
+     "endMs": 129799,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 129799,
+     "endMs": 139459,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 139459,
+     "endMs": 149188,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 149188,
+     "endMs": 154041,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 154041,
+     "endMs": 158894,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 158894,
+     "endMs": 163723,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 163723,
+     "endMs": 168576,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 168576,
+     "endMs": 178259,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 178259,
+     "endMs": 181800,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 3.7
+    }
+   ]
+  },
+  "heaven_in_high_heels": {
+   "title": "Heaven in High Heels (Jack Traid Radio Remix)",
+   "video": "unreal/SourceArt/Media/ArizonaRae/LED_HeavenInHighHeels.mp4",
+   "package": "Arizona_Rae_HOT_BED",
+   "lengthMs": 181119,
+   "shots": [
+    {
+     "startMs": 0,
+     "endMs": 1230,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 1230,
+     "endMs": 9984,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 9984,
+     "endMs": 18692,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 18692,
+     "endMs": 27422,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 27422,
+     "endMs": 36130,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 36130,
+     "endMs": 44884,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 44884,
+     "endMs": 53614,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 53614,
+     "endMs": 57980,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 57980,
+     "endMs": 62322,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 62322,
+     "endMs": 66687,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 66687,
+     "endMs": 71053,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 71053,
+     "endMs": 75418,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 75418,
+     "endMs": 79783,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 79783,
+     "endMs": 84149,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 84149,
+     "endMs": 88491,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 0.2
+    },
+    {
+     "startMs": 88491,
+     "endMs": 90697,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 90697,
+     "endMs": 92856,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 92856,
+     "endMs": 95039,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 95039,
+     "endMs": 97221,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 97221,
+     "endMs": 99404,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 99404,
+     "endMs": 101587,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 101587,
+     "endMs": 103769,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 103769,
+     "endMs": 105952,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 105952,
+     "endMs": 108135,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 108135,
+     "endMs": 110318,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 110318,
+     "endMs": 112523,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 112523,
+     "endMs": 114683,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 114683,
+     "endMs": 123414,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 123414,
+     "endMs": 125596,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 1.74
+    },
+    {
+     "startMs": 125596,
+     "endMs": 127779,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 0.64
+    },
+    {
+     "startMs": 127779,
+     "endMs": 129962,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 129962,
+     "endMs": 132144,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 132144,
+     "endMs": 140875,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 0.69
+    },
+    {
+     "startMs": 140875,
+     "endMs": 149606,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 149606,
+     "endMs": 158313,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 2.86
+    },
+    {
+     "startMs": 158313,
+     "endMs": 162679,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 0.22
+    },
+    {
+     "startMs": 162679,
+     "endMs": 167044,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 0.62
+    },
+    {
+     "startMs": 167044,
+     "endMs": 171409,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 1.96
+    },
+    {
+     "startMs": 171409,
+     "endMs": 175775,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 175775,
+     "endMs": 181119,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 2.67
+    }
+   ]
+  },
+  "velvet_electricity": {
+   "title": "Velvet Electricity (5pm Shadow Remix)",
+   "video": "unreal/SourceArt/Media/ArizonaRae/LED_VelvetElectricity.mp4",
+   "package": "Arizona_Rae_HOT_BED",
+   "lengthMs": 177550,
+   "shots": [
+    {
+     "startMs": 0,
+     "endMs": 1207,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 1207,
+     "endMs": 10077,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 10077,
+     "endMs": 18947,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 18947,
+     "endMs": 27840,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 27840,
+     "endMs": 36733,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 36733,
+     "endMs": 45627,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 45627,
+     "endMs": 50062,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 50062,
+     "endMs": 54497,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 54497,
+     "endMs": 58955,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 58955,
+     "endMs": 63390,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 63390,
+     "endMs": 72283,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 72283,
+     "endMs": 76718,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 76718,
+     "endMs": 81176,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 81176,
+     "endMs": 85611,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 85611,
+     "endMs": 90093,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 90093,
+     "endMs": 92299,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 92299,
+     "endMs": 94505,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 94505,
+     "endMs": 96734,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 96734,
+     "endMs": 98940,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 98940,
+     "endMs": 101169,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 101169,
+     "endMs": 103398,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 103398,
+     "endMs": 105627,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 105627,
+     "endMs": 107833,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 107833,
+     "endMs": 116726,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 0.03
+    },
+    {
+     "startMs": 116726,
+     "endMs": 125643,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 125643,
+     "endMs": 134513,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 134513,
+     "endMs": 143406,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 0.2
+    },
+    {
+     "startMs": 143406,
+     "endMs": 147841,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 147841,
+     "endMs": 152276,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 152276,
+     "endMs": 156734,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 0.31
+    },
+    {
+     "startMs": 156734,
+     "endMs": 161169,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 0.69
+    },
+    {
+     "startMs": 161169,
+     "endMs": 165604,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 2.02
+    },
+    {
+     "startMs": 165604,
+     "endMs": 170062,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 170062,
+     "endMs": 177550,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 2.22
+    }
+   ]
+  },
+  "cathedral_heart": {
+   "title": "Cathedral Heart",
+   "video": "unreal/SourceArt/Media/ArizonaRae/LED_CathedralHeart.mp4",
+   "package": "Arizona_Rae_HOT_BED",
+   "lengthMs": 195900,
+   "shots": [
+    {
+     "startMs": 69,
+     "endMs": 6571,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 6571,
+     "endMs": 13072,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 13072,
+     "endMs": 19574,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 19574,
+     "endMs": 26029,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 26029,
+     "endMs": 32531,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 32531,
+     "endMs": 39102,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 39102,
+     "endMs": 45952,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 45952,
+     "endMs": 52384,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 52384,
+     "endMs": 58885,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 58885,
+     "endMs": 65364,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 65364,
+     "endMs": 68591,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 68591,
+     "endMs": 71842,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 71842,
+     "endMs": 75093,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 75093,
+     "endMs": 78344,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 0.0
+    },
+    {
+     "startMs": 78344,
+     "endMs": 81571,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 81571,
+     "endMs": 84822,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 84822,
+     "endMs": 88050,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 88050,
+     "endMs": 91324,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 91324,
+     "endMs": 97779,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 0.34
+    },
+    {
+     "startMs": 97779,
+     "endMs": 104280,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 104280,
+     "endMs": 110759,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 0.1
+    },
+    {
+     "startMs": 110759,
+     "endMs": 117237,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 117237,
+     "endMs": 120488,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 120488,
+     "endMs": 123739,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 123739,
+     "endMs": 126966,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0014.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 126966,
+     "endMs": 130217,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_002.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 130217,
+     "endMs": 133468,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_003.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 133468,
+     "endMs": 136719,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_004.mp4",
+     "fromS": 3.7
+    },
+    {
+     "startMs": 136719,
+     "endMs": 139969,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_005.mp4",
+     "fromS": 1.91
+    },
+    {
+     "startMs": 139969,
+     "endMs": 143197,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_006.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 143197,
+     "endMs": 146448,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_007.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 146448,
+     "endMs": 149675,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_008.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 149675,
+     "endMs": 156200,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_009.mp4",
+     "fromS": 0.83
+    },
+    {
+     "startMs": 156200,
+     "endMs": 162679,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_001.mp4",
+     "fromS": 7.4
+    },
+    {
+     "startMs": 162679,
+     "endMs": 169157,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0010.mp4",
+     "fromS": 0.2
+    },
+    {
+     "startMs": 169157,
+     "endMs": 175658,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0011.mp4",
+     "fromS": 1.52
+    },
+    {
+     "startMs": 175658,
+     "endMs": 182137,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0012.mp4",
+     "fromS": 0.9
+    },
+    {
+     "startMs": 182137,
+     "endMs": 195900,
+     "clip": "DTS_HOT_BED_by_Joey_Bania_0013.mp4",
+     "fromS": 0.0
+    }
+   ]
+  }
+ }
+}
