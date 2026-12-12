@@ -36,6 +36,8 @@ REPO = Path(__file__).resolve().parents[2]
 KEY_MS = 250
 HOLD_MS, SETTLE_MS, EASE_MS, WALK_MPS = 2500, 1500, 600, 1.25  # build_show.py walk-on constants
 HEAD = {"ArizonaRae": 1.55, "RobHayes": 1.6}
+FILM_H, FILM_DIAG = 20.25, math.hypot(36.0, 20.25)  # build_video.py's filmback: the fields of view here are diagonal
+FOH_NEAR_X = -20.0  # kit x past which the subject is too near the FOH riser for its long lenses (runway end, B stage)
 
 
 def v_add(*vs):
@@ -293,6 +295,19 @@ def main():
     def crash_fov(t0, wide=63, tight=18):
         return lambda w, ms: wide + (tight - wide) * min(max(ms - t0, 0) / 350.0, 1.0)
 
+    def frame_fov(act, pos, heights, crash_t0=None):
+        """A lens that holds the picture's height on her (metres, from the first to the second over the shot) whatever
+        the distance: a fixed long lens framed the main stage right and the B stage as a forehead."""
+        def f(w, ms):
+            d = math.dist(P(act, ms), pos)
+            if crash_t0 is not None:
+                k = min(max(ms - crash_t0, 0) / 350.0, 1.0)
+            else:
+                k = ease(w)
+            h = heights[0] + (heights[1] - heights[0]) * k
+            return min(84.0, 2 * math.degrees(math.atan(h / 2 / max(d, 0.5) * FILM_DIAG / FILM_H)))
+        return f
+
     def performer_rig(name, act, t0, t1, opts=None):
         opts = opts or {}
         who.update(kind="perf" if act else "crowd", act=act)
@@ -300,13 +315,22 @@ def main():
         crash = opts.get("crash")
         T = tgt_actor(act) if act else None
         p0 = P(act, t0) if act else None
+        # the FOH riser stands in the floor crowd about 70 m from the main stage but only 5 m from the B stage: its long
+        # lenses, set for the main stage, filled the frame with the top of Rob's head on the B-stage lift (Black Eden,
+        # 2026-12-11 test frames). Near the riser the FOH rigs hand over to their deck equivalents.
+        if name in ("foh_long", "foh_close") and act and P(act, t0)[0] > FOH_NEAR_X:
+            name = "jib_sweep" if name == "foh_long" else "face_close"
+        if name == "wing_low" and act and P(act, t0)[0] > -50:  # the wing camera is on the main deck: 60 m off at the B stage
+            name = "pit_low"
         if name == "foh_long":  # long lens from the front-of-house riser
-            shot(t0, t1, name, const([crowd[0] + 38, 3.0 * side, 7.5]), T,
-                 crash_fov(t0, 12, 5) if crash else lin(9, 6.5),
+            pos = [crowd[0] + 38, 3.0 * side, 7.5]
+            shot(t0, t1, name, const(pos), T,
+                 frame_fov(act, pos, (4.0, 1.4), t0 if crash else None) if crash else frame_fov(act, pos, (2.2, 1.6)),
                  "Front of house, long lens: a waist-up on her compressed against the LED wall, a slow creep in",
                  focus=act)
         elif name == "foh_close":
-            shot(t0, t1, name, const([crowd[0] + 34, -2.0 * side, 7.0]), T, const(3.6),
+            pos = [crowd[0] + 34, -2.0 * side, 7.0]
+            shot(t0, t1, name, const(pos), T, frame_fov(act, pos, (0.75, 0.75)),
                  "Front of house, the longest lens: her face filling the frame, the stage light flaring off her", focus=act)
         elif name == "pit_low":
             def f(w, ms):
@@ -376,9 +400,16 @@ def main():
             shot(t0, t1, name, lambda w, ms: v_lerp(v_add(P(act, ms, 0), [12, 0, 6]), v_add(crowd, [30, 0, 48]), ease(w)), T,
                  const(84), "Drone pulling back and up from her until the whole stadium is in frame")
         elif name == "wide_master":
-            shot(t0, t1, name, const([crowd[0] + 55, 0, 16]), lambda w, ms: [-60, 0, 7], lin(35, 31),
-                 "The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below",
-                 focus=act)
+            if act and P(act, t0)[0] > -50:  # out on the runway or the B stage: the master holds him, not the empty deck
+                def wt(w, ms):
+                    q = P(act, ms, 0)
+                    return [q[0] - 4.0, q[1] * 0.5, q[2] + 2.0]
+                shot(t0, t1, name, const([crowd[0] + 55, 0, 16]), wt, lin(40, 34),
+                     "The master from the FOH tower: him out in the crowd, the stadium around him", focus=act)
+            else:
+                shot(t0, t1, name, const([crowd[0] + 55, 0, 16]), lambda w, ms: [-60, 0, 7], lin(35, 31),
+                     "The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below",
+                     focus=act)
 
     def dj_rig(name, t0, t1, opts=None):
         who.update(kind="dj", act=None)
@@ -415,16 +446,34 @@ def main():
             shot(t0, t1, name, const([crowd[0] + 55, 0, 16]), lambda w, ms: [-62, -4, 7], lin(35, 31),
                  "The master: the whole stage from the FOH tower, the DJ riser lit, the crowd below")
 
+    def step_dir(tr, ms, lead):
+        """The way he is heading around ms (searching up to 6 s each side); toward the crowd if he never moves."""
+        for dt in range(500, 6001, 500):
+            for t_ in (ms + dt, ms - dt):
+                a_, b_ = tr.at(ms), tr.at(t_)
+                d = [b_[0] - a_[0], b_[1] - a_[1]] if t_ > ms else [a_[0] - b_[0], a_[1] - b_[1]]
+                n = math.hypot(*d)
+                if n > 0.05:
+                    d = [d[0] / n, d[1] / n]
+                    return d
+        return [1.0, 0.0]
+
     def follow_walk(act, t0, t1, note, behind=2.6, lead=False):
         who.update(kind="walk", act=act)
+
+        heading = [None]
 
         def f(w, ms):
             tr = acts[act]
             a_ = tr.at(ms)
             b_ = tr.at(ms + (1200 if lead else -1200))
             d = [a_[0] - b_[0], a_[1] - b_[1]] if not lead else [b_[0] - a_[0], b_[1] - a_[1]]
-            n = math.hypot(*d) or 1.0
-            d = [d[0] / n, d[1] / n]
+            n = math.hypot(*d)
+            if n < 0.05:  # standing still: keep the last heading (no heading put the lens inside his head)
+                d = heading[0] or (step_dir(tr, ms, lead))
+            else:
+                d = [d[0] / n, d[1] / n]
+            heading[0] = d
             s_ = -1 if lead else 1
             return [a_[0] - d[0] * behind * s_, a_[1] - d[1] * behind * s_ + 0.35, a_[2] + (1.0 if lead else 1.7)]
         shot(t0, t1, "walk_" + ("lead" if lead else "follow"), f, tgt_actor(act, 1.4), const(47 if not lead else 40),

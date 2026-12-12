@@ -120,8 +120,8 @@
 | 88 | 0:08:46 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
 | 89 | 0:08:50 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 90 | 0:08:55 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
-| 91 | 0:08:59 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
-| 92 | 0:09:07 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 91 | 0:08:59 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
+| 92 | 0:09:07 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 93 | 0:09:15 | pit_low | Pit, handheld at the barricade looking up at her, the front row's hands crossing the bottom of frame |
 | 94 | 0:09:17 | pit_low | Pit, handheld at the barricade looking up at her, the front row's hands crossing the bottom of frame |
 | 95 | 0:09:26 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
@@ -133,7 +133,7 @@
 | 101 | 0:10:02 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
 | 102 | 0:10:06 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 103 | 0:10:11 | overhead | God's-eye: straight down on her from 14 m, rotating slowly |
-| 104 | 0:10:20 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 104 | 0:10:20 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 105 | 0:10:24 | overhead | God's-eye: straight down on her from 14 m, rotating slowly |
 | 106 | 0:10:29 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
 | 107 | 0:10:33 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
@@ -147,15 +147,15 @@
 | 115 | 0:11:17 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 116 | 0:11:22 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 117 | 0:11:26 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
-| 118 | 0:11:31 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 118 | 0:11:31 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 119 | 0:11:35 | foh_long | Front of house, long lens: a waist-up on her compressed against the LED wall, a slow creep in |
 | 120 | 0:11:40 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 121 | 0:11:44 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 122 | 0:11:49 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 123 | 0:11:53 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
-| 124 | 0:11:57 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 124 | 0:11:57 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 125 | 0:12:02 | drone_pullback | Drone pulling back and up from her until the whole stadium is in frame |
-| 126 | 0:12:08 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 126 | 0:12:08 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 127 | 0:12:21 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 128 | 0:12:34 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 129 | 0:12:47 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
@@ -353,16 +353,16 @@
 | 321 | 0:30:59 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
 | 322 | 0:31:09 | overhead | God's-eye: straight down on her from 14 m, rotating slowly |
 | 323 | 0:31:19 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
-| 324 | 0:31:29 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 324 | 0:31:29 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 325 | 0:31:38 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 326 | 0:31:46 | drone_pullback | Drone pulling back and up from her until the whole stadium is in frame |
-| 327 | 0:31:52 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 327 | 0:31:52 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 328 | 0:32:02 | face_close | Close-up, a slow push on her face |
 | 329 | 0:32:12 | pit_low | Pit, handheld at the barricade looking up at her, the front row's hands crossing the bottom of frame |
 | 330 | 0:32:22 | drone_pullback | Drone pulling back and up from her until the whole stadium is in frame |
 | 331 | 0:32:27 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
 | 332 | 0:32:33 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
-| 333 | 0:32:38 | foh_close | Front of house, the longest lens: her face filling the frame, the stage light flaring off her |
+| 333 | 0:32:38 | face_close | Close-up, a slow push on her face |
 | 334 | 0:32:43 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 335 | 0:32:48 | overhead | God's-eye: straight down on her from 14 m, rotating slowly |
 | 336 | 0:32:53 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
@@ -372,9 +372,9 @@
 | 340 | 0:33:24 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
 | 341 | 0:33:29 | face_close | Close-up, a slow push on her face |
 | 342 | 0:33:35 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
-| 343 | 0:33:40 | foh_close | Front of house, the longest lens: her face filling the frame, the stage light flaring off her |
-| 344 | 0:33:45 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
-| 345 | 0:33:50 | wing_low | From the wing, low on the deck: her in profile against the crowd, the band risers soft behind |
+| 343 | 0:33:40 | face_close | Close-up, a slow push on her face |
+| 344 | 0:33:45 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
+| 345 | 0:33:50 | pit_low | Pit, handheld at the barricade looking up at her, the front row's hands crossing the bottom of frame |
 | 346 | 0:33:55 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
 | 347 | 0:34:00 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
 | 348 | 0:34:05 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
@@ -386,14 +386,14 @@
 | 354 | 0:34:47 | overhead | God's-eye: straight down on her from 14 m, rotating slowly |
 | 355 | 0:34:57 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
 | 356 | 0:35:07 | drone_pullback | Drone pulling back and up from her until the whole stadium is in frame |
-| 357 | 0:35:11 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 357 | 0:35:11 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 358 | 0:35:24 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 359 | 0:35:32 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 360 | 0:35:38 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 361 | 0:35:43 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
-| 362 | 0:35:48 | foh_long | Front of house, long lens: a waist-up on her compressed against the LED wall, a slow creep in |
+| 362 | 0:35:48 | jib_sweep | Crane sweeping in over the front rows toward her |
 | 363 | 0:35:54 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
-| 364 | 0:35:59 | foh_close | Front of house, the longest lens: her face filling the frame, the stage light flaring off her |
+| 364 | 0:35:59 | face_close | Close-up, a slow push on her face |
 | 365 | 0:36:04 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
 | 366 | 0:36:10 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
 | 367 | 0:36:15 | face_close | Close-up, a slow push on her face |
@@ -470,15 +470,15 @@
 | 438 | 0:42:26 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
 | 439 | 0:42:31 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 440 | 0:42:36 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
-| 441 | 0:42:41 | wing_low | From the wing, low on the deck: her in profile against the crowd, the band risers soft behind |
+| 441 | 0:42:41 | pit_low | Pit, handheld at the barricade looking up at her, the front row's hands crossing the bottom of frame |
 | 442 | 0:42:45 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 443 | 0:42:55 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
 | 444 | 0:43:05 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 445 | 0:43:15 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
-| 446 | 0:43:24 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 446 | 0:43:24 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 447 | 0:43:29 | jib_sweep | Crane sweeping in over the front rows toward her |
 | 448 | 0:43:34 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
-| 449 | 0:43:39 | wing_low | From the wing, low on the deck: her in profile against the crowd, the band risers soft behind |
+| 449 | 0:43:39 | pit_low | Pit, handheld at the barricade looking up at her, the front row's hands crossing the bottom of frame |
 | 450 | 0:43:44 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 451 | 0:43:53 | foh_close | Front of house, the longest lens: her face filling the frame, the stage light flaring off her |
 | 452 | 0:43:56 | drone_pullback | Drone pulling back and up from her until the whole stadium is in frame |
@@ -614,16 +614,16 @@
 | 582 | 0:56:54 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
 | 583 | 0:56:59 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 584 | 0:57:09 | push_in | Dolly push-in from the pit to a tight shot of her, steady and unhurried |
-| 585 | 0:57:19 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 585 | 0:57:19 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 586 | 0:57:24 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
 | 587 | 0:57:29 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
 | 588 | 0:57:34 | steadicam_arc | Steadicam on the deck, arcing round her at shoulder height, the LED wall swinging behind her |
 | 589 | 0:57:39 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
-| 590 | 0:57:44 | wing_low | From the wing, low on the deck: her in profile against the crowd, the band risers soft behind |
+| 590 | 0:57:44 | pit_low | Pit, handheld at the barricade looking up at her, the front row's hands crossing the bottom of frame |
 | 591 | 0:57:49 | crowd_reverse | The artist's perspective: over her shoulder from upstage, a stadium of phones and hands in front of her |
 | 592 | 0:57:54 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
 | 593 | 0:57:59 | runway_track | Tracking alongside the runway at her pace, the crowd on both sides |
-| 594 | 0:58:09 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
+| 594 | 0:58:09 | wide_master | The master from the FOH tower: him out in the crowd, the stadium around him |
 | 595 | 0:58:19 | wide_master | The master: the whole stage from the FOH tower, the LED wall, the band risers, the crowd below |
 | 596 | 0:58:29 | wing_low | From the wing, low on the deck: her in profile against the crowd, the band risers soft behind |
 | 597 | 0:58:39 | drone_orbit | Drone orbiting her at 9 m, the crowd wheeling round under her |
